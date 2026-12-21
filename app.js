@@ -97,6 +97,7 @@ function openTopic(id){
   const el = document.getElementById('t-' + id);
   if (!el) return;
   filter = 'all'; renderList(scored(state().target));
+  history.pushState(null, '', '#ref/topics'); route(true);
   const d = document.getElementById('t-' + id); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -127,8 +128,17 @@ function render(){
   $('#ovTitle').textContent = disc === 'all' ? 'What is new in BIM tools' : `What is new for ${DISC[disc]}`;
   $('#ovText').textContent = disc === 'all' ? 'The newest features and plugins that change how BIM work is done. Pick a modeler role (ARC, STR, MEP) to see your discipline first.' : `The newest features and plugins for ${DISC[disc]} work, discipline-specific tools first.`;
   $('#ovTools').innerHTML = fresh.map(t => `<div class="nt"><b>${esc(t.name)}</b><span class="d">${esc(t.date ? fmtDate(t.date) : (t.dateNote || ''))}</span><p>${esc(t.what.split('. ')[0].replace(/\.$/,''))}.</p></div>`).join('');
-  const top = list[0];
-  $('#ovPriority').innerHTML = `<b>Top skill to learn for the ${esc(tl)} role:</b> ${esc(top.topic)} (score ${top.score}). ${now} of ${list.length} topics are "Learn now": see the <a href="#top">radar</a> and the <a href="#roadmap">roadmap</a>.`;
+  const LV = {junior:'Junior', mid:'Mid level', senior:'Senior'}[st.level];
+  const GL = {grow:'stronger in current role', next:'next role: ' + ROLES[ROLES[st.role].next].label, cert:'UNI 11337 certification', data:'move to BIM data'}[st.goal];
+  const prof = `<b>${esc(rl)}</b> · ${esc(LV)} · goal: ${esc(GL)} · <a href="#start">Change</a>`;
+  $('#profile1').innerHTML = prof; $('#profile2').innerHTML = prof;
+  $('#refTarget').textContent = tl;
+  $('#sumTitle').textContent = `Your top 5 skills to learn`;
+  $('#sumText').textContent = `Scored for the ${tl} role. ${now} of ${list.length} skills are "Learn now".`;
+  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· ${esc(t.v)} · score ${t.score} · effort ${esc(t.effort)}</span></li>`).join('');
+  const ph0 = roadmap(list, st)[0];
+  $('#ovPriority').innerHTML = `<b>Start this month:</b> ${ph0.m ? esc(ph0.m.topic) : '—'}${ph0.s ? ' + ' + esc(ph0.s.topic) : ''}. This is phase 1 of your <a href="#plan/roadmap">9-month roadmap</a>, with matching <a href="#plan/courses">courses</a>.`;
+  $('#startPreview').textContent = `For a ${rl} (${LV.toLowerCase()}) whose goal is: ${GL}. The plan targets the ${tl} role. Top skill right now: ${list[0].topic} (score ${list[0].score}). ${toolsFor(disc).length} tools and plugins are listed for ${disc === 'all' ? 'all disciplines' : DISC[disc]}.`;
   renderTools();
 
   const ph = roadmap(list, st);
@@ -199,9 +209,27 @@ $('#pick').addEventListener('change', () => { save(); render(); });
 $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; renderList(scored(state().target)); });
 $('#tfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tfilter = b.dataset.f; tfilterTouched = true; renderTools(); });
 $('#cfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cfilter = b.dataset.f; renderCourses(); });
+$('#topList').addEventListener('click', e => { const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); openTopic(a.dataset.id); } });
 $('#radarKey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openTopic(b.dataset.id); });
 $('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) openTopic(d.dataset.id); });
 $('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openTopic(d.dataset.id); } });
+
+const VIEWS = {start:[], plan:['summary','radar','roadmap','courses'], new:['tools','week'], ref:['topics','italy','method']};
+const OLD = {top:'plan/radar', overview:'plan/summary', tools:'new/tools', roadmap:'plan/roadmap', topics:'ref/topics', week:'new/week', courses:'plan/courses', method:'ref/method'};
+function route(keepScroll){
+  let h = location.hash.slice(1);
+  if (OLD[h]) { h = OLD[h]; history.replaceState(null, '', '#' + h); }
+  let [v, s] = h.split('/');
+  if (!VIEWS[v]) v = 'start';
+  if (VIEWS[v].length && !VIEWS[v].includes(s)) s = VIEWS[v][0];
+  document.querySelectorAll('.view').forEach(e => { e.hidden = e.id !== 'v-' + v; });
+  document.querySelectorAll('#v-' + v + ' .panel').forEach(p => { p.hidden = p.dataset.sub !== s; });
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('#v-' + v + ' .sub a').forEach(a => a.dataset.s === s ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => route());
+route();
 
 fetch('radar.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   DATA = d; $('#lastReview').textContent = fmtDate(d.lastReview);
