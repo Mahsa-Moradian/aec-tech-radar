@@ -13,6 +13,7 @@ const ROLES = {
   'cde':{label:'CDE manager',w:'cde',next:'mgr'},
   'dm':{label:'BIM data manager',w:'dm',next:'dm'}
 };
+const SHORT = {'Standards & methods':'Standards','Regulation':'Regulation','openBIM':'openBIM','Data management':'Data mgmt','Data & analytics':'Analytics','Automation & coding':'Automation','Cloud data platforms':'Cloud','AI & digital twins':'AI'};
 const METHOD = new Set(['Standards & methods','Regulation','openBIM','Data management']);
 const MAT = {Standard:3, Established:3, Emerging:2, Experimental:0};
 const EFF = {Low:0, Medium:1, High:2};
@@ -70,7 +71,7 @@ function drawRadar(list){
     const items = byCat[c] || [];
     const a0 = (i/cats.length)*2*Math.PI - Math.PI/2, span = 2*Math.PI/cats.length;
     const am = a0 + span/2;
-    g += `<text x="${cx+(R-14)*Math.cos(am)}" y="${cy+(R-14)*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle">${esc(c.split(' ')[0])}</text>`;
+    g += `<text x="${cx+(R-14)*Math.cos(am)}" y="${cy+(R-14)*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle">${esc(SHORT[c] || c)}</text>`;
     items.forEach((t,k) => {
       const [r0,r1] = ring[t.v];
       const rr = R*(r0 + (r1-r0)*(0.35 + 0.4*((k%3)/2)));
