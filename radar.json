@@ -1068,5 +1068,459 @@
    "rating": 4.6,
    "ratingCount": 185
   }
+ ],
+ "tools": [
+  {
+   "name": "Autodesk Assistant in Revit",
+   "vendor": "Autodesk (Revit 2027)",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-11-10",
+   "status": "Tech preview",
+   "cost": "Included in Revit",
+   "what": "Edit schedules (filters, grouping, sorting), graphic overrides and views by typing a request. Changes are logged in the journal, marked 'AI' in Undo, and can be stopped.",
+   "instead": "Clicking through schedule and visibility dialogs one by one.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ],
+    [
+     "Autodesk: Revit 2027",
+     "https://www.autodesk.com/blogs/aec/2026/04/07/whats-new-in-revit-2027/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Revit Public MCP Server and DynamoMCP",
+   "vendor": "Autodesk (Revit 2027.3)",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-11-10",
+   "status": "Tech preview",
+   "cost": "Included in Revit",
+   "what": "Connects AI clients such as Claude Desktop or Cursor to Revit to query, report and modify the model; DynamoMCP builds and debugs Dynamo graphs from prompts.",
+   "instead": "Writing every query or Dynamo graph by hand.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "DiRootsOne (free tier)",
+   "vendor": "DiRoots",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-12-17",
+   "status": "Released (v2.11.0)",
+   "cost": "Free (Premium €100/user/year)",
+   "what": "Free tools for batch work: ParaManager (parameters with Excel), SheetGen (many sheets at once), ViewManager, OneFilter, ReOrdering (renumbering), FamilyReviser. Revit 2018–2027.",
+   "instead": "Creating sheets, editing parameters and renumbering element by element.",
+   "sources": [
+    [
+     "DiRoots: DiRootsOne",
+     "https://diroots.com/revit-plugins/dirootsone/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": "v2.11.0"
+  },
+  {
+   "name": "Isolate Annotations",
+   "vendor": "Autodesk (Revit 2027.3)",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-11-10",
+   "status": "Released",
+   "cost": "Included in Revit",
+   "what": "Brings tags and annotations to the front and halftones the model, so you edit only the annotation categories you choose.",
+   "instead": "Accidentally grabbing walls or pipes while moving tags.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Tag by Example and view title snapping",
+   "vendor": "Autodesk (Revit 2027.2)",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-07-22",
+   "status": "Released",
+   "cost": "Included in Revit",
+   "what": "Creates new tags from a selected example tag; view titles snap to view, crop and title-block edges for faster sheet layout.",
+   "instead": "Re-setting tag options and aligning view titles by eye.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.2",
+     "https://www.autodesk.com/blogs/aec/2026/07/22/whats-new-in-revit-2027-2/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Forma Carbon Insights",
+   "vendor": "Autodesk (Revit 2027)",
+   "disc": [
+    "arc",
+    "mep"
+   ],
+   "date": "2026-11-10",
+   "status": "Released (cloud)",
+   "cost": "Included in Revit",
+   "what": "Embodied and operational carbon inside the Revit model; coverage extended in late 2026 to curtain walls, windows, ducts, pipes, cable trays and more.",
+   "instead": "Exporting quantities to a separate spreadsheet or tool for carbon checks.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027",
+     "https://www.autodesk.com/blogs/aec/2026/04/07/whats-new-in-revit-2027/"
+    ],
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Forma analyses in Revit: daylight, wind, microclimate",
+   "vendor": "Autodesk (Forma Connected Client)",
+   "disc": [
+    "arc",
+    "land"
+   ],
+   "date": "2026-11-10",
+   "status": "Tech preview",
+   "cost": "Included in Revit",
+   "what": "Shows Daylight Potential on façades and Microclimate (UTCI outdoor comfort) and wind results as heatmaps in the Revit view. Needs a connected Forma scenario.",
+   "instead": "Running environmental studies in a separate tool and comparing images.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.2",
+     "https://www.autodesk.com/blogs/aec/2026/07/22/whats-new-in-revit-2027-2/"
+    ],
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "MEP Sizing Calculator",
+   "vendor": "Autodesk (Revit 2027.1 / 2027.2)",
+   "disc": [
+    "mep"
+   ],
+   "date": "2026-07-22",
+   "status": "Released",
+   "cost": "Included in Revit",
+   "what": "Sizes ducts (2027.1) and pipes (2027.2) by friction, velocity or both, with tolerance sliders and a results table, then applies the chosen size.",
+   "instead": "Sizing with external charts or spreadsheets and typing sizes in.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.1",
+     "https://www.autodesk.com/blogs/aec/2026/06/16/whats-new-in-revit-2027-1/"
+    ],
+    [
+     "Autodesk: Revit 2027.2",
+     "https://www.autodesk.com/blogs/aec/2026/07/22/whats-new-in-revit-2027-2/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "In-canvas connector controls",
+   "vendor": "Autodesk (Revit 2027.1)",
+   "disc": [
+    "mep"
+   ],
+   "date": "2026-06-16",
+   "status": "Released",
+   "cost": "Included in Revit",
+   "what": "Shows connector size, type and number directly in the view.",
+   "instead": "Opening element properties after every placement to check connectors.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.1",
+     "https://www.autodesk.com/blogs/aec/2026/06/16/whats-new-in-revit-2027-1/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "MagiCAD for Revit",
+   "vendor": "MagiCAD Group",
+   "disc": [
+    "mep"
+   ],
+   "date": "2026-06-15",
+   "status": "2026 released; 2027 announced",
+   "cost": "_",
+   "what": "MEP design software integrated in Revit, AutoCAD and BricsCAD. A 'MagiCAD 2027 for Revit' webinar was published in June 2026; its feature list is behind a form, so 2027 details are not verified.",
+   "instead": "Modelling and calculating MEP systems with generic Revit content only.",
+   "sources": [
+    [
+     "DE247: MagiCAD 2026 released",
+     "https://www.digitalengineering247.com/article/magicad-2026-released"
+    ],
+    [
+     "MagiCAD: 2027 for Revit webinar",
+     "https://www.magicad.com/webinars/magicad-2027-for-revit-highlighted-features/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": "2027 webinar published 15 Jun 2026"
+  },
+  {
+   "name": "Analytical model that follows the physical model",
+   "vendor": "Autodesk (Revit 2027 / 2027.1)",
+   "disc": [
+    "str"
+   ],
+   "date": "2026-06-16",
+   "status": "Released",
+   "cost": "Included in Revit",
+   "what": "The analytical model updates from physical changes while keeping connectivity, loads and boundary conditions; 2027.1 adds analytical members created along grids and a new results panel.",
+   "instead": "Rebuilding or repairing the analytical model by hand before each analysis.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027",
+     "https://www.autodesk.com/blogs/aec/2026/04/07/whats-new-in-revit-2027/"
+    ],
+    [
+     "Autodesk: Revit 2027.1",
+     "https://www.autodesk.com/blogs/aec/2026/06/16/whats-new-in-revit-2027-1/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Rebar adaptation and 3D rebar placement",
+   "vendor": "Autodesk (Revit 2027 / 2027.1)",
+   "disc": [
+    "str"
+   ],
+   "date": "2026-06-16",
+   "status": "Released",
+   "cost": "Included in Revit",
+   "what": "Reinforcement follows host changes (distribution, splicing, spacing); standard rebar shapes can be placed directly in 3D views.",
+   "instead": "Re-placing rebar after every concrete change and working only in sections.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027",
+     "https://www.autodesk.com/blogs/aec/2026/04/07/whats-new-in-revit-2027/"
+    ],
+    [
+     "Autodesk: Revit 2027.1",
+     "https://www.autodesk.com/blogs/aec/2026/06/16/whats-new-in-revit-2027-1/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Tekla Structures ↔ Revit exchange with CXL",
+   "vendor": "Trimble (Tekla Structures 2026)",
+   "disc": [
+    "str"
+   ],
+   "date": null,
+   "status": "Preview",
+   "cost": "_",
+   "what": "New File menu commands import/export Revit models via .cxl, transferring geometry, section sizes and material grades.",
+   "instead": "Round-tripping steel models through IFC and fixing lost properties.",
+   "sources": [
+    [
+     "Trimble: Tekla Structures 2026 – Revit",
+     "https://help.trimble.com/doc/tekla-structures/2026/rel_autodesk_revit"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": "Tekla Structures 2026 (release date not verified)"
+  },
+  {
+   "name": "IDEA StatiCa Checkbot",
+   "vendor": "IDEA StatiCa",
+   "disc": [
+    "str"
+   ],
+   "date": null,
+   "status": "Released",
+   "cost": "Free",
+   "what": "Free hub that imports connections and members from CAD/FEA models, groups them, designs many connections at once and shows code-check status in 3D. Revit steel link supports Revit 2026 and 2027.",
+   "instead": "Re-entering each steel connection by hand in a design program.",
+   "sources": [
+    [
+     "IDEA StatiCa: CAD plugins",
+     "https://www.ideastatica.com/pt/idea-statica-cad-plugins"
+    ],
+    [
+     "IDEA StatiCa: supported versions",
+     "https://www.ideastatica.com/support-center/bim-links-supported-versions-of-3rd-party-applications"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": "Release date not verified; Revit 2026–2027 supported"
+  },
+  {
+   "name": "Civil 3D 2027: Horizontal Regression Analysis",
+   "vendor": "Autodesk (Civil 3D 2027)",
+   "disc": [
+    "infra"
+   ],
+   "date": "2026-04-02",
+   "status": "Released",
+   "cost": "Included in Civil 3D",
+   "what": "Edits alignments in the drawing with a live preview linked to curvature plots; optional machine-learning detection for complex survey data. A Daylight Feature Line tech preview creates daylight lines from grading criteria.",
+   "instead": "Fitting alignments to survey data by trial and error.",
+   "sources": [
+    [
+     "Autodesk: Civil 3D 2027",
+     "https://www.autodesk.com/blogs/aec/2026/04/02/whats-new-in-civil-3d-2027/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Civil 3D 2027.1: drainage analysis, Assistant, connected references",
+   "vendor": "Autodesk (Civil 3D 2027.1)",
+   "disc": [
+    "infra"
+   ],
+   "date": "2026-10-20",
+   "status": "Released (Assistant in preview)",
+   "cost": "Included in Civil 3D",
+   "what": "Drainage analysis with known flows and tailwater control; Autodesk Assistant queries drainage, profiles and sections by prompt; data-shortcut references resolve through Forma instead of local paths.",
+   "instead": "Fixing broken data-shortcut paths and exporting drainage data to other tools.",
+   "sources": [
+    [
+     "Autodesk: Civil 3D 2027.1",
+     "https://www.autodesk.com/blogs/aec/2026/10/20/whats-new-in-civil-3d-2027-1/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Forma site data in Revit: geolocation, roads, parcels",
+   "vendor": "Autodesk (Revit 2027.2 / 2027.3)",
+   "disc": [
+    "infra",
+    "land",
+    "arc"
+   ],
+   "date": "2026-11-10",
+   "status": "Tech preview",
+   "cost": "Included in Revit",
+   "what": "Sets the site location from an address or map point; loads Forma roads that follow the terrain; converts only selected terrain, buildings or parcels into Revit elements.",
+   "instead": "Manually placing survey points and tracing site context from images or CAD.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.2",
+     "https://www.autodesk.com/blogs/aec/2026/07/22/whats-new-in-revit-2027-2/"
+    ],
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": null
+  },
+  {
+   "name": "Toposolids (replace toposurfaces)",
+   "vendor": "Autodesk (Revit 2024 and later)",
+   "disc": [
+    "land",
+    "infra"
+   ],
+   "date": null,
+   "status": "Released",
+   "cost": "Included in Revit",
+   "what": "Terrain modelled as solid elements, created from CAD, CSV points or sketches; they act like floors, take materials and patterns, and can be cut by other geometry.",
+   "instead": "The old Toposurface/Topography element.",
+   "sources": [
+    [
+     "Arkance: Revit 2026 – Toposolids",
+     "https://ukcommunity.arkance.world/hc/en-us/articles/28311065315602-Revit-2026-Working-with-Toposolids-Part-1"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": "Introduced in Revit 2024"
+  },
+  {
+   "name": "Planting F/X for Revit",
+   "vendor": "Land F/X",
+   "disc": [
+    "land"
+   ],
+   "date": null,
+   "status": "Released",
+   "cost": "Paid (yearly subscription; price not shown)",
+   "what": "Places and fills planting areas, labels plants, checks unlabeled plants and generates planting schedules; 1,000+ families and a 55,000+ plant database.",
+   "instead": "Placing, labelling and counting plants manually.",
+   "sources": [
+    [
+     "Land F/X: Planting F/X for Revit",
+     "https://www.landfx.com/plantingfx-revit-plugin"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": "Release date not verified"
+  },
+  {
+   "name": "Naviate Environment",
+   "vendor": "Symetri",
+   "disc": [
+    "land",
+    "infra"
+   ],
+   "date": null,
+   "status": "Released",
+   "cost": "_",
+   "what": "Landscape and site tools in Revit: import Civil 3D/LandXML, point cloud to toposolid, drape slabs on terrain, reshape topography, manage planting families and regions.",
+   "instead": "Rebuilding terrain and site elements by hand from survey files.",
+   "sources": [
+    [
+     "Symetri: Naviate Environment",
+     "https://store.symetri.com/naviate-for-revit/naviate-environment/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "dateNote": "Release date not verified"
+  }
  ]
 }
