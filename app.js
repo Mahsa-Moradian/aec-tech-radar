@@ -117,7 +117,7 @@ function render(){
   const ph = roadmap(list, st);
   const lvl = {junior:'As a junior, high-effort topics wait until the last phase.', mid:'', senior:'As a senior, any topic can enter the plan.'}[st.level];
   $('#rmText').textContent = `Three phases of about three months. Each pairs one method or standard with one hands-on skill, chosen by score for the ${tl} role. ${lvl}`.trim();
-  const cl = t => { const cs = coursesFor(t.id).slice(0,2); return cs.length ? `<div class="courses">${cs.map(c => `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><span class="muted">${esc(c.cost)} · ${esc(c.lang)}</span>`).join('')}</div>` : ''; };
+  const cl = t => { const cs = coursesFor(t.id).slice(0,2); return cs.length ? `<div class="courses">${cs.map(c => `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><span class="muted">${esc(ratingText(c))} · ${esc(c.cost)} · ${esc(c.lang)}</span>`).join('')}</div>` : ''; };
   const step = (t, kind) => t ? `<div class="step"><span class="kind">${kind}</span><span class="name">${esc(t.topic)}</span><span>${esc(t.next)}</span><span class="small muted">Score ${t.score} · effort ${esc(t.effort)}</span>${cl(t)}</div>` : `<div class="step"><span class="kind">${kind}</span><span class="muted">No further topic scores 13+ for this role.</span></div>`;
   $('#phases').innerHTML = ph.map((p,i) => `<div class="phase"><span class="when">Months ${i*3+1}–${i*3+3}</span>${step(p.m,'Method or standard')}${step(p.s,'Hands-on skill')}</div>`).join('');
   if (st.role.startsWith('mod-')) $('#rmText').textContent += ' The three modeler disciplines share the same weights for now.';
@@ -125,9 +125,12 @@ function render(){
 }
 
 const costKind = c => c.cost === 'Free' ? 'free' : c.cost === '_' ? 'unknown' : 'paid';
+// Best score first: rated courses with 20+ ratings by rating, then rated with fewer, then courses whose page shows no rating.
+const tier = c => c.rating == null ? 2 : (c.ratingCount >= 20 ? 0 : 1);
+const byScore = (a,b) => tier(a) - tier(b) || (b.rating||0) - (a.rating||0) || (b.ratingCount||0) - (a.ratingCount||0);
+const ratingText = c => c.rating == null ? 'no rating on page' : `★ ${c.rating.toFixed(1)} (${c.ratingCount.toLocaleString('en-US')})`;
 function coursesFor(id){
-  const order = {free:0, paid:1, unknown:2};
-  return (DATA.courses || []).filter(c => c.topics.includes(id)).sort((a,b) => order[costKind(a)] - order[costKind(b)]);
+  return (DATA.courses || []).filter(c => c.topics.includes(id)).sort(byScore);
 }
 let cfilter = 'all';
 function renderCourses(){
@@ -135,11 +138,11 @@ function renderCourses(){
   const names = Object.fromEntries(DATA.topics.map(t => [t.id, t.topic]));
   const opts = [['all','All'],['free','Free'],['paid','Paid'],['unknown','_ (not verified)']];
   $('#cfilters').innerHTML = opts.map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${cfilter===k}">${esc(l)} (${k==='all'?all.length:all.filter(c=>costKind(c)===k).length})</button>`).join('');
-  $('#courseList').innerHTML = all.filter(c => cfilter === 'all' || costKind(c) === cfilter).map(c => `
+  $('#courseList').innerHTML = all.filter(c => cfilter === 'all' || costKind(c) === cfilter).sort(byScore).map(c => `
     <div class="course">
       <a class="cname" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a>
       <span class="cost">${esc(c.cost)}</span>
-      <div class="cmeta"><span class="tag">${esc(c.lang)}</span>${esc(c.provider)} · ${esc(c.notes)} · checked ${esc(fmtDate(c.checked))}<br>Topics: ${c.topics.map(id => esc(names[id] || id)).join(', ')}</div>
+      <div class="cmeta"><span class="tag">${esc(ratingText(c))}</span><span class="tag">${esc(c.lang)}</span>${esc(c.provider)} · ${esc(c.notes)} · checked ${esc(fmtDate(c.checked))}<br>Topics: ${c.topics.map(id => esc(names[id] || id)).join(', ')}</div>
     </div>`).join('');
 }
 

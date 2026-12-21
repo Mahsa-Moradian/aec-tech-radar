@@ -714,7 +714,9 @@
    "cost": "£799 + VAT",
    "lang": "EN",
    "notes": "8 h, self-paced, BSI certificate. Price as shown on the page on 6 Nov 2026.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -726,7 +728,9 @@
    "cost": "_",
    "lang": "EN",
    "notes": "5 h 53 m, beginner. Updated 07/2024.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": 4.0,
+   "ratingCount": 22
   },
   {
    "topics": [
@@ -739,7 +743,9 @@
    "cost": "_",
    "lang": "EN",
    "notes": "5 modules: BIM basics, ISO 19650, openBIM and IFC. Training and exam through registered training providers. The step after Entry level.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -752,7 +758,9 @@
    "cost": "_",
    "lang": "EN",
    "notes": "For experienced people: requires Foundation, a 24 h approved course and 2 years of openBIM experience. 2 h exam.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -766,7 +774,9 @@
    "cost": "Free",
    "lang": "EN",
    "notes": "10 short video episodes plus GitHub materials. Needs beginner Python.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -779,7 +789,9 @@
    "cost": "Free",
    "lang": "EN",
    "notes": "University course materials in a public repository: IFC, IfcOpenShell, Bonsai, Python.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -791,7 +803,9 @@
    "cost": "Free",
    "lang": "EN",
    "notes": "4 h, certificate after 3 exams. Needs a BIMcollab ID and a BIMcollab Zoom licence or trial.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -803,7 +817,9 @@
    "cost": "€39",
    "lang": "IT",
    "notes": "129 min on demand, certificate of attendance.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -816,7 +832,9 @@
    "cost": "€1,700",
    "lang": "IT",
    "notes": "Fully online, 60 CFU, one year. Started 12 Nov 2026; late applications 9 Nov 2026 – 19 Feb 2027.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -829,7 +847,9 @@
    "cost": "_",
    "lang": "Not stated",
    "notes": "12 months, Milan. 2026–27 applications closed 12 Oct 2026; watch for the next edition.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -841,7 +861,9 @@
    "cost": "Up to €600",
    "lang": "IT",
    "notes": "12 h on demand plus Accredia certification exam. Announced for ANCE Macerata member companies; eligibility not confirmed.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -854,7 +876,9 @@
    "cost": "Free",
    "lang": "EN",
    "notes": "Course material (MIT licence): Python, IfcOpenShell, Dynamo, matplotlib. 2 × 4 h.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -867,7 +891,9 @@
    "cost": "_",
    "lang": "EN",
    "notes": "4 h 31 m, uses RevitPythonShell. Updated 06/2024.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": 4.8,
+   "ratingCount": 219
   },
   {
    "topics": [
@@ -879,7 +905,9 @@
    "cost": "_",
    "lang": "EN",
    "notes": "6 h 22 m. Updated 08/2026.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": 4.4,
+   "ratingCount": 116
   },
   {
    "topics": [
@@ -891,7 +919,9 @@
    "cost": "Free",
    "lang": "EN",
    "notes": "Open-source online book (Apache 2.0). Written for Dynamo 2.0, so some screens are older.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -903,7 +933,9 @@
    "cost": "_",
    "lang": "EN",
    "notes": "Self-paced. Leads to the Microsoft Data Analyst Associate certification.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": null,
+   "ratingCount": null
   },
   {
    "topics": [
@@ -914,8 +946,10 @@
    "url": "https://www.linkedin.com/learning/introduction-to-iso-global-bim-standards",
    "cost": "Subscription (1-month free trial)",
    "lang": "EN",
-   "notes": "50 min overview of ISO 19650. Published 19 Mar 2020. 4.5/5 from 787 ratings. Certificate of completion.",
-   "checked": "2026-12-21"
+   "notes": "50 min overview of ISO 19650. Published 19 Mar 2020. Certificate of completion.",
+   "checked": "2026-12-21",
+   "rating": 4.5,
+   "ratingCount": 787
   },
   {
    "topics": [
@@ -928,7 +962,9 @@
    "cost": "Subscription (1-month free trial)",
    "lang": "EN",
    "notes": "3 h 36 m, intermediate. Python inside Dynamo and the Revit API. Published 14 Dec 2018.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": 4.7,
+   "ratingCount": 323
   },
   {
    "topics": [
@@ -940,7 +976,9 @@
    "cost": "Subscription (1-month free trial)",
    "lang": "EN",
    "notes": "3 h 5 m, intermediate. Power Query, data model, DAX, dashboards. Published 24 Nov 2026.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": 4.3,
+   "ratingCount": 6
   },
   {
    "topics": [
@@ -952,7 +990,9 @@
    "cost": "Subscription (1-month free trial)",
    "lang": "EN",
    "notes": "4 h 36 m, beginner. Published 7 Feb 2023.",
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "rating": 4.8,
+   "ratingCount": 20204
   },
   {
    "topics": [
@@ -964,8 +1004,10 @@
    "url": "https://www.udemy.com/course/bim-iso-19650-information-management-masterclass-from-zero/",
    "cost": "_",
    "lang": "EN",
-   "notes": "3 h 30 m. 4.5/5 from 125 ratings. Updated 10/2026.",
-   "checked": "2026-12-21"
+   "notes": "3 h 30 m. Updated 10/2026.",
+   "checked": "2026-12-21",
+   "rating": 4.5,
+   "ratingCount": 125
   },
   {
    "topics": [
@@ -977,8 +1019,10 @@
    "url": "https://www.udemy.com/course/bim-coordinator-masterclass-project-based-with-iso-19650/",
    "cost": "_",
    "lang": "EN",
-   "notes": "2 h 32 m. 4.4/5 from 92 ratings. Updated 9/2026.",
-   "checked": "2026-12-21"
+   "notes": "2 h 32 m. Updated 9/2026.",
+   "checked": "2026-12-21",
+   "rating": 4.4,
+   "ratingCount": 92
   },
   {
    "topics": [
@@ -989,8 +1033,10 @@
    "url": "https://www.udemy.com/course/bd01-using-bim-with-databases/",
    "cost": "_",
    "lang": "EN",
-   "notes": "1 h 56 m. Connects Revit to Access and SQL databases. Older (updated 08/2020), 3.8/5 from 17 ratings.",
-   "checked": "2026-12-21"
+   "notes": "1 h 56 m. Connects Revit to Access and SQL databases. Older (updated 08/2020).",
+   "checked": "2026-12-21",
+   "rating": 3.8,
+   "ratingCount": 17
   },
   {
    "topics": [
@@ -1001,8 +1047,10 @@
    "url": "https://www.udemy.com/course/revitapi/",
    "cost": "_",
    "lang": "EN",
-   "notes": "6 h 26 m. Uses C#, not Python. 4.1/5 from 224 ratings. Updated 03/2019.",
-   "checked": "2026-12-21"
+   "notes": "6 h 26 m. Uses C#, not Python. Updated 03/2019.",
+   "checked": "2026-12-21",
+   "rating": 4.1,
+   "ratingCount": 224
   },
   {
    "topics": [
@@ -1015,8 +1063,10 @@
    "url": "https://www.coursera.org/specializations/building-smarter-bim-in-practice",
    "cost": "Not free: Coursera Plus $199/year or paid enrolment",
    "lang": "EN",
-   "notes": "3 courses: BIM fundamentals, coordination, field BIM. Covers ISO 19650 and CDE. 4.6/5 from 185 reviews. Certificate.",
-   "checked": "2026-12-21"
+   "notes": "3 courses: BIM fundamentals, coordination, field BIM. Covers ISO 19650 and CDE. Certificate.",
+   "checked": "2026-12-21",
+   "rating": 4.6,
+   "ratingCount": 185
   }
  ]
 }
