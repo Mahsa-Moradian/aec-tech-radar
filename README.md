@@ -33,6 +33,23 @@ Score = 2 × Role value + 2 × Italy demand + Maturity − Effort
 | `index.html` | Page layout and design |
 | `app.js` | Scoring, roadmap and rendering logic |
 | `radar.json` | The data: topics, facts, sources, role weights and change history |
+| `radar-core.js` | Shared, testable scoring and roadmap logic |
+| `scripts/validate-radar.js` | JSON schema, source, date and role-weight validation |
+| `tests/radar-core.test.js` | Scoring, threshold and roadmap tests |
+
+## Development
+
+Use Node.js 20 or newer:
+
+```bash
+npm run check
+```
+
+`npm run validate` checks `radar.json` for required fields, valid enum values,
+role weights, HTTPS sources and basic change-history structure.
+It warns about topics with only one source or weak evidence. `npm test`
+runs the scoring and roadmap unit tests. GitHub Actions runs both checks on
+pushes, pull requests and the scheduled review dates.
 
 ## Update (every two weeks, on the 1st and 15th)
 

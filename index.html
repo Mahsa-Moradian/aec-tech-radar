@@ -342,12 +342,13 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       <div class="formula">Score = 2 × Role value + 2 × Italy demand + Maturity − Effort</div>
       <div class="method">
         <p><b>Role value (1–5)</b> How much the skill matters for the target role. This is the author's judgment, one weight per role; architecture, structure and MEP modelers have separate weights.</p>
-        <p><b>Italy demand (1–5)</b> Evidence from Italian law and tenders (D.Lgs. 36/2023), UNI roles and Italian job ads. With only foreign evidence the maximum is 3. Same value for every role.</p>
+        <p><b>Italy demand (1–5)</b> Evidence from Italian law and tenders (D.Lgs. 36/2023), UNI roles and Italian job ads. With only foreign evidence the maximum is 3. Same value for every role. Demand is a judgment over the cited evidence, not a measured market survey.</p>
         <p><b>Maturity</b> Standard or Established +3, Emerging +2, Experimental 0.</p>
         <p><b>Effort</b> Time to working level next to a full-time job: Low (weeks) 0, Medium (1–3 months) −1, High (3+ months) −2.</p>
         <p><b>Verdict</b> Learn now 18+, Learn later 13–17, Watch 7–12, Ignore 6 or less.</p>
         <p><b>Roadmap</b> Each phase pairs one method or standard with one hands-on skill. Junior levels skip high-effort skills in the first two phases. The goal picks the target role.</p>
         <p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says "not verified" or <b>_</b>.</p>
+        <p><b>Evidence and facts</b> Linked sources support the status text. Role values and Italy demand remain author judgments. "Strong", "Medium" and "Weak" describe confidence in the available evidence; they are not guarantees.</p>
       </div>
       <p class="small muted" style="max-width:75ch;margin-top:16px">Download all the data: <a href="radar.json">radar.json</a>.</p>
     </div>
@@ -384,6 +385,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 
 <script>window.goatcounter = {no_onload: true};</script>
 <script data-goatcounter="https://mahsamoradian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="app.js?v=2026-12-21e"></script>
+<script src="radar-core.js?v=2026-12-21f"></script>
+<script src="app.js?v=2026-12-21f"></script>
 </body>
 </html>

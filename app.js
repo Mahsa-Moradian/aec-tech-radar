@@ -15,8 +15,8 @@ const ROLES = {
 };
 const SHORT = {'Standards & methods':'Standards','Regulation':'Regulation','openBIM':'openBIM','Data management':'Data mgmt','Data & analytics':'Analytics','Automation & coding':'Automation','Cloud data platforms':'Cloud','AI & digital twins':'AI'};
 const METHOD = new Set(['Standards & methods','Regulation','openBIM','Data management']);
-const MAT = {Standard:3, Established:3, Emerging:2, Experimental:0};
-const EFF = {Low:0, Medium:1, High:2};
+const MAT = RadarCore.MAT;
+const EFF = RadarCore.EFF;
 const VERDICTS = [['Learn now','--now'],['Learn later','--later'],['Watch','--watch'],['Ignore','--ignore']];
 const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 'Watch' : 'Ignore';
 const colorOf = v => 'var(' + VERDICTS.find(x => x[0] === v)[1] + ')';
@@ -48,25 +48,11 @@ function state(){
 
 function scored(target){
   const key = ROLES[target].w;
-  return DATA.topics.map(t => {
-    const rv = t.w[key];
-    const score = 2*rv + 2*t.demand + MAT[t.maturity] - EFF[t.effort];
-    return {...t, rv, score, v: verdict(score)};
-  }).sort((a,b) => b.score - a.score || EFF[a.effort] - EFF[b.effort]);
+  return RadarCore.scored(DATA.topics, key);
 }
 
 function roadmap(list, st){
-  const used = new Set(), phases = [];
-  const ok = (t, i) => t.score >= 13 && !used.has(t.id) && !(st.level === 'junior' && i < 2 && t.effort === 'High');
-  const pin = st.goal === 'cert' ? ['uni11337','iso19650'] : [];
-  for (let i = 0; i < 3; i++){
-    let m = list.find(t => pin[i] === t.id && ok(t,i)) || list.find(t => METHOD.has(t.cat) && ok(t,i));
-    if (m) used.add(m.id);
-    let s = list.find(t => !METHOD.has(t.cat) && ok(t,i));
-    if (s) used.add(s.id);
-    phases.push({m, s});
-  }
-  return phases;
+  return RadarCore.roadmap(list, st);
 }
 
 function drawRadar(list){
@@ -138,11 +124,11 @@ function renderList(list){
     <details class="topic" id="t-${esc(t.id)}">
       <summary><span class="pill${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${esc(VL(t.v))}</span><span><span class="tname">${esc(t.topic)}</span><br><span class="tcat">${esc(CATL(t.cat))}</span></span><span class="score" aria-label="${tr('score','punteggio')} ${t.score}/23"><span class="sl">${tr('Score','Punteggio')}</span>${t.score}<span class="max">/23</span></span></summary>
       <div class="tbody">
-        <div class="meta"><span>${tr('Role value','Valore per il ruolo')} ${t.rv}/5</span><span>${tr('Italy demand','Domanda in Italia')} ${t.demand}/5</span><span>${esc(MATL(t.maturity))}</span><span>${tr('Effort','Impegno')} ${esc(EFFL(t.effort))}</span><span>${tr('Evidence','Evidenze')} ${esc(EVL(t.evidence))}</span></div>
+        <div class="meta"><span title="${tr('Author judgment','Giudizio dell’autrice')}">${tr('Role value','Valore per il ruolo')} ${t.rv}/5</span><span title="${tr('Judged from Italian and available evidence','Giudicato dalle evidenze italiane e disponibili')}">${tr('Italy demand','Domanda in Italia')} ${t.demand}/5</span><span>${esc(MATL(t.maturity))}</span><span>${tr('Effort','Impegno')} ${esc(EFFL(t.effort))}</span><span title="${tr('Source confidence: evidence strength','Affidabilità delle fonti: forza delle evidenze')}">${tr('Evidence','Evidenze')} ${esc(EVL(t.evidence))}</span></div>
         <div><b>${tr('Status (verified):','Stato (verificato):')}</b> ${esc(t.status)}</div>
         <div><b>${tr('In plain words:','In parole semplici:')}</b> ${esc(whyText(t, RL(state().target)))}</div>
         <div><b>${tr('Next step:','Prossimo passo:')}</b> ${esc(t.next)}</div>
-        <div><b>${tr('Sources','Fonti')}</b> <span class="small muted">(${tr('source date','data della fonte')} ${esc(fmtDate(t.sourceDate))}, ${tr('reviewed','revisione')} ${esc(fmtDate(t.reviewed))})</span>
+        <div><b>${tr('Sources','Fonti')} (${t.sources.length})</b> <span class="small muted">(${tr('source date','data della fonte')} ${esc(fmtDate(t.sourceDate))}, ${tr('reviewed','revisione')} ${esc(fmtDate(t.reviewed))})</span>
           <ul>${t.sources.map(s => `<li><a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></div>
       </div>
     </details>`).join('');
