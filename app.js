@@ -216,6 +216,12 @@ $('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'
 
 const VIEWS = {start:[], plan:['summary','radar','roadmap','courses'], new:['tools','week'], ref:['topics','italy','method']};
 const OLD = {top:'plan/radar', overview:'plan/summary', tools:'new/tools', roadmap:'plan/roadmap', topics:'ref/topics', week:'new/week', courses:'plan/courses', method:'ref/method'};
+// GoatCounter: count each tab once per visit to it; works only after count.js has loaded
+function gcCount(o){
+  const send = () => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(o); } catch(e) {} };
+  if (window.goatcounter && window.goatcounter.count) send(); else window.addEventListener('load', send, {once:true});
+}
+let lastPath = '';
 function route(keepScroll){
   let h = location.hash.slice(1);
   if (OLD[h]) { h = OLD[h]; history.replaceState(null, '', '#' + h); }
@@ -227,9 +233,25 @@ function route(keepScroll){
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   document.querySelectorAll('#v-' + v + ' .sub a').forEach(a => a.dataset.s === s ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   if (!keepScroll) window.scrollTo(0, 0);
+  const p = location.pathname + '#' + v + (s ? '/' + s : '');
+  if (p !== lastPath) { lastPath = p; gcCount({path: p, title: document.title + ' – ' + v + (s ? ' / ' + s : '')}); }
 }
 window.addEventListener('hashchange', () => route());
 route();
+
+// "Was this useful?" — one answer per browser, counted as a GoatCounter event
+(function(){
+  let done = null;
+  try { done = localStorage.getItem('aecUseful'); } catch(e) {}
+  const show = () => { $('#usefulBtns').hidden = true; $('#usefulThanks').hidden = false; };
+  if (done) show();
+  $('#usefulBtns').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    gcCount({path: 'useful-' + b.dataset.v, title: 'Was this useful: ' + b.dataset.v, event: true});
+    try { localStorage.setItem('aecUseful', b.dataset.v); } catch(e) {}
+    show();
+  });
+})();
 
 fetch('radar.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   DATA = d; $('#lastReview').textContent = fmtDate(d.lastReview);

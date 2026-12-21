@@ -139,6 +139,12 @@ footer{font-size:14px}
 .toplist li span{color:var(--soft);font-size:14px}
 .story{margin-top:40px;max-width:72ch;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:clamp(18px,3vw,28px)}
 .story p{margin:10px 0 0}
+.usefulbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.usefulbar p{margin:0}
+#usefulBtns{display:flex;gap:8px}
+#usefulBtns button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#usefulBtns button:hover{border-color:var(--accent)}
+#usefulBtns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 main .band{padding-top:clamp(22px,3vw,40px)}
 </style>
 </head>
@@ -338,8 +344,18 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 </section>
 </main>
 
+<section class="band alt" id="useful" aria-label="Feedback">
+  <div class="wrap usefulbar">
+    <p id="usefulQ"><b>Was this site useful for you?</b></p>
+    <div id="usefulBtns"><button type="button" data-v="yes">👍 Yes</button><button type="button" data-v="no">👎 Not really</button></div>
+    <p id="usefulThanks" class="small" hidden>Thank you. Want to say more? <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Share your feedback (2 minutes)</a></p>
+  </div>
+</section>
+
 <footer class="band"><div class="wrap muted">AEC Tech Radar · by Mahsa Moradian · reviewed every two weeks · <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">give feedback</a> · <a href="https://github.com/Mahsa-Moradian/aec-tech-radar">source on GitHub</a></div></footer>
 
+<script>window.goatcounter = {no_onload: true};</script>
+<script data-goatcounter="https://mahsamoradian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
