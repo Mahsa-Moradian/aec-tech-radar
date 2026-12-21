@@ -199,6 +199,22 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .tool .tag .ic{margin-right:3px}
 .step .courses a .ic{margin-left:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.crank{font-size:14px;margin:-6px 0 14px}
+.crank summary,.cdet summary{cursor:pointer;font-weight:600;color:var(--accent);width:fit-content}
+.crank p{margin:6px 0 0;color:var(--soft);max-width:75ch}
+.cchip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid;color:var(--ink);white-space:nowrap}
+.cchip.free{background:light-dark(#e2f3e8,#123a2a);border-color:light-dark(#5fae82,#3d8c62)}
+.cchip.paid{background:var(--a2);border-color:light-dark(#d97aa0,#a8406f)}
+.cchip.unknown{background:transparent;border-style:dashed;border-color:var(--soft)}
+.cdet{font-size:14px}
+.cdet[open] summary{margin-bottom:8px}
+.cdet p{margin:0 0 6px}
+.ccard{scroll-margin-top:90px}
+.ccard.flash{outline:3px solid var(--accent);outline-offset:2px}
+.ccard:focus{outline:3px solid var(--accent);outline-offset:2px}
+.step .courses{gap:6px}
+.step .courses .cl{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 </style>
 </head>
 <body>
@@ -363,7 +379,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     </div>
 
     <div class="panel" data-sub="courses" hidden>
-      <p class="muted intro">Free and paid courses for the skills in the radar. Each one was checked on its own page; the cost and language are what the page showed on the date given. <b>_</b> means it is not verified whether the course is free or paid. Ranked by platform rating: first those with 20 or more ratings, highest first; then those with fewer ratings; then courses whose page shows no rating (official, university and free resources). Prices and availability can change, so check the official page before you pay. "Watch preview" appears only where the official page shows a free preview; it opens that page and nothing is embedded here.</p>
+      <p class="muted intro">Courses for the skills in the radar, best rated first. Cost and language are what the official page showed on the date checked; prices can change. <b>_</b> means it is not verified whether a course is free or paid.</p>
+      <details class="crank"><summary>How courses are ranked and checked</summary><p>First courses with 20 or more ratings, highest first; then courses with fewer ratings; then courses whose page shows no rating (official, university and free resources). "Watch preview" appears only where the official page shows a free preview; it opens that page, and nothing is embedded here. Course descriptions are in English.</p></details>
       <div class="filters" id="cfilters"></div>
       <div class="clist" id="courseList"></div>
     </div>
@@ -459,6 +476,6 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 
 <script>window.goatcounter = {no_onload: true};</script>
 <script data-goatcounter="https://mahsamoradian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="app.js?v=2026-12-21f"></script>
+<script src="app.js?v=2026-12-21g"></script>
 </body>
 </html>
