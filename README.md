@@ -44,20 +44,6 @@ Score = 2 × Role value + 2 × Italy demand + Maturity − Effort
 
 Rules: never invent news, dates, versions or figures; write "not verified" when a fact cannot be checked. Facts and judgments stay separate.
 
-## Running locally
+## Data check
 
-The site is a static website. Start a local HTTP server from this directory:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000/`. Use a local server rather than opening `index.html` directly so the browser can load `radar.json` correctly.
-
-## Publishing
-
-The public website is published with GitHub Pages from the `main` branch at the repository root. The repository is public, while only the owner and explicitly invited collaborators can push changes to the original repository.
-
-## Contributing
-
-Please use GitHub Issues to report bugs or suggest changes. Do not include personal or sensitive information in an issue.
+`scripts/validate-radar.js` checks `radar.json` before it goes live: required fields, allowed values, role weights from 1 to 5, https sources, dates, course topics and tool fields. It warns about topics with only one source or weak evidence. GitHub Actions runs it on every commit (`.github/workflows/check.yml`). Locally: `npm run check` (Node.js 20 or newer).

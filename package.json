@@ -1,0 +1,8 @@
+{
+  "name": "aec-tech-radar",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate-radar.js",
+    "check": "npm run validate"
+  }
+}
