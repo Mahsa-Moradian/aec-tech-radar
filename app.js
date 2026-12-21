@@ -183,9 +183,9 @@ function render(){
     $('#startPreview').innerHTML =
       row('now', tr('Top skill right now','Competenza principale adesso'), `${esc(list[0].topic)} <span class="muted">(${list[0].score}/23)</span>`) +
       row('map', tr('Your 9-month roadmap','La tua roadmap di 9 mesi'), tr(`3 phases · starts with ${esc(ph0s[0].m ? ph0s[0].m.topic : list[0].topic)}`, `3 fasi · si parte da ${esc(ph0s[0].m ? ph0s[0].m.topic : list[0].topic)}`)) +
-      row('course', tr('Courses for your plan','Corsi per il tuo piano'), `<a href="#plan/courses">${tr(`${pc.length} courses (${pf} free)`, `${pc.length} corsi (${pf} gratuiti)`)}</a>`, 'key') +
+      row('course', tr('Courses for your plan','Corsi per il tuo piano'), `<a href="#plan/courses">${tr(`${pc.length} of ${(DATA.courses || []).length} courses match your plan`, `${pc.length} corsi su ${(DATA.courses || []).length} adatti al tuo piano`)}</a> <span class="muted">· ${tr(`${pf} free`, `${pf} gratuiti`)}</span>`, 'key') +
       row('tool', tr('New tools and plugins','Nuovi strumenti e plugin'), tr(`${nTools} for ${disc === 'all' ? 'all disciplines' : DISC[disc]}`, `${nTools} per ${disc === 'all' ? 'tutte le discipline' : DISC_IT[disc]}`));
-    const ca = $('#v-plan .sub a[data-s=courses]'); if (ca) ca.innerHTML = esc(tr('Courses','Corsi')) + `<span class="cnt" aria-label="${tr(pc.length + ' for your plan', pc.length + ' per il tuo piano')}">${pc.length}</span>`;
+    const ca = $('#v-plan .sub a[data-s=courses]'); if (ca) ca.innerHTML = esc(tr('Courses','Corsi')) + `<span class="cnt" title="${tr(pc.length + ' courses match your plan', pc.length + ' corsi adatti al tuo piano')}" aria-label="${tr(pc.length + ' courses match your plan', pc.length + ' corsi adatti al tuo piano')}">${pc.length}</span>`;
   }
   renderTools();
 
@@ -230,7 +230,7 @@ const ratingText = c => c.rating == null ? tr('no rating on page','nessuna valut
 function coursesFor(id){
   return (DATA.courses || []).filter(c => c.topics.includes(id)).sort(byScore);
 }
-let cfilter = 'all';
+let cfilter = 'plan';
 // Brand colour only: the name is plain text, no logo (logo use is restricted by the companies' brand rules).
 const BRANDS = [['LinkedIn','#0A66C2'],['Udemy','#A435F0'],['Coursera','#0056D2'],['Autodesk','light-dark(#000000,#ffffff)'],['Trimble','#0063A3'],['GitHub','light-dark(#181717,#f0f0f0)']];
 const splitName = s => { const m = /^(.*?)\s*(\(.*\))?$/.exec(s || ''); return [m[1], m[2] || '']; };
@@ -253,15 +253,18 @@ document.addEventListener('click', e => { const a = e.target.closest('a[data-cou
 function renderCourses(){
   const all = DATA.courses || [];
   const names = Object.fromEntries(DATA.topics.map(t => [t.id, t.topic]));
-  const opts = [['all',tr('All','Tutti')],['free',tr('Free','Gratuiti')],['paid',tr('Paid','A pagamento')],['unknown',tr('_ (not verified)','_ (non verificato)')]];
-  $('#cfilters').innerHTML = opts.map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${cfilter===k}">${esc(l)} (${k==='all'?all.length:all.filter(c=>costKind(c)===k).length})</button>`).join('');
   let plan = {};
   try { const st = state(); roadmap(scored(st.target), st).forEach((p,i) => [p.m,p.s].forEach(t => { if (t) plan[t.id] = {phase:i+1, t}; })); } catch(e) {}
+  const inPlanC = c => c.topics.some(id => plan[id]);
+  const fit = c => cfilter === 'all' || (cfilter === 'plan' ? inPlanC(c) : costKind(c) === cfilter);
+  const opts = [['plan',tr('For your plan','Per il tuo piano')],['all',tr('All courses','Tutti i corsi')],['free',tr('Free','Gratuiti')],['paid',tr('Paid','A pagamento')],['unknown',tr('_ (not verified)','_ (non verificato)')]];
+  $('#cfilters').innerHTML = opts.map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${cfilter===k}">${esc(l)} (${k==='all'?all.length:k==='plan'?all.filter(inPlanC).length:all.filter(c=>costKind(c)===k).length})</button>`).join('');
+  $('#cplanNote').textContent = cfilter === 'plan' ? tr(`Showing the ${all.filter(inPlanC).length} of ${all.length} courses that match a skill in your 9-month roadmap. Choose "All courses" to see every course.`, `Sono mostrati i ${all.filter(inPlanC).length} corsi su ${all.length} collegati a una competenza della tua roadmap di 9 mesi. Scegli "Tutti i corsi" per vederli tutti.`) : '';
   const sc = (() => { try { return Object.fromEntries(scored(state().target).map(t => [t.id, t])); } catch(e) { return {}; } })();
   const platform = c => c.provider.replace(/\s*\(.*$/,'');
   const rate = c => c.rating == null ? tr('No rating on the page','Nessuna valutazione sulla pagina') : `${c.rating.toFixed(1)} (${c.ratingCount.toLocaleString(LANG === 'it' ? 'it-IT' : 'en-US')} ${tr('ratings','valutazioni')}) · ${esc(platform(c))}`;
   const langL = l => l === 'EN' ? tr('English','Inglese') : l === 'IT' ? tr('Italian','Italiano') : tr('Language not stated','Lingua non indicata');
-  $('#courseList').innerHTML = all.filter(c => cfilter === 'all' || costKind(c) === cfilter).sort(byScore).map(c => {
+  $('#courseList').innerHTML = all.filter(fit).sort(byScore).map(c => {
     const inPlan = c.topics.map(id => plan[id]).filter(Boolean).sort((a,b) => a.phase - b.phase)[0];
     const tops = c.topics.map(id => sc[id]).filter(Boolean).sort((a,b) => b.score - a.score);
     const main = inPlan ? inPlan.t : tops[0];
