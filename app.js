@@ -93,6 +93,15 @@ function drawRadar(list){
   $('#radarKey').innerHTML = list.map(t => `<li><button type="button" data-id="${esc(t.id)}"><span class="kn${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${t.n}</span><span class="kt">${esc(t.topic)}</span><span class="ks">${t.score}</span></button></li>`).join('');
 }
 
+// Plain-language reason behind a score, built only from the scored inputs (no new facts)
+function whyText(t, roleLabel){
+  const d = t.demand >= 5 ? 'strong demand in Italy (law, tenders or job ads)' : t.demand === 4 ? 'clear demand in Italy' : t.demand === 3 ? 'moderate demand (may rest on non-Italian evidence)' : 'little demand found in Italy';
+  const r = t.rv >= 5 ? `core for the ${roleLabel} role` : t.rv === 4 ? `important for the ${roleLabel} role` : t.rv === 3 ? `useful for the ${roleLabel} role` : `minor for the ${roleLabel} role`;
+  const m = {Standard:'an established standard', Established:'stable and widely used', Emerging:'still emerging', Experimental:'experimental'}[t.maturity] || t.maturity;
+  const e = {Low:'a few weeks', Medium:'about 1–3 months', High:'3 months or more'}[t.effort] || t.effort;
+  return `${r[0].toUpperCase() + r.slice(1)}; ${d}; ${m}; ${e} to working level next to a full-time job.`;
+}
+
 function openTopic(id){
   const el = document.getElementById('t-' + id);
   if (!el) return;
@@ -110,6 +119,7 @@ function renderList(list){
       <div class="tbody">
         <div class="meta"><span>Role value ${t.rv}/5</span><span>Italy demand ${t.demand}/5</span><span>${esc(t.maturity)}</span><span>Effort ${esc(t.effort)}</span><span>Evidence ${esc(t.evidence)}</span></div>
         <div><b>Status (verified):</b> ${esc(t.status)}</div>
+        <div><b>In plain words:</b> ${esc(whyText(t, ROLES[state().target].label))}</div>
         <div><b>Next step:</b> ${esc(t.next)}</div>
         <div><b>Sources</b> <span class="small muted">(source date ${esc(fmtDate(t.sourceDate))}, reviewed ${esc(fmtDate(t.reviewed))})</span>
           <ul>${t.sources.map(s => `<li><a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></div>
@@ -135,7 +145,7 @@ function render(){
   $('#refTarget').textContent = tl;
   $('#sumTitle').textContent = `Your top 5 skills to learn`;
   $('#sumText').textContent = `Scored for the ${tl} role. ${now} of ${list.length} skills are "Learn now".`;
-  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· ${esc(t.v)} · score ${t.score} · effort ${esc(t.effort)}</span></li>`).join('');
+  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· ${esc(t.v)} · score ${t.score}</span><span class="why">${esc(whyText(t, tl))}</span></li>`).join('');
   const ph0 = roadmap(list, st)[0];
   $('#ovPriority').innerHTML = `<b>Start this month:</b> ${ph0.m ? esc(ph0.m.topic) : '—'}${ph0.s ? ' + ' + esc(ph0.s.topic) : ''}. This is phase 1 of your <a href="#plan/roadmap">9-month roadmap</a>, with matching <a href="#plan/courses">courses</a>.`;
   $('#startPreview').textContent = `For a ${rl} (${LV.toLowerCase()}) whose goal is: ${GL}. The plan targets the ${tl} role. Top skill right now: ${list[0].topic} (score ${list[0].score}). ${toolsFor(disc).length} tools and plugins are listed for ${disc === 'all' ? 'all disciplines' : DISC[disc]}.`;
@@ -214,7 +224,7 @@ $('#radarKey').addEventListener('click', e => { const b = e.target.closest('butt
 $('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) openTopic(d.dataset.id); });
 $('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openTopic(d.dataset.id); } });
 
-const VIEWS = {start:[], plan:['summary','radar','roadmap','courses'], new:['tools','week'], ref:['topics','italy','method']};
+const VIEWS = {start:[], plan:['summary','radar','roadmap','courses'], new:['tools','week'], ref:['topics','italy','method','about']};
 const OLD = {top:'plan/radar', overview:'plan/summary', tools:'new/tools', roadmap:'plan/roadmap', topics:'ref/topics', week:'new/week', courses:'plan/courses', method:'ref/method'};
 // GoatCounter: count each tab once per visit to it; works only after count.js has loaded
 function gcCount(o){
