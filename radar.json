@@ -1017,7 +1017,11 @@
    "notes": "5 h 53 m, beginner. Updated 07/2024.",
    "checked": "2026-12-21",
    "rating": 4.0,
-   "ratingCount": 22
+   "ratingCount": 22,
+   "preview": {
+    "url": "https://www.udemy.com/course/bim-101-iso-19650-demystified",
+    "checked": "2026-12-21"
+   }
   },
   {
    "topics": [
@@ -1180,7 +1184,11 @@
    "notes": "4 h 31 m, uses RevitPythonShell. Updated 06/2024.",
    "checked": "2026-12-21",
    "rating": 4.8,
-   "ratingCount": 219
+   "ratingCount": 219,
+   "preview": {
+    "url": "https://www.udemy.com/course/python-revit-custom-tools/",
+    "checked": "2026-12-21"
+   }
   },
   {
    "topics": [
@@ -1194,7 +1202,11 @@
    "notes": "6 h 22 m. Updated 08/2026.",
    "checked": "2026-12-21",
    "rating": 4.4,
-   "ratingCount": 116
+   "ratingCount": 116,
+   "preview": {
+    "url": "https://www.udemy.com/course/pyrevit-for-revit-bim-automate-and-optimize-your-workflow/",
+    "checked": "2026-12-21"
+   }
   },
   {
    "topics": [
@@ -1294,7 +1306,11 @@
    "notes": "3 h 30 m. Updated 10/2026.",
    "checked": "2026-12-21",
    "rating": 4.5,
-   "ratingCount": 125
+   "ratingCount": 125,
+   "preview": {
+    "url": "https://www.udemy.com/course/bim-iso-19650-information-management-masterclass-from-zero/",
+    "checked": "2026-12-21"
+   }
   },
   {
    "topics": [
@@ -1309,7 +1325,11 @@
    "notes": "2 h 32 m. Updated 9/2026.",
    "checked": "2026-12-21",
    "rating": 4.4,
-   "ratingCount": 92
+   "ratingCount": 92,
+   "preview": {
+    "url": "https://www.udemy.com/course/bim-coordinator-masterclass-project-based-with-iso-19650/",
+    "checked": "2026-12-21"
+   }
   },
   {
    "topics": [
@@ -1323,7 +1343,11 @@
    "notes": "1 h 56 m. Connects Revit to Access and SQL databases. Older (updated 08/2020).",
    "checked": "2026-12-21",
    "rating": 3.8,
-   "ratingCount": 17
+   "ratingCount": 17,
+   "preview": {
+    "url": "https://www.udemy.com/course/bd01-using-bim-with-databases/",
+    "checked": "2026-12-21"
+   }
   },
   {
    "topics": [
@@ -1337,7 +1361,11 @@
    "notes": "6 h 26 m. Uses C#, not Python. Updated 03/2019.",
    "checked": "2026-12-21",
    "rating": 4.1,
-   "ratingCount": 224
+   "ratingCount": 224,
+   "preview": {
+    "url": "https://www.udemy.com/course/revitapi/",
+    "checked": "2026-12-21"
+   }
   },
   {
    "topics": [
