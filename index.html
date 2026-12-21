@@ -89,7 +89,12 @@ details.topic summary::-webkit-details-marker{display:none}
 .course{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-top:1px solid var(--line);padding:12px 0}
 .course .cname{font-weight:600}
 .course .cost{font-family:"Space Grotesk";font-weight:600;text-align:right;white-space:nowrap}
-.course .cmeta{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.course .cmeta{grid-column:1/-1;font-size:14px;color:var(--soft);display:grid;gap:3px}
+.course .cfit,.course .course-actions{grid-column:1/-1;font-size:14px}
+.course .cfit{color:var(--soft)}
+.course .course-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.course .course-actions a{font-weight:600}
+.preview-unavailable{font-size:13px;color:var(--soft)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-right:6px}
 .step .courses{font-size:14px;display:grid;gap:2px;margin-top:4px}
 .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
@@ -108,7 +113,7 @@ details.topic summary::-webkit-details-marker{display:none}
 @media(max-width:820px){.toolgrid{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px}
 @media(max-width:820px){.hero,.grid2,.phases,.method{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}.change{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:480px){.pick,.course{grid-template-columns:minmax(0,1fr)}.course .cost{text-align:left;white-space:normal}.change{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
 
 /* tabs */
@@ -289,7 +294,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     </div>
 
     <div class="panel" data-sub="courses" hidden>
-      <p class="muted intro">Free and paid courses for the skills in the radar. Each one was checked on its own page; the cost and language are what the page showed on the date given. <b>_</b> means it is not verified whether the course is free or paid. Ranked by platform rating: first those with 20 or more ratings, highest first; then those with fewer ratings; then courses whose page shows no rating (official, university and free resources).</p>
+      <p class="muted intro">Free and paid courses for the skills in the radar. Each one was checked on its own page; the cost and language are what the page showed on the date given. <b>_</b> means it is not verified whether the course is free or paid. Ranked by platform rating: first those with 20 or more ratings, highest first; then those with fewer ratings; then courses whose page shows no rating (official, university and free resources). An official preview link appears only when verified on the provider's page; unverified previews are marked.</p>
       <div class="filters" id="cfilters"></div>
       <div id="courseList"></div>
     </div>

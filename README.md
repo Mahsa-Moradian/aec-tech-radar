@@ -11,6 +11,7 @@ Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator
 - the radar of all topics, scored for the target role;
 - an overview with the five most important topics and the Italian context;
 - a 9-month roadmap that pairs one method or standard with one hands-on skill per phase;
+- course recommendations with provider, access details, roadmap fit and verified preview links where available;
 - every topic with its verified status, next step and sources;
 - the latest review's changes and the full change history.
 
