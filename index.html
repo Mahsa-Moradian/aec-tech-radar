@@ -68,6 +68,12 @@ details.topic summary::-webkit-details-marker{display:none}
 .change{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:12px 0}
 .change .d{font-weight:600}
 .note{background:var(--a2);border-radius:12px;padding:14px 16px}
+.course{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-top:1px solid var(--line);padding:12px 0}
+.course .cname{font-weight:600}
+.course .cost{font-family:"Space Grotesk";font-weight:600;text-align:right;white-space:nowrap}
+.course .cmeta{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-right:6px}
+.step .courses{font-size:14px;display:grid;gap:2px;margin-top:4px}
 .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .formula{font-family:"Space Grotesk";font-size:20px;background:var(--bg);border-radius:12px;padding:12px 16px;margin:12px 0;overflow-x:auto}
 footer{font-size:14px}
@@ -175,7 +181,9 @@ footer{font-size:14px}
 <section class="band alt" id="courses">
   <div class="wrap">
     <h2>Courses</h2>
-    <p class="note">Free and paid courses for each step of the roadmap are coming next. Every course will be checked before it is listed: link, price, language (Italian or English), certificate and the date it was checked. Nothing is listed from memory.</p>
+    <p class="muted">Free and paid courses for the topics in the radar. Each one was checked on its own page; the cost and language are what the page showed on the date given. <b>_</b> means it is not verified whether the course is free or paid.</p>
+    <div class="filters" id="cfilters"></div>
+    <div id="courseList"></div>
   </div>
 </section>
 

@@ -1,145 +1,909 @@
 {
-  "lastReview": "2026-12-21",
-  "country": "Italy",
-  "topics": [
-    {"id":"iso19650","topic":"ISO 19650 series (information management)","cat":"Standards & methods","demand":5,"maturity":"Standard","effort":"Medium","evidence":"Strong",
-     "status":"Parts 1-2 (2018), 3 (2020), 4 (2022), 5 (2020) and 6 (2025) published. Revision of Parts 1-3 under way: the DIS of Part 1 was balloted 10 Mar - 3 Jun 2026; ISO lists ISO/DIS 19650-1 at stage 40.93 (18 Aug 2026), decision for a new DIS ballot. Final publication date not verified.",
-     "next":"Read 19650-1 and -2 (terms and process), then a summary of the 2026 DIS changes.",
-     "sources":[["ISO: ISO/DIS 19650-1 stage","https://www.iso.org/standard/89703.html"],["ISO 19650-6:2025","https://www.iso.org/standard/82705.html"],["BSI/nima webinar on proposed changes","https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"]],
-     "sourceDate":"2026-08-18","reviewed":"2026-12-14",
-     "w":{"mod":3,"spec":4,"coord":5,"mgr":5,"cde":5,"dm":5}},
-    {"id":"cde","topic":"CDE management (ACDat)","cat":"Data management","demand":5,"maturity":"Established","effort":"Medium","evidence":"Strong",
-     "status":"D.Lgs. 36/2023 (art. 43, Allegato I.9) requires contracting authorities using BIM to have a CDE (ACDat). UNI 11337-7 defines the CDE Manager role, certifiable under UNI/PdR 78:2020.",
-     "next":"Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5); compare with the CDE your company uses.",
-     "sources":[["TeamSystem: BIM obligation and ACDat","https://www.teamsystem.com/magazine/construction/obbligo-di-bim-acdat/"],["CNI: certifiable BIM roles","https://www.cni.it/images/eventi/2024/PRESENTAZIONE_BIM.pdf"]],
-     "sourceDate":"2025-03-14","reviewed":"2026-12-10",
-     "w":{"mod":2,"spec":3,"coord":4,"mgr":5,"cde":5,"dm":5}},
-    {"id":"uni11337","topic":"UNI 11337 series and role certification","cat":"Standards & methods","demand":5,"maturity":"Standard","effort":"Medium","evidence":"Strong",
-     "status":"UNI 11337-7 defines 4 roles: BIM Specialist, BIM Coordinator, BIM Manager, CDE Manager, certified under UNI/PdR 78:2020. UNI 11337-8:2026 (BIM management systems of organisations) published 9 Apr 2026, replacing UNI/PdR 74:2019; Accredia transition deadline 8 Jan 2027. UNI 11337-11:2026 (e-Permit) published 8 Sep 2026.",
-     "next":"Check the requirements for BIM Coordinator or CDE Manager certification at an accredited body.",
-     "sources":[["Accredia: UNI/PdR 78 press release","https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf"],["Accredia: circular DC 20/2026 on UNI 11337-8","https://www.accredia.it/wp-content/uploads/2026/05/Circolare_tecnica_DC_20-2026_ITA-Accreditamento-sistemi-di-gestione-dei-processi-digitalizzati-nei-settori-costruzioni-e-immobiliare-UNI-11337-8.pdf"],["ANCE: UNI 11337-11:2026 published","https://ance.it/2026/09/digitalizzazione-dei-procedimenti-autorizzativi-pubblicata-la-uni-11337-112026/"]],
-     "sourceDate":"2026-09-08","reviewed":"2026-12-14",
-     "w":{"mod":3,"spec":4,"coord":5,"mgr":5,"cde":5,"dm":5}},
-    {"id":"art43","topic":"BIM obligation in Italian public works (D.Lgs. 36/2023, art. 43)","cat":"Regulation","demand":5,"maturity":"Standard","effort":"Low","evidence":"Strong",
-     "status":"Since 1 Jan 2025 BIM is mandatory for works with estimated cost above EUR 2 million (threshold set by D.Lgs. 209/2024); not for maintenance unless the asset was built with BIM. MIT guidelines on art. 43 published in 2026. OICE 9th report (reported 13 Apr 2026): 638 BIM tenders in 2025 worth EUR 1,496 million; 27% of engineering/architecture service tenders (13.2% in 2024); 35% included a capitolato informativo.",
-     "next":"Read art. 43 and Allegato I.9; skim the MIT guidelines.",
-     "sources":[["codiceappalti.it: art. 43 text","https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649"],["MIT: guidelines published","https://www.mit.gov.it/comunicazione/news/pubblicate-le-linee-guida-per-la-gestione-informativa-digitale-per-le-stazioni-0"],["LavoriPubblici: OICE report on 2025 BIM tenders","https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838"]],
-     "sourceDate":"2026-04-13","reviewed":"2026-12-21",
-     "w":{"mod":2,"spec":3,"coord":4,"mgr":5,"cde":4,"dm":4}},
-    {"id":"ifc43","topic":"IFC 4.3 (ISO 16739-1:2024)","cat":"openBIM","demand":4,"maturity":"Standard","effort":"Medium","evidence":"Strong",
-     "status":"Published by ISO in March 2024 as ISO 16739-1:2024. Main additions are for infrastructure (roads, rail, alignment); small changes for buildings.",
-     "next":"Learn the entity / property set / classification structure; inspect an IFC export of your own model.",
-     "sources":[["ISO 16739-1:2024","https://www.iso.org/standard/84123.html"],["Nordic BIM: IFC 4.3","https://www.nordicbim.com/knowledge/en/ifc-4.3"]],
-     "sourceDate":"2024-03","reviewed":"2026-12-10",
-     "w":{"mod":3,"spec":4,"coord":5,"mgr":4,"cde":3,"dm":5}},
-    {"id":"python","topic":"Python for BIM data","cat":"Automation & coding","demand":4,"maturity":"Established","effort":"Medium","evidence":"Medium",
-     "status":"Python (often with SQL and Power BI) is a requirement in BIM data roles, e.g. BIM data engineer ads asking for Python data analysis, BIM manager ads asking for Dynamo/Python/Revit API scripting. Italian demand not measured.",
-     "next":"pandas: read a Revit schedule export, check rules, output a report.",
-     "sources":[["Autodesk blog: BIM data specialists","https://www.autodesk.com/blogs/aec/2026/06/29/bim-data-specialists/"],["Itransition job ad","https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation"]],
-     "sourceDate":"2026-06-29","reviewed":"2026-12-10",
-     "w":{"mod":2,"spec":3,"coord":3,"mgr":2,"cde":3,"dm":5}},
-    {"id":"qaqc","topic":"Data governance and model quality (QA/QC)","cat":"Data management","demand":4,"maturity":"Established","effort":"Medium","evidence":"Medium",
-     "status":"Model governance and QA/QC appear in senior BIM manager ads; tools ship validation features (Speckle Model Validation beta, May 2026; IDS checkers).",
-     "next":"Write your company's parameter and naming rules as a checklist, then automate 3 checks.",
-     "sources":[["OSArch: Speckle validation beta","https://osarch.org/2026/05/06/speckle-model-validation-beta/"]],
-     "sourceDate":"2026-05-06","reviewed":"2026-12-10",
-     "w":{"mod":3,"spec":4,"coord":5,"mgr":4,"cde":4,"dm":5}},
-    {"id":"powerbi","topic":"Power BI for BIM dashboards","cat":"Data & analytics","demand":4,"maturity":"Established","effort":"Low","evidence":"Medium",
-     "status":"Power BI is listed in BIM manager and BIM data analyst ads (e.g. AECOM BIM & Data Analytics Manager; Randstad BIM manager as desirable).",
-     "next":"Build one dashboard from a model export (quantities, missing parameters by category).",
-     "sources":[["AECOM job ad","https://startup.jobs/bim-data-analytics-manager-digital-technology-aecom-3860850"],["Randstad UK job ad","https://www.randstad.com/jobs/bim-manager_manchester_47237462/"]],
-     "sourceDate":"not verified","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":2,"coord":3,"mgr":4,"cde":3,"dm":4}},
-    {"id":"sql","topic":"SQL and relational data modelling","cat":"Data & analytics","demand":3,"maturity":"Established","effort":"Medium","evidence":"Medium",
-     "status":"SQL is required in BIM data engineer and data platform roles abroad. Italian demand not verified.",
-     "next":"Learn SELECT / JOIN / GROUP BY; load two model exports into SQLite and compare them.",
-     "sources":[["Itransition job ad","https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation"],["BIM Track job ad","https://wellfound.com/jobs/4575535-data-platform-developer"]],
-     "sourceDate":"not verified","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":2,"coord":2,"mgr":2,"cde":3,"dm":5}},
-    {"id":"ids","topic":"IDS 1.0 (Information Delivery Specification)","cat":"openBIM","demand":3,"maturity":"Standard","effort":"Medium","evidence":"Strong",
-     "status":"Approved as a buildingSMART standard (v1.0) in June 2024: machine-readable requirements checked against IFC. Validators exist (e.g. IfcTester). Adoption in Italian tenders not verified.",
-     "next":"Write one IDS for your discipline (e.g. a required property set on pipes) and test it on an IFC.",
-     "sources":[["buildingSMART IDS v1.0 release","https://github.com/buildingSMART/IDS/releases/tag/v1.0.0"],["MDPI Buildings (2025)","https://mdpi.com/2075-5309/15/3/378"]],
-     "sourceDate":"2024-06-06","reviewed":"2026-12-10",
-     "w":{"mod":2,"spec":3,"coord":4,"mgr":4,"cde":3,"dm":5}},
-    {"id":"pyrevit","topic":"Revit API and pyRevit","cat":"Automation & coding","demand":4,"maturity":"Established","effort":"Medium","evidence":"Medium",
-     "status":"Revit API / Dynamo / Python scripting is listed in BIM manager ads; pyRevit is also used as the bridge for AI agents in Revit.",
-     "next":"Write read-only pyRevit scripts: parameter audit by category, export to CSV.",
-     "sources":[["AEC Magazine: AI write access in Revit","https://aecmag.com/bim/giving-ai-actual-write-access-in-revit/"]],
-     "sourceDate":"not verified","reviewed":"2026-12-10",
-     "w":{"mod":3,"spec":4,"coord":3,"mgr":2,"cde":2,"dm":4}},
-    {"id":"assetinfo","topic":"Asset information for operations (ISO 19650-3, AIR, handover)","cat":"Data management","demand":3,"maturity":"Established","effort":"Medium","evidence":"Medium",
-     "status":"ISO 19650-3:2020 covers the operational phase; in the revision Part 3 becomes implementation guidelines for the new Part 2. Job ads list AIR, EIR and digital handover.",
-     "next":"Learn the OIR / AIR / EIR chain; map one handover deliverable to fields.",
-     "sources":[["BSI/nima webinar","https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"]],
-     "sourceDate":"not verified","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":2,"coord":3,"mgr":4,"cde":4,"dm":4}},
-    {"id":"dynamo","topic":"Dynamo","cat":"Automation & coding","demand":4,"maturity":"Established","effort":"Low","evidence":"Medium",
-     "status":"Still listed in BIM manager and BIM data analyst ads, mostly as desirable.",
-     "next":"Automate one repetitive modelling task; use a graph only where it is faster than a script.",
-     "sources":[["Randstad UK job ad","https://www.randstad.com/jobs/bim-manager_manchester_47237462/"]],
-     "sourceDate":"not verified","reviewed":"2026-12-10",
-     "w":{"mod":4,"spec":4,"coord":3,"mgr":2,"cde":1,"dm":3}},
-    {"id":"iso7817","topic":"ISO 7817-1:2024 (Level of information need)","cat":"Standards & methods","demand":3,"maturity":"Standard","effort":"Low","evidence":"Strong",
-     "status":"Published June 2024: how to specify the geometry, information and documentation needed per purpose and milestone. Referenced by the ISO 19650 revision.",
-     "next":"Compare with LOG / LOI in UNI 11337-4.",
-     "sources":[["ISO 7817-1:2024","https://www.iso.org/standard/82914.html"]],
-     "sourceDate":"2024-06","reviewed":"2026-12-10",
-     "w":{"mod":3,"spec":3,"coord":4,"mgr":4,"cde":3,"dm":4}},
-    {"id":"bsdd","topic":"bSDD (buildingSMART Data Dictionary)","cat":"openBIM","demand":2,"maturity":"Established","effort":"Low","evidence":"Medium",
-     "status":"An online service (not a standard) hosting data dictionaries, including one for IFC 4.3; can be referenced from IFC and IDS.",
-     "next":"Look up the IFC 4.3 classes you use most.",
-     "sources":[["buildingSMART: bSDD","https://www.buildingsmart.org/?p=29545"]],
-     "sourceDate":"not verified","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":2,"coord":3,"mgr":3,"cde":3,"dm":4}},
-    {"id":"bcf","topic":"BCF (BIM Collaboration Format)","cat":"openBIM","demand":3,"maturity":"Standard","effort":"Low","evidence":"Medium",
-     "status":"buildingSMART standard for exchanging issues between tools. Current version not checked in this review.",
-     "next":"Export issues from your checking tool as BCF and open them in another tool.",
-     "sources":[["Nordic BIM: buildingSMART standards","https://www.nordicbim.com/en/insights/what-is-the-buildingsmart-ids-standard"]],
-     "sourceDate":"not verified","reviewed":"2026-12-10",
-     "w":{"mod":3,"spec":3,"coord":5,"mgr":3,"cde":3,"dm":3}},
-    {"id":"ifcopenshell","topic":"IfcOpenShell (Python) and Bonsai","cat":"openBIM","demand":2,"maturity":"Established","effort":"Medium","evidence":"Medium",
-     "status":"Bonsai 0.8.5 released April 2026; IfcOpenShell added command-line and AI tools (ifcquery, ifcedit, ifcopenshell-mcp). Rare in Italian job ads.",
-     "next":"Open an IFC with ifcopenshell and list elements missing a property.",
-     "sources":[["OSArch: Bonsai 0.8.5","https://osarch.org/2026/04/17/bonsai-0-8-5-released/"]],
-     "sourceDate":"2026-04-17","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":2,"coord":3,"mgr":2,"cde":2,"dm":4}},
-    {"id":"mcp","topic":"AI agents and MCP in Revit","cat":"AI & digital twins","demand":2,"maturity":"Emerging","effort":"Medium","evidence":"Medium",
-     "status":"Autodesk's official Revit MCP server is a technical preview, supported only on Revit 2027.2, with Read, Write and Experimental servers (Write/Experimental can modify the model). Several community MCP servers run through pyRevit.",
-     "next":"Test read-only queries on a copy of a model; note what is reliable.",
-     "sources":[["Autodesk blog: Revit Public MCP Server","https://www.autodesk.com/blogs/aec/2026/06/17/revit-public-mcp-server/"],["revit.news: read, write, experimental","https://www.revit.news/2026/12/revit-mcp-server-read-write-experimental/"]],
-     "sourceDate":"2026-12-01","reviewed":"2026-12-14",
-     "w":{"mod":2,"spec":3,"coord":3,"mgr":3,"cde":2,"dm":4}},
-    {"id":"aecdm","topic":"Autodesk AEC Data Model API (APS)","cat":"Cloud data platforms","demand":2,"maturity":"Emerging","effort":"High","evidence":"Strong",
-     "status":"GraphQL API giving granular Revit data from Autodesk cloud projects; read access available, extensibility partly in beta; Plant 3D data added in public beta in April 2026.",
-     "next":"Watch; revisit once Python and SQL are solid.",
-     "sources":[["APS blog: DevCon 2026","https://aps.autodesk.com/blog/building-agentic-ai-whats-new-autodesk-platform-services"]],
-     "sourceDate":"2026-04-15","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":2,"coord":2,"mgr":2,"cde":3,"dm":4}},
-    {"id":"speckle","topic":"Speckle","cat":"Cloud data platforms","demand":2,"maturity":"Emerging","effort":"Medium","evidence":"Medium",
-     "status":"Open-source AEC data platform; 2026 releases added Model Validation beta (May) and an AI assistant on published model data (Aug).",
-     "next":"Optional: publish one model and connect it to Power BI.",
-     "sources":[["Speckle blog (Aug 2026)","https://speckle.systems/blog/ask-your-model-anything-on-any-project-any-size-anywhere/"]],
-     "sourceDate":"2026-08-31","reviewed":"2026-12-10",
-     "w":{"mod":2,"spec":2,"coord":3,"mgr":2,"cde":3,"dm":3}},
-    {"id":"twins","topic":"Digital twins (BIM to operations, IoT)","cat":"AI & digital twins","demand":2,"maturity":"Emerging","effort":"High","evidence":"Weak",
-     "status":"Often cited in industry content; no single standard and no Italian demand data verified.",
-     "next":"Watch for real Italian projects or tenders that ask for it.",
-     "sources":[["Autodesk blog: BIM data specialists","https://www.autodesk.com/blogs/aec/2026/06/29/bim-data-specialists/"]],
-     "sourceDate":"2026-06-29","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":1,"coord":2,"mgr":3,"cde":3,"dm":3}},
-    {"id":"ifc5","topic":"IFC5","cat":"openBIM","demand":1,"maturity":"Experimental","effort":"Medium","evidence":"Medium",
-     "status":"Alpha version under development by buildingSMART (modular, JSON-based); examples are for education and testing only.",
-     "next":"Read one overview a year; no study time now.",
-     "sources":[["buildingSMART IFC5","https://ifc5.technical.buildingsmart.org/"]],
-     "sourceDate":"2026-07-08","reviewed":"2026-12-10",
-     "w":{"mod":1,"spec":2,"coord":2,"mgr":2,"cde":2,"dm":3}}
-  ],
-  "changes": [
-    {"date":"2026-12-21","topic":"BIM obligation in Italian public works (art. 43)","kind":"Correction","text":"Added OICE 9th report data: 638 BIM tenders in 2025, EUR 1,496 million; 27% of engineering/architecture service tenders; 35% with a capitolato informativo.","effect":"No score change","source":["LavoriPubblici","https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838"]},
-    {"date":"2026-12-14","topic":"AI agents and MCP in Revit","kind":"Correction","text":"Autodesk Revit MCP now has Read, Write and Experimental servers (Write/Experimental added with Revit 2027.2), still a technical preview.","effect":"No score change","source":["revit.news","https://www.revit.news/2026/12/revit-mcp-server-read-write-experimental/"]},
-    {"date":"2026-12-14","topic":"UNI 11337 series","kind":"Correction","text":"Added UNI 11337-8:2026 (replaces UNI/PdR 74:2019; Accredia transition by 8 Jan 2027) and UNI 11337-11:2026 (e-Permit).","effect":"No score change","source":["ANCE","https://ance.it/2026/09/digitalizzazione-dei-procedimenti-autorizzativi-pubblicata-la-uni-11337-112026/"]},
-    {"date":"2026-12-14","topic":"ISO 19650 series","kind":"Correction","text":"ISO/DIS 19650-1 is at stage 40.93 (18 Aug 2026): decision for a new DIS ballot. Final date not verified.","effect":"No score change","source":["ISO","https://www.iso.org/standard/89703.html"]},
-    {"date":"2026-12-10","topic":"All","kind":"Baseline","text":"Radar created: 22 topics researched and scored.","effect":"Baseline","source":null}
-  ]
+ "lastReview": "2026-12-21",
+ "country": "Italy",
+ "topics": [
+  {
+   "id": "iso19650",
+   "topic": "ISO 19650 series (information management)",
+   "cat": "Standards & methods",
+   "demand": 5,
+   "maturity": "Standard",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "Parts 1-2 (2018), 3 (2020), 4 (2022), 5 (2020) and 6 (2025) published. Revision of Parts 1-3 under way: the DIS of Part 1 was balloted 10 Mar - 3 Jun 2026; ISO lists ISO/DIS 19650-1 at stage 40.93 (18 Aug 2026), decision for a new DIS ballot. Final publication date not verified.",
+   "next": "Read 19650-1 and -2 (terms and process), then a summary of the 2026 DIS changes.",
+   "sources": [
+    [
+     "ISO: ISO/DIS 19650-1 stage",
+     "https://www.iso.org/standard/89703.html"
+    ],
+    [
+     "ISO 19650-6:2025",
+     "https://www.iso.org/standard/82705.html"
+    ],
+    [
+     "BSI/nima webinar on proposed changes",
+     "https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"
+    ]
+   ],
+   "sourceDate": "2026-08-18",
+   "reviewed": "2026-12-14",
+   "w": {
+    "mod": 3,
+    "spec": 4,
+    "coord": 5,
+    "mgr": 5,
+    "cde": 5,
+    "dm": 5
+   }
+  },
+  {
+   "id": "cde",
+   "topic": "CDE management (ACDat)",
+   "cat": "Data management",
+   "demand": 5,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "D.Lgs. 36/2023 (art. 43, Allegato I.9) requires contracting authorities using BIM to have a CDE (ACDat). UNI 11337-7 defines the CDE Manager role, certifiable under UNI/PdR 78:2020.",
+   "next": "Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5); compare with the CDE your company uses.",
+   "sources": [
+    [
+     "TeamSystem: BIM obligation and ACDat",
+     "https://www.teamsystem.com/magazine/construction/obbligo-di-bim-acdat/"
+    ],
+    [
+     "CNI: certifiable BIM roles",
+     "https://www.cni.it/images/eventi/2024/PRESENTAZIONE_BIM.pdf"
+    ]
+   ],
+   "sourceDate": "2025-03-14",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 2,
+    "spec": 3,
+    "coord": 4,
+    "mgr": 5,
+    "cde": 5,
+    "dm": 5
+   }
+  },
+  {
+   "id": "uni11337",
+   "topic": "UNI 11337 series and role certification",
+   "cat": "Standards & methods",
+   "demand": 5,
+   "maturity": "Standard",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "UNI 11337-7 defines 4 roles: BIM Specialist, BIM Coordinator, BIM Manager, CDE Manager, certified under UNI/PdR 78:2020. UNI 11337-8:2026 (BIM management systems of organisations) published 9 Apr 2026, replacing UNI/PdR 74:2019; Accredia transition deadline 8 Jan 2027. UNI 11337-11:2026 (e-Permit) published 8 Sep 2026.",
+   "next": "Check the requirements for BIM Coordinator or CDE Manager certification at an accredited body.",
+   "sources": [
+    [
+     "Accredia: UNI/PdR 78 press release",
+     "https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf"
+    ],
+    [
+     "Accredia: circular DC 20/2026 on UNI 11337-8",
+     "https://www.accredia.it/wp-content/uploads/2026/05/Circolare_tecnica_DC_20-2026_ITA-Accreditamento-sistemi-di-gestione-dei-processi-digitalizzati-nei-settori-costruzioni-e-immobiliare-UNI-11337-8.pdf"
+    ],
+    [
+     "ANCE: UNI 11337-11:2026 published",
+     "https://ance.it/2026/09/digitalizzazione-dei-procedimenti-autorizzativi-pubblicata-la-uni-11337-112026/"
+    ]
+   ],
+   "sourceDate": "2026-09-08",
+   "reviewed": "2026-12-14",
+   "w": {
+    "mod": 3,
+    "spec": 4,
+    "coord": 5,
+    "mgr": 5,
+    "cde": 5,
+    "dm": 5
+   }
+  },
+  {
+   "id": "art43",
+   "topic": "BIM obligation in Italian public works (D.Lgs. 36/2023, art. 43)",
+   "cat": "Regulation",
+   "demand": 5,
+   "maturity": "Standard",
+   "effort": "Low",
+   "evidence": "Strong",
+   "status": "Since 1 Jan 2025 BIM is mandatory for works with estimated cost above EUR 2 million (threshold set by D.Lgs. 209/2024); not for maintenance unless the asset was built with BIM. MIT guidelines on art. 43 published in 2026. OICE 9th report (reported 13 Apr 2026): 638 BIM tenders in 2025 worth EUR 1,496 million; 27% of engineering/architecture service tenders (13.2% in 2024); 35% included a capitolato informativo.",
+   "next": "Read art. 43 and Allegato I.9; skim the MIT guidelines.",
+   "sources": [
+    [
+     "codiceappalti.it: art. 43 text",
+     "https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649"
+    ],
+    [
+     "MIT: guidelines published",
+     "https://www.mit.gov.it/comunicazione/news/pubblicate-le-linee-guida-per-la-gestione-informativa-digitale-per-le-stazioni-0"
+    ],
+    [
+     "LavoriPubblici: OICE report on 2025 BIM tenders",
+     "https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838"
+    ]
+   ],
+   "sourceDate": "2026-04-13",
+   "reviewed": "2026-12-21",
+   "w": {
+    "mod": 2,
+    "spec": 3,
+    "coord": 4,
+    "mgr": 5,
+    "cde": 4,
+    "dm": 4
+   }
+  },
+  {
+   "id": "ifc43",
+   "topic": "IFC 4.3 (ISO 16739-1:2024)",
+   "cat": "openBIM",
+   "demand": 4,
+   "maturity": "Standard",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "Published by ISO in March 2024 as ISO 16739-1:2024. Main additions are for infrastructure (roads, rail, alignment); small changes for buildings.",
+   "next": "Learn the entity / property set / classification structure; inspect an IFC export of your own model.",
+   "sources": [
+    [
+     "ISO 16739-1:2024",
+     "https://www.iso.org/standard/84123.html"
+    ],
+    [
+     "Nordic BIM: IFC 4.3",
+     "https://www.nordicbim.com/knowledge/en/ifc-4.3"
+    ]
+   ],
+   "sourceDate": "2024-03",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 3,
+    "spec": 4,
+    "coord": 5,
+    "mgr": 4,
+    "cde": 3,
+    "dm": 5
+   }
+  },
+  {
+   "id": "python",
+   "topic": "Python for BIM data",
+   "cat": "Automation & coding",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Python (often with SQL and Power BI) is a requirement in BIM data roles, e.g. BIM data engineer ads asking for Python data analysis, BIM manager ads asking for Dynamo/Python/Revit API scripting. Italian demand not measured.",
+   "next": "pandas: read a Revit schedule export, check rules, output a report.",
+   "sources": [
+    [
+     "Autodesk blog: BIM data specialists",
+     "https://www.autodesk.com/blogs/aec/2026/06/29/bim-data-specialists/"
+    ],
+    [
+     "Itransition job ad",
+     "https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation"
+    ]
+   ],
+   "sourceDate": "2026-06-29",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 2,
+    "spec": 3,
+    "coord": 3,
+    "mgr": 2,
+    "cde": 3,
+    "dm": 5
+   }
+  },
+  {
+   "id": "qaqc",
+   "topic": "Data governance and model quality (QA/QC)",
+   "cat": "Data management",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Model governance and QA/QC appear in senior BIM manager ads; tools ship validation features (Speckle Model Validation beta, May 2026; IDS checkers).",
+   "next": "Write your company's parameter and naming rules as a checklist, then automate 3 checks.",
+   "sources": [
+    [
+     "OSArch: Speckle validation beta",
+     "https://osarch.org/2026/05/06/speckle-model-validation-beta/"
+    ]
+   ],
+   "sourceDate": "2026-05-06",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 3,
+    "spec": 4,
+    "coord": 5,
+    "mgr": 4,
+    "cde": 4,
+    "dm": 5
+   }
+  },
+  {
+   "id": "powerbi",
+   "topic": "Power BI for BIM dashboards",
+   "cat": "Data & analytics",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "Power BI is listed in BIM manager and BIM data analyst ads (e.g. AECOM BIM & Data Analytics Manager; Randstad BIM manager as desirable).",
+   "next": "Build one dashboard from a model export (quantities, missing parameters by category).",
+   "sources": [
+    [
+     "AECOM job ad",
+     "https://startup.jobs/bim-data-analytics-manager-digital-technology-aecom-3860850"
+    ],
+    [
+     "Randstad UK job ad",
+     "https://www.randstad.com/jobs/bim-manager_manchester_47237462/"
+    ]
+   ],
+   "sourceDate": "not verified",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 2,
+    "coord": 3,
+    "mgr": 4,
+    "cde": 3,
+    "dm": 4
+   }
+  },
+  {
+   "id": "sql",
+   "topic": "SQL and relational data modelling",
+   "cat": "Data & analytics",
+   "demand": 3,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "SQL is required in BIM data engineer and data platform roles abroad. Italian demand not verified.",
+   "next": "Learn SELECT / JOIN / GROUP BY; load two model exports into SQLite and compare them.",
+   "sources": [
+    [
+     "Itransition job ad",
+     "https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation"
+    ],
+    [
+     "BIM Track job ad",
+     "https://wellfound.com/jobs/4575535-data-platform-developer"
+    ]
+   ],
+   "sourceDate": "not verified",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 2,
+    "coord": 2,
+    "mgr": 2,
+    "cde": 3,
+    "dm": 5
+   }
+  },
+  {
+   "id": "ids",
+   "topic": "IDS 1.0 (Information Delivery Specification)",
+   "cat": "openBIM",
+   "demand": 3,
+   "maturity": "Standard",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "Approved as a buildingSMART standard (v1.0) in June 2024: machine-readable requirements checked against IFC. Validators exist (e.g. IfcTester). Adoption in Italian tenders not verified.",
+   "next": "Write one IDS for your discipline (e.g. a required property set on pipes) and test it on an IFC.",
+   "sources": [
+    [
+     "buildingSMART IDS v1.0 release",
+     "https://github.com/buildingSMART/IDS/releases/tag/v1.0.0"
+    ],
+    [
+     "MDPI Buildings (2025)",
+     "https://mdpi.com/2075-5309/15/3/378"
+    ]
+   ],
+   "sourceDate": "2024-06-06",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 2,
+    "spec": 3,
+    "coord": 4,
+    "mgr": 4,
+    "cde": 3,
+    "dm": 5
+   }
+  },
+  {
+   "id": "pyrevit",
+   "topic": "Revit API and pyRevit",
+   "cat": "Automation & coding",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Revit API / Dynamo / Python scripting is listed in BIM manager ads; pyRevit is also used as the bridge for AI agents in Revit.",
+   "next": "Write read-only pyRevit scripts: parameter audit by category, export to CSV.",
+   "sources": [
+    [
+     "AEC Magazine: AI write access in Revit",
+     "https://aecmag.com/bim/giving-ai-actual-write-access-in-revit/"
+    ]
+   ],
+   "sourceDate": "not verified",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 3,
+    "spec": 4,
+    "coord": 3,
+    "mgr": 2,
+    "cde": 2,
+    "dm": 4
+   }
+  },
+  {
+   "id": "assetinfo",
+   "topic": "Asset information for operations (ISO 19650-3, AIR, handover)",
+   "cat": "Data management",
+   "demand": 3,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "ISO 19650-3:2020 covers the operational phase; in the revision Part 3 becomes implementation guidelines for the new Part 2. Job ads list AIR, EIR and digital handover.",
+   "next": "Learn the OIR / AIR / EIR chain; map one handover deliverable to fields.",
+   "sources": [
+    [
+     "BSI/nima webinar",
+     "https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"
+    ]
+   ],
+   "sourceDate": "not verified",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 2,
+    "coord": 3,
+    "mgr": 4,
+    "cde": 4,
+    "dm": 4
+   }
+  },
+  {
+   "id": "dynamo",
+   "topic": "Dynamo",
+   "cat": "Automation & coding",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "Still listed in BIM manager and BIM data analyst ads, mostly as desirable.",
+   "next": "Automate one repetitive modelling task; use a graph only where it is faster than a script.",
+   "sources": [
+    [
+     "Randstad UK job ad",
+     "https://www.randstad.com/jobs/bim-manager_manchester_47237462/"
+    ]
+   ],
+   "sourceDate": "not verified",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 4,
+    "spec": 4,
+    "coord": 3,
+    "mgr": 2,
+    "cde": 1,
+    "dm": 3
+   }
+  },
+  {
+   "id": "iso7817",
+   "topic": "ISO 7817-1:2024 (Level of information need)",
+   "cat": "Standards & methods",
+   "demand": 3,
+   "maturity": "Standard",
+   "effort": "Low",
+   "evidence": "Strong",
+   "status": "Published June 2024: how to specify the geometry, information and documentation needed per purpose and milestone. Referenced by the ISO 19650 revision.",
+   "next": "Compare with LOG / LOI in UNI 11337-4.",
+   "sources": [
+    [
+     "ISO 7817-1:2024",
+     "https://www.iso.org/standard/82914.html"
+    ]
+   ],
+   "sourceDate": "2024-06",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 3,
+    "spec": 3,
+    "coord": 4,
+    "mgr": 4,
+    "cde": 3,
+    "dm": 4
+   }
+  },
+  {
+   "id": "bsdd",
+   "topic": "bSDD (buildingSMART Data Dictionary)",
+   "cat": "openBIM",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "An online service (not a standard) hosting data dictionaries, including one for IFC 4.3; can be referenced from IFC and IDS.",
+   "next": "Look up the IFC 4.3 classes you use most.",
+   "sources": [
+    [
+     "buildingSMART: bSDD",
+     "https://www.buildingsmart.org/?p=29545"
+    ]
+   ],
+   "sourceDate": "not verified",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 2,
+    "coord": 3,
+    "mgr": 3,
+    "cde": 3,
+    "dm": 4
+   }
+  },
+  {
+   "id": "bcf",
+   "topic": "BCF (BIM Collaboration Format)",
+   "cat": "openBIM",
+   "demand": 3,
+   "maturity": "Standard",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "buildingSMART standard for exchanging issues between tools. Current version not checked in this review.",
+   "next": "Export issues from your checking tool as BCF and open them in another tool.",
+   "sources": [
+    [
+     "Nordic BIM: buildingSMART standards",
+     "https://www.nordicbim.com/en/insights/what-is-the-buildingsmart-ids-standard"
+    ]
+   ],
+   "sourceDate": "not verified",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 3,
+    "spec": 3,
+    "coord": 5,
+    "mgr": 3,
+    "cde": 3,
+    "dm": 3
+   }
+  },
+  {
+   "id": "ifcopenshell",
+   "topic": "IfcOpenShell (Python) and Bonsai",
+   "cat": "openBIM",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Bonsai 0.8.5 released April 2026; IfcOpenShell added command-line and AI tools (ifcquery, ifcedit, ifcopenshell-mcp). Rare in Italian job ads.",
+   "next": "Open an IFC with ifcopenshell and list elements missing a property.",
+   "sources": [
+    [
+     "OSArch: Bonsai 0.8.5",
+     "https://osarch.org/2026/04/17/bonsai-0-8-5-released/"
+    ]
+   ],
+   "sourceDate": "2026-04-17",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 2,
+    "coord": 3,
+    "mgr": 2,
+    "cde": 2,
+    "dm": 4
+   }
+  },
+  {
+   "id": "mcp",
+   "topic": "AI agents and MCP in Revit",
+   "cat": "AI & digital twins",
+   "demand": 2,
+   "maturity": "Emerging",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Autodesk's official Revit MCP server is a technical preview, supported only on Revit 2027.2, with Read, Write and Experimental servers (Write/Experimental can modify the model). Several community MCP servers run through pyRevit.",
+   "next": "Test read-only queries on a copy of a model; note what is reliable.",
+   "sources": [
+    [
+     "Autodesk blog: Revit Public MCP Server",
+     "https://www.autodesk.com/blogs/aec/2026/06/17/revit-public-mcp-server/"
+    ],
+    [
+     "revit.news: read, write, experimental",
+     "https://www.revit.news/2026/12/revit-mcp-server-read-write-experimental/"
+    ]
+   ],
+   "sourceDate": "2026-12-01",
+   "reviewed": "2026-12-14",
+   "w": {
+    "mod": 2,
+    "spec": 3,
+    "coord": 3,
+    "mgr": 3,
+    "cde": 2,
+    "dm": 4
+   }
+  },
+  {
+   "id": "aecdm",
+   "topic": "Autodesk AEC Data Model API (APS)",
+   "cat": "Cloud data platforms",
+   "demand": 2,
+   "maturity": "Emerging",
+   "effort": "High",
+   "evidence": "Strong",
+   "status": "GraphQL API giving granular Revit data from Autodesk cloud projects; read access available, extensibility partly in beta; Plant 3D data added in public beta in April 2026.",
+   "next": "Watch; revisit once Python and SQL are solid.",
+   "sources": [
+    [
+     "APS blog: DevCon 2026",
+     "https://aps.autodesk.com/blog/building-agentic-ai-whats-new-autodesk-platform-services"
+    ]
+   ],
+   "sourceDate": "2026-04-15",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 2,
+    "coord": 2,
+    "mgr": 2,
+    "cde": 3,
+    "dm": 4
+   }
+  },
+  {
+   "id": "speckle",
+   "topic": "Speckle",
+   "cat": "Cloud data platforms",
+   "demand": 2,
+   "maturity": "Emerging",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Open-source AEC data platform; 2026 releases added Model Validation beta (May) and an AI assistant on published model data (Aug).",
+   "next": "Optional: publish one model and connect it to Power BI.",
+   "sources": [
+    [
+     "Speckle blog (Aug 2026)",
+     "https://speckle.systems/blog/ask-your-model-anything-on-any-project-any-size-anywhere/"
+    ]
+   ],
+   "sourceDate": "2026-08-31",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 2,
+    "spec": 2,
+    "coord": 3,
+    "mgr": 2,
+    "cde": 3,
+    "dm": 3
+   }
+  },
+  {
+   "id": "twins",
+   "topic": "Digital twins (BIM to operations, IoT)",
+   "cat": "AI & digital twins",
+   "demand": 2,
+   "maturity": "Emerging",
+   "effort": "High",
+   "evidence": "Weak",
+   "status": "Often cited in industry content; no single standard and no Italian demand data verified.",
+   "next": "Watch for real Italian projects or tenders that ask for it.",
+   "sources": [
+    [
+     "Autodesk blog: BIM data specialists",
+     "https://www.autodesk.com/blogs/aec/2026/06/29/bim-data-specialists/"
+    ]
+   ],
+   "sourceDate": "2026-06-29",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 1,
+    "coord": 2,
+    "mgr": 3,
+    "cde": 3,
+    "dm": 3
+   }
+  },
+  {
+   "id": "ifc5",
+   "topic": "IFC5",
+   "cat": "openBIM",
+   "demand": 1,
+   "maturity": "Experimental",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Alpha version under development by buildingSMART (modular, JSON-based); examples are for education and testing only.",
+   "next": "Read one overview a year; no study time now.",
+   "sources": [
+    [
+     "buildingSMART IFC5",
+     "https://ifc5.technical.buildingsmart.org/"
+    ]
+   ],
+   "sourceDate": "2026-07-08",
+   "reviewed": "2026-12-10",
+   "w": {
+    "mod": 1,
+    "spec": 2,
+    "coord": 2,
+    "mgr": 2,
+    "cde": 2,
+    "dm": 3
+   }
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-21",
+   "topic": "BIM obligation in Italian public works (art. 43)",
+   "kind": "Correction",
+   "text": "Added OICE 9th report data: 638 BIM tenders in 2025, EUR 1,496 million; 27% of engineering/architecture service tenders; 35% with a capitolato informativo.",
+   "effect": "No score change",
+   "source": [
+    "LavoriPubblici",
+    "https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "AI agents and MCP in Revit",
+   "kind": "Correction",
+   "text": "Autodesk Revit MCP now has Read, Write and Experimental servers (Write/Experimental added with Revit 2027.2), still a technical preview.",
+   "effect": "No score change",
+   "source": [
+    "revit.news",
+    "https://www.revit.news/2026/12/revit-mcp-server-read-write-experimental/"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "UNI 11337 series",
+   "kind": "Correction",
+   "text": "Added UNI 11337-8:2026 (replaces UNI/PdR 74:2019; Accredia transition by 8 Jan 2027) and UNI 11337-11:2026 (e-Permit).",
+   "effect": "No score change",
+   "source": [
+    "ANCE",
+    "https://ance.it/2026/09/digitalizzazione-dei-procedimenti-autorizzativi-pubblicata-la-uni-11337-112026/"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "ISO 19650 series",
+   "kind": "Correction",
+   "text": "ISO/DIS 19650-1 is at stage 40.93 (18 Aug 2026): decision for a new DIS ballot. Final date not verified.",
+   "effect": "No score change",
+   "source": [
+    "ISO",
+    "https://www.iso.org/standard/89703.html"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "topic": "All",
+   "kind": "Baseline",
+   "text": "Radar created: 22 topics researched and scored.",
+   "effect": "Baseline",
+   "source": null
+  }
+ ],
+ "courses": [
+  {
+   "topics": [
+    "iso19650"
+   ],
+   "name": "BSI – ISO 19650 Part 1 Fundamentals (on demand)",
+   "provider": "BSI Academy",
+   "url": "https://www.bsigroup.com/en-GB/training-courses/bim-iso-19650-part-1-fundamentals-on-demand-training-course/",
+   "cost": "£799 + VAT",
+   "lang": "EN",
+   "notes": "8 h, self-paced, BSI certificate. Price as shown on the page on 6 Nov 2026.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "iso19650"
+   ],
+   "name": "BIM 101: ISO 19650 Demystified",
+   "provider": "Udemy (BimEnable Training)",
+   "url": "https://www.udemy.com/course/bim-101-iso-19650-demystified",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "5 h 53 m, beginner. Updated 07/2024.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "iso19650",
+    "ifc43"
+   ],
+   "name": "buildingSMART Professional Certification – Foundation",
+   "provider": "buildingSMART International",
+   "url": "https://education.buildingsmart.org/foundation/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "5 modules: BIM basics, ISO 19650, openBIM and IFC. Training and exam through registered training providers. The step after Entry level.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "ifc43",
+    "ids"
+   ],
+   "name": "buildingSMART – openBIM Practitioner",
+   "provider": "buildingSMART International",
+   "url": "https://education.buildingsmart.org/openbim-practitioner/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "For experienced people: requires Foundation, a 24 h approved course and 2 years of openBIM experience. 2 h exam.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "ifc43",
+    "ifcopenshell",
+    "python"
+   ],
+   "name": "IFC-101: free IFC crash course with Python",
+   "provider": "Sigma Dimensions (via OSArch)",
+   "url": "https://osarch.org/2022/11/12/ifc-101-a-free-ifc-crash-course-with-python/",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "10 short video episodes plus GitHub materials. Needs beginner Python.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "ifcopenshell",
+    "ifc43"
+   ],
+   "name": "41934 Advanced BIM – course materials",
+   "provider": "DTU Construct (GitHub)",
+   "url": "https://www.github.com/timmcginley/41934",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "University course materials in a public repository: IFC, IfcOpenShell, Bonsai, Python.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "ids"
+   ],
+   "name": "IDS course",
+   "provider": "BIMcollab Academy",
+   "url": "https://academy.bimcollab.com/course/idscourse",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "4 h, certificate after 3 exams. Needs a BIMcollab ID and a BIMcollab Zoom licence or trial.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "art43"
+   ],
+   "name": "Linee guida MIT 2026 per la gestione informativa digitale",
+   "provider": "ACCA software (BibLus)",
+   "url": "https://www.acca.it/biblus-corsi/linee-guida-bim-2026-stazioni-appaltanti",
+   "cost": "€39",
+   "lang": "IT",
+   "notes": "129 min on demand, certificate of attendance.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "uni11337",
+    "cde"
+   ],
+   "name": "Master BIM e CDE Manager, BIM Coordinator, BIM Specialist",
+   "provider": "Università di Pisa",
+   "url": "https://www.unipi.it/didattica/corsi/master/building-information-modeling-bim-e-cde-manager-bim-coordinator-bim-specialist-7495",
+   "cost": "€1,700",
+   "lang": "IT",
+   "notes": "Fully online, 60 CFU, one year. Started 12 Nov 2026; late applications 9 Nov 2026 – 19 Feb 2027.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "iso19650",
+    "uni11337"
+   ],
+   "name": "Master BIM. Metodi, modelli e applicazioni (12th edition)",
+   "provider": "Politecnico di Milano (Consorzio CIS-E)",
+   "url": "https://www.polimi.it/formazione/formazione-oltre-la-laurea/master-universitari-e-corsi-post-laurea/dettaglio-master/3389",
+   "cost": "_",
+   "lang": "Not stated",
+   "notes": "12 months, Milan. 2026–27 applications closed 12 Oct 2026; watch for the next edition.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "cde"
+   ],
+   "name": "Percorso formativo per la certificazione di CDE Manager",
+   "provider": "ANCE Macerata",
+   "url": "https://macerata.ance.it/2026/08/05/bim-e-appalti-pubblici-al-via-il-percorso-per-diventare-cde-manager-certificato/?print=pdf",
+   "cost": "Up to €600",
+   "lang": "IT",
+   "notes": "12 h on demand plus Accredia certification exam. Announced for ANCE Macerata member companies; eligibility not confirmed.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "python",
+    "ifcopenshell"
+   ],
+   "name": "intro-python-bim: basic course in Python for BIM",
+   "provider": "GitHub (bimfag)",
+   "url": "https://www.github.com/bimfag/intro-python-bim",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Course material (MIT licence): Python, IfcOpenShell, Dynamo, matplotlib. 2 × 4 h.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "python",
+    "pyrevit"
+   ],
+   "name": "Python for Revit: Building Custom Tools",
+   "provider": "Udemy (Mark Thompson)",
+   "url": "https://www.udemy.com/course/python-revit-custom-tools/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "4 h 31 m, uses RevitPythonShell. Updated 06/2024.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "pyrevit"
+   ],
+   "name": "pyRevit for Revit: Tools, Scripts & BIM Automation",
+   "provider": "Udemy (Ghasem Ariyani)",
+   "url": "https://www.udemy.com/course/pyrevit-for-revit-bim-automate-and-optimize-your-workflow/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "6 h 22 m. Updated 08/2026.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "dynamo"
+   ],
+   "name": "The Dynamo Primer",
+   "provider": "Autodesk Dynamo team",
+   "url": "https://primer.dynamobim.org/",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Open-source online book (Apache 2.0). Written for Dynamo 2.0, so some screens are older.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "powerbi"
+   ],
+   "name": "Get started with Power BI (learning path)",
+   "provider": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "Self-paced. Leads to the Microsoft Data Analyst Associate certification.",
+   "checked": "2026-12-21"
+  }
+ ]
 }
