@@ -61,7 +61,3 @@ The public website is published with GitHub Pages from the `main` branch at the 
 ## Contributing
 
 Please use GitHub Issues to report bugs or suggest changes. Do not include personal or sensitive information in an issue.
-
-## License
-
-The source code is available under the [MIT License](LICENSE). This license covers the source code and documentation; it does not grant rights to any trademarks or to third-party content, standards, course information, or external resources referenced by the project.
