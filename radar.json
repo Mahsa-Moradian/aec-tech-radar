@@ -1409,7 +1409,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "videos": [
+    {
+     "title": "Introducing Autodesk Assistant in Revit (Tech Preview)",
+     "url": "https://www.youtube.com/watch?v=8mIP3pTtjCA",
+     "host": "YouTube · Autodesk Building Solutions",
+     "kind": "feature",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Revit Public MCP Server and DynamoMCP",
@@ -1522,7 +1531,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "videos": [
+    {
+     "title": "What's New in Revit 2027 - Architecture",
+     "url": "https://www.youtube.com/watch?v=8NQlJ-vKklg",
+     "host": "YouTube · Autodesk Building Solutions",
+     "kind": "overview",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Forma analyses in Revit: daylight, wind, microclimate",
@@ -1639,7 +1657,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "videos": [
+    {
+     "title": "What's New in Revit 2027 - Structure",
+     "url": "https://www.youtube.com/watch?v=I37tOp9x974",
+     "host": "YouTube · Autodesk Building Solutions",
+     "kind": "overview",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Rebar adaptation and 3D rebar placement",
@@ -1663,7 +1690,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "videos": [
+    {
+     "title": "What's New in Revit 2027 - Structure",
+     "url": "https://www.youtube.com/watch?v=I37tOp9x974",
+     "host": "YouTube · Autodesk Building Solutions",
+     "kind": "overview",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Tekla Structures ↔ Revit exchange with CXL",
@@ -1727,7 +1763,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "videos": [
+    {
+     "title": "Horizontal Regression Analysis (Civil 3D 2027 clip)",
+     "url": "https://www.autodesk.com/blogs/aec/wp-content/uploads/sites/36/Horizontal-Regression-Analysis_Civil-3D-2027_1920x1080px.mp4",
+     "host": "Autodesk blog video",
+     "kind": "feature",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Civil 3D 2027.1: drainage analysis, Assistant, connected references",
@@ -1747,7 +1792,23 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "videos": [
+    {
+     "title": "Autodesk Assistant | Civil 3D 2027.1",
+     "url": "https://www.youtube.com/watch?v=vaU_e_eiSWA",
+     "host": "YouTube · Autodesk Transportation Infrastructure",
+     "kind": "feature",
+     "checked": "2026-12-21"
+    },
+    {
+     "title": "Connected References for Data Shortcuts | Civil 3D 2027.1",
+     "url": "https://www.youtube.com/watch?v=CIZB2ujk9_w",
+     "host": "YouTube · Autodesk Transportation Infrastructure",
+     "kind": "feature",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Forma site data in Revit: geolocation, roads, parcels",
@@ -1773,7 +1834,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "videos": [
+    {
+     "title": "Create Elements from Forma contextual data (Revit 2027.4 clip)",
+     "url": "https://www.autodesk.com/blogs/aec/wp-content/uploads/sites/36/create-from-selection.mp4",
+     "host": "Autodesk blog video",
+     "kind": "feature",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Toposolids (replace toposurfaces)",
@@ -1814,7 +1884,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": "Release date not verified"
+   "dateNote": "Release date not verified",
+   "videos": [
+    {
+     "title": "Power Tip: The Planting F/X for Revit Plugin (7 min)",
+     "url": "https://vimeo.com/633363080",
+     "host": "Vimeo · Land F/X",
+     "kind": "feature",
+     "checked": "2026-12-21"
+    }
+   ]
   },
   {
    "name": "Naviate Environment",

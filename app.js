@@ -202,12 +202,13 @@ function renderTools(){
   $('#tfilters').innerHTML = Object.keys(DISC).map(k => `<button type="button" data-f="${k}" aria-pressed="${tfilter===k}">${esc(DL(k))} (${k==='all'?all.length:all.filter(t=>t.disc.includes(k)).length})</button>`).join('');
   $('#toolList').innerHTML = toolsFor(tfilter).map(t => `
     <article class="tool">
-      <div class="thead"><span class="tico">${ic(t.disc.length === 1 ? t.disc[0] : 'tool')}</span><div><h3>${esc(t.name)}</h3>
+      <div class="thead">${productLogo(t) ? `<span class="tico logo">${logoImg(productLogo(t), 'tlogo')}</span>` : `<span class="tico">${ic(t.disc.length === 1 ? t.disc[0] : 'tool')}</span>`}<div><h3>${esc(t.name)}</h3>
       <span class="by">${brandBadge(t.vendor)}<span>&nbsp;· </span>${esc(t.date ? fmtDate(t.date) : t.dateNote)}${t.date && t.dateNote ? ' · ' + esc(t.dateNote) : ''}</span></div></div>
       <div class="badges"><span class="tag${/preview/i.test(t.status) ? ' prev' : ''}">${esc(t.status)}</span><span class="tag">${esc(COST(t.cost))}</span>${t.disc.map(x => `<span class="tag">${ic(x)}${esc(DL(x))}</span>`).join('')}</div>
       <p><span class="lbl">${tr('What it does: ','Cosa fa: ')}</span>${esc(t.what)}</p>
       <p><span class="lbl">${tr('Instead of: ','Invece di: ')}</span>${esc(t.instead)}</p>
       <ul>${t.sources.map(s => `<li><a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
+      ${(t.videos || []).length ? `<div class="tvid">${t.videos.map(v => `<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">${ic('play')}<span>${v.kind === 'overview' ? tr('Official overview video: ','Video ufficiale di panoramica: ') : tr('Official video: ','Video ufficiale: ')}${esc(v.title)} <span class="muted">(${esc(v.host)})</span><span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></span></a>`).join('')}${t.videos.some(v => v.kind === 'overview') ? `<span class="small muted">${tr('Overview videos cover more than this feature.','I video di panoramica trattano più di questa funzione.')}</span>` : ''}</div>` : ''}
     </article>`).join('');
 }
 const costKind = c => c.cost === 'Free' ? 'free' : c.cost === '_' ? 'unknown' : 'paid';
@@ -222,7 +223,12 @@ let cfilter = 'all';
 // Brand colour only: the name is plain text, no logo (logo use is restricted by the companies' brand rules).
 const BRANDS = [['LinkedIn','#0A66C2'],['Udemy','#A435F0'],['Coursera','#0056D2'],['Autodesk','light-dark(#000000,#ffffff)'],['Trimble','#0063A3'],['GitHub','light-dark(#181717,#f0f0f0)']];
 const splitName = s => { const m = /^(.*?)\s*(\(.*\))?$/.exec(s || ''); return [m[1], m[2] || '']; };
-const brandBadge = s => { const [name, rest] = splitName(s); const b = BRANDS.find(x => name.startsWith(x[0])); return `<span class="pbrand"${b ? ` style="--b:${b[1]}"` : ''}>${esc(name)}</span>${rest ? `<span>${esc(rest)}</span>` : ''}`; };
+// Local logo files (Simple Icons, CC0; see logos/SOURCES.md). The name always stays as text, so the logo is decorative (alt="").
+const LOGOS = [['Udemy','udemy'],['Coursera','coursera'],['GitHub','github'],['Autodesk','autodesk']];
+const logoImg = (file, cls) => `<img class="${cls}" src="logos/${file}.svg" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="this.remove()">`;
+const brandBadge = (s, withLogo) => { const [name, rest] = splitName(s); const b = BRANDS.find(x => name.startsWith(x[0])); const l = withLogo && LOGOS.find(x => name.startsWith(x[0])); return `<span class="pbrand"${b ? ` style="--b:${b[1]}"` : ''}>${l ? logoImg(l[1], 'plogo') : ''}${esc(name)}</span>${rest ? `<span>${esc(rest)}</span>` : ''}`; };
+// Product mark for a tool card: Revit when the tool runs in Revit, the Autodesk mark for other Autodesk products, Trimble for Tekla; otherwise null (keep the discipline icon).
+const productLogo = t => /^Autodesk/.test(t.vendor) ? (/Revit/.test(t.vendor) ? 'autodeskrevit' : 'autodesk') : /^Trimble/.test(t.vendor) ? 'trimble' : null;
 const cidx = c => (DATA.courses || []).indexOf(c);
 const costChip = c => { const k = costKind(c); return `<span class="cchip ${k}">${ic({free:'fit', paid:'cost', unknown:'info'}[k])}${esc({free:tr('Free','Gratuito'), paid:tr('Paid','A pagamento'), unknown:tr('_ Cost not verified','_ Costo non verificato')}[k])}</span>`; };
 const costDetail = c => c.cost === 'Free' || c.cost === '_' ? '' : /^(Up to )?[£€$]/.test(c.cost) ? tr('Fee: ','Costo: ') + COST(c.cost) : COST(c.cost);
@@ -256,7 +262,7 @@ function renderCourses(){
     <article class="ccard" id="course-${cidx(c)}" tabindex="-1" aria-label="${esc(c.name)}">
       ${inPlan ? `<span class="inplan">${ic('fit')}${tr('In your roadmap: phase','Nella tua roadmap: fase')} ${inPlan.phase}</span>` : ''}
       <a class="cname" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}<span class="sr">${tr(' (official page, opens in a new tab)',' (pagina ufficiale, si apre in una nuova scheda)')}</span></a>
-      <span class="prov">${brandBadge(c.provider)}</span>
+      <span class="prov">${brandBadge(c.provider, true)}</span>
       <ul class="cfacts">
         <li>${costChip(c)}${cd ? `<span class="small">${esc(cd)}</span>` : ''}</li>
         <li>${ic('globe')}${esc(langL(c.lang))}</li>
