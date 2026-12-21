@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AEC Tech Radar</title>
-<meta name="description" content="A weekly, sourced radar of BIM and AEC technology topics for the Italian market. Choose your role, level and goal to get a scored priority list and a roadmap.">
+<meta name="description" content="A sourced radar, reviewed every two weeks, of BIM and AEC technology topics for the Italian market. Choose your role, level and goal to get a scored priority list and a roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -137,6 +137,8 @@ footer{font-size:14px}
 @media(max-width:820px){.startgrid{grid-template-columns:minmax(0,1fr)}}
 .toplist{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}
 .toplist li span{color:var(--soft);font-size:14px}
+.story{margin-top:40px;max-width:72ch;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.story p{margin:10px 0 0}
 main .band{padding-top:clamp(22px,3vw,40px)}
 </style>
 </head>
@@ -158,12 +160,12 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 <section class="view band" id="v-start">
   <div class="wrap">
     <h1>AEC Tech Radar</h1>
-    <p class="lead">There is a new plugin, workflow or AI tool in AEC every day, and it is easy to feel behind. This site tells you what is worth learning next in BIM, and which new tools can replace old methods. It is scored with one fixed rubric, sourced, and reviewed every week for the Italian market.</p>
+    <p class="lead">A free assistant for your learning decisions in BIM: what is worth learning next, in what order, and which new tools can replace old methods. Scored with one transparent method, sourced, and reviewed every two weeks for the Italian market.</p>
     <h2 style="margin-top:28px">How to use this site</h2>
     <ol class="steps">
       <li><b>Tell us about you</b><p>Choose your role, level and goal in the form below. Everything else on the site adapts to it. Your choice is saved in this browser only.</p></li>
       <li><b>Read your plan</b><p><i>My plan</i> shows your summary, the skills radar, a 9-month roadmap and courses (free and paid, best rated first).</p><a href="#plan">Open My plan</a></li>
-      <li><b>Come back each week</b><p><i>What's new</i> lists new tools and plugins for your discipline, and what changed in this week's review.</p><a href="#new">Open What's new</a></li>
+      <li><b>Come back every two weeks</b><p><i>What's new</i> lists new tools and plugins for your discipline, and what changed in the latest review.</p><a href="#new">Open What's new</a></li>
       <li><b>Check the details</b><p><i>Reference</i> has every skill with its score and sources, the Italian context, and how the scores are calculated.</p><a href="#ref">Open Reference</a></li>
     </ol>
     <div class="startgrid">
@@ -208,6 +210,15 @@ main .band{padding-top:clamp(22px,3vw,40px)}
         <p class="muted" id="startPreview"></p>
         <p class="small muted">By Mahsa Moradian · last review <span id="lastReview"></span>. Facts link to their sources; anything that could not be checked says "not verified". Scores are judgments, not facts.</p>
       </div>
+    </div>
+    <div class="story">
+      <h2>Why I built this</h2>
+      <p>I'm Mahsa Moradian, and I'm building my career toward BIM data management in Italy.</p>
+      <p>When I entered the AEC market, I felt a constant fear of missing out. New plugins, AI tools, workflows and standards appear every week, and the sources never end. Access to information was not the problem; priorities were. Where should I start? What is the right next step? Which skills does the Italian market really ask for? Without clear answers, it is easy to spend months on topics that do not move your career forward.</p>
+      <p>This site is my answer to that problem. It collects what is new, checks each fact against its source, and scores every skill with one transparent method for your role, level and goal. The result is a clear verdict (learn now, learn later, watch or ignore) and a practical roadmap.</p>
+      <p>It is free and independent: not a course and not a sales page, but a free assistant for your learning decisions, reviewed every two weeks.</p>
+      <p>If it helps you, or if something is missing or wrong, I would value your feedback. I would also like to hear how you deal with FOMO in AEC.</p>
+      <p style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Share your feedback (2 minutes)</a></p>
     </div>
   </div>
 </section>
@@ -275,7 +286,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     <div class="vhead"><h2>What's new</h2><p class="profile" id="profile2"></p></div>
     <nav class="sub" aria-label="What's new">
       <a href="#new/tools" data-s="tools">Tools and plugins</a>
-      <a href="#new/week" data-s="week">This week's review</a>
+      <a href="#new/week" data-s="week">Latest review</a>
     </nav>
     <div class="panel" data-sub="tools">
       <p class="muted intro">New features, plugins and add-ins that do a task faster or in a new way, so you can move away from the old method. Each card says what it does, what it replaces, its status and its sources. <b>_</b> means it is not verified whether it is free or paid.</p>
@@ -327,7 +338,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 </section>
 </main>
 
-<footer class="band"><div class="wrap muted">AEC Tech Radar · by Mahsa Moradian · reviewed weekly · <a href="https://github.com/Mahsa-Moradian/aec-tech-radar">source on GitHub</a></div></footer>
+<footer class="band"><div class="wrap muted">AEC Tech Radar · by Mahsa Moradian · reviewed every two weeks · <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">give feedback</a> · <a href="https://github.com/Mahsa-Moradian/aec-tech-radar">source on GitHub</a></div></footer>
 
 <script src="app.js"></script>
 </body>

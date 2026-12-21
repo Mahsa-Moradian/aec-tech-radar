@@ -196,7 +196,7 @@ function renderWeek(){
   const ch = DATA.changes, last = DATA.lastReview;
   const thisWeek = ch.filter(c => c.date === last);
   const real = thisWeek.filter(c => c.kind !== 'Correction');
-  $('#weekText').textContent = `Review of ${fmtDate(last)}: ` + (real.length ? `${real.length} change(s).` : 'no relevant changes this week.') + (thisWeek.length - real.length ? ` ${thisWeek.length - real.length} correction(s) to older facts.` : '') + ' Full history below.';
+  $('#weekText').textContent = `Review of ${fmtDate(last)}: ` + (real.length ? `${real.length} change(s).` : 'no relevant changes since the previous review.') + (thisWeek.length - real.length ? ` ${thisWeek.length - real.length} correction(s) to older facts.` : '') + ' Full history below.';
   $('#changes').innerHTML = ch.map(c => `<div class="change"><span class="d">${esc(fmtDate(c.date))}</span><div><b>${esc(c.kind)} · ${esc(c.topic)}</b><br>${esc(c.text)} <span class="muted">(${esc(c.effect)})</span>${c.source ? ` <a href="${esc(safeUrl(c.source[1]))}" target="_blank" rel="noopener">${esc(c.source[0])}</a>` : ''}</div></div>`).join('');
 }
 

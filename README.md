@@ -1,6 +1,6 @@
 # AEC Tech Radar
 
-A weekly, sourced radar of BIM and AEC technology topics for the Italian market, by Mahsa Moradian.
+A sourced radar, reviewed every two weeks, of BIM and AEC technology topics for the Italian market, by Mahsa Moradian.
 
 Live site: https://mahsa-moradian.github.io/aec-tech-radar/
 
@@ -12,7 +12,7 @@ Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator
 - an overview with the five most important topics and the Italian context;
 - a 9-month roadmap that pairs one method or standard with one hands-on skill per phase;
 - every topic with its verified status, next step and sources;
-- this week's changes and the full change history.
+- the latest review's changes and the full change history.
 
 Everything runs in the visitor's browser. Nothing is sent to a server.
 
@@ -34,9 +34,9 @@ Score = 2 × Role value + 2 × Italy demand + Maturity − Effort
 | `app.js` | Scoring, roadmap and rendering logic |
 | `radar.json` | The data: topics, facts, sources, role weights and change history |
 
-## Weekly update
+## Update (every two weeks, on the 1st and 15th)
 
-1. Research the past 7 days by area: standards and regulation, openBIM, data and automation, cloud data and AI, Italian job market.
+1. Research the past 14 days by area: standards and regulation, openBIM, data and automation, cloud data and AI, Italian job market.
 2. For each topic, change the row only if something changed that a BIM data manager should act on (new version, standard stage, law change, real adoption evidence, clear change in demand).
 3. Update `status`, `sources`, `sourceDate` and `reviewed` for that topic, and add an entry to `changes`.
 4. A fix to an older fact is a correction, logged with kind `Correction`.
