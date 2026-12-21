@@ -90,6 +90,7 @@ for (const tool of data.tools || []){
   for (const field of ['name','vendor','status','cost','what','instead','checked']) if (!tool[field]) errors.push(`tool ${n}: missing ${field}`);
   if (!Array.isArray(tool.disc) || !tool.disc.length || tool.disc.some(d => !discs.has(d))) errors.push(`tool ${n}: disc must list arc/str/mep/infra/land`);
   if (tool.date != null && !isDate(tool.date)) errors.push(`tool ${n}: invalid date`);
+  for (const vid of tool.videos || []) if (!vid.title || !/^https:\/\//.test(vid.url || '') || !['feature','overview'].includes(vid.kind) || !isDate(vid.checked || '')) errors.push(`tool ${n}: video needs title, https url, kind feature|overview and a checked date`);
   if (!Array.isArray(tool.sources) || !tool.sources.length || tool.sources.some(x => !Array.isArray(x) || !/^https:\/\//.test(x[1] || ''))) errors.push(`tool ${n}: sources must be [label, https:// URL]`);
 }
 
