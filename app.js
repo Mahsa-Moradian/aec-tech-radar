@@ -56,31 +56,41 @@ function roadmap(list, st){
 }
 
 function drawRadar(list){
-  const svg = $('#radar'), cx = 300, cy = 300, R = 270;
+  const svg = $('#radar'), cx = 320, cy = 320, R = 228;
   const cats = ['Standards & methods','Regulation','openBIM','Data management','Data & analytics','Automation & coding','Cloud data platforms','AI & digital twins'];
-  const ring = {'Learn now':[0,.32],'Learn later':[.32,.58],'Watch':[.58,.82],'Ignore':[.82,1]};
+  // ring: [inner, outer, best score, worst score]
+  const ring = {'Learn now':[0,.42,23,18],'Learn later':[.42,.64,17,13],'Watch':[.64,.84,12,7],'Ignore':[.84,1,6,-2]};
+  const span = 2*Math.PI/cats.length;
   let g = '';
-  [1,.82,.58,.32].forEach((f,i) => g += `<circle cx="${cx}" cy="${cy}" r="${R*f}" fill="${['var(--panel)','var(--bg)','var(--panel)','var(--a2)'][i]}" stroke="var(--line)"/>`);
+  [[1,'var(--panel)'],[.84,'var(--bg)'],[.64,'var(--panel)'],[.42,'var(--a2)']].forEach(([f,c]) =>
+    g += `<circle cx="${cx}" cy="${cy}" r="${R*f}" fill="${c}" stroke="var(--line)"/>`);
   cats.forEach((c,i) => {
-    const a = (i/cats.length)*2*Math.PI - Math.PI/2;
+    const a = i*span - Math.PI/2;
     g += `<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(a)}" y2="${cy+R*Math.sin(a)}" stroke="var(--line)"/>`;
+    const am = a + span/2, ca = Math.cos(am), sa = Math.sin(am);
+    const anchor = ca > 0.3 ? 'start' : ca < -0.3 ? 'end' : 'middle';
+    g += `<text class="cat" x="${cx+(R+14)*ca}" y="${cy+(R+14)*sa + (sa > 0.3 ? 10 : sa < -0.3 ? -4 : 4)}" text-anchor="${anchor}">${esc(SHORT[c] || c)}</text>`;
   });
-  const byCat = {};
-  list.forEach(t => (byCat[t.cat] = byCat[t.cat] || []).push(t));
+  // ring names on the left horizontal axis, between the dots
+  Object.entries(ring).forEach(([v,[r0,r1]]) =>
+    g += `<text class="ring" x="${cx - R*(r0+r1)/2}" y="${cy-5}" text-anchor="middle">${v === 'Learn now' ? 'Now' : v === 'Learn later' ? 'Later' : v}</text>`);
+  list.forEach((t,i) => t.n = i + 1);
   cats.forEach((c,i) => {
-    const items = byCat[c] || [];
-    const a0 = (i/cats.length)*2*Math.PI - Math.PI/2, span = 2*Math.PI/cats.length;
-    const am = a0 + span/2;
-    g += `<text x="${cx+(R-14)*Math.cos(am)}" y="${cy+(R-14)*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle">${esc(SHORT[c] || c)}</text>`;
-    items.forEach((t,k) => {
+    const a0 = i*span - Math.PI/2, pad = span*0.12;
+    // place each ring's dots of this slice on their own: spread across the slice, alternating two radii so neighbours never touch
+    const groups = {};
+    list.filter(t => t.cat === c).forEach(t => (groups[t.v] = groups[t.v] || []).push(t));
+    Object.values(groups).flatMap(gr => gr.map((t,k) => [t,k,gr.length])).forEach(([t,k,n]) => {
       const [r0,r1] = ring[t.v];
-      const rr = R*(r0 + (r1-r0)*(0.35 + 0.4*((k%3)/2)));
-      const a = a0 + span*((k+1)/(items.length+1));
-      const x = cx + rr*Math.cos(a), y = cy + rr*Math.sin(a);
-      g += `<g class="dot" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.topic)}: ${t.v}, score ${t.score}"><title>${esc(t.topic)} — ${t.v} (${t.score})</title><circle cx="${x}" cy="${y}" r="9" fill="${colorOf(t.v)}" stroke="var(--panel)" stroke-width="2"/></g>`;
+      const lane = n === 1 ? 0.55 : (k % 2 ? 0.78 : 0.38);
+      const rr = R*(r0 + (r1-r0)*lane) + (r0 === 0 ? 10 : 0);
+      const a = a0 + pad + (span - 2*pad)*((k + 0.5)/n);
+      const x = (cx + rr*Math.cos(a)).toFixed(1), y = (cy + rr*Math.sin(a)).toFixed(1);
+      g += `<g class="dot" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${t.n}. ${esc(t.topic)}: ${t.v}, score ${t.score}"><title>${t.n}. ${esc(t.topic)} — ${t.v} (${t.score})</title><circle cx="${x}" cy="${y}" r="14" fill="${colorOf(t.v)}" stroke="var(--panel)" stroke-width="2"/><text class="num${t.v === 'Ignore' ? ' dark' : ''}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${t.n}</text></g>`;
     });
   });
   svg.innerHTML = g;
+  $('#radarKey').innerHTML = list.map(t => `<li><button type="button" data-id="${esc(t.id)}"><span class="kn${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${t.n}</span><span class="kt">${esc(t.topic)}</span><span class="ks">${t.score}</span></button></li>`).join('');
 }
 
 function openTopic(id){
@@ -163,6 +173,7 @@ function save(){ try { const st = state(); localStorage.setItem('aecRadar', JSON
 $('#pick').addEventListener('change', () => { save(); render(); });
 $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; renderList(scored(state().target)); });
 $('#cfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cfilter = b.dataset.f; renderCourses(); });
+$('#radarKey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openTopic(b.dataset.id); });
 $('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) openTopic(d.dataset.id); });
 $('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openTopic(d.dataset.id); } });
 
