@@ -29,7 +29,9 @@
    "sourceDate": "2026-08-18",
    "reviewed": "2026-12-14",
    "w": {
-    "mod": 3,
+    "arc": 3,
+    "str": 3,
+    "mep": 3,
     "spec": 4,
     "coord": 5,
     "mgr": 5,
@@ -60,7 +62,9 @@
    "sourceDate": "2025-03-14",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 2,
+    "arc": 2,
+    "str": 2,
+    "mep": 2,
     "spec": 3,
     "coord": 4,
     "mgr": 5,
@@ -95,7 +99,9 @@
    "sourceDate": "2026-09-08",
    "reviewed": "2026-12-14",
    "w": {
-    "mod": 3,
+    "arc": 3,
+    "str": 3,
+    "mep": 3,
     "spec": 4,
     "coord": 5,
     "mgr": 5,
@@ -130,7 +136,9 @@
    "sourceDate": "2026-04-13",
    "reviewed": "2026-12-21",
    "w": {
-    "mod": 2,
+    "arc": 2,
+    "str": 2,
+    "mep": 2,
     "spec": 3,
     "coord": 4,
     "mgr": 5,
@@ -161,7 +169,9 @@
    "sourceDate": "2024-03",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 3,
+    "arc": 3,
+    "str": 4,
+    "mep": 3,
     "spec": 4,
     "coord": 5,
     "mgr": 4,
@@ -192,7 +202,9 @@
    "sourceDate": "2026-06-29",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 2,
+    "arc": 2,
+    "str": 2,
+    "mep": 2,
     "spec": 3,
     "coord": 3,
     "mgr": 2,
@@ -219,7 +231,9 @@
    "sourceDate": "2026-05-06",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 3,
+    "arc": 3,
+    "str": 3,
+    "mep": 4,
     "spec": 4,
     "coord": 5,
     "mgr": 4,
@@ -250,7 +264,9 @@
    "sourceDate": "not verified",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
     "spec": 2,
     "coord": 3,
     "mgr": 4,
@@ -281,7 +297,9 @@
    "sourceDate": "not verified",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
     "spec": 2,
     "coord": 2,
     "mgr": 2,
@@ -312,7 +330,9 @@
    "sourceDate": "2024-06-06",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 2,
+    "arc": 2,
+    "str": 2,
+    "mep": 2,
     "spec": 3,
     "coord": 4,
     "mgr": 4,
@@ -339,7 +359,9 @@
    "sourceDate": "not verified",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 3,
+    "arc": 3,
+    "str": 3,
+    "mep": 3,
     "spec": 4,
     "coord": 3,
     "mgr": 2,
@@ -366,7 +388,9 @@
    "sourceDate": "not verified",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 2,
     "spec": 2,
     "coord": 3,
     "mgr": 4,
@@ -393,7 +417,9 @@
    "sourceDate": "not verified",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 4,
+    "arc": 4,
+    "str": 4,
+    "mep": 4,
     "spec": 4,
     "coord": 3,
     "mgr": 2,
@@ -420,7 +446,9 @@
    "sourceDate": "2024-06",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 3,
+    "arc": 3,
+    "str": 3,
+    "mep": 3,
     "spec": 3,
     "coord": 4,
     "mgr": 4,
@@ -447,7 +475,9 @@
    "sourceDate": "not verified",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
     "spec": 2,
     "coord": 3,
     "mgr": 3,
@@ -474,7 +504,9 @@
    "sourceDate": "not verified",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 3,
+    "arc": 3,
+    "str": 3,
+    "mep": 4,
     "spec": 3,
     "coord": 5,
     "mgr": 3,
@@ -501,7 +533,9 @@
    "sourceDate": "2026-04-17",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
     "spec": 2,
     "coord": 3,
     "mgr": 2,
@@ -532,7 +566,9 @@
    "sourceDate": "2026-12-01",
    "reviewed": "2026-12-14",
    "w": {
-    "mod": 2,
+    "arc": 2,
+    "str": 2,
+    "mep": 2,
     "spec": 3,
     "coord": 3,
     "mgr": 3,
@@ -559,7 +595,9 @@
    "sourceDate": "2026-04-15",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
     "spec": 2,
     "coord": 2,
     "mgr": 2,
@@ -586,7 +624,9 @@
    "sourceDate": "2026-08-31",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 2,
+    "arc": 2,
+    "str": 2,
+    "mep": 2,
     "spec": 2,
     "coord": 3,
     "mgr": 2,
@@ -613,7 +653,9 @@
    "sourceDate": "2026-06-29",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 2,
     "spec": 1,
     "coord": 2,
     "mgr": 3,
@@ -640,16 +682,261 @@
    "sourceDate": "2026-07-08",
    "reviewed": "2026-12-10",
    "w": {
-    "mod": 1,
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
     "spec": 2,
     "coord": 2,
     "mgr": 2,
     "cde": 2,
     "dm": 3
    }
+  },
+  {
+   "id": "cam",
+   "topic": "CAM edilizia (Italian minimum environmental criteria, DM 24 Nov 2025)",
+   "cat": "Regulation",
+   "demand": 5,
+   "maturity": "Standard",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "DM 24 November 2025 (GU n. 281, 3 Dec 2025) replaces DM 23 June 2022 as amended by DM 5 August 2024. Mandatory in public design and works contracts under art. 57 of D.Lgs. 36/2023 from early February 2026 (ANCE and CNI give 2 Feb 2026; another source gives 1 Feb). New chapters include dual water networks (2.3.14), rainwater harvesting (2.3.15), taps and sanitaryware (2.4.16) and building systems (2.4.17). The decree summaries checked do not mention BIM; using the model to document CAM compliance is practice, not a stated requirement.",
+   "next": "Read the CAM criteria for your discipline, then add the needed properties (recycled content, product certifications) to your model and schedules.",
+   "sources": [
+    [
+     "ANCE: new CAM decree, rules from 2026",
+     "https://ance.it/2025/12/cam-edilizia-pubblicato-il-nuovo-decreto-tutte-le-novita-operative-dal-2026/"
+    ],
+    [
+     "CNI circular on DM CAM 2025",
+     "https://www.cni.it/images/eventi/2026/2026_04_10_cam_circolare_260417_155146.pdf"
+    ],
+    [
+     "Certifico: DM 24 Nov 2025",
+     "https://www.certifico.com/component/acym/archive/1185-decreto-24-novembre-2025-cam-edilizia"
+    ]
+   ],
+   "sourceDate": "2026-04-10",
+   "reviewed": "2026-12-21",
+   "w": {
+    "arc": 4,
+    "str": 2,
+    "mep": 3,
+    "spec": 3,
+    "coord": 3,
+    "mgr": 4,
+    "cde": 2,
+    "dm": 3
+   }
+  },
+  {
+   "id": "scan2bim",
+   "topic": "Point clouds and scan-to-BIM",
+   "cat": "Standards & methods",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Italian public clients ask for as-built models of existing assets: the Ministry of Defence capitolato informativo (Nov 2023) lists point-cloud processing software for existing-state modelling, and the CNR BIM document (May 2025) defines Scan to BIM by laser scanner or photogrammetry. ReCap Pro 2027 (30 Jul 2026) added mesh classification with IFC 4 export; Solibri 26.6 (30 Jun 2026) added point-cloud validation (.las, .laz, .e57).",
+   "next": "Link a point cloud in Revit and model one room of an existing building; learn E57/RCP and how tolerance is stated in the client's specification.",
+   "sources": [
+    [
+     "Difesa: capitolato informativo",
+     "https://www.difesa.it/assets/allegati/34395/09_capitolato_informativo_firmato.pdf"
+    ],
+    [
+     "CNR: Atto organizzativo BIM",
+     "https://www.cnr.it/sites/default/files/public/media/amministrazione_trasparente/beni_immobili/Atto_Organizzativo%20BIM_signed.pdf"
+    ],
+    [
+     "Autodesk: What's new in ReCap Pro 2027",
+     "https://www.autodesk.com/blogs/aec/2026/07/30/whats-new-in-recap-pro-2027/"
+    ]
+   ],
+   "sourceDate": "2026-07-30",
+   "reviewed": "2026-12-21",
+   "w": {
+    "arc": 4,
+    "str": 3,
+    "mep": 3,
+    "spec": 4,
+    "coord": 3,
+    "mgr": 2,
+    "cde": 1,
+    "dm": 2
+   }
+  },
+  {
+   "id": "solibri",
+   "topic": "Rule-based model checking (Solibri)",
+   "cat": "openBIM",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Italian public documents ask for model and code checking (Ministry of Defence capitolato, 2023) and name Solibri with Navisworks for clash checking (CNR, May 2025). Solibri 26.6 (30 Jun 2026) improved IDS rule checking and added an AI assistant in beta for Premium. In April 2026 Solibri moved to Starter/Essential/Advanced/Premium tiers; Solibri Office, Site and Anywhere became legacy products.",
+   "next": "Run a ruleset on one IFC model, export the issues as BCF, and compare a Solibri check with the same IDS check in a free tool.",
+   "sources": [
+    [
+     "Solibri 26.6 release notes",
+     "https://www.solibri.com/articles/solibri-release-notes-june-2026"
+    ],
+    [
+     "Solibri: next evolution (Apr 2026)",
+     "https://www.solibri.com/articles/introducing-the-next-evolution-of-solibri"
+    ],
+    [
+     "CNR: Atto organizzativo BIM",
+     "https://www.cnr.it/sites/default/files/public/media/amministrazione_trasparente/beni_immobili/Atto_Organizzativo%20BIM_signed.pdf"
+    ]
+   ],
+   "sourceDate": "2026-06-30",
+   "reviewed": "2026-12-21",
+   "w": {
+    "arc": 2,
+    "str": 2,
+    "mep": 3,
+    "spec": 3,
+    "coord": 5,
+    "mgr": 4,
+    "cde": 3,
+    "dm": 4
+   }
+  },
+  {
+   "id": "accadmin",
+   "topic": "Autodesk Forma / ACC hub and project administration",
+   "cat": "Cloud data platforms",
+   "demand": 3,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "In March 2026 Autodesk Construction Cloud took the Forma brand: Autodesk Docs became Forma Data Management and BIM Collaborate Pro became Forma Design Collaboration. New hubs get default roles (Administrator, Power Collaborator, Collaborator). The CNR BIM document (May 2025) lists BIM 360 and ACC as example CDE platforms, though CNR's own ACDat is from ACCA. Share of Italian projects on ACC not verified.",
+   "next": "Set up a test project: folder structure, permissions, naming and a review workflow that follow ISO 19650 container states.",
+   "sources": [
+    [
+     "Autodesk: Forma March 2026 construction releases",
+     "https://www.autodesk.com/blogs/construction/?p=21137"
+    ],
+    [
+     "CNR: Atto organizzativo BIM",
+     "https://www.cnr.it/sites/default/files/public/media/amministrazione_trasparente/beni_immobili/Atto_Organizzativo%20BIM_signed.pdf"
+    ]
+   ],
+   "sourceDate": "2026-04-07",
+   "reviewed": "2026-12-21",
+   "w": {
+    "arc": 3,
+    "str": 3,
+    "mep": 3,
+    "spec": 3,
+    "coord": 4,
+    "mgr": 4,
+    "cde": 5,
+    "dm": 3
+   }
+  },
+  {
+   "id": "cobie",
+   "topic": "COBie (handover data for facility management)",
+   "cat": "Data management",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Weak",
+   "status": "COBie is a US format (NBIMS-US, version 2.2 on the NIBS site) for delivering maintenance data at handover. In Italy only one example was found: the CNR BIM document (May 2025) lists COBie among delivery formats. Wider Italian demand not verified; UNI 11337 and Italian capitolati use their own handover structures.",
+   "next": "Learn the COBie sheets (Facility, Space, Type, Component) and map them to the asset data your clients ask for; go deeper only if a client requires it.",
+   "sources": [
+    [
+     "NIBS: COBie 2.2",
+     "https://nibs.org/nbims/v3/cobie/2-2/"
+    ],
+    [
+     "CNR: Atto organizzativo BIM",
+     "https://www.cnr.it/sites/default/files/public/media/amministrazione_trasparente/beni_immobili/Atto_Organizzativo%20BIM_signed.pdf"
+    ]
+   ],
+   "sourceDate": "2025-05-20",
+   "reviewed": "2026-12-21",
+   "w": {
+    "arc": 1,
+    "str": 1,
+    "mep": 2,
+    "spec": 2,
+    "coord": 2,
+    "mgr": 3,
+    "cde": 3,
+    "dm": 4
+   }
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-21",
+   "topic": "CAM edilizia (Italian minimum environmental criteria, DM 24 Nov 2025)",
+   "kind": "New topic",
+   "text": "Added with sources.",
+   "effect": "New topic",
+   "source": [
+    "ANCE: new CAM decree, rules from 2026",
+    "https://ance.it/2025/12/cam-edilizia-pubblicato-il-nuovo-decreto-tutte-le-novita-operative-dal-2026/"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "Point clouds and scan-to-BIM",
+   "kind": "New topic",
+   "text": "Added with sources.",
+   "effect": "New topic",
+   "source": [
+    "Difesa: capitolato informativo",
+    "https://www.difesa.it/assets/allegati/34395/09_capitolato_informativo_firmato.pdf"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "Rule-based model checking (Solibri)",
+   "kind": "New topic",
+   "text": "Added with sources.",
+   "effect": "New topic",
+   "source": [
+    "Solibri 26.6 release notes",
+    "https://www.solibri.com/articles/solibri-release-notes-june-2026"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "Autodesk Forma / ACC hub and project administration",
+   "kind": "New topic",
+   "text": "Added with sources.",
+   "effect": "New topic",
+   "source": [
+    "Autodesk: Forma March 2026 construction releases",
+    "https://www.autodesk.com/blogs/construction/?p=21137"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "COBie (handover data for facility management)",
+   "kind": "New topic",
+   "text": "Added with sources.",
+   "effect": "New topic",
+   "source": [
+    "NIBS: COBie 2.2",
+    "https://nibs.org/nbims/v3/cobie/2-2/"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "All topics",
+   "kind": "Update",
+   "text": "The BIM modeler role is now split into Architecture, Structure and MEP, each with its own weights.",
+   "effect": "Modeler scores now differ by discipline",
+   "source": [
+    "AEC Tech Radar method",
+    "https://mahsa-moradian.github.io/aec-tech-radar/#ref/method"
+   ]
+  },
   {
    "date": "2026-12-21",
    "topic": "BIM obligation in Italian public works (art. 43)",
