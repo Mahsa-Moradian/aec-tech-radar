@@ -226,6 +226,24 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .tvid .muted{font-weight:400}
 @media(max-width:400px){.tabs{flex-wrap:wrap;overflow-x:visible;justify-content:flex-start;gap:2px}.tabs a{padding:0 6px;font-size:13.5px;min-height:36px}}
 .cfacts li .cchip+.small{margin-left:4px}
+
+.steps li{position:relative}
+.steps .sic{position:absolute;top:16px;right:16px;width:26px;height:26px;color:var(--accent);opacity:.85}
+.steps li.key{border:2px solid var(--accent);box-shadow:0 6px 18px -10px var(--accent)}
+.steps a+a{margin-left:0}
+.steps li a{display:block}
+.hl{color:var(--accent)}
+.getlist{list-style:none;margin:14px 0 16px;padding:0;display:grid;gap:10px}
+.getlist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.getlist .gi{grid-row:span 2;width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;color:var(--accent)}
+.getlist .gi .ic{width:22px;height:22px}
+.getlist .gk{font-size:13px;color:var(--soft)}
+.getlist .gv{font-weight:600}
+.getlist .gv a{font-weight:600}
+.getlist li.key{border:2px solid var(--accent)}
+.sub .cnt{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent);color:var(--on);vertical-align:1px}
+.sprof{font-size:14px;margin:0}
+@media(max-width:520px){.steps .sic{display:none}.steps li a{grid-column:2}}
 </style>
 </head>
 <body>
@@ -258,6 +276,9 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 <symbol id="i-infra" viewBox="0 0 24 24"><path d="M2 18h20M4 18c0-5 3.6-8 8-8s8 3 8 8M8 18v-5M16 18v-5"/></symbol>
 <symbol id="i-land" viewBox="0 0 24 24"><path d="M12 21v-6"/><circle cx="12" cy="9" r="6"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+<symbol id="i-course" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 8v6"/></symbol>
 </defs></svg>
 
 <header class="top">
@@ -282,10 +303,10 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     <div class="howto">
     <h2 style="margin-top:28px">How to use this site</h2>
     <ol class="steps">
-      <li><b>Tell us about you</b><p>Choose your role, level and goal in the form below. Everything else on the site adapts to it. Your choice is saved in this browser only.</p></li>
-      <li><b>Read your plan</b><p><i>My plan</i> shows your summary, the skills radar, a 9-month roadmap and courses (free and paid, best rated first).</p><a href="#plan">Open My plan</a></li>
-      <li><b>Come back every two weeks</b><p><i>What's new</i> lists new tools and plugins for your discipline, and what changed in the latest review.</p><a href="#new">Open What's new</a></li>
-      <li><b>Check the details</b><p><i>Reference</i> has every skill with its score and sources, the Italian context, and how the scores are calculated.</p><a href="#ref">Open Reference</a></li>
+      <li><svg class="ic sic" aria-hidden="true"><use href="#i-user"/></svg><b>Tell us about you</b><p>Choose your role, level and goal in the form below. Everything else on the site adapts to it. Your choice is saved in this browser only.</p></li>
+      <li class="key"><svg class="ic sic" aria-hidden="true"><use href="#i-map"/></svg><b>Read your plan</b><p><i>My plan</i> shows your summary, the skills radar, a 9-month roadmap and <strong class="hl">courses picked for your skills</strong> (free and paid, best rated first).</p><a href="#plan">Open My plan</a><a href="#plan/courses">See your courses</a></li>
+      <li><svg class="ic sic" aria-hidden="true"><use href="#i-refresh"/></svg><b>Come back every two weeks</b><p><i>What's new</i> lists new tools and plugins for your discipline, and what changed in the latest review.</p><a href="#new">Open What's new</a></li>
+      <li><svg class="ic sic" aria-hidden="true"><use href="#i-std"/></svg><b>Check the details</b><p><i>Reference</i> has every skill with its score and sources, the Italian context, and how the scores are calculated.</p><a href="#ref">Open Reference</a></li>
     </ol>
     </div>
     <div class="startgrid">
@@ -325,7 +346,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       </div>
       <div>
         <h2>What you will get</h2>
-        <p class="muted" id="startPreview"></p>
+        <p class="muted sprof" id="startProfile"></p>
+        <ul class="getlist" id="startPreview"></ul>
         <p class="small muted">By Mahsa Moradian · last review <span id="lastReview"></span>. Facts link to their sources; anything that could not be checked says "not verified". Scores are judgments, not facts.</p>
       </div>
     </div>
@@ -487,6 +509,6 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 
 <script>window.goatcounter = {no_onload: true};</script>
 <script data-goatcounter="https://mahsamoradian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="app.js?v=2026-12-21j"></script>
+<script src="app.js?v=2026-12-21k"></script>
 </body>
 </html>
