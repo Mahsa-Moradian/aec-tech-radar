@@ -121,9 +121,15 @@ function render(){
   const tl = ROLES[st.target].label, rl = ROLES[st.role].label;
   drawRadar(list);
   const now = list.filter(t => t.v === 'Learn now').length;
-  $('#ovTitle').textContent = st.target === st.role ? `Overview for a ${rl}` : `From ${rl} to ${tl}`;
-  $('#ovText').textContent = `Scored for the ${tl} role in Italy: ${now} of ${list.length} topics are "Learn now". These are the five that matter most.`;
-  $('#topBars').innerHTML = list.slice(0,5).map(t => `<div class="bar" style="--c:${colorOf(t.v)}"><span class="t">${esc(t.topic)}</span><b>${t.score}</b><div class="track"><div class="fill" style="width:${Math.round(t.score/23*100)}%"></div></div></div>`).join('');
+  const disc = discOf(st.role);
+  if (!tfilterTouched) tfilter = disc;
+  const fresh = toolsFor(disc).slice(0,4);
+  $('#ovTitle').textContent = disc === 'all' ? 'What is new in BIM tools' : `What is new for ${DISC[disc]}`;
+  $('#ovText').textContent = disc === 'all' ? 'The newest features and plugins that change how BIM work is done. Pick a modeler role (ARC, STR, MEP) to see your discipline first.' : `The newest features and plugins for ${DISC[disc]} work, discipline-specific tools first.`;
+  $('#ovTools').innerHTML = fresh.map(t => `<div class="nt"><b>${esc(t.name)}</b><span class="d">${esc(t.date ? fmtDate(t.date) : (t.dateNote || ''))}</span><p>${esc(t.what.split('. ')[0].replace(/\.$/,''))}.</p></div>`).join('');
+  const top = list[0];
+  $('#ovPriority').innerHTML = `<b>Top skill to learn for the ${esc(tl)} role:</b> ${esc(top.topic)} (score ${top.score}). ${now} of ${list.length} topics are "Learn now": see the <a href="#top">radar</a> and the <a href="#roadmap">roadmap</a>.`;
+  renderTools();
 
   const ph = roadmap(list, st);
   const lvl = {junior:'As a junior, high-effort topics wait until the last phase.', mid:'', senior:'As a senior, any topic can enter the plan.'}[st.level];
@@ -135,6 +141,25 @@ function render(){
   renderList(list);
 }
 
+const DISC = {all:'All', arc:'Architecture', str:'Structure', mep:'MEP', infra:'Infrastructure', land:'Landscape'};
+const discOf = role => ({'mod-arc':'arc','mod-str':'str','mod-mep':'mep'}[role] || 'all');
+let tfilter = 'all', tfilterTouched = false;
+// newest first; for one discipline, tools made for that discipline come before general Revit tools
+const toolsFor = disc => (DATA.tools || []).filter(t => disc === 'all' || t.disc.includes(disc))
+  .sort((a,b) => (disc === 'all' ? 0 : (a.disc.length >= 3) - (b.disc.length >= 3)) || (b.date || '0').localeCompare(a.date || '0'));
+function renderTools(){
+  const all = DATA.tools || [];
+  $('#tfilters').innerHTML = Object.entries(DISC).map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${tfilter===k}">${esc(l)} (${k==='all'?all.length:all.filter(t=>t.disc.includes(k)).length})</button>`).join('');
+  $('#toolList').innerHTML = toolsFor(tfilter).map(t => `
+    <article class="tool">
+      <h3>${esc(t.name)}</h3>
+      <span class="by">${esc(t.vendor)} · ${esc(t.date ? fmtDate(t.date) : t.dateNote)}${t.date && t.dateNote ? ' · ' + esc(t.dateNote) : ''}</span>
+      <div class="badges"><span class="tag${/preview/i.test(t.status) ? ' prev' : ''}">${esc(t.status)}</span><span class="tag">${esc(t.cost)}</span>${t.disc.map(x => `<span class="tag">${esc(DISC[x])}</span>`).join('')}</div>
+      <p><span class="lbl">What it does: </span>${esc(t.what)}</p>
+      <p><span class="lbl">Instead of: </span>${esc(t.instead)}</p>
+      <ul>${t.sources.map(s => `<li><a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
+    </article>`).join('');
+}
 const costKind = c => c.cost === 'Free' ? 'free' : c.cost === '_' ? 'unknown' : 'paid';
 // Best score first: rated courses with 20+ ratings by rating, then rated with fewer, then courses whose page shows no rating.
 const tier = c => c.rating == null ? 2 : (c.ratingCount >= 20 ? 0 : 1);
@@ -172,6 +197,7 @@ function save(){ try { const st = state(); localStorage.setItem('aecRadar', JSON
 
 $('#pick').addEventListener('change', () => { save(); render(); });
 $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; renderList(scored(state().target)); });
+$('#tfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tfilter = b.dataset.f; tfilterTouched = true; renderTools(); });
 $('#cfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cfilter = b.dataset.f; renderCourses(); });
 $('#radarKey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openTopic(b.dataset.id); });
 $('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) openTopic(d.dataset.id); });

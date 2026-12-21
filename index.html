@@ -92,6 +92,18 @@ details.topic summary::-webkit-details-marker{display:none}
 .step .courses{font-size:14px;display:grid;gap:2px;margin-top:4px}
 .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .formula{font-family:"Space Grotesk";font-size:20px;background:var(--bg);border-radius:12px;padding:12px 16px;margin:12px 0;overflow-x:auto}
+.newtools{display:grid;gap:10px;margin-top:14px}
+.nt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-top:1px solid var(--line);padding-top:10px}
+.nt b{font-weight:600}.nt .d{font-size:13px;color:var(--soft);white-space:nowrap}.nt p{grid-column:1/-1;margin:0;font-size:14px;color:var(--soft)}
+.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.tool h3{font-size:18px}.tool .by{font-size:13px;color:var(--soft)}
+.tool .badges{display:flex;flex-wrap:wrap;gap:6px}
+.tool .lbl{font-size:13px;font-weight:600;color:var(--soft)}
+.tool p{margin:0;font-size:15px}
+.tool ul{margin:0;padding-left:18px;font-size:14px}
+.tag.prev{border-color:var(--accent);color:var(--accent)}
+@media(max-width:820px){.toolgrid{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px}
 @media(max-width:820px){.hero,.grid2,.phases,.method{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}.change{grid-template-columns:minmax(0,1fr);gap:2px}}
@@ -100,7 +112,7 @@ footer{font-size:14px}
 </head>
 <body>
 <nav class="scroll" aria-label="Sections">
-  <a href="#top">Radar</a><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#topics">All topics</a><a href="#week">This week</a><a href="#courses">Courses</a><a href="#method">Method</a>
+  <a href="#top">Radar</a><a href="#overview">Overview</a><a href="#tools">Tools</a><a href="#roadmap">Roadmap</a><a href="#topics">All topics</a><a href="#week">This week</a><a href="#courses">Courses</a><a href="#method">Method</a>
 </nav>
 
 <header class="band" id="top">
@@ -156,9 +168,11 @@ footer{font-size:14px}
 <section class="band alt" id="overview">
   <div class="wrap grid2">
     <div>
-      <h2 id="ovTitle">Your overview</h2>
+      <h2 id="ovTitle">What's new for you</h2>
       <p class="muted" id="ovText"></p>
-      <div class="bars" id="topBars"></div>
+      <div class="newtools" id="ovTools"></div>
+      <p class="small" style="margin-top:14px"><a href="#tools">See all tools and plugins</a></p>
+      <div class="note small" id="ovPriority" style="margin-top:18px"></div>
     </div>
     <div>
       <h3>The Italian context</h3>
@@ -171,7 +185,16 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band" id="roadmap">
+<section class="band" id="tools">
+  <div class="wrap">
+    <h2>Tools and plugins that change the workflow</h2>
+    <p class="muted" style="max-width:75ch">New features, plugins and add-ins that do a task faster or in a new way, so you can move away from the old method. Each one says what it does, what it replaces, its status and where the facts come from. <b>_</b> means it is not verified whether it is free or paid.</p>
+    <div class="filters" id="tfilters"></div>
+    <div class="toolgrid" id="toolList"></div>
+  </div>
+</section>
+
+<section class="band alt" id="roadmap">
   <div class="wrap">
     <h2>Your 9-month roadmap</h2>
     <p class="muted" id="rmText"></p>
@@ -179,7 +202,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band alt" id="topics">
+<section class="band" id="topics">
   <div class="wrap">
     <h2>All topics, scored for your target role</h2>
     <p class="muted">Open a topic to see the verified status, the next step and the sources.</p>
@@ -188,7 +211,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band" id="week">
+<section class="band alt" id="week">
   <div class="wrap">
     <h2>This week</h2>
     <p class="muted" id="weekText"></p>
@@ -196,7 +219,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band alt" id="courses">
+<section class="band" id="courses">
   <div class="wrap">
     <h2>Courses</h2>
     <p class="muted">Free and paid courses for the topics in the radar. Each one was checked on its own page; the cost and language are what the page showed on the date given. <b>_</b> means it is not verified whether the course is free or paid. Courses are ranked by their rating on the platform: first those with 20 or more ratings, highest first; then those with fewer ratings; then courses whose page shows no rating (official, university and free resources).</p>
@@ -205,7 +228,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<section class="band" id="method">
+<section class="band alt" id="method">
   <div class="wrap">
     <h2>How the scoring works</h2>
     <div class="formula">Score = 2 × Role value + 2 × Italy demand + Maturity − Effort</div>
@@ -223,7 +246,7 @@ footer{font-size:14px}
   </div>
 </section>
 
-<footer class="band alt"><div class="wrap muted">AEC Tech Radar · by Mahsa Moradian · reviewed weekly · <a href="https://github.com/Mahsa-Moradian/aec-tech-radar">source on GitHub</a></div></footer>
+<footer class="band"><div class="wrap muted">AEC Tech Radar · by Mahsa Moradian · reviewed weekly · <a href="https://github.com/Mahsa-Moradian/aec-tech-radar">source on GitHub</a></div></footer>
 
 <script src="app.js"></script>
 </body>
