@@ -904,6 +904,119 @@
    "lang": "EN",
    "notes": "Self-paced. Leads to the Microsoft Data Analyst Associate certification.",
    "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "iso19650"
+   ],
+   "name": "Introduction to ISO Global BIM Standards",
+   "provider": "LinkedIn Learning (Fanny Angeles)",
+   "url": "https://www.linkedin.com/learning/introduction-to-iso-global-bim-standards",
+   "cost": "Subscription (1-month free trial)",
+   "lang": "EN",
+   "notes": "50 min overview of ISO 19650. Published 19 Mar 2020. 4.5/5 from 787 ratings. Certificate of completion.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "dynamo",
+    "python"
+   ],
+   "name": "Dynamo for Revit: Python Scripting",
+   "provider": "LinkedIn Learning (Jeremy Graham)",
+   "url": "https://www.linkedin.com/learning/dynamo-for-revit-python-scripting-2",
+   "cost": "Subscription (1-month free trial)",
+   "lang": "EN",
+   "notes": "3 h 36 m, intermediate. Python inside Dynamo and the Revit API. Published 14 Dec 2018.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "powerbi"
+   ],
+   "name": "Learning Power BI Service by Microsoft Press",
+   "provider": "LinkedIn Learning (Chris Sorensen, Microsoft Press)",
+   "url": "https://www.linkedin.com/learning/learning-power-bi-service-by-microsoft-press",
+   "cost": "Subscription (1-month free trial)",
+   "lang": "EN",
+   "notes": "3 h 5 m, intermediate. Power Query, data model, DAX, dashboards. Published 24 Nov 2026.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "sql"
+   ],
+   "name": "SQL Essential Training",
+   "provider": "LinkedIn Learning (Walter Shields)",
+   "url": "https://www.linkedin.com/learning/sql-essential-training-20685933",
+   "cost": "Subscription (1-month free trial)",
+   "lang": "EN",
+   "notes": "4 h 36 m, beginner. Published 7 Feb 2023.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "iso19650",
+    "cde"
+   ],
+   "name": "BIM ISO 19650 Pro: CDE & Information Management",
+   "provider": "Udemy (Amir Karami)",
+   "url": "https://www.udemy.com/course/bim-iso-19650-information-management-masterclass-from-zero/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "3 h 30 m. 4.5/5 from 125 ratings. Updated 10/2026.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "iso19650",
+    "qaqc"
+   ],
+   "name": "BIM Coordinator Pro: ISO 19650, Revit & Navisworks",
+   "provider": "Udemy (Ghasem Ariyani)",
+   "url": "https://www.udemy.com/course/bim-coordinator-masterclass-project-based-with-iso-19650/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "2 h 32 m. 4.4/5 from 92 ratings. Updated 9/2026.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "sql"
+   ],
+   "name": "BD01: Using BIM with Databases / SQL",
+   "provider": "Udemy (KIT To)",
+   "url": "https://www.udemy.com/course/bd01-using-bim-with-databases/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "1 h 56 m. Connects Revit to Access and SQL databases. Older (updated 08/2020), 3.8/5 from 17 ratings.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "pyrevit"
+   ],
+   "name": "Learn to program the Revit API by Boost Your BIM",
+   "provider": "Udemy (Harry Mattison)",
+   "url": "https://www.udemy.com/course/revitapi/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "6 h 26 m. Uses C#, not Python. 4.1/5 from 224 ratings. Updated 03/2019.",
+   "checked": "2026-12-21"
+  },
+  {
+   "topics": [
+    "iso19650",
+    "cde",
+    "qaqc"
+   ],
+   "name": "Building Smarter: BIM in Practice (specialization)",
+   "provider": "Coursera (L&T EduTech)",
+   "url": "https://www.coursera.org/specializations/building-smarter-bim-in-practice",
+   "cost": "Not free: Coursera Plus $199/year or paid enrolment",
+   "lang": "EN",
+   "notes": "3 courses: BIM fundamentals, coordination, field BIM. Covers ISO 19650 and CDE. 4.6/5 from 185 reviews. Certificate.",
+   "checked": "2026-12-21"
   }
  ]
 }
