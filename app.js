@@ -104,7 +104,7 @@ function drawRadar(list){
     });
   });
   svg.innerHTML = g;
-  $('#radarKey').innerHTML = list.map(t => `<li><button type="button" data-id="${esc(t.id)}"><span class="kn${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${t.n}</span><span class="kt">${esc(t.topic)}</span><span class="ks">${t.score}</span></button></li>`).join('');
+  $('#radarKey').innerHTML = list.map(t => `<li><button type="button" data-id="${esc(t.id)}"><span class="kn${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${t.n}</span><span class="kt">${esc(t.topic)}</span><span class="ks" aria-label="${tr('score','punteggio')} ${t.score}/23">${t.score}<span class="max">/23</span></span></button></li>`).join('');
 }
 
 // Plain-language reason behind a score, built only from the scored inputs (no new facts)
@@ -136,7 +136,7 @@ function renderList(list){
     `<button type="button" data-f="${esc(k)}" aria-pressed="${filter===k}">${esc(l)} (${k==='all'?list.length:list.filter(t=>t.v===k).length})</button>`).join('');
   $('#list').innerHTML = list.filter(t => filter === 'all' || t.v === filter).map(t => `
     <details class="topic" id="t-${esc(t.id)}">
-      <summary><span class="pill" style="--c:${colorOf(t.v)}">${esc(VL(t.v))}</span><span><span class="tname">${esc(t.topic)}</span><br><span class="tcat">${esc(CATL(t.cat))}</span></span><span class="score">${t.score}</span></summary>
+      <summary><span class="pill${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${esc(VL(t.v))}</span><span><span class="tname">${esc(t.topic)}</span><br><span class="tcat">${esc(CATL(t.cat))}</span></span><span class="score" aria-label="${tr('score','punteggio')} ${t.score}/23"><span class="sl">${tr('Score','Punteggio')}</span>${t.score}<span class="max">/23</span></span></summary>
       <div class="tbody">
         <div class="meta"><span>${tr('Role value','Valore per il ruolo')} ${t.rv}/5</span><span>${tr('Italy demand','Domanda in Italia')} ${t.demand}/5</span><span>${esc(MATL(t.maturity))}</span><span>${tr('Effort','Impegno')} ${esc(EFFL(t.effort))}</span><span>${tr('Evidence','Evidenze')} ${esc(EVL(t.evidence))}</span></div>
         <div><b>${tr('Status (verified):','Stato (verificato):')}</b> ${esc(t.status)}</div>
@@ -166,7 +166,7 @@ function render(){
   $('#refTarget').textContent = tl;
   $('#sumTitle').textContent = tr('Your top 5 skills to learn','Le tue 5 competenze principali da imparare');
   $('#sumText').textContent = tr(`Scored for the ${tl} role. ${now} of ${list.length} skills are "Learn now".`, `Valutate per il ruolo ${tl}. ${now} competenze su ${list.length} sono "Da imparare ora".`);
-  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· ${esc(VL(t.v))} · ${tr('score','punteggio')} ${t.score}</span><span class="why">${esc(whyText(t, tl))}</span></li>`).join('');
+  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· ${esc(VL(t.v))} · ${tr('score','punteggio')} ${t.score}/23</span><span class="why">${esc(whyText(t, tl))}</span></li>`).join('');
   const ph0 = roadmap(list, st)[0];
   const pt = `${ph0.m ? esc(ph0.m.topic) : '—'}${ph0.s ? ' + ' + esc(ph0.s.topic) : ''}`;
   $('#ovPriority').innerHTML = tr(`<b>Start this month:</b> ${pt}. This is phase 1 of your <a href="#plan/roadmap">9-month roadmap</a>, with matching <a href="#plan/courses">courses</a>.`, `<b>Inizia questo mese:</b> ${pt}. È la fase 1 della tua <a href="#plan/roadmap">roadmap di 9 mesi</a>, con i <a href="#plan/courses">corsi</a> collegati.`);
@@ -177,7 +177,7 @@ function render(){
   const lvl = tr({junior:'As a junior, high-effort topics wait until the last phase.', mid:'', senior:'As a senior, any topic can enter the plan.'}[st.level], {junior:'Per un profilo junior, gli argomenti più impegnativi arrivano nell’ultima fase.', mid:'', senior:'Per un profilo senior, qualsiasi argomento può entrare nel piano.'}[st.level]);
   $('#rmText').textContent = tr(`Three phases of about three months. Each pairs one method or standard with one hands-on skill, chosen by score for the ${tl} role. ${lvl}`, `Tre fasi di circa tre mesi. Ognuna abbina un metodo o una norma a una competenza pratica, scelti in base al punteggio per il ruolo ${tl}. ${lvl}`).trim();
   const cl = t => { const cs = coursesFor(t.id).slice(0,2); return cs.length ? `<div class="courses">${cs.map(c => `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><span class="muted">${esc(ratingText(c))} · ${esc(COST(c.cost))} · ${esc(c.lang)}</span>`).join('')}</div>` : ''; };
-  const step = (t, kind) => t ? `<div class="step"><span class="kind">${kind}</span><span class="name">${esc(t.topic)}</span><span>${esc(t.next)}</span><span class="small muted">${tr('Score','Punteggio')} ${t.score} · ${tr('effort','impegno')} ${esc(EFFL(t.effort))}</span>${cl(t)}</div>` : `<div class="step"><span class="kind">${kind}</span><span class="muted">${tr('No further topic scores 13+ for this role.','Nessun altro argomento raggiunge 13+ per questo ruolo.')}</span></div>`;
+  const step = (t, kind) => t ? `<div class="step"><span class="kind">${kind}</span><span class="name">${esc(t.topic)}</span><span>${esc(t.next)}</span><span class="small muted">${tr('Score','Punteggio')} ${t.score}/23 · ${tr('effort','impegno')} ${esc(EFFL(t.effort))}</span>${cl(t)}</div>` : `<div class="step"><span class="kind">${kind}</span><span class="muted">${tr('No further topic scores 13+ for this role.','Nessun altro argomento raggiunge 13+ per questo ruolo.')}</span></div>`;
   $('#phases').innerHTML = ph.map((p,i) => `<div class="phase"><span class="when">${tr('Months','Mesi')} ${i*3+1}–${i*3+3}</span>${step(p.m,tr('Method or standard','Metodo o norma'))}${step(p.s,tr('Hands-on skill','Competenza pratica'))}</div>`).join('');
   if (st.role.startsWith('mod-')) $('#rmText').textContent += tr(' The three modeler disciplines share the same weights for now.',' Le tre discipline da modellatore usano per ora gli stessi pesi.');
   renderList(list);
