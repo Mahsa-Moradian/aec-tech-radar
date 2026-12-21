@@ -162,7 +162,7 @@ $('#cfilters').addEventListener('click', e => { const b = e.target.closest('butt
 $('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) openTopic(d.dataset.id); });
 $('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openTopic(d.dataset.id); } });
 
-fetch('radar.json').then(r => r.json()).then(d => {
+fetch('radar.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   DATA = d; $('#lastReview').textContent = fmtDate(d.lastReview);
   restore(); render(); renderWeek(); renderCourses();
 }).catch(() => { $('#ovText').textContent = 'The data could not be loaded. Please reload the page.'; });
