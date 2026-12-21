@@ -20,7 +20,21 @@ const EFF = {Low:0, Medium:1, High:2};
 const VERDICTS = [['Learn now','--now'],['Learn later','--later'],['Watch','--watch'],['Ignore','--ignore']];
 const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 'Watch' : 'Ignore';
 const colorOf = v => 'var(' + VERDICTS.find(x => x[0] === v)[1] + ')';
-const fmtDate = d => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d || ''); if (!m) return d || ''; const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]; return (m[3] ? (+m[3]) + ' ' : '') + mon + ' ' + m[1]; };
+// ---- language ----
+let LANG = 'en';
+const tr = (en, it) => LANG === 'it' ? it : en;
+const VL = v => tr(v, {'Learn now':'Da imparare ora','Learn later':'Più avanti','Watch':'Da seguire','Ignore':'Da ignorare'}[v]);
+const RL = r => LANG === 'it' ? ({'mod-arc':'Modellatore BIM – Architettura','mod-str':'Modellatore BIM – Strutture','mod-mep':'Modellatore BIM – Impianti (MEP)'}[r] || ROLES[r].label) : ROLES[r].label;
+const CAT_IT = {'Standards & methods':'Standard e metodi','Regulation':'Normativa','openBIM':'openBIM','Data management':'Gestione dei dati','Data & analytics':'Dati e analisi','Automation & coding':'Automazione e codice','Cloud data platforms':'Piattaforme dati cloud','AI & digital twins':'AI e digital twin'};
+const SHORT_IT = {'Standards & methods':'Standard','Regulation':'Normativa','openBIM':'openBIM','Data management':'Gestione dati','Data & analytics':'Analisi','Automation & coding':'Automazione','Cloud data platforms':'Cloud','AI & digital twins':'AI'};
+const CATL = c => tr(c, CAT_IT[c] || c);
+const EFFL = e => tr(e, {Low:'basso', Medium:'medio', High:'alto'}[e] || e);
+const MATL = m => tr(m, {Standard:'Norma', Established:'Consolidato', Emerging:'Emergente', Experimental:'Sperimentale'}[m] || m);
+const EVL = e => tr(e, {Strong:'forti', Medium:'medie', Weak:'deboli'}[e] || e);
+const COST = c => LANG === 'it' && c === 'Free' ? 'Gratuito' : c;
+const IT_STATIC = {".tabs a[data-v=start]": "Inizia qui", ".tabs a[data-v=plan]": "Il mio piano", ".tabs a[data-v=new]": "Novità", ".tabs a[data-v=ref]": "Approfondimenti", "#v-start .lead": "Un assistente gratuito per le tue scelte di formazione nel BIM: cosa vale la pena imparare adesso, in quale ordine e quali nuovi strumenti possono sostituire i vecchi metodi. Con un metodo di punteggio trasparente, fonti verificate e una revisione ogni due settimane per il mercato italiano. <span class=\"small\">Le schede di dettaglio (stato, fonti, strumenti e corsi) sono in inglese.</span>", "#v-start .howto h2": "Come usare il sito", "#v-start .steps li:nth-child(1)": "<b>Raccontaci di te</b><p>Scegli ruolo, livello e obiettivo nel modulo. Tutto il resto del sito si adatta a queste scelte, che restano salvate solo in questo browser.</p>", "#v-start .steps li:nth-child(2)": "<b>Leggi il tuo piano</b><p><i>Il mio piano</i> mostra il riepilogo, il radar delle competenze, una roadmap di 9 mesi e i corsi (gratuiti e a pagamento, prima i più votati).</p><a href=\"#plan\">Apri Il mio piano</a>", "#v-start .steps li:nth-child(3)": "<b>Torna ogni due settimane</b><p><i>Novità</i> elenca nuovi strumenti e plugin per la tua disciplina e cosa è cambiato nell’ultima revisione.</p><a href=\"#new\">Apri Novità</a>", "#v-start .steps li:nth-child(4)": "<b>Controlla i dettagli</b><p><i>Approfondimenti</i> contiene ogni competenza con punteggio e fonti, il contesto italiano e il metodo di calcolo.</p><a href=\"#ref\">Apri Approfondimenti</a>", "#v-start .startgrid > div:first-child h2": "1 · Raccontaci di te", "#l-role": "Il tuo ruolo", "#l-level": "Il tuo livello", "#l-goal": "Il tuo obiettivo", "#role option[value=mod-arc]": "Modellatore BIM – Architettura", "#role option[value=mod-str]": "Modellatore BIM – Strutture", "#role option[value=mod-mep]": "Modellatore BIM – Impianti (MEP)", "#level option[value=junior]": "Junior (0–2 anni)", "#level option[value=mid]": "Intermedio (3–6 anni)", "#level option[value=senior]": "Senior (7+ anni)", "#goal option[value=grow]": "Rafforzarmi nel ruolo attuale", "#goal option[value=next]": "Passare al ruolo successivo", "#goal option[value=cert]": "Ottenere una certificazione UNI 11337", "#goal option[value=data]": "Orientarmi verso dati BIM e automazione", "#pick p.full": "Mercato: <b>Italia</b>. Norme, certificazioni e domanda di lavoro sono analizzate solo per l’Italia.", "#v-start .startgrid .btn": "2 · Vedi il mio piano", "#v-start .startgrid > div:last-child h2": "Cosa otterrai", "#v-start .startgrid > div:last-child p.small": "Di Mahsa Moradian · ultima revisione <span id=\"lastReview\"></span>. Ogni dato rimanda alla sua fonte; ciò che non è stato possibile verificare è indicato come “non verificato”. I punteggi sono valutazioni, non fatti.", "#v-start .story": "<h2>Perché ho creato questo sito</h2><p>Sono Mahsa Moradian e sto costruendo la mia carriera verso il BIM data management in Italia.</p><p>Quando ho iniziato nel settore AEC avevo la continua paura di restare indietro: nuovi strumenti, plugin e norme ogni settimana, e nessuna risposta chiara a “cosa devo imparare adesso?”. Poi, nel lavoro di tutti i giorni, mi sono chiesta spesso come restare aggiornata e svolgere i miei compiti in modo più professionale.</p><p>Questo sito è la guida che avrei voluto avere: gratuita, con fonti e punteggi chiari, per capire cosa vale il tuo tempo in base al tuo ruolo e al tuo obiettivo. Spero che faccia risparmiare tempo anche a te; il tuo feedback è molto gradito.</p><p style=\"margin-top:14px\"><a class=\"btn\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Lascia un feedback (2 minuti)</a></p>", "#v-plan .vhead h2": "Il mio piano", "#v-plan .sub a[data-s=summary]": "Riepilogo", "#v-plan .sub a[data-s=radar]": "Radar delle competenze", "#v-plan .sub a[data-s=roadmap]": "Roadmap di 9 mesi", "#v-plan .sub a[data-s=courses]": "Corsi", "#v-plan [data-sub=summary] .grid2 > div:first-child p.small:not(.muted)": "<a href=\"#plan/roadmap\">Vedi la roadmap</a> · <a href=\"#plan/radar\">Vedi tutto sul radar</a>", "#v-plan [data-sub=summary] .grid2 > div:last-child p.small:not(.muted)": "<a href=\"#new/tools\">Vedi tutti gli strumenti e plugin</a>", "#v-plan .legend": "<span style=\"--c:var(--now)\">Da imparare ora (18+)</span><span style=\"--c:var(--later)\">Più avanti (13–17)</span><span style=\"--c:var(--watch)\">Da seguire (7–12)</span><span style=\"--c:var(--ignore)\">Da ignorare (≤6)</span>", "#v-plan [data-sub=radar] p.small": "Più vicino al centro = più utile da imparare ora. Ogni spicchio è una categoria. I numeri ordinano le competenze per punteggio; toccane una per vedere dettagli e fonti.", "#v-plan [data-sub=courses] p.intro": "Corsi gratuiti e a pagamento per le competenze del radar. Ogni corso è stato controllato sulla sua pagina; costo e lingua sono quelli mostrati dalla pagina alla data indicata. <b>_</b> significa che non è verificato se il corso sia gratuito o a pagamento. Ordine per valutazione sulla piattaforma: prima i corsi con almeno 20 valutazioni, dal voto più alto; poi quelli con meno valutazioni; infine quelli la cui pagina non mostra valutazioni (risorse ufficiali, universitarie e gratuite). Le descrizioni dei corsi sono in inglese.", "#v-new .vhead h2": "Novità", "#v-new .sub a[data-s=tools]": "Strumenti e plugin", "#v-new .sub a[data-s=week]": "Ultima revisione", "#v-new [data-sub=tools] p.intro": "Nuove funzioni, plugin e add-in che svolgono un’attività più velocemente o in modo nuovo, per lasciare il vecchio metodo. Ogni scheda indica cosa fa, cosa sostituisce, lo stato e le fonti. <b>_</b> significa che non è verificato se sia gratuito o a pagamento. Le schede sono in inglese.", "#v-ref > .wrap > h2": "Approfondimenti", "#v-ref .sub a[data-s=topics]": "Tutte le competenze", "#v-ref .sub a[data-s=italy]": "Contesto italiano", "#v-ref .sub a[data-s=method]": "Come funzionano i punteggi", "#v-ref .sub a[data-s=about]": "Chi sono e privacy", "#v-ref [data-sub=topics] p.intro": "Ogni competenza, valutata per il tuo ruolo obiettivo (<span id=\"refTarget\"></span>). Aprila per vedere lo stato verificato, il prossimo passo e le fonti (in inglese).", "#v-ref [data-sub=italy] .facts": "<div class=\"fact\"><strong>2 milioni di €</strong>Dal 1° gennaio 2025 il BIM è obbligatorio nei lavori pubblici di importo stimato superiore a questa soglia (D.Lgs. 36/2023 art. 43, come modificato dal D.Lgs. 209/2024). <a href=\"https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649\">Fonte</a></div><div class=\"fact\"><strong>638 gare</strong>Procedure di gara BIM nel 2025, per 1.496 milioni di €: il 27% delle gare per servizi di ingegneria e architettura, contro il 13,2% del 2024 (9° rapporto OICE). <a href=\"https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838\">Fonte</a></div><div class=\"fact\"><strong>4 ruoli certificabili</strong>La UNI 11337-7 definisce BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. Modellatore e data manager non sono ruoli UNI. <a href=\"https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf\">Fonte</a></div>", "#v-ref [data-sub=method]": "<div class=\"formula\">Punteggio = 2 × Valore per il ruolo + 2 × Domanda in Italia + Maturità − Impegno</div><div class=\"method\"><p><b>Valore per il ruolo (1–5)</b> Quanto conta la competenza per il ruolo obiettivo. È una valutazione dell’autrice, con un peso per ogni ruolo.</p><p><b>Domanda in Italia (1–5)</b> Evidenze da norme e gare italiane (D.Lgs. 36/2023), ruoli UNI e annunci di lavoro italiani. Con sole evidenze estere il massimo è 3. Stesso valore per ogni ruolo.</p><p><b>Maturità</b> Norma o consolidato +3, emergente +2, sperimentale 0.</p><p><b>Impegno</b> Tempo per arrivare a un livello operativo lavorando a tempo pieno: basso (settimane) 0, medio (1–3 mesi) −1, alto (3+ mesi) −2.</p><p><b>Giudizio</b> Da imparare ora 18+, più avanti 13–17, da seguire 7–12, da ignorare 6 o meno.</p><p><b>Roadmap</b> Ogni fase abbina un metodo o una norma a una competenza pratica. Per i profili junior gli argomenti molto impegnativi non entrano nelle prime due fasi. L’obiettivo determina il ruolo di riferimento.</p><p><b>Strumenti e plugin</b> Inseriti solo se una pagina ufficiale del produttore li conferma. Una data o un prezzo non confermati sono indicati come “non verificato” o <b>_</b>.</p></div><p class=\"small muted\" style=\"max-width:75ch;margin-top:16px\">Scarica tutti i dati: <a href=\"radar.json\">radar.json</a>.</p>", "#v-ref [data-sub=about]": "<div class=\"method\"><div><h3>Chi lo realizza</h3><p>Mahsa Moradian, che sta costruendo la sua carriera verso il BIM data management in Italia. È un progetto indipendente e gratuito: nessun produttore lo sponsorizza, e i link a corsi e strumenti sono link normali, non di affiliazione.</p><h3 style=\"margin-top:18px\">Come è fatto</h3><p>La ricerca è svolta con l’aiuto di un assistente AI. Ogni dato è controllato sulla fonte indicata accanto; ciò che non è stato possibile verificare è indicato come “non verificato”. Punteggi e pesi per ruolo sono valutazioni dell’autrice, secondo il metodo in <a href=\"#ref/method\">Come funzionano i punteggi</a>. Il sito viene rivisto ogni due settimane; la data dell’ultima revisione è nella pagina iniziale.</p></div><div><h3>Privacy</h3><p><b>Le visite</b> sono contate con <a href=\"https://www.goatcounter.com/\" target=\"_blank\" rel=\"noopener\">GoatCounter</a>, che dichiara di non usare cookie e di non tracciare i visitatori con identificativi univoci. Registra quale pagina o scheda viene aperta, non le tue scelte.</p><p><b>Ruolo, livello e obiettivo</b> sono salvati solo nel tuo browser, così il sito li ricorda la volta successiva. Non vengono inviati da nessuna parte.</p><p><b>Il feedback</b> passa da un modulo Google. Le risposte sono conservate da Google e lette solo dall’autrice. L’email è facoltativa.</p><p><a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Contatti e feedback</a></p></div></div>", "#usefulQ": "<b>Questo sito ti è stato utile?</b>", "#usefulBtns": "<button type=\"button\" data-v=\"yes\">👍 Sì</button><button type=\"button\" data-v=\"no\">👎 Non molto</button>", "#usefulThanks": "Grazie! Vuoi dirci di più? <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Lascia un feedback (2 minuti)</a>", "footer .wrap": "AEC Tech Radar · di Mahsa Moradian · revisione ogni due settimane · <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">lascia un feedback</a> · <a href=\"#ref/about\">chi sono e privacy</a> · <a href=\"https://github.com/Mahsa-Moradian/aec-tech-radar\">codice su GitHub</a>"};
+const EN_STATIC = {};
+const fmtDate = d => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d || ''); if (!m) return d || ''; const mon = (LANG === 'it' ? ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[+m[2]-1]; return (m[3] ? (+m[3]) + ' ' : '') + mon + ' ' + m[1]; };
 
 let DATA = null, filter = 'all';
 
@@ -69,11 +83,11 @@ function drawRadar(list){
     g += `<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(a)}" y2="${cy+R*Math.sin(a)}" stroke="var(--line)"/>`;
     const am = a + span/2, ca = Math.cos(am), sa = Math.sin(am);
     const anchor = ca > 0.3 ? 'start' : ca < -0.3 ? 'end' : 'middle';
-    g += `<text class="cat" x="${cx+(R+14)*ca}" y="${cy+(R+14)*sa + (sa > 0.3 ? 10 : sa < -0.3 ? -4 : 4)}" text-anchor="${anchor}">${esc(SHORT[c] || c)}</text>`;
+    g += `<text class="cat" x="${cx+(R+14)*ca}" y="${cy+(R+14)*sa + (sa > 0.3 ? 10 : sa < -0.3 ? -4 : 4)}" text-anchor="${anchor}">${esc(LANG === 'it' ? (SHORT_IT[c] || c) : (SHORT[c] || c))}</text>`;
   });
   // ring names on the left horizontal axis, between the dots
   Object.entries(ring).forEach(([v,[r0,r1]]) =>
-    g += `<text class="ring" x="${cx - R*(r0+r1)/2}" y="${cy-5}" text-anchor="middle">${v === 'Learn now' ? 'Now' : v === 'Learn later' ? 'Later' : v}</text>`);
+    g += `<text class="ring" x="${cx - R*(r0+r1)/2}" y="${cy-5}" text-anchor="middle">${tr({'Learn now':'Now','Learn later':'Later','Watch':'Watch','Ignore':'Ignore'}[v], {'Learn now':'Ora','Learn later':'Dopo','Watch':'Seguire','Ignore':'Ignorare'}[v])}</text>`);
   list.forEach((t,i) => t.n = i + 1);
   cats.forEach((c,i) => {
     const a0 = i*span - Math.PI/2, pad = span*0.12;
@@ -86,7 +100,7 @@ function drawRadar(list){
       const rr = R*(r0 + (r1-r0)*lane) + (r0 === 0 ? 10 : 0);
       const a = a0 + pad + (span - 2*pad)*((k + 0.5)/n);
       const x = (cx + rr*Math.cos(a)).toFixed(1), y = (cy + rr*Math.sin(a)).toFixed(1);
-      g += `<g class="dot" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${t.n}. ${esc(t.topic)}: ${t.v}, score ${t.score}"><title>${t.n}. ${esc(t.topic)} — ${t.v} (${t.score})</title><circle cx="${x}" cy="${y}" r="14" fill="${colorOf(t.v)}" stroke="var(--panel)" stroke-width="2"/><text class="num${t.v === 'Ignore' ? ' dark' : ''}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${t.n}</text></g>`;
+      g += `<g class="dot" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${t.n}. ${esc(t.topic)}: ${VL(t.v)}, ${tr('score','punteggio')} ${t.score}"><title>${t.n}. ${esc(t.topic)} — ${VL(t.v)} (${t.score})</title><circle cx="${x}" cy="${y}" r="14" fill="${colorOf(t.v)}" stroke="var(--panel)" stroke-width="2"/><text class="num${t.v === 'Ignore' ? ' dark' : ''}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${t.n}</text></g>`;
     });
   });
   svg.innerHTML = g;
@@ -95,6 +109,13 @@ function drawRadar(list){
 
 // Plain-language reason behind a score, built only from the scored inputs (no new facts)
 function whyText(t, roleLabel){
+  if (LANG === 'it') {
+    const d = t.demand >= 5 ? 'forte domanda in Italia (norme, gare o annunci di lavoro)' : t.demand === 4 ? 'domanda chiara in Italia' : t.demand === 3 ? 'domanda moderata (può basarsi su dati non italiani)' : 'poca domanda rilevata in Italia';
+    const r = t.rv >= 5 ? `fondamentale per il ruolo ${roleLabel}` : t.rv === 4 ? `importante per il ruolo ${roleLabel}` : t.rv === 3 ? `utile per il ruolo ${roleLabel}` : `marginale per il ruolo ${roleLabel}`;
+    const m = {Standard:'una norma consolidata', Established:'stabile e molto diffuso', Emerging:'ancora emergente', Experimental:'sperimentale'}[t.maturity] || t.maturity;
+    const e = {Low:'poche settimane', Medium:'circa 1–3 mesi', High:'3 mesi o più'}[t.effort] || t.effort;
+    return `${r[0].toUpperCase() + r.slice(1)}; ${d}; ${m}; ${e} per arrivare a un livello operativo lavorando a tempo pieno.`;
+  }
   const d = t.demand >= 5 ? 'strong demand in Italy (law, tenders or job ads)' : t.demand === 4 ? 'clear demand in Italy' : t.demand === 3 ? 'moderate demand (may rest on non-Italian evidence)' : 'little demand found in Italy';
   const r = t.rv >= 5 ? `core for the ${roleLabel} role` : t.rv === 4 ? `important for the ${roleLabel} role` : t.rv === 3 ? `useful for the ${roleLabel} role` : `minor for the ${roleLabel} role`;
   const m = {Standard:'an established standard', Established:'stable and widely used', Emerging:'still emerging', Experimental:'experimental'}[t.maturity] || t.maturity;
@@ -111,17 +132,17 @@ function openTopic(id){
 }
 
 function renderList(list){
-  $('#filters').innerHTML = [['all','All']].concat(VERDICTS.map(v => [v[0], v[0]])).map(([k,l]) =>
+  $('#filters').innerHTML = [['all',tr('All','Tutte')]].concat(VERDICTS.map(v => [v[0], VL(v[0])])).map(([k,l]) =>
     `<button type="button" data-f="${esc(k)}" aria-pressed="${filter===k}">${esc(l)} (${k==='all'?list.length:list.filter(t=>t.v===k).length})</button>`).join('');
   $('#list').innerHTML = list.filter(t => filter === 'all' || t.v === filter).map(t => `
     <details class="topic" id="t-${esc(t.id)}">
-      <summary><span class="pill" style="--c:${colorOf(t.v)}">${t.v}</span><span><span class="tname">${esc(t.topic)}</span><br><span class="tcat">${esc(t.cat)}</span></span><span class="score">${t.score}</span></summary>
+      <summary><span class="pill" style="--c:${colorOf(t.v)}">${esc(VL(t.v))}</span><span><span class="tname">${esc(t.topic)}</span><br><span class="tcat">${esc(CATL(t.cat))}</span></span><span class="score">${t.score}</span></summary>
       <div class="tbody">
-        <div class="meta"><span>Role value ${t.rv}/5</span><span>Italy demand ${t.demand}/5</span><span>${esc(t.maturity)}</span><span>Effort ${esc(t.effort)}</span><span>Evidence ${esc(t.evidence)}</span></div>
-        <div><b>Status (verified):</b> ${esc(t.status)}</div>
-        <div><b>In plain words:</b> ${esc(whyText(t, ROLES[state().target].label))}</div>
-        <div><b>Next step:</b> ${esc(t.next)}</div>
-        <div><b>Sources</b> <span class="small muted">(source date ${esc(fmtDate(t.sourceDate))}, reviewed ${esc(fmtDate(t.reviewed))})</span>
+        <div class="meta"><span>${tr('Role value','Valore per il ruolo')} ${t.rv}/5</span><span>${tr('Italy demand','Domanda in Italia')} ${t.demand}/5</span><span>${esc(MATL(t.maturity))}</span><span>${tr('Effort','Impegno')} ${esc(EFFL(t.effort))}</span><span>${tr('Evidence','Evidenze')} ${esc(EVL(t.evidence))}</span></div>
+        <div><b>${tr('Status (verified):','Stato (verificato):')}</b> ${esc(t.status)}</div>
+        <div><b>${tr('In plain words:','In parole semplici:')}</b> ${esc(whyText(t, RL(state().target)))}</div>
+        <div><b>${tr('Next step:','Prossimo passo:')}</b> ${esc(t.next)}</div>
+        <div><b>${tr('Sources','Fonti')}</b> <span class="small muted">(${tr('source date','data della fonte')} ${esc(fmtDate(t.sourceDate))}, ${tr('reviewed','revisione')} ${esc(fmtDate(t.reviewed))})</span>
           <ul>${t.sources.map(s => `<li><a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></div>
       </div>
     </details>`).join('');
@@ -129,39 +150,42 @@ function renderList(list){
 
 function render(){
   const st = state(), list = scored(st.target);
-  const tl = ROLES[st.target].label, rl = ROLES[st.role].label;
+  const tl = RL(st.target), rl = RL(st.role);
   drawRadar(list);
   const now = list.filter(t => t.v === 'Learn now').length;
   const disc = discOf(st.role);
   if (!tfilterTouched) tfilter = disc;
   const fresh = toolsFor(disc).slice(0,4);
-  $('#ovTitle').textContent = disc === 'all' ? 'What is new in BIM tools' : `What is new for ${DISC[disc]}`;
-  $('#ovText').textContent = disc === 'all' ? 'The newest features and plugins that change how BIM work is done. Pick a modeler role (ARC, STR, MEP) to see your discipline first.' : `The newest features and plugins for ${DISC[disc]} work, discipline-specific tools first.`;
+  $('#ovTitle').textContent = disc === 'all' ? tr('What is new in BIM tools','Novità negli strumenti BIM') : tr(`What is new for ${DISC[disc]}`, `Novità per ${DISC_IT[disc]}`);
+  $('#ovText').textContent = disc === 'all' ? tr('The newest features and plugins that change how BIM work is done. Pick a modeler role (ARC, STR, MEP) to see your discipline first.','Le funzioni e i plugin più recenti che cambiano il modo di lavorare nel BIM. Scegli un ruolo da modellatore (ARC, STR, MEP) per vedere prima la tua disciplina. Le descrizioni sono in inglese.') : tr(`The newest features and plugins for ${DISC[disc]} work, discipline-specific tools first.`, `Le funzioni e i plugin più recenti per ${DISC_IT[disc]}, prima quelli specifici della disciplina. Le descrizioni sono in inglese.`);
   $('#ovTools').innerHTML = fresh.map(t => `<div class="nt"><b>${esc(t.name)}</b><span class="d">${esc(t.date ? fmtDate(t.date) : (t.dateNote || ''))}</span><p>${esc(t.what.split('. ')[0].replace(/\.$/,''))}.</p></div>`).join('');
-  const LV = {junior:'Junior', mid:'Mid level', senior:'Senior'}[st.level];
-  const GL = {grow:'stronger in current role', next:'next role: ' + ROLES[ROLES[st.role].next].label, cert:'UNI 11337 certification', data:'move to BIM data'}[st.goal];
-  const prof = `<b>${esc(rl)}</b> · ${esc(LV)} · goal: ${esc(GL)} · <a href="#start">Change</a>`;
+  const LV = tr({junior:'Junior', mid:'Mid level', senior:'Senior'}[st.level], {junior:'Junior', mid:'Livello intermedio', senior:'Senior'}[st.level]);
+  const GL = tr({grow:'stronger in current role', next:'next role: ' + RL(ROLES[st.role].next), cert:'UNI 11337 certification', data:'move to BIM data'}[st.goal], {grow:'più forte nel ruolo attuale', next:'ruolo successivo: ' + RL(ROLES[st.role].next), cert:'certificazione UNI 11337', data:'passare ai dati BIM'}[st.goal]);
+  const prof = `<b>${esc(rl)}</b> · ${esc(LV)} · ${tr('goal','obiettivo')}: ${esc(GL)} · <a href="#start">${tr('Change','Cambia')}</a>`;
   $('#profile1').innerHTML = prof; $('#profile2').innerHTML = prof;
   $('#refTarget').textContent = tl;
-  $('#sumTitle').textContent = `Your top 5 skills to learn`;
-  $('#sumText').textContent = `Scored for the ${tl} role. ${now} of ${list.length} skills are "Learn now".`;
-  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· ${esc(t.v)} · score ${t.score}</span><span class="why">${esc(whyText(t, tl))}</span></li>`).join('');
+  $('#sumTitle').textContent = tr('Your top 5 skills to learn','Le tue 5 competenze principali da imparare');
+  $('#sumText').textContent = tr(`Scored for the ${tl} role. ${now} of ${list.length} skills are "Learn now".`, `Valutate per il ruolo ${tl}. ${now} competenze su ${list.length} sono "Da imparare ora".`);
+  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· ${esc(VL(t.v))} · ${tr('score','punteggio')} ${t.score}</span><span class="why">${esc(whyText(t, tl))}</span></li>`).join('');
   const ph0 = roadmap(list, st)[0];
-  $('#ovPriority').innerHTML = `<b>Start this month:</b> ${ph0.m ? esc(ph0.m.topic) : '—'}${ph0.s ? ' + ' + esc(ph0.s.topic) : ''}. This is phase 1 of your <a href="#plan/roadmap">9-month roadmap</a>, with matching <a href="#plan/courses">courses</a>.`;
-  $('#startPreview').textContent = `For a ${rl} (${LV.toLowerCase()}) whose goal is: ${GL}. The plan targets the ${tl} role. Top skill right now: ${list[0].topic} (score ${list[0].score}). ${toolsFor(disc).length} tools and plugins are listed for ${disc === 'all' ? 'all disciplines' : DISC[disc]}.`;
+  const pt = `${ph0.m ? esc(ph0.m.topic) : '—'}${ph0.s ? ' + ' + esc(ph0.s.topic) : ''}`;
+  $('#ovPriority').innerHTML = tr(`<b>Start this month:</b> ${pt}. This is phase 1 of your <a href="#plan/roadmap">9-month roadmap</a>, with matching <a href="#plan/courses">courses</a>.`, `<b>Inizia questo mese:</b> ${pt}. È la fase 1 della tua <a href="#plan/roadmap">roadmap di 9 mesi</a>, con i <a href="#plan/courses">corsi</a> collegati.`);
+  $('#startPreview').textContent = tr(`For a ${rl} (${LV.toLowerCase()}) whose goal is: ${GL}. The plan targets the ${tl} role. Top skill right now: ${list[0].topic} (score ${list[0].score}). ${toolsFor(disc).length} tools and plugins are listed for ${disc === 'all' ? 'all disciplines' : DISC[disc]}.`, `Profilo: ${rl} (${LV.toLowerCase()}), obiettivo: ${GL}. Il piano punta al ruolo ${tl}. Competenza principale adesso: ${list[0].topic} (punteggio ${list[0].score}). Strumenti e plugin elencati per ${disc === 'all' ? 'tutte le discipline' : DISC_IT[disc]}: ${toolsFor(disc).length}.`);
   renderTools();
 
   const ph = roadmap(list, st);
-  const lvl = {junior:'As a junior, high-effort topics wait until the last phase.', mid:'', senior:'As a senior, any topic can enter the plan.'}[st.level];
-  $('#rmText').textContent = `Three phases of about three months. Each pairs one method or standard with one hands-on skill, chosen by score for the ${tl} role. ${lvl}`.trim();
-  const cl = t => { const cs = coursesFor(t.id).slice(0,2); return cs.length ? `<div class="courses">${cs.map(c => `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><span class="muted">${esc(ratingText(c))} · ${esc(c.cost)} · ${esc(c.lang)}</span>`).join('')}</div>` : ''; };
-  const step = (t, kind) => t ? `<div class="step"><span class="kind">${kind}</span><span class="name">${esc(t.topic)}</span><span>${esc(t.next)}</span><span class="small muted">Score ${t.score} · effort ${esc(t.effort)}</span>${cl(t)}</div>` : `<div class="step"><span class="kind">${kind}</span><span class="muted">No further topic scores 13+ for this role.</span></div>`;
-  $('#phases').innerHTML = ph.map((p,i) => `<div class="phase"><span class="when">Months ${i*3+1}–${i*3+3}</span>${step(p.m,'Method or standard')}${step(p.s,'Hands-on skill')}</div>`).join('');
-  if (st.role.startsWith('mod-')) $('#rmText').textContent += ' The three modeler disciplines share the same weights for now.';
+  const lvl = tr({junior:'As a junior, high-effort topics wait until the last phase.', mid:'', senior:'As a senior, any topic can enter the plan.'}[st.level], {junior:'Per un profilo junior, gli argomenti più impegnativi arrivano nell’ultima fase.', mid:'', senior:'Per un profilo senior, qualsiasi argomento può entrare nel piano.'}[st.level]);
+  $('#rmText').textContent = tr(`Three phases of about three months. Each pairs one method or standard with one hands-on skill, chosen by score for the ${tl} role. ${lvl}`, `Tre fasi di circa tre mesi. Ognuna abbina un metodo o una norma a una competenza pratica, scelti in base al punteggio per il ruolo ${tl}. ${lvl}`).trim();
+  const cl = t => { const cs = coursesFor(t.id).slice(0,2); return cs.length ? `<div class="courses">${cs.map(c => `<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a><span class="muted">${esc(ratingText(c))} · ${esc(COST(c.cost))} · ${esc(c.lang)}</span>`).join('')}</div>` : ''; };
+  const step = (t, kind) => t ? `<div class="step"><span class="kind">${kind}</span><span class="name">${esc(t.topic)}</span><span>${esc(t.next)}</span><span class="small muted">${tr('Score','Punteggio')} ${t.score} · ${tr('effort','impegno')} ${esc(EFFL(t.effort))}</span>${cl(t)}</div>` : `<div class="step"><span class="kind">${kind}</span><span class="muted">${tr('No further topic scores 13+ for this role.','Nessun altro argomento raggiunge 13+ per questo ruolo.')}</span></div>`;
+  $('#phases').innerHTML = ph.map((p,i) => `<div class="phase"><span class="when">${tr('Months','Mesi')} ${i*3+1}–${i*3+3}</span>${step(p.m,tr('Method or standard','Metodo o norma'))}${step(p.s,tr('Hands-on skill','Competenza pratica'))}</div>`).join('');
+  if (st.role.startsWith('mod-')) $('#rmText').textContent += tr(' The three modeler disciplines share the same weights for now.',' Le tre discipline da modellatore usano per ora gli stessi pesi.');
   renderList(list);
 }
 
 const DISC = {all:'All', arc:'Architecture', str:'Structure', mep:'MEP', infra:'Infrastructure', land:'Landscape'};
+const DISC_IT = {all:'Tutte', arc:'Architettura', str:'Strutture', mep:'Impianti (MEP)', infra:'Infrastrutture', land:'Paesaggio'};
+const DL = k => LANG === 'it' ? DISC_IT[k] : DISC[k];
 const discOf = role => ({'mod-arc':'arc','mod-str':'str','mod-mep':'mep'}[role] || 'all');
 let tfilter = 'all', tfilterTouched = false;
 // newest first; for one discipline, tools made for that discipline come before general Revit tools
@@ -169,14 +193,14 @@ const toolsFor = disc => (DATA.tools || []).filter(t => disc === 'all' || t.disc
   .sort((a,b) => (disc === 'all' ? 0 : (a.disc.length >= 3) - (b.disc.length >= 3)) || (b.date || '0').localeCompare(a.date || '0'));
 function renderTools(){
   const all = DATA.tools || [];
-  $('#tfilters').innerHTML = Object.entries(DISC).map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${tfilter===k}">${esc(l)} (${k==='all'?all.length:all.filter(t=>t.disc.includes(k)).length})</button>`).join('');
+  $('#tfilters').innerHTML = Object.keys(DISC).map(k => `<button type="button" data-f="${k}" aria-pressed="${tfilter===k}">${esc(DL(k))} (${k==='all'?all.length:all.filter(t=>t.disc.includes(k)).length})</button>`).join('');
   $('#toolList').innerHTML = toolsFor(tfilter).map(t => `
     <article class="tool">
       <h3>${esc(t.name)}</h3>
       <span class="by">${esc(t.vendor)} · ${esc(t.date ? fmtDate(t.date) : t.dateNote)}${t.date && t.dateNote ? ' · ' + esc(t.dateNote) : ''}</span>
-      <div class="badges"><span class="tag${/preview/i.test(t.status) ? ' prev' : ''}">${esc(t.status)}</span><span class="tag">${esc(t.cost)}</span>${t.disc.map(x => `<span class="tag">${esc(DISC[x])}</span>`).join('')}</div>
-      <p><span class="lbl">What it does: </span>${esc(t.what)}</p>
-      <p><span class="lbl">Instead of: </span>${esc(t.instead)}</p>
+      <div class="badges"><span class="tag${/preview/i.test(t.status) ? ' prev' : ''}">${esc(t.status)}</span><span class="tag">${esc(COST(t.cost))}</span>${t.disc.map(x => `<span class="tag">${esc(DL(x))}</span>`).join('')}</div>
+      <p><span class="lbl">${tr('What it does: ','Cosa fa: ')}</span>${esc(t.what)}</p>
+      <p><span class="lbl">${tr('Instead of: ','Invece di: ')}</span>${esc(t.instead)}</p>
       <ul>${t.sources.map(s => `<li><a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
     </article>`).join('');
 }
@@ -184,7 +208,7 @@ const costKind = c => c.cost === 'Free' ? 'free' : c.cost === '_' ? 'unknown' : 
 // Best score first: rated courses with 20+ ratings by rating, then rated with fewer, then courses whose page shows no rating.
 const tier = c => c.rating == null ? 2 : (c.ratingCount >= 20 ? 0 : 1);
 const byScore = (a,b) => tier(a) - tier(b) || (b.rating||0) - (a.rating||0) || (b.ratingCount||0) - (a.ratingCount||0);
-const ratingText = c => c.rating == null ? 'no rating on page' : `★ ${c.rating.toFixed(1)} (${c.ratingCount.toLocaleString('en-US')})`;
+const ratingText = c => c.rating == null ? tr('no rating on page','nessuna valutazione sulla pagina') : `★ ${c.rating.toFixed(1)} (${c.ratingCount.toLocaleString(LANG === 'it' ? 'it-IT' : 'en-US')})`;
 function coursesFor(id){
   return (DATA.courses || []).filter(c => c.topics.includes(id)).sort(byScore);
 }
@@ -192,13 +216,13 @@ let cfilter = 'all';
 function renderCourses(){
   const all = DATA.courses || [];
   const names = Object.fromEntries(DATA.topics.map(t => [t.id, t.topic]));
-  const opts = [['all','All'],['free','Free'],['paid','Paid'],['unknown','_ (not verified)']];
+  const opts = [['all',tr('All','Tutti')],['free',tr('Free','Gratuiti')],['paid',tr('Paid','A pagamento')],['unknown',tr('_ (not verified)','_ (non verificato)')]];
   $('#cfilters').innerHTML = opts.map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${cfilter===k}">${esc(l)} (${k==='all'?all.length:all.filter(c=>costKind(c)===k).length})</button>`).join('');
   $('#courseList').innerHTML = all.filter(c => cfilter === 'all' || costKind(c) === cfilter).sort(byScore).map(c => `
     <div class="course">
       <a class="cname" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a>
-      <span class="cost">${esc(c.cost)}</span>
-      <div class="cmeta"><span class="tag">${esc(ratingText(c))}</span><span class="tag">${esc(c.lang)}</span>${esc(c.provider)} · ${esc(c.notes)} · checked ${esc(fmtDate(c.checked))}<br>Topics: ${c.topics.map(id => esc(names[id] || id)).join(', ')}</div>
+      <span class="cost">${esc(COST(c.cost))}</span>
+      <div class="cmeta"><span class="tag">${esc(ratingText(c))}</span><span class="tag">${esc(c.lang)}</span>${esc(c.provider)} · ${esc(c.notes)} · ${tr('checked','controllato il')} ${esc(fmtDate(c.checked))}<br>${tr('Topics','Argomenti')}: ${c.topics.map(id => esc(names[id] || id)).join(', ')}</div>
     </div>`).join('');
 }
 
@@ -206,8 +230,9 @@ function renderWeek(){
   const ch = DATA.changes, last = DATA.lastReview;
   const thisWeek = ch.filter(c => c.date === last);
   const real = thisWeek.filter(c => c.kind !== 'Correction');
-  $('#weekText').textContent = `Review of ${fmtDate(last)}: ` + (real.length ? `${real.length} change(s).` : 'no relevant changes since the previous review.') + (thisWeek.length - real.length ? ` ${thisWeek.length - real.length} correction(s) to older facts.` : '') + ' Full history below.';
-  $('#changes').innerHTML = ch.map(c => `<div class="change"><span class="d">${esc(fmtDate(c.date))}</span><div><b>${esc(c.kind)} · ${esc(c.topic)}</b><br>${esc(c.text)} <span class="muted">(${esc(c.effect)})</span>${c.source ? ` <a href="${esc(safeUrl(c.source[1]))}" target="_blank" rel="noopener">${esc(c.source[0])}</a>` : ''}</div></div>`).join('');
+  const nc = thisWeek.length - real.length;
+  $('#weekText').textContent = tr(`Review of ${fmtDate(last)}: ` + (real.length ? `${real.length} change(s).` : 'no relevant changes since the previous review.') + (nc ? ` ${nc} correction(s) to older facts.` : '') + ' Full history below.', `Revisione del ${fmtDate(last)}: ` + (real.length ? `${real.length} modifiche.` : 'nessuna modifica rilevante rispetto alla revisione precedente.') + (nc ? ` ${nc} correzioni a dati precedenti.` : '') + ' Storico completo qui sotto. Le voci sono in inglese.');
+  $('#changes').innerHTML = ch.map(c => `<div class="change"><span class="d">${esc(fmtDate(c.date))}</span><div><b>${esc(tr(c.kind, {Update:'Aggiornamento', Correction:'Correzione', 'New topic':'Nuovo argomento'}[c.kind] || c.kind))} · ${esc(c.topic)}</b><br>${esc(c.text)} <span class="muted">(${esc(c.effect)})</span>${c.source ? ` <a href="${esc(safeUrl(c.source[1]))}" target="_blank" rel="noopener">${esc(c.source[0])}</a>` : ''}</div></div>`).join('');
 }
 
 function restore(){
@@ -263,8 +288,29 @@ route();
   });
 })();
 
+// Static page texts: English comes from the HTML, Italian from IT_STATIC
+Object.keys(IT_STATIC).forEach(sel => { const el = document.querySelector(sel); if (el) EN_STATIC[sel] = el.innerHTML; });
+function setLang(l, store){
+  LANG = l === 'it' ? 'it' : 'en';
+  document.documentElement.lang = LANG;
+  const src = LANG === 'it' ? IT_STATIC : EN_STATIC;
+  Object.keys(IT_STATIC).forEach(sel => { const el = document.querySelector(sel); if (el && src[sel] != null) el.innerHTML = src[sel]; });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  if (store) { try { localStorage.setItem('aecLang', LANG); } catch(e) {} }
+  try { if (localStorage.getItem('aecUseful')) { $('#usefulBtns').hidden = true; $('#usefulThanks').hidden = false; } } catch(e) {}
+  if (DATA) { $('#lastReview').textContent = fmtDate(DATA.lastReview); render(); renderWeek(); renderCourses(); }
+}
+document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (!b) return; setLang(b.dataset.lang, true); gcCount({path: 'lang-' + b.dataset.lang, title: 'Language: ' + b.dataset.lang, event: true}); });
+(function(){
+  let l = null;
+  try { l = new URLSearchParams(location.search).get('lang'); } catch(e) {}
+  if (!l) { try { l = localStorage.getItem('aecLang'); } catch(e) {} }
+  if (!l) l = (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en';
+  setLang(l, false);
+})();
+
 fetch('radar.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   DATA = d; $('#lastReview').textContent = fmtDate(d.lastReview);
   restore(); render(); renderWeek(); renderCourses();
-}).catch(() => { $('#ovText').textContent = 'The data could not be loaded. Please reload the page.'; });
+}).catch(() => { $('#ovText').textContent = tr('The data could not be loaded. Please reload the page.', 'Non è stato possibile caricare i dati. Ricarica la pagina.'); });
 }

@@ -115,7 +115,11 @@ footer{font-size:14px}
 .tabs a:hover{background:var(--panel)}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .tabs a:focus-visible,.sub a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:640px){.top .in{flex-direction:column;align-items:stretch;gap:4px;padding-block:8px}.tabs{gap:0;justify-content:space-between}.tabs a{padding:0 7px;font-size:14px;min-height:38px}}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden;flex:none}
+.lang button{font:600 13px Inter,sans-serif;min-height:34px;min-width:40px;padding:0 10px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media(max-width:640px){.top .in{flex-wrap:wrap;gap:4px;padding-block:8px}.top .tabs{order:3;width:100%}.tabs{gap:0;justify-content:space-between}.tabs a{padding:0 7px;font-size:14px;min-height:38px}}
 .vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:6px}
 .sub{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:14px 0 22px;scrollbar-width:none}
 .sub a{flex:none;padding:10px 4px;margin-right:14px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
@@ -160,6 +164,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       <a href="#new" data-v="new">What's new</a>
       <a href="#ref" data-v="ref">Reference</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button></div>
   </div>
 </header>
 
@@ -182,7 +187,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       <div>
         <h2>1 · Tell us about you</h2>
         <form class="pick" id="pick" onsubmit="return false" style="margin-top:12px">
-          <label>Your role
+          <label><span id="l-role">Your role</span>
             <select id="role">
               <option value="mod-arc">BIM modeler – Architecture</option>
               <option value="mod-str">BIM modeler – Structure</option>
@@ -194,14 +199,14 @@ main .band{padding-top:clamp(22px,3vw,40px)}
               <option value="dm">BIM data manager</option>
             </select>
           </label>
-          <label>Your level
+          <label><span id="l-level">Your level</span>
             <select id="level">
               <option value="junior">Junior (0–2 years)</option>
               <option value="mid" selected>Mid (3–6 years)</option>
               <option value="senior">Senior (7+ years)</option>
             </select>
           </label>
-          <label class="full">Your goal
+          <label class="full"><span id="l-goal">Your goal</span>
             <select id="goal">
               <option value="grow">Get stronger in my current role</option>
               <option value="next">Move to the next role</option>
@@ -222,11 +227,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     <div class="story">
       <h2>Why I built this</h2>
       <p>I'm Mahsa Moradian, and I'm building my career toward BIM data management in Italy.</p>
-      <p>When I entered the AEC market, I felt a constant fear of missing out. New plugins, AI tools, workflows and standards appear every week, and the sources never end. Access to information was not the problem; priorities were. Where should I start? What is the right next step? Which skills does the Italian market really ask for? Without clear answers, it is easy to spend months on topics that do not move your career forward.</p>
-      <p>Later, in my daily work, the same question stayed with me: how do I stay up to date, and how can I do my tasks in a more professional way? I needed a reliable way to see which new methods and tools are worth adopting, instead of staying with the old way of working.</p>
-      <p>This site is my answer to that problem. It collects what is new, checks each fact against its source, and scores every skill with one transparent method for your role, level and goal. The result is a clear verdict (learn now, learn later, watch or ignore) and a practical roadmap.</p>
-      <p>It is free and independent: not a course and not a sales page, but a free assistant for your learning decisions, reviewed every two weeks.</p>
-      <p>If it helps you, or if something is missing or wrong, I would value your feedback. I would also like to hear how you deal with FOMO in AEC.</p>
+      <p>When I started in AEC, I felt a constant fear of missing out: new tools, plugins and standards every week, and no clear answer to "what should I learn next?". Later, in my daily work, I kept asking how to stay up to date and do my tasks more professionally.</p>
+      <p>This site is the guide I wished I had: free, sourced and clearly scored, so you can see what is worth your time for your role and goal. I hope it saves you time too, and your feedback is very welcome.</p>
       <p style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Share your feedback (2 minutes)</a></p>
     </div>
   </div>
