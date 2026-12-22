@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "validate": "node scripts/validate-radar.js",
-    "check": "npm run validate"
+    "pages": "node scripts/build-pages.js",
+    "check": "npm run validate && node scripts/build-pages.js --check"
   }
 }

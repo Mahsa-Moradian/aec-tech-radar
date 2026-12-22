@@ -69,9 +69,11 @@
     let c = freeCells(3).filter(p => reachable(snake[0], p, body));
     if (!c.length) c = freeCells(1).filter(p => reachable(snake[0], p, body));
     if (!c.length) c = freeCells(0);
-    const p = c[Math.floor(Math.random()*c.length)];
+    let p = c[Math.floor(Math.random()*c.length)];
+    // first skill of the game: straight ahead, no turn needed
+    if (stage === 0 && total === 0 && eaten === 0){ const h = snake[0], q = {x: h.x + dir.x*4, y: h.y + dir.y*4}; if (q.x >= 0 && q.y >= 0 && q.x < N && q.y < N) p = q; }
     food = {...p, name: STAGES[stage].foods(disc)[eaten % PER]};
-    foodMax = foodLeft = reduce ? 12 : Math.max(4.2, 8 - stage*0.9);   // seconds before the skill moves away
+    foodMax = foodLeft = reduce ? 12 : stage === 0 ? 11 : Math.max(4.2, 8 - stage*0.9);   // seconds before the skill moves away
   }
   function placeObstacles(){
     obstacles = [];
@@ -85,7 +87,7 @@
       if (food && !reachable(snake[0], food, blocked)) obstacles.pop();
     }
   }
-  function speed(){ return reduce ? 5 + stage*0.4 : 6 + stage*0.8 + eaten*0.25; }   // cells per second
+  function speed(){ if (stage === 0) return reduce ? 4 : 4.5 + eaten*0.4; return reduce ? 5 + stage*0.4 : 6 + stage*0.8 + eaten*0.25; }   // cells per second
   function hud(){
     $g('#snakeStage').textContent = STAGES[stage].name(disc);
     $g('#snakeDots').innerHTML = Array.from({length:PER}, (_,i) => `<i class="${i < eaten || won ? 'on' : ''}"></i>`).join('');
@@ -112,7 +114,7 @@
   }
   function countdown(){
     say(T('Get ready', 'Preparati'));
-    const stepC = () => { if (!dlg.open || ended) return; if (counting > 0){ flash(String(counting)); counting--; setTimeout(stepC, 550); } else { flash(T('Go!','Via!')); running = true; last = performance.now(); acc = 0; say(T(`Go! Stage 1: ${STAGES[0].name(disc)}.`, `Via! Fase 1: ${STAGES[0].name(disc)}.`)); } };
+    const stepC = () => { if (!dlg.open || ended) return; if (counting > 0){ flash(String(counting)); counting--; setTimeout(stepC, 900); } else { flash(T('Go!','Via!')); running = true; last = performance.now(); acc = 0; say(T(`Go! Stage 1: ${STAGES[0].name(disc)}.`, `Via! Fase 1: ${STAGES[0].name(disc)}.`)); } };
     stepC();
   }
   function burst(x, y, col, n){ if (reduce) return; for (let i = 0; i < n; i++){ const a = Math.random()*Math.PI*2, v = 1.5 + Math.random()*3; parts.push({x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, life: 1, col}); } }
@@ -257,6 +259,20 @@
       const col = s === 0 ? (i === 0 ? fg : mix(fg, [255,255,255], 0.08)) : i === 0 ? fg : (i % 2 ? mix(fg, [255,255,255], s >= 4 ? 0.28 : 0.16) : mix(fg, P.food, s >= 4 ? 0.35 : 0.08));
       brick(p.x, p.y, col, {glow: i === 0});
     }
+    // direction cue: a chevron in the cell the snake moves into next (red if that cell is a crash)
+    if (!ended && snake){
+      const nd = queue.length ? queue[queue.length-1] : nextDir, hh = snake[0];
+      const nx = hh.x + nd.x, ny = hh.y + nd.y;
+      const bad = nx < 0 || ny < 0 || nx >= N || ny >= N || obstacles.some(o => o.x === nx && o.y === ny) || snake.slice(0, -1).some(p => p.x === nx && p.y === ny);
+      const out = nx < 0 || ny < 0 || nx >= N || ny >= N, f = out ? 0.2 : 0.95;
+      const hp = pts[0], cx = (hp.x + nd.x*f)*C + C/2, cy = (hp.y + nd.y*f)*C + C/2;
+      const pulse = counting ? 0.6 + 0.4*Math.abs(Math.sin(now/220)) : 0.85;
+      ctx.save(); ctx.globalAlpha = pulse; ctx.strokeStyle = bad ? '#e0393e' : rgb(fg); ctx.lineWidth = Math.max(3, C*0.16); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const w = C*0.28;
+      [0, 1].forEach(k => { const bx = cx + nd.x*(k*C*0.24 - C*0.12), by = cy + nd.y*(k*C*0.24 - C*0.12);
+        ctx.beginPath(); ctx.moveTo(bx - nd.x*w + nd.y*w, by - nd.y*w - nd.x*w); ctx.lineTo(bx, by); ctx.lineTo(bx - nd.x*w - nd.y*w, by - nd.y*w + nd.x*w); ctx.stroke(); });
+      ctx.restore();
+    }
     // eyes
     const h = pts[0], ex = h.x*C + C/2, ey = h.y*C + C/2, o = C*0.18;
     const ox = dir.y !== 0 ? o : 0, oy = dir.x !== 0 ? o : 0, fx = dir.x*C*0.12, fy = dir.y*C*0.12;
@@ -279,7 +295,7 @@
       ctx.save(); ctx.globalAlpha = a;
       const fs = big ? Math.round(size/5) : Math.max(13, Math.round(size/22));
       ctx.font = `800 ${fs}px ${s === 0 ? 'monospace' : 'Inter, sans-serif'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      if (big){ ctx.fillStyle = rgb(P.fg); ctx.fillText(flashMsg, size/2, size/2); }
+      if (big){ ctx.fillStyle = rgb(P.fg); ctx.fillText(flashMsg, size/2, size*0.25); }
       else { ctx.fillStyle = s >= 3 ? 'rgba(6,34,46,.85)' : 'rgba(36,59,31,.9)'; const tw = ctx.measureText(flashMsg).width + 24; rr((size - tw)/2, size*0.42, tw, fs*2, s === 0 ? 0 : 10); ctx.fillStyle = '#fff'; ctx.fillText(flashMsg, size/2, size*0.42 + fs); }
       ctx.restore();
     }

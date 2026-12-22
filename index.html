@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AEC Tech Radar</title>
+<title>AEC Tech Radar: what to learn next in BIM (Italy)</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="A sourced radar, reviewed every two weeks, of BIM and AEC technology topics for the Italian market. Choose your role, level and goal to get a scored priority list and a roadmap.">
+<meta name="description" content="Free guide for BIM professionals in Italy: choose your role, level and goal to see which BIM skills to learn next, in what order, and which courses fit. Sourced and reviewed every two weeks.">
+<link rel="canonical" href="https://mahsa-moradian.github.io/aec-tech-radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AEC Tech Radar">
+<meta property="og:title" content="AEC Tech Radar: what to learn next in BIM (Italy)">
+<meta property="og:description" content="Free guide for BIM professionals in Italy: which skills to learn next, in what order, and which courses fit your role and goal.">
+<meta property="og:url" content="https://mahsa-moradian.github.io/aec-tech-radar/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AEC Tech Radar","url":"https://mahsa-moradian.github.io/aec-tech-radar/","inLanguage":["en","it"],"description":"Free guide for BIM professionals in Italy: which skills to learn next, in what order, and which courses fit.","author":{"@type":"Person","name":"Mahsa Moradian"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -161,7 +168,7 @@ footer{font-size:14px}
 #usefulBtns button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 #usefulBtns button:hover{border-color:var(--accent)}
 #usefulBtns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:640px){#v-start .wrap{display:flex;flex-direction:column}#v-start .startgrid{order:2;margin-top:16px}#v-start .howto{order:1}#v-start .howto h2{margin-top:16px!important;font-size:19px}#v-start .steps li:not(.key) p{display:none}#v-start .steps{gap:8px}#v-start .gamecard{order:3}#v-start .story{order:4}#v-start .wrap>h1,#v-start .wrap>.lead{order:0}}
+@media(max-width:640px){#v-start .wrap{display:flex;flex-direction:column}#v-start .startgrid{margin-top:16px}#v-start .howto h2{font-size:19px}#v-start .steps li:not(.key) p{display:none}#v-start .steps{gap:8px}}
 main .band{padding-top:clamp(22px,3vw,40px)}
 
 /* icons, timeline, cards */
@@ -192,6 +199,13 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .cfacts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:0;padding:0;list-style:none}
 .cfacts li{display:inline-flex;align-items:center;gap:6px}
 .cfacts .ic{color:var(--soft)}
+.cfacts li:first-child{align-items:flex-start}
+.cfacts .cchip{flex:none}
+.cfacts li:first-child .small{min-width:0;padding-top:2px}
+.cact a.cmain{background:var(--accent);color:var(--on);padding:7px 14px;min-height:36px;border-radius:999px;text-decoration:none}
+.cact a.cmain .ic{color:currentColor}
+.cact a.cmain:hover{filter:brightness(1.08);text-decoration:underline}
+.ccard .savebtn:not([aria-pressed=true]){border-color:var(--line);color:var(--ink)}
 .cfit{font-size:14px;margin:0;display:flex;gap:8px;align-items:flex-start}
 .cfit .ic{color:var(--later);margin-top:3px}
 .cnotes{font-size:14px;color:var(--soft);margin:0}
@@ -290,12 +304,25 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .simport{background:var(--a2);border-radius:14px;padding:12px 14px;margin:8px 0 16px;display:grid;gap:8px}
 .gamecard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:32px 0 8px}
 .gamecard h2{margin:0 0 4px;font-size:19px}
+.howto h2{margin-top:36px}
+#v-start .gamecard{background:transparent;border-style:dashed}
+.gtag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.gbtn{font:inherit;font-weight:700;font-size:15px;cursor:pointer;border-radius:999px;padding:9px 18px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.gbtn:hover{background:var(--a2)}
+.gbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meintro{display:flex;gap:16px;align-items:center;margin:36px 0 8px;max-width:72ch;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.meintro img{flex:none;width:72px;height:72px;border-radius:50%}
+@media(max-width:420px){.meintro{align-items:flex-start}.meintro img{width:56px;height:56px}}
+.meintro h2{margin:0 0 4px;font-size:19px}
+.meintro p{margin:4px 0 0}
+#v-about .story{margin-top:0}
+#v-about .story h3{margin:0;font-size:20px}
 .gamecard p{margin:0}
 .gpix{position:relative;width:76px;height:40px;background:#c4d7a4;border-radius:6px;overflow:hidden}
 .gpix i,.gpix b{position:absolute;width:10px;height:10px;background:#243b1f;top:15px}
 .gpix i:nth-child(1){left:10px}.gpix i:nth-child(2){left:21px}.gpix i:nth-child(3){left:32px;border-radius:2px}.gpix i.h{left:43px;border-radius:4px;background:#5a2a3b}
 .gpix b{left:60px;background:#c0104f;border-radius:50%}
-@media(max-width:560px){.gamecard{grid-template-columns:auto minmax(0,1fr)}.gamecard .btn{grid-column:1/-1;justify-self:start}}
+@media(max-width:560px){.gamecard{grid-template-columns:minmax(0,1fr)}.gamecard .gpix{display:none}.gamecard .gbtn{grid-column:1/-1;justify-self:start}}
 #snakeDlg{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:16px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #snakeDlg{overflow-y:auto}
 @media (max-height:760px){#snakeDlg .snakesteps{display:none}#snakeDlg .shaz{font-size:12px;margin:2px 0 6px}}
@@ -307,6 +334,9 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .snakesteps li{padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
 .snakesteps li.done{background:var(--a2);color:var(--ink)}
 .snakesteps li.cur{border-color:var(--accent);color:var(--ink);font-weight:700}
+.snakehowt{margin:12px 0 4px;font-size:16px}
+.snakehow{margin:0 0 12px;padding-left:22px;font-size:14px;line-height:1.45}
+.snakehow li{margin:3px 0}
 .snakedisc,.snakebtns{display:flex;flex-wrap:wrap;gap:8px}
 .snakedisc .btn,.snakebtns .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .snakedisc .btn.sug{outline:3px solid var(--ink);outline-offset:2px}
@@ -367,7 +397,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .tvid a{display:flex;gap:6px;align-items:flex-start;font-weight:600}
 .tvid a .ic{margin-top:3px}
 .tvid .muted{font-weight:400}
-@media(max-width:400px){.tabs{flex-wrap:wrap;overflow-x:visible;justify-content:flex-start;gap:2px}.tabs a{padding:0 6px;font-size:13.5px;min-height:36px}}
+@media(max-width:640px){.tabs{flex-wrap:wrap;overflow-x:visible;justify-content:flex-start;gap:2px 0}}
+@media(max-width:400px){.tabs a{padding:0 5px;font-size:13px;min-height:36px}}
 .cfacts li .cchip+.small{margin-left:4px}
 
 .steps li{position:relative}
@@ -432,6 +463,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       <a href="#plan" data-v="plan">My plan</a>
       <a href="#new" data-v="new">What's new</a>
       <a href="#ref" data-v="ref">Reference</a>
+      <a href="#about" data-v="about">About</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button></div>
   </div>
@@ -443,15 +475,6 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   <div class="wrap">
     <h1>AEC Tech Radar</h1>
     <p class="lead">A free assistant for your learning decisions in BIM: what is worth learning next, in what order, and which new tools can replace old methods. Scored with one transparent method, sourced, and reviewed every two weeks for the Italian market.</p>
-    <div class="howto">
-    <h2 style="margin-top:28px">How to use this site</h2>
-    <ol class="steps">
-      <li><svg class="ic sic" aria-hidden="true"><use href="#i-user"/></svg><b>Tell us about you</b><p>Choose your role, level and goal in the form below. Everything else on the site adapts to it. Your choice is saved in this browser only.</p></li>
-      <li class="key"><svg class="ic sic" aria-hidden="true"><use href="#i-map"/></svg><b>Read your plan</b><p><i>My plan</i> shows your summary, the skills radar, a 9-month roadmap and <strong class="hl">courses picked for your skills</strong> (free and paid, best rated first).</p><a href="#plan">Open My plan</a><a href="#plan/courses">See your courses</a></li>
-      <li><svg class="ic sic" aria-hidden="true"><use href="#i-refresh"/></svg><b>Come back every two weeks</b><p><i>What's new</i> lists new tools and plugins for your discipline, and what changed in the latest review.</p><a href="#new">Open What's new</a></li>
-      <li><svg class="ic sic" aria-hidden="true"><use href="#i-std"/></svg><b>Check the details</b><p><i>Reference</i> has every skill with its score and sources, the Italian context, and how the scores are calculated.</p><a href="#ref">Open Reference</a></li>
-    </ol>
-    </div>
     <div class="startgrid">
       <div>
         <h2>1 · Tell us about you</h2>
@@ -494,18 +517,23 @@ main .band{padding-top:clamp(22px,3vw,40px)}
         <p class="small muted">By Mahsa Moradian · last review <span id="lastReview"></span>. Facts link to their sources; anything that could not be checked says "not verified". Scores are judgments, not facts.</p>
       </div>
     </div>
-    <div class="gamecard">
+    <div class="gamecard" role="group" aria-label="Optional game">
       <div class="gpix" aria-hidden="true"><i></i><i></i><i></i><i class="h"></i><b></b></div>
-      <div><h2>Play: from modeler to data manager</h2><p class="muted">A one-minute snake game. Eat BIM skills, get promoted, and watch the pixels get smoother as you grow. Optional, just for fun.</p></div>
-      <button type="button" class="btn" data-open-snake>Play</button>
+      <div><span class="gtag">Optional · just for fun</span><h2>Play: from modeler to data manager</h2><p class="muted">A one-minute snake game. Eat BIM skills, get promoted, and watch the pixels get smoother as you grow.</p></div>
+      <button type="button" class="gbtn" data-open-snake>Play the game</button>
     </div>
-    <div class="story">
-      <h2>Why I built this</h2>
-      <img class="me" src="mahsa-pixel.png" width="140" height="140" alt="Pixel portrait of Mahsa Moradian">
-      <p>Ciao! I'm Mahsa Moradian, and I'm building my career toward BIM data management in Italy.</p>
-      <p>When I started in AEC, I felt a constant fear of missing out: new tools, plugins and standards every week, and no clear answer to "what should I learn next?". Later, in my daily work, I kept asking how to stay up to date and do my tasks more professionally.</p>
-      <p>This site is the guide I wished I had: free, sourced and clearly scored, so you can see what is worth your time for your role and goal. I hope it saves you time too, and your feedback is very welcome.</p>
-      <p style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Share your feedback (2 minutes)</a></p>
+    <div class="howto">
+    <h2>How to use this site</h2>
+    <ol class="steps">
+      <li><svg class="ic sic" aria-hidden="true"><use href="#i-user"/></svg><b>Tell us about you</b><p>Choose your role, level and goal in the form above. Everything else on the site adapts to it. Your choice is saved in this browser only.</p></li>
+      <li class="key"><svg class="ic sic" aria-hidden="true"><use href="#i-map"/></svg><b>Read your plan</b><p><i>My plan</i> shows your summary, the skills radar, a 9-month roadmap and <strong class="hl">courses picked for your skills</strong> (free and paid, best rated first).</p><a href="#plan">Open My plan</a><a href="#plan/courses">See your courses</a></li>
+      <li><svg class="ic sic" aria-hidden="true"><use href="#i-refresh"/></svg><b>Come back every two weeks</b><p><i>What's new</i> lists new tools and plugins for your discipline, and what changed in the latest review.</p><a href="#new">Open What's new</a></li>
+      <li><svg class="ic sic" aria-hidden="true"><use href="#i-std"/></svg><b>Check the details</b><p><i>Reference</i> has every skill with its score and sources, the Italian context, and how the scores are calculated.</p><a href="#ref">Open Reference</a></li>
+    </ol>
+    </div>
+    <div class="meintro">
+      <img src="mahsa-pixel.png" width="72" height="72" alt="Pixel portrait of Mahsa Moradian">
+      <div><h2>Who made this</h2><p>Ciao! I'm Mahsa Moradian, and I'm building my career toward BIM data management in Italy. This site is the guide I wished I had when I started.</p><p><a href="#about">Read my full story</a></p></div>
     </div>
   </div>
 </section>
@@ -625,7 +653,6 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       <a href="#ref/topics" data-s="topics">All skills</a>
       <a href="#ref/italy" data-s="italy">Italian context</a>
       <a href="#ref/method" data-s="method">How verdicts are decided</a>
-      <a href="#ref/about" data-s="about">About and privacy</a>
     </nav>
     <div class="panel" data-sub="topics">
       <p class="muted intro">Every skill, scored for your target role (<span id="refTarget"></span>). Open one to see the verified status, the next step and the sources.</p>
@@ -659,7 +686,27 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       </div>
       <p class="small muted" style="max-width:75ch;margin-top:16px">Download all the data: <a href="radar.json">radar.json</a>.</p>
     </div>
-    <div class="panel" data-sub="about" hidden>
+  </div>
+</section>
+<!-- ABOUT -->
+<section class="view band" id="v-about" hidden>
+  <div class="wrap">
+    <h2>About</h2>
+    <nav class="sub" aria-label="About">
+      <a href="#about/story" data-s="story">My story</a>
+      <a href="#about/privacy" data-s="privacy">How it is made and privacy</a>
+    </nav>
+    <div class="panel" data-sub="story">
+    <div class="story">
+      <h3>Why I built this</h3>
+      <img class="me" src="mahsa-pixel.png" width="140" height="140" alt="Pixel portrait of Mahsa Moradian">
+      <p>Ciao! I'm Mahsa Moradian, and I'm building my career toward BIM data management in Italy.</p>
+      <p>When I started in AEC, I felt a constant fear of missing out: new tools, plugins and standards every week, and no clear answer to "what should I learn next?". Later, in my daily work, I kept asking how to stay up to date and do my tasks more professionally.</p>
+      <p>This site is the guide I wished I had: free, sourced and clearly scored, so you can see what is worth your time for your role and goal. I hope it saves you time too, and your feedback is very welcome.</p>
+      <p style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Share your feedback (2 minutes)</a></p>
+    </div>
+    </div>
+    <div class="panel" data-sub="privacy" hidden>
       <div class="method">
         <div>
           <h3>Who makes it</h3>
@@ -688,7 +735,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   </div>
 </section>
 
-<footer class="band"><div class="wrap muted">AEC Tech Radar · by Mahsa Moradian · reviewed every two weeks · <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">give feedback</a> · <a href="#ref/about">about and privacy</a> · <a href="https://github.com/Mahsa-Moradian/aec-tech-radar">source on GitHub</a></div></footer>
+<footer class="band"><div class="wrap muted">AEC Tech Radar · by Mahsa Moradian · reviewed every two weeks · <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">give feedback</a> · <a href="#about">about</a> · <a href="#about/privacy">privacy</a> · <a href="https://github.com/Mahsa-Moradian/aec-tech-radar">source on GitHub</a><br><span class="fguides">Guides: <a href="iso-19650/">ISO 19650</a> · <a href="uni-11337/">UNI 11337</a> · <a href="cde-acdat/">CDE (ACDat)</a> · <a href="bim-mandatory-italy/">BIM obligation in Italy</a> · <a href="bim-coordinator-italy/">BIM coordinator in Italy</a></span></div></footer>
 
 <script>window.goatcounter = {no_onload: true};</script>
 <script data-goatcounter="https://mahsamoradian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -696,7 +743,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   <div class="snakehead"><h2 id="snakeTitle">Career snake</h2><button type="button" class="sx" id="snakeClose" aria-label="Close the game">×</button></div>
   <ol class="snakesteps" id="snakeSteps" aria-label="Career stages"></ol>
   <div id="snake-intro">
-    <p>Use the arrow keys, swipe on the board, or the buttons. Eat 3 skills to be promoted. Don’t hit the walls or yourself.</p>
+    <h3 class="snakehowt">How to play</h3><ol class="snakehow"><li>Pick your discipline below. The snake starts moving after a short 3-2-1 countdown.</li><li><b>Steer:</b> on a computer, use the arrow keys or W A S D. On a phone, swipe on the board or tap the arrow buttons. The small arrows in front of the snake show where it is going; they turn red if the next move would crash.</li><li><b>Eat</b> the bright skill square. The line around it is a timer: when it runs out, the skill moves somewhere else. Faster means more points.</li><li>Every 3 skills you get <b>promoted</b>. There are 5 stages: the first one is slow, and each next one is faster.</li><li><b>Don’t hit</b> the walls, your own tail, or the striped blocks (they appear from stage 2).</li><li>Pause any time with P, Space or the Pause button.</li></ol>
     <p><b>Choose your discipline to start:</b></p>
     <div class="snakedisc" id="snakeDisc"><button type="button" class="btn" data-disc="arc">Architecture</button><button type="button" class="btn" data-disc="str">Structure</button><button type="button" class="btn" data-disc="mep">MEP</button></div>
     <p class="small muted" id="snakeBest"></p>
@@ -728,7 +775,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   </div>
   <p class="sr" id="snakeLive" role="status" aria-live="polite"></p>
 </dialog>
-<script src="app.js?v=2026-12-22n"></script>
-<script src="game.js?v=2026-12-22n"></script>
+<script src="app.js?v=2026-12-22p"></script>
+<script src="game.js?v=2026-12-22p"></script>
 </body>
 </html>
