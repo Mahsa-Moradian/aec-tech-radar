@@ -35,7 +35,8 @@ const EFFL = e => tr(e, {Low:'basso', Medium:'medio', High:'alto'}[e] || e);
 const MATL = m => tr(m, {Standard:'Norma', Established:'Consolidato', Emerging:'Emergente', Experimental:'Sperimentale'}[m] || m);
 const EVL = e => tr(e, {Strong:'forti', Medium:'medie', Weak:'deboli'}[e] || e);
 const COST = c => LANG === 'it' && c === 'Free' ? 'Gratuito' : c;
-const IT_STATIC = {".tabs a[data-v=start]": "Inizia qui", ".tabs a[data-v=plan]": "Il mio piano", ".tabs a[data-v=new]": "Novità", ".tabs a[data-v=ref]": "Approfondimenti", "#v-start .lead": "Un assistente gratuito per le tue scelte di formazione nel BIM: cosa vale la pena imparare adesso, in quale ordine e quali nuovi strumenti possono sostituire i vecchi metodi. Con un metodo di punteggio trasparente, fonti verificate e una revisione ogni due settimane per il mercato italiano. <span class=\"small\">Le schede di dettaglio (stato, fonti, strumenti e corsi) sono in inglese.</span>", "#v-start .howto h2": "Come usare il sito", "#v-start .steps li:nth-child(1)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-user\"/></svg><b>Raccontaci di te</b><p>Scegli ruolo, livello e obiettivo nel modulo. Tutto il resto del sito si adatta a queste scelte, che restano salvate solo in questo browser.</p>", "#v-start .steps li:nth-child(2)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-map\"/></svg><b>Leggi il tuo piano</b><p><i>Il mio piano</i> mostra il riepilogo, il radar delle competenze, una roadmap di 9 mesi e i <strong class=\"hl\">corsi scelti per le tue competenze</strong> (gratuiti e a pagamento, prima i più votati).</p><a href=\"#plan\">Apri Il mio piano</a><a href=\"#plan/courses\">Vedi i tuoi corsi</a>", "#v-start .steps li:nth-child(3)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-refresh\"/></svg><b>Torna ogni due settimane</b><p><i>Novità</i> elenca nuovi strumenti e plugin per la tua disciplina e cosa è cambiato nell’ultima revisione.</p><a href=\"#new\">Apri Novità</a>", "#v-start .steps li:nth-child(4)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-std\"/></svg><b>Controlla i dettagli</b><p><i>Approfondimenti</i> contiene ogni competenza con punteggio e fonti, il contesto italiano e il metodo di calcolo.</p><a href=\"#ref\">Apri Approfondimenti</a>", "#v-start .startgrid > div:first-child h2": "1 · Raccontaci di te", "#l-role": "Il tuo ruolo", "#l-level": "Il tuo livello", "#l-goal": "Il tuo obiettivo", "#role option[value=mod-arc]": "Modellatore BIM – Architettura", "#role option[value=mod-str]": "Modellatore BIM – Strutture", "#role option[value=mod-mep]": "Modellatore BIM – Impianti (MEP)", "#level option[value=junior]": "Junior (0–2 anni)", "#level option[value=mid]": "Intermedio (3–6 anni)", "#level option[value=senior]": "Senior (7+ anni)", "#goal option[value=grow]": "Rafforzarmi nel ruolo attuale", "#goal option[value=next]": "Passare al ruolo successivo", "#goal option[value=cert]": "Ottenere una certificazione UNI 11337", "#goal option[value=data]": "Orientarmi verso dati BIM e automazione", "#pick p.full": "Mercato: <b>Italia</b>. Norme, certificazioni e domanda di lavoro sono analizzate solo per l’Italia.", "#v-start .startgrid .btn": "2 · Vedi il mio piano", "#v-start .startgrid > div:last-child h2": "Cosa otterrai", "#v-start .startgrid > div:last-child p.small": "Di Mahsa Moradian · ultima revisione <span id=\"lastReview\"></span>. Ogni dato rimanda alla sua fonte; ciò che non è stato possibile verificare è indicato come “non verificato”. I punteggi sono valutazioni, non fatti.", "#v-start .story": "<h2>Perché ho creato questo sito</h2><p>Ciao! Sono Mahsa Moradian e sto costruendo la mia carriera verso il BIM data management in Italia.</p><p>Quando ho iniziato nel settore AEC avevo la continua paura di restare indietro: nuovi strumenti, plugin e norme ogni settimana, e nessuna risposta chiara a “cosa devo imparare adesso?”. Poi, nel lavoro di tutti i giorni, mi sono chiesta spesso come restare aggiornata e svolgere i miei compiti in modo più professionale.</p><p>Questo sito è la guida che avrei voluto avere: gratuita, con fonti e punteggi chiari, per capire cosa vale il tuo tempo in base al tuo ruolo e al tuo obiettivo. Spero che faccia risparmiare tempo anche a te; il tuo feedback è molto gradito.</p><p style=\"margin-top:14px\"><a class=\"btn\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Lascia un feedback (2 minuti)</a></p>", "#v-plan .vhead h2": "Il mio piano", "#v-plan .sub a[data-s=summary]": "Riepilogo", "#v-plan .sub a[data-s=radar]": "Radar delle competenze", "#v-plan .sub a[data-s=roadmap]": "Roadmap di 9 mesi", "#v-plan .sub a[data-s=courses]": "Corsi", "#v-plan [data-sub=summary] .grid2 > div:first-child p.small:not(.muted)": "<a href=\"#plan/roadmap\">Vedi la roadmap</a> · <a href=\"#plan/radar\">Vedi tutto sul radar</a>", "#v-plan [data-sub=summary] .grid2 > div:last-child p.small:not(.muted)": "<a href=\"#new/tools\">Vedi tutti gli strumenti e plugin</a>", "#v-plan .legend": "<span style=\"--c:var(--now)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-now\"/></svg>Da imparare ora (18+)</span><span style=\"--c:var(--later)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-later\"/></svg>Più avanti (13–17)</span><span style=\"--c:var(--watch)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-watch\"/></svg>Da seguire (7–12)</span><span style=\"--c:var(--ignore)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-ignore\"/></svg>Da ignorare (≤6)</span>", "#v-plan [data-sub=radar] p.small": "Più vicino al centro = più utile da imparare ora. Ogni spicchio è una categoria. I numeri ordinano le competenze per punteggio; toccane una per vedere dettagli e fonti.", "#v-plan [data-sub=courses] p.intro": "Corsi per le competenze del radar, dal più votato. Costo e lingua sono quelli mostrati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare. <b>_</b> significa che non è verificato se un corso sia gratuito o a pagamento.", "#v-plan [data-sub=courses] details.crank": "<summary>Come sono ordinati e controllati i corsi</summary><p>Prima i corsi con almeno 20 valutazioni, dal voto più alto; poi quelli con meno valutazioni; infine quelli la cui pagina non mostra valutazioni (risorse ufficiali, universitarie e gratuite). \"Guarda l’anteprima\" compare solo se la pagina ufficiale mostra un’anteprima gratuita; apre quella pagina e qui non viene incorporato nulla. Le descrizioni dei corsi sono in inglese.</p>", "#v-new .vhead h2": "Novità", "#v-new .sub a[data-s=tools]": "Strumenti e plugin", "#v-new .sub a[data-s=week]": "Ultima revisione", "#v-new [data-sub=tools] p.intro": "Nuove funzioni, plugin e add-in che svolgono un’attività più velocemente o in modo nuovo, per lasciare il vecchio metodo. Ogni scheda indica cosa fa, cosa sostituisce, lo stato e le fonti. <b>_</b> significa che non è verificato se sia gratuito o a pagamento. Le schede sono in inglese.", "#v-ref > .wrap > h2": "Approfondimenti", "#v-ref .sub a[data-s=topics]": "Tutte le competenze", "#v-ref .sub a[data-s=italy]": "Contesto italiano", "#v-ref .sub a[data-s=method]": "Come funzionano i punteggi", "#v-ref .sub a[data-s=about]": "Chi sono e privacy", "#v-ref [data-sub=topics] p.intro": "Ogni competenza, valutata per il tuo ruolo obiettivo (<span id=\"refTarget\"></span>). Aprila per vedere lo stato verificato, il prossimo passo e le fonti (in inglese).", "#v-ref [data-sub=italy] .facts": "<div class=\"fact\"><strong>2 milioni di €</strong>Dal 1° gennaio 2025 il BIM è obbligatorio nei lavori pubblici di importo stimato superiore a questa soglia (D.Lgs. 36/2023 art. 43, come modificato dal D.Lgs. 209/2024). <a href=\"https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649\">Fonte</a></div><div class=\"fact\"><strong>638 gare</strong>Procedure di gara BIM nel 2025, per 1.496 milioni di €: il 27% delle gare per servizi di ingegneria e architettura, contro il 13,2% del 2024 (9° rapporto OICE). <a href=\"https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838\">Fonte</a></div><div class=\"fact\"><strong>4 ruoli certificabili</strong>La UNI 11337-7 definisce BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. Modellatore e data manager non sono ruoli UNI. <a href=\"https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf\">Fonte</a></div>", "#v-ref [data-sub=method]": "<div class=\"formula\">Punteggio = 2 × Valore per il ruolo + 2 × Domanda in Italia + Maturità − Impegno</div><div class=\"method\"><p><b>Valore per il ruolo (1–5)</b> Quanto conta la competenza per il ruolo obiettivo. È una valutazione dell’autrice, con un peso per ogni ruolo; i modellatori di architettura, strutture e impianti hanno pesi diversi.</p><p><b>Domanda in Italia (1–5)</b> Evidenze da norme e gare italiane (D.Lgs. 36/2023), ruoli UNI e annunci di lavoro italiani. Con sole evidenze estere il massimo è 3. Stesso valore per ogni ruolo.</p><p><b>Maturità</b> Norma o consolidato +3, emergente +2, sperimentale 0.</p><p><b>Impegno</b> Tempo per arrivare a un livello operativo lavorando a tempo pieno: basso (settimane) 0, medio (1–3 mesi) −1, alto (3+ mesi) −2.</p><p><b>Giudizio</b> Da imparare ora 18+, più avanti 13–17, da seguire 7–12, da ignorare 6 o meno.</p><p><b>Roadmap</b> Ogni fase abbina un metodo o una norma a una competenza pratica. Per i profili junior gli argomenti molto impegnativi non entrano nelle prime due fasi. L’obiettivo determina il ruolo di riferimento.</p><p><b>Strumenti e plugin</b> Inseriti solo se una pagina ufficiale del produttore li conferma. Una data o un prezzo non confermati sono indicati come “non verificato” o <b>_</b>.</p></div><p class=\"small muted\" style=\"max-width:75ch;margin-top:16px\">Scarica tutti i dati: <a href=\"radar.json\">radar.json</a>.</p>", "#v-ref [data-sub=about]": "<div class=\"method\"><div><h3>Chi lo realizza</h3><p>Mahsa Moradian, che sta costruendo la sua carriera verso il BIM data management in Italia. È un progetto indipendente e gratuito: nessun produttore lo sponsorizza, e i link a corsi e strumenti sono link normali, non di affiliazione.</p><h3 style=\"margin-top:18px\">Come è fatto</h3><p>La ricerca è svolta con l’aiuto di un assistente AI. Ogni dato è controllato sulla fonte indicata accanto; ciò che non è stato possibile verificare è indicato come “non verificato”. Punteggi e pesi per ruolo sono valutazioni dell’autrice, secondo il metodo in <a href=\"#ref/method\">Come funzionano i punteggi</a>. Il sito viene rivisto ogni due settimane; la data dell’ultima revisione è nella pagina iniziale.</p></div><div><h3>Privacy</h3><p><b>Le visite</b> sono contate con <a href=\"https://www.goatcounter.com/\" target=\"_blank\" rel=\"noopener\">GoatCounter</a>, che dichiara di non usare cookie e di non tracciare i visitatori con identificativi univoci. Registra quale pagina o scheda viene aperta, non le tue scelte.</p><p><b>Ruolo, livello e obiettivo</b> sono salvati solo nel tuo browser, così il sito li ricorda la volta successiva. Non vengono inviati da nessuna parte.</p><p><b>Il feedback</b> passa da un modulo Google. Le risposte sono conservate da Google e lette solo dall’autrice. L’email è facoltativa.</p><p><a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Contatti e feedback</a></p></div></div>", "#usefulQ": "<b>Questo sito ti è stato utile?</b>", "#usefulBtns": "<button type=\"button\" data-v=\"yes\">👍 Sì</button><button type=\"button\" data-v=\"no\">👎 Non molto</button>", "#usefulThanks": "Grazie! Vuoi dirci di più? <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Lascia un feedback (2 minuti)</a>", "footer .wrap": "AEC Tech Radar · di Mahsa Moradian · revisione ogni due settimane · <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">lascia un feedback</a> · <a href=\"#ref/about\">chi sono e privacy</a> · <a href=\"https://github.com/Mahsa-Moradian/aec-tech-radar\">codice su GitHub</a>"};
+const IT_STATIC = {".tabs a[data-v=start]": "Inizia qui", ".tabs a[data-v=plan]": "Il mio piano", ".tabs a[data-v=new]": "Novità", ".tabs a[data-v=ref]": "Approfondimenti", "#v-start .lead": "Un assistente gratuito per le tue scelte di formazione nel BIM: cosa vale la pena imparare adesso, in quale ordine e quali nuovi strumenti possono sostituire i vecchi metodi. Con un metodo di punteggio trasparente, fonti verificate e una revisione ogni due settimane per il mercato italiano. <span class=\"small\">Le schede di dettaglio (stato, fonti, strumenti e corsi) sono in inglese.</span>", "#v-start .howto h2": "Come usare il sito", "#v-start .steps li:nth-child(1)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-user\"/></svg><b>Raccontaci di te</b><p>Scegli ruolo, livello e obiettivo nel modulo. Tutto il resto del sito si adatta a queste scelte, che restano salvate solo in questo browser.</p>", "#v-start .steps li:nth-child(2)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-map\"/></svg><b>Leggi il tuo piano</b><p><i>Il mio piano</i> mostra il riepilogo, il radar delle competenze, una roadmap di 9 mesi e i <strong class=\"hl\">corsi scelti per le tue competenze</strong> (gratuiti e a pagamento, prima i più votati).</p><a href=\"#plan\">Apri Il mio piano</a><a href=\"#plan/courses\">Vedi i tuoi corsi</a>", "#v-start .steps li:nth-child(3)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-refresh\"/></svg><b>Torna ogni due settimane</b><p><i>Novità</i> elenca nuovi strumenti e plugin per la tua disciplina e cosa è cambiato nell’ultima revisione.</p><a href=\"#new\">Apri Novità</a>", "#v-start .steps li:nth-child(4)": "<svg class=\"ic sic\" aria-hidden=\"true\"><use href=\"#i-std\"/></svg><b>Controlla i dettagli</b><p><i>Approfondimenti</i> contiene ogni competenza con punteggio e fonti, il contesto italiano e il metodo di calcolo.</p><a href=\"#ref\">Apri Approfondimenti</a>", "#v-start .startgrid > div:first-child h2": "1 · Raccontaci di te", "#l-role": "Il tuo ruolo", "#l-level": "Il tuo livello", "#l-goal": "Il tuo obiettivo", "#role option[value=mod-arc]": "Modellatore BIM – Architettura", "#role option[value=mod-str]": "Modellatore BIM – Strutture", "#role option[value=mod-mep]": "Modellatore BIM – Impianti (MEP)", "#level option[value=junior]": "Junior (0–2 anni)", "#level option[value=mid]": "Medio (3–6 anni)", "#level option[value=senior]": "Senior (7+ anni)", "#goal option[value=grow]": "Rafforzarmi nel ruolo attuale", "#goal option[value=next]": "Passare al ruolo successivo", "#goal option[value=cert]": "Ottenere una certificazione UNI 11337", "#goal option[value=data]": "Orientarmi verso dati BIM e automazione", "#pick p.full": "Mercato: <b>Italia</b>. Norme, certificazioni e domanda di lavoro sono analizzate solo per l’Italia.", "#v-start .startgrid .btn": "2 · Vedi il mio piano", "#v-start .startgrid > div:last-child h2": "Cosa otterrai", "#v-start .startgrid > div:last-child p.small": "Di Mahsa Moradian · ultima revisione <span id=\"lastReview\"></span>. Ogni dato rimanda alla sua fonte; ciò che non è stato possibile verificare è indicato come “non verificato”. I punteggi sono valutazioni, non fatti.", "#v-start .story": "<h2>Perché ho creato questo sito</h2><img class=\"me\" src=\"mahsa-pixel.png\" width=\"140\" height=\"140\" alt=\"Ritratto pixel di Mahsa Moradian\"><p>Ciao! Sono Mahsa Moradian e sto costruendo la mia carriera verso il BIM data management in Italia.</p><p>Quando ho iniziato nel settore AEC avevo la continua paura di restare indietro: nuovi strumenti, plugin e norme ogni settimana, e nessuna risposta chiara a “cosa devo imparare adesso?”. Poi, nel lavoro di tutti i giorni, mi sono chiesta spesso come restare aggiornata e svolgere i miei compiti in modo più professionale.</p><p>Questo sito è la guida che avrei voluto avere: gratuita, con fonti e punteggi chiari, per capire cosa vale il tuo tempo in base al tuo ruolo e al tuo obiettivo. Spero che faccia risparmiare tempo anche a te; il tuo feedback è molto gradito.</p><p style=\"margin-top:14px\"><a class=\"btn\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Lascia un feedback (2 minuti)</a></p>", "#v-plan .vhead h2": "Il mio piano", "#v-plan .sub a[data-s=summary]": "Riepilogo", "#v-plan .sub a[data-s=radar]": "Radar delle competenze", "#v-plan .sub a[data-s=roadmap]": "Roadmap di 9 mesi", "#v-plan .sub a[data-s=courses]": "Corsi", "#v-plan [data-sub=summary] .grid2 > div:first-child p.small:not(.muted)": "<a href=\"#plan/roadmap\">Vedi la roadmap</a> · <a href=\"#plan/radar\">Vedi tutto sul radar</a>", "#v-plan [data-sub=summary] .grid2 > div:last-child p.small:not(.muted)": "<a href=\"#new/tools\">Vedi tutti gli strumenti e plugin</a>", "#v-plan .legend": " <span style=\"--c:var(--now)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-now\"/></svg>Da imparare ora</span><span style=\"--c:var(--later)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-later\"/></svg>Più avanti</span><span style=\"--c:var(--watch)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-watch\"/></svg>Da seguire</span><span style=\"--c:var(--ignore)\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-ignore\"/></svg>Da ignorare</span><span class=\"lg-rm\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-map\"/></svg>Punto cerchiato: nella tua roadmap</span>", "#v-plan [data-sub=radar] p.small": "Più vicino al centro = più utile da imparare adesso. Ogni spicchio è un tipo di competenza. Tocca un punto o un nome per vedere perché ha quel giudizio.", "#v-plan [data-sub=courses] p.intro": "Corsi per le competenze del radar, nell’ordine della tua roadmap. Costo e lingua sono quelli mostrati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare. <b>_</b> significa che non è verificato se un corso sia gratuito o a pagamento.", "#v-plan [data-sub=courses] details.crank": "<summary>Come sono ordinati e controllati i corsi</summary><p>In “Per il tuo piano” i corsi seguono la tua roadmap: prima la fase 1. Dentro una fase vengono prima i corsi affidabili: enti ufficiali, università e formazione dei produttori, o corsi con almeno 20 valutazioni; poi gli altri, dal voto più alto. I master universitari vanno in fondo, perché durano più di una fase della roadmap. \"Guarda l’anteprima\" compare solo se la pagina ufficiale mostra un’anteprima gratuita; apre quella pagina e qui non viene incorporato nulla. Le descrizioni dei corsi sono in inglese.</p>", "#v-new .vhead h2": "Novità", "#v-new .sub a[data-s=tools]": "Strumenti e plugin", "#v-new .sub a[data-s=week]": "Ultima revisione", "#v-new [data-sub=tools] p.intro": "Nuove funzioni, plugin e add-in che svolgono un’attività più velocemente o in modo nuovo, per lasciare il vecchio metodo. Ogni scheda indica cosa fa, cosa sostituisce, lo stato e le fonti. <b>_</b> significa che non è verificato se sia gratuito o a pagamento. Le schede sono in inglese.", "#v-ref > .wrap > h2": "Approfondimenti", "#v-ref .sub a[data-s=topics]": "Tutte le competenze", "#v-ref .sub a[data-s=italy]": "Contesto italiano", "#v-ref .sub a[data-s=method]": "Come si decidono i giudizi", "#v-ref .sub a[data-s=about]": "Chi sono e privacy", "#v-ref [data-sub=topics] p.intro": "Ogni competenza, valutata per il tuo ruolo obiettivo (<span id=\"refTarget\"></span>). Aprila per vedere lo stato verificato, il prossimo passo e le fonti (in inglese).", "#v-ref [data-sub=italy] .facts": "<div class=\"fact\"><strong>2 milioni di €</strong>Dal 1° gennaio 2025 il BIM è obbligatorio nei lavori pubblici di importo stimato superiore a questa soglia (D.Lgs. 36/2023 art. 43, come modificato dal D.Lgs. 209/2024). <a href=\"https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649\">Fonte</a></div><div class=\"fact\"><strong>638 gare</strong>Procedure di gara BIM nel 2025, per 1.496 milioni di €: il 27% delle gare per servizi di ingegneria e architettura, contro il 13,2% del 2024 (9° rapporto OICE). <a href=\"https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838\">Fonte</a></div><div class=\"fact\"><strong>4 ruoli certificabili</strong>La UNI 11337-7 definisce BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. Modellatore e data manager non sono ruoli UNI. <a href=\"https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf\">Fonte</a></div>", "#v-ref [data-sub=method]": "<div class=\"mwrap\"><p class=\"lead2\">Ogni competenza riceve uno di quattro giudizi: <b>Da imparare ora</b>, <b>Più avanti</b>, <b>Da seguire</b> o <b>Da ignorare</b>. Il giudizio nasce da quattro motivi:</p><ul class=\"mreasons\"><li><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-user\"/></svg><b>Valore per il tuo ruolo</b> Quanto conta la competenza per il ruolo a cui punti, da molto marginale a fondamentale. È una valutazione dell’autrice, diversa per ogni ruolo; i modellatori di architettura, strutture e impianti hanno valori diversi. <i>Conta doppio.</i></li><li><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-globe\"/></svg><b>Domanda in Italia</b> Quanto la chiedono le norme italiane, le gare pubbliche, i ruoli UNI e gli annunci di lavoro italiani, da bassa a forte. Con sole evidenze estere può essere al massimo “moderata”. Dove disponibile, la scheda mostra anche in quanti di 25 annunci BIM italiani su LinkedIn (campione datato) compare la competenza. <i>Conta doppio.</i></li><li><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-std\"/></svg><b>Quanto è consolidata</b> Una norma consolidata o uno strumento molto diffuso è più sicuro da imparare di qualcosa ancora emergente o sperimentale.</li><li><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#i-later\"/></svg><b>Tempo per un livello operativo</b> Lavorando a tempo pieno: poche settimane, circa 1–3 mesi, oppure 3 mesi o più. Più tempo toglie punti.</li></ul><div class=\"mex\" id=\"methodEx\"></div><details class=\"crank\"><summary>Formula esatta e soglie</summary><div class=\"formula\">Punteggio = 2 × Valore per il ruolo + 2 × Domanda in Italia + Consolidamento − Tempo</div><p>Valore per il ruolo e domanda in Italia vanno da 1 a 5. Consolidamento: norma o consolidato +3, emergente +2, sperimentale 0. Tempo: poche settimane 0, 1–3 mesi −1, 3 mesi o più −2. Il punteggio massimo possibile è 23.</p><p>Da imparare ora: le 5 competenze con il punteggio più alto, purché abbiano 18 o più. Le altre con 18 o più diventano Più avanti, così la risposta a “cosa imparo adesso?” resta breve. Più avanti: da 13 a 17. Da seguire: da 7 a 12. Da ignorare: 6 o meno. A parità di punteggio vince la competenza con evidenze più solide, poi quella che richiede meno tempo.</p></details><p><b>Roadmap</b> Ogni fase abbina un metodo o una norma a una competenza pratica. Per i profili junior le competenze che richiedono 3 mesi o più non entrano nelle prime due fasi. L’obiettivo determina il ruolo di riferimento.</p><p><b>Strumenti e plugin</b> Inseriti solo se una pagina ufficiale del produttore li conferma. Una data o un prezzo non confermati sono indicati come “non verificato” o <b>_</b>.</p></div><p class=\"small muted\" style=\"max-width:75ch;margin-top:16px\">Scarica tutti i dati: <a href=\"radar.json\">radar.json</a>.</p>", "#v-ref [data-sub=about]": "<div class=\"method\"><div><h3>Chi lo realizza</h3><p>Mahsa Moradian, che sta costruendo la sua carriera verso il BIM data management in Italia. È un progetto indipendente e gratuito: nessun produttore lo sponsorizza, e i link a corsi e strumenti sono link normali, non di affiliazione.</p><h3 style=\"margin-top:18px\">Come è fatto</h3><p>La ricerca è svolta con l’aiuto di un assistente AI. Ogni dato è controllato sulla fonte indicata accanto; ciò che non è stato possibile verificare è indicato come “non verificato”. Punteggi e pesi per ruolo sono valutazioni dell’autrice, secondo il metodo in <a href=\"#ref/method\">Come funzionano i punteggi</a>. Il sito viene rivisto ogni due settimane; la data dell’ultima revisione è nella pagina iniziale.</p></div><div><h3>Privacy</h3><p><b>Le visite</b> sono contate con <a href=\"https://www.goatcounter.com/\" target=\"_blank\" rel=\"noopener\">GoatCounter</a>, che dichiara di non usare cookie e di non tracciare i visitatori con identificativi univoci. Registra quale pagina o scheda viene aperta, non le tue scelte.</p><p><b>Ruolo, livello e obiettivo, e le competenze e i corsi che salvi</b>, restano solo nel tuo browser, così il sito li ricorda la volta successiva. Non vengono inviati da nessuna parte. Un link o un’email creati da “Salvati” contengono solo i nomi degli elementi salvati.</p><p><b>Il feedback</b> passa da un modulo Google. Le risposte sono conservate da Google e lette solo dall’autrice. L’email è facoltativa.</p><p><a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Contatti e feedback</a></p></div></div>", "#usefulQ": "<b>Questo sito ti è stato utile?</b>", "#usefulBtns": "<button type=\"button\" data-v=\"yes\">👍 Sì</button><button type=\"button\" data-v=\"no\">👎 Non molto</button>", "#usefulThanks": "Grazie! Vuoi dirci di più? <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">Lascia un feedback (2 minuti)</a>", "footer .wrap": "AEC Tech Radar · di Mahsa Moradian · revisione ogni due settimane · <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform\" target=\"_blank\" rel=\"noopener\">lascia un feedback</a> · <a href=\"#ref/about\">chi sono e privacy</a> · <a href=\"https://github.com/Mahsa-Moradian/aec-tech-radar\">codice su GitHub</a>"};
+Object.assign(IT_STATIC, {"#v-start .gamecard h2": "Gioca: da modellatore a data manager", "#v-start .gamecard p": "Un gioco del serpente di un minuto. Mangia competenze BIM, ottieni promozioni e guarda i pixel diventare più morbidi mentre cresci. Facoltativo, solo per divertimento.", "#v-start .gamecard .btn": "Gioca", "#snakeTitle": "Il serpente della carriera", "#snake-intro": "<p>Usa i tasti freccia, scorri sul campo o usa i pulsanti. Mangia 3 competenze per avere una promozione. Non toccare i bordi né te stesso.</p><p><b>Scegli la tua disciplina per iniziare:</b></p><div class=\"snakedisc\" id=\"snakeDisc\"><button type=\"button\" class=\"btn\" data-disc=\"arc\">Architettura</button><button type=\"button\" class=\"btn\" data-disc=\"str\">Strutture</button><button type=\"button\" class=\"btn\" data-disc=\"mep\">Impianti (MEP)</button></div><p class=\"small muted\" id=\"snakeBest\"></p>", "#snakeRoad": "Guarda la mia roadmap reale", "#snakeOther": "Cambia disciplina", "#snakeAgain": "Gioca ancora", "#v-plan [data-sub=saved] p.intro": "Competenze e corsi salvati con <b>☆ Salva</b>. Restano solo in questo browser, su questo dispositivo, e non vengono inviati da nessuna parte. Per averli su un altro dispositivo, copia il link alla tua lista o inviala a te stesso via email.", "#v-new .sub a[data-s=italy]": "Italia adesso", "#v-new [data-sub=italy] p.intro": "Cosa è cambiato nel mercato BIM italiano nelle ultime settimane: norme e gare, domanda di lavoro ed eventi. Ogni voce ha una data e una fonte. Le voci sul lavoro sono <b>piccoli campioni da ricerche pubbliche di offerte, non statistiche di mercato</b>. Post e offerte di LinkedIn non sono inclusi, perché non si possono leggere o contare in modo automatico. I testi delle voci sono in inglese.", "#v-plan [data-sub=courses] > p.small.muted:last-child": "Facoltativo: <a href=\"#plan/videos\">video introduttivi gratuiti</a> su YouTube per alcune competenze.", "#v-plan [data-sub=videos] p.intro": "<b>Facoltativo.</b> La raccomandazione principale sono la tua roadmap e i <a href=\"#plan/courses\">corsi</a>. Questi video gratuiti su YouTube sono solo un’introduzione rapida a una competenza. Sono inclusi solo video di canali ufficiali (l’organizzazione che cura la norma o il prodotto) e video in italiano. Esistenza, titolo e canale sono confermati tramite il servizio ufficiale oEmbed di YouTube; <b>qualità dei contenuti, visualizzazioni e “mi piace” non sono verificati</b>, quindi i video non sono ordinati per popolarità.", "#v-plan [data-sub=videos] details.crank": "<summary>Come sono scelti e controllati i video</summary><p>I video sono collegati, non incorporati: su questo sito non si carica nessun player YouTube né tracciamento di Google. Un video è scelto se spiega una competenza del radar e proviene da un canale ufficiale oppure è in italiano. YouTube non mostra una valutazione, e per questo elenco non è stato possibile controllare visualizzazioni e “mi piace” né guardare i video, quindi non si afferma nulla sulla loro qualità o popolarità. Titoli e canali sono riportati come su YouTube; molti video sono in inglese.</p>"});
 const EN_STATIC = {};
 const fmtDate = d => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d || ''); if (!m) return d || ''; const mon = (LANG === 'it' ? ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[+m[2]-1]; return (m[3] ? (+m[3]) + ' ' : '') + mon + ' ' + m[1]; };
 
@@ -49,13 +50,16 @@ function state(){
   return {role, level, goal, target};
 }
 
+const NOW_MAX = 5, EVR = {Strong:2, Medium:1, Weak:0};
 function scored(target){
   const key = ROLES[target].w;
   return DATA.topics.map(t => {
     const rv = t.w[key];
     const score = 2*rv + 2*t.demand + MAT[t.maturity] - EFF[t.effort];
     return {...t, rv, score, v: verdict(score)};
-  }).sort((a,b) => b.score - a.score || EFF[a.effort] - EFF[b.effort]);
+  }).sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || a.topic.localeCompare(b.topic))
+  // Only the 5 highest-ranked skills with 18+ are "Learn now"; other 18+ skills become "Learn later", so the answer to "what next?" stays short
+    .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= NOW_MAX ? {...t, v: 'Learn later', capped: true} : t);
 }
 
 function roadmap(list, st){
@@ -74,6 +78,8 @@ function roadmap(list, st){
 
 function drawRadar(list){
   const svg = $('#radar'), cx = 320, cy = 320, R = 228;
+  const plan = {}; try { roadmap(list, state()).forEach((p,i) => [p.m,p.s].forEach(t => { if (t) plan[t.id] = i + 1; })); } catch(e) {}
+  const rmIds = new Set(Object.keys(plan));
   const cats = ['Standards & methods','Regulation','openBIM','Data management','Data & analytics','Automation & coding','Cloud data platforms','AI & digital twins'];
   // ring: [inner, outer, best score, worst score]
   const ring = {'Learn now':[0,.42,23,18],'Learn later':[.42,.64,17,13],'Watch':[.64,.84,12,7],'Ignore':[.84,1,6,-2]};
@@ -90,7 +96,7 @@ function drawRadar(list){
   });
   // ring names on the left horizontal axis, between the dots
   Object.entries(ring).forEach(([v,[r0,r1]]) =>
-    g += `<text class="ring" x="${cx - R*(r0+r1)/2}" y="${cy-5}" text-anchor="middle">${tr({'Learn now':'Now','Learn later':'Later','Watch':'Watch','Ignore':'Ignore'}[v], {'Learn now':'Ora','Learn later':'Dopo','Watch':'Seguire','Ignore':'Ignorare'}[v])}</text>`);
+    g += `<text class="ring" x="${v === 'Ignore' ? cx : cx + (v === 'Watch' ? 1 : -1)*R*(r0 === 0 ? 0.24 : (r0+r1)/2)}" y="${v === 'Ignore' ? cy - R*0.92 + 4 : cy + 4}" text-anchor="middle" style="fill:${colorOf(v)}">${esc(tr({'Learn now':'NOW','Learn later':'LATER','Watch':'WATCH','Ignore':'IGNORE'}[v], {'Learn now':'ORA','Learn later':'DOPO','Watch':'SEGUI','Ignore':'IGNORA'}[v]))}</text>`);
   list.forEach((t,i) => t.n = i + 1);
   cats.forEach((c,i) => {
     const a0 = i*span - Math.PI/2, pad = span*0.12;
@@ -103,11 +109,54 @@ function drawRadar(list){
       const rr = R*(r0 + (r1-r0)*lane) + (r0 === 0 ? 10 : 0);
       const a = a0 + pad + (span - 2*pad)*((k + 0.5)/n);
       const x = (cx + rr*Math.cos(a)).toFixed(1), y = (cy + rr*Math.sin(a)).toFixed(1);
-      g += `<g class="dot" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${t.n}. ${esc(t.topic)}: ${VL(t.v)}, ${tr('score','punteggio')} ${t.score}"><title>${t.n}. ${esc(t.topic)} — ${VL(t.v)} (${t.score})</title><circle cx="${x}" cy="${y}" r="14" fill="${colorOf(t.v)}" stroke="var(--panel)" stroke-width="2"/><text class="num${t.v === 'Ignore' ? ' dark' : ''}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${t.n}</text></g>`;
+      const inR = rmIds.has(t.id);
+      g += `<g class="dot${inR ? ' inr' : ''}" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.topic)}: ${esc(VL(t.v))}${inR ? ', ' + tr('in your roadmap','nella tua roadmap') : ''}"><title>${esc(t.topic)} — ${esc(VL(t.v))}</title>${inR ? `<circle class="halo" cx="${x}" cy="${y}" r="17"/>` : ''}<circle class="core" cx="${x}" cy="${y}" r="11" fill="${colorOf(t.v)}" stroke="var(--panel)" stroke-width="2"/></g>`;
     });
   });
   svg.innerHTML = g;
-  $('#radarKey').innerHTML = list.map(t => `<li><button type="button" data-id="${esc(t.id)}"><span class="kn${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${t.n}</span><span class="kt">${esc(t.topic)}</span><span class="ks" aria-label="${tr('score','punteggio')} ${t.score}/23">${t.score}<span class="max">/23</span></span></button></li>`).join('');
+  // key: skills grouped by verdict, as buttons that select a dot
+  $('#radarKey').innerHTML = VERDICTS.map(([v]) => { const ts = list.filter(t => t.v === v); return ts.length ? `<div class="kgrp"><h4 style="--c:${colorOf(v)}">${ic(VICON[v])}${esc(VL(v))} <span class="muted">(${ts.length})</span></h4><div class="kchips">${ts.map(t => `<button type="button" data-id="${esc(t.id)}" aria-pressed="false"><span class="kd" style="--c:${colorOf(v)}"></span>${esc(t.topic)}${rmIds.has(t.id) ? `<span class="kr" title="${tr('In your roadmap','Nella tua roadmap')}">${ic('map')}<span class="sr">${tr(' (in your roadmap)',' (nella tua roadmap)')}</span></span>` : ''}</button>`).join('')}</div></div>` : ''; }).join('');
+  radarList = list; radarPlan = plan;
+  selectSkill(radarSel && list.some(t => t.id === radarSel) ? radarSel : list[0].id, false);
+}
+
+// Selected skill on the radar: highlight its dot and show its reasons in the side card
+let radarSel = null, radarList = [], radarPlan = {};
+function selectSkill(id, focusCard){
+  const t = radarList.find(x => x.id === id); if (!t) return;
+  radarSel = id;
+  document.querySelectorAll('#radar .dot').forEach(d => d.classList.toggle('sel', d.dataset.id === id));
+  document.querySelectorAll('#radarKey button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  const ph = radarPlan[id];
+  const nC = (DATA.courses || []).filter(c => c.topics.includes(id)).length;
+  $('#rcard').innerHTML = `
+    <div class="rch"><span class="pill${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${ic(VICON[t.v])}${esc(VL(t.v))}</span>${ph ? `<span class="inplan">${ic('map')}${tr('In your roadmap: phase','Nella tua roadmap: fase')} ${ph}</span>` : ''}</div>
+    <h3 tabindex="-1">${esc(t.topic)}</h3>
+    <p class="small muted">${ic(CICON[t.cat] || 'info')}${esc(CATL(t.cat))}</p>
+    <p class="rwhy"><b>${tr('Why this verdict','Perché questo giudizio')}</b></p>
+    ${factorRows(t, RL(state().target))}
+    <p><b>${tr('Next step:','Prossimo passo:')}</b> ${esc(t.next)}</p>
+    <p class="cact">${nC ? `<a href="#plan/courses">${ic('course')}${tr(`Courses (${nC})`, `Corsi (${nC})`)}</a>` : ''}<a href="#ref/topics" data-open="${esc(t.id)}">${ic('info')}${tr('Status and sources','Stato e fonti')}</a></p>
+    <div class="rcbtns">${saveBtn('skills', t.id)}<button type="button" class="savebtn ghost" data-copy="${esc(t.id)}">${ic('link')}${tr('Copy link to this card','Copia il link a questa scheda')}</button></div>
+    <p class="small" id="rcMsg" role="status" aria-live="polite"></p>`;
+  if (focusCard) $('#rcard h3').focus({preventScroll:false});
+}
+
+// The four reasons behind a verdict, shown as plain rows (the total score is shown only on the method page)
+function factorRows(t, roleLabel){
+  const dots = n => `<span class="fd" aria-hidden="true">${[1,2,3,4,5].map(i => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`;
+  const rw = n => n >= 5 ? tr('core','fondamentale') : n === 4 ? tr('important','importante') : n === 3 ? tr('useful','utile') : n === 2 ? tr('minor','marginale') : tr('very minor','molto marginale');
+  const dw = n => n >= 5 ? tr('strong','forte') : n === 4 ? tr('clear','chiara') : n === 3 ? tr('moderate','moderata') : tr('low','bassa');
+  const m = {Standard:tr('Established standard','Norma consolidata'), Established:tr('Stable, widely used','Stabile, molto diffuso'), Emerging:tr('Still emerging','Ancora emergente'), Experimental:tr('Experimental','Sperimentale')}[t.maturity] || t.maturity;
+  const e = {Low:tr('A few weeks','Poche settimane'), Medium:tr('About 1–3 months','Circa 1–3 mesi'), High:tr('3 months or more','3 mesi o più')}[t.effort] || t.effort;
+  const row = (icn, label, val, extra) => `<li>${ic(icn)}<span class="fl">${label}</span>${extra || ''}<span class="fv">${val}</span></li>`;
+  return `<ul class="factors">
+    ${row('user', tr(`Value for ${roleLabel}`, `Valore per ${roleLabel}`), esc(rw(t.rv)) + `<span class="sr"> (${t.rv} ${tr('of','su')} 5)</span>`, dots(t.rv))}
+    ${row('globe', tr('Demand in Italy','Domanda in Italia'), esc(dw(t.demand)) + `<span class="sr"> (${t.demand} ${tr('of','su')} 5)</span>`, dots(t.demand))}
+    ${(() => { const J = DATA.jobSample, n = J && J.counts ? J.counts[t.id] : null; return n == null ? '' : `<li class="fjob">${ic('tool')}<span class="fl">${tr(`In ${n} of ${J.n} Italian BIM job ads on LinkedIn`, `In ${n} annunci BIM italiani su ${J.n} (LinkedIn)`)} <span class="muted">(${tr('sample of','campione del')} ${esc(fmtDate(J.date))})</span></span></li>`; })()}
+    ${row('std', tr('How settled','Quanto è consolidato'), esc(m))}
+    ${row('later', tr('Time to working level','Tempo per un livello operativo'), esc(e))}
+  </ul>`;
 }
 
 // Plain-language reason behind a score, built only from the scored inputs (no new facts)
@@ -139,12 +188,13 @@ function renderList(list){
     `<button type="button" data-f="${esc(k)}" aria-pressed="${filter===k}">${esc(l)} (${k==='all'?list.length:list.filter(t=>t.v===k).length})</button>`).join('');
   $('#list').innerHTML = list.filter(t => filter === 'all' || t.v === filter).map(t => `
     <details class="topic" id="t-${esc(t.id)}">
-      <summary><span class="pill${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${ic(VICON[t.v])}${esc(VL(t.v))}</span><span><span class="tname">${esc(t.topic)}</span><br><span class="tcat">${ic(CICON[t.cat] || 'info')}${esc(CATL(t.cat))}</span></span><span class="score" aria-label="${tr('score','punteggio')} ${t.score}/23"><span class="sl">${tr('Score','Punteggio')}</span>${t.score}<span class="max">/23</span></span></summary>
+      <summary><span class="pill${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${ic(VICON[t.v])}${esc(VL(t.v))}</span><span><span class="tname">${esc(t.topic)}</span><br><span class="tcat">${ic(CICON[t.cat] || 'info')}${esc(CATL(t.cat))}</span></span></summary>
       <div class="tbody">
-        <div class="meta"><span>${tr('Role value','Valore per il ruolo')} ${t.rv}/5</span><span>${tr('Italy demand','Domanda in Italia')} ${t.demand}/5</span><span>${esc(MATL(t.maturity))}</span><span>${tr('Effort','Impegno')} ${esc(EFFL(t.effort))}</span><span>${tr('Evidence','Evidenze')} ${esc(EVL(t.evidence))}</span></div>
+        <div><b>${tr('Why this verdict','Perché questo giudizio')}</b>${factorRows(t, RL(state().target))}<span class="small muted">${tr('Strength of evidence:','Solidità delle evidenze:')} ${esc(EVL(t.evidence))}</span></div>
         <div><b>${tr('Status (verified):','Stato (verificato):')}</b> ${esc(t.status)}</div>
         <div><b>${tr('In plain words:','In parole semplici:')}</b> ${esc(whyText(t, RL(state().target)))}</div>
         <div><b>${tr('Next step:','Prossimo passo:')}</b> ${esc(t.next)}</div>
+        <div class="rcbtns">${saveBtn('skills', t.id)}</div>
         <div><b>${tr('Sources','Fonti')}</b> <span class="small muted">(${tr('source date','data della fonte')} ${esc(fmtDate(t.sourceDate))}, ${tr('reviewed','revisione')} ${esc(fmtDate(t.reviewed))})</span>
           <ul>${t.sources.map(s => `<li><a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></div>
       </div>
@@ -169,9 +219,19 @@ function render(){
   $('#refTarget').textContent = tl;
   $('#sumTitle').textContent = tr('Your top 5 skills to learn','Le tue 5 competenze principali da imparare');
   $('#sumText').textContent = tr(`Scored for the ${tl} role. ${now} of ${list.length} skills are "Learn now".`, `Valutate per il ruolo ${tl}. ${now} competenze su ${list.length} sono "Da imparare ora".`);
-  const how = ic('info') + '<span>' + tr('<b>How the score works:</b> 2 × role value + 2 × Italy demand + maturity − effort, out of 23. <b>Learn now</b> 18 or more, <b>Learn later</b> 13–17, <b>Watch</b> 7–12, <b>Ignore</b> 6 or less. Scores are the author’s judgment; the facts behind them have sources. <a href="#ref/method">Full method</a>', '<b>Come si calcola il punteggio:</b> 2 × valore per il ruolo + 2 × domanda in Italia + maturità − impegno, su 23. <b>Da imparare ora</b> 18 o più, <b>Più avanti</b> 13–17, <b>Da seguire</b> 7–12, <b>Da ignorare</b> 6 o meno. I punteggi sono una valutazione dell’autrice; i fatti alla base hanno una fonte. <a href="#ref/method">Metodo completo</a>') + '</span>';
-  $('#scoreHow').innerHTML = how; $('#scoreHow2').innerHTML = how;
-  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#ref/topics" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· <span class="vtag" style="color:${colorOf(t.v)}">${ic(VICON[t.v])}</span> ${esc(VL(t.v))} · ${tr('score','punteggio')} ${t.score}/23</span><span class="why">${esc(whyText(t, tl))}</span></li>`).join('');
+  const how = ic('info') + '<span>' + tr('Each verdict comes from four reasons: value for the role, demand in Italy, how settled the skill is and the time to learn it. <a href="#ref/method">How verdicts are decided</a>', 'Ogni giudizio nasce da quattro motivi: valore per il ruolo, domanda in Italia, quanto è consolidata la competenza e il tempo per impararla. <a href="#ref/method">Come si decidono i giudizi</a>') + '</span>';
+  $('#scoreHow').innerHTML = how;
+  { const t = list[0];
+    const rw = n => n >= 5 ? tr('core','fondamentale') : n === 4 ? tr('important','importante') : n === 3 ? tr('useful','utile') : n === 2 ? tr('minor','marginale') : tr('very minor','molto marginale');
+    const dw = n => n >= 5 ? tr('strong','forte') : n === 4 ? tr('clear','chiara') : n === 3 ? tr('moderate','moderata') : tr('low','bassa');
+    const th = {'Learn now':tr('18 or more and among the top 5','18 o più e tra le prime 5'), 'Learn later':t.capped ? tr('18 or more, but outside the top 5','18 o più, ma fuori dalle prime 5') : tr('13 to 17','da 13 a 17'), 'Watch':tr('7 to 12','da 7 a 12'), 'Ignore':tr('6 or less','6 o meno')}[t.v];
+    const ex = $('#methodEx'); if (ex) ex.innerHTML = `<b>${tr(`Example for the ${tl} role: ${esc(t.topic)}`, `Esempio per il ruolo ${tl}: ${esc(t.topic)}`)}</b><ol>
+      <li>${tr('Value for the role','Valore per il ruolo')}: ${esc(rw(t.rv))} (${t.rv} ${tr('of','su')} 5) → ${2*t.rv} ${tr('points','punti')}</li>
+      <li>${tr('Demand in Italy','Domanda in Italia')}: ${esc(dw(t.demand))} (${t.demand} ${tr('of','su')} 5) → ${2*t.demand} ${tr('points','punti')}</li>
+      <li>${tr('How settled','Quanto è consolidata')}: ${esc({Standard:tr('established standard','norma consolidata'), Established:tr('stable, widely used','stabile, molto diffuso'), Emerging:tr('still emerging','ancora emergente'), Experimental:tr('experimental','sperimentale')}[t.maturity] || t.maturity)} → +${MAT[t.maturity]}</li>
+      <li>${tr('Time to working level','Tempo per un livello operativo')}: ${esc({Low:tr('a few weeks','poche settimane'), Medium:tr('about 1–3 months','circa 1–3 mesi'), High:tr('3 months or more','3 mesi o più')}[t.effort] || t.effort)} → −${EFF[t.effort]}</li></ol>
+      <p style="margin:8px 0 0">${tr(`Total: <b>${t.score} of 23</b>, so the verdict is <b>${esc(VL(t.v))}</b> (${th}). Change your role or goal on the start page and this example changes too.`, `Totale: <b>${t.score} su 23</b>, quindi il giudizio è <b>${esc(VL(t.v))}</b> (${th}). Se cambi ruolo o obiettivo nella pagina iniziale, anche questo esempio cambia.`)}</p>`; }
+  $('#topList').innerHTML = list.slice(0,5).map(t => `<li><a href="#skill/${esc(t.id)}" data-id="${esc(t.id)}">${esc(t.topic)}</a> <span>· <span class="vtag" style="color:${colorOf(t.v)}">${ic(VICON[t.v])}</span> ${esc(VL(t.v))}</span><span class="why">${esc(whyText(t, tl))}</span></li>`).join('');
   const ph0 = roadmap(list, st)[0];
   const pt = `${ph0.m ? esc(ph0.m.topic) : '—'}${ph0.s ? ' + ' + esc(ph0.s.topic) : ''}`;
   $('#ovPriority').innerHTML = tr(`<b>Start this month:</b> ${pt}. This is phase 1 of your <a href="#plan/roadmap">9-month roadmap</a>, with matching <a href="#plan/courses">courses</a>.`, `<b>Inizia questo mese:</b> ${pt}. È la fase 1 della tua <a href="#plan/roadmap">roadmap di 9 mesi</a>, con i <a href="#plan/courses">corsi</a> collegati.`);
@@ -181,10 +241,11 @@ function render(){
     $('#startProfile').textContent = tr(`For a ${rl} (${LV.toLowerCase()}) whose goal is: ${GL}. The plan targets the ${tl} role.`, `Profilo: ${rl} (${LV.toLowerCase()}), obiettivo: ${GL}. Il piano punta al ruolo ${tl}.`);
     const row = (icn, k, v, cls) => `<li${cls ? ` class="${cls}"` : ''}><span class="gi">${ic(icn)}</span><span class="gk">${k}</span><span class="gv">${v}</span></li>`;
     $('#startPreview').innerHTML =
-      row('now', tr('Top skill right now','Competenza principale adesso'), `${esc(list[0].topic)} <span class="muted">(${list[0].score}/23)</span>`) +
+      row('now', tr('Top skill right now','Competenza principale adesso'), `${esc(list[0].topic)} <span class="muted">(${esc(VL(list[0].v))})</span>`) +
       row('map', tr('Your 9-month roadmap','La tua roadmap di 9 mesi'), tr(`3 phases · starts with ${esc(ph0s[0].m ? ph0s[0].m.topic : list[0].topic)}`, `3 fasi · si parte da ${esc(ph0s[0].m ? ph0s[0].m.topic : list[0].topic)}`)) +
       row('course', tr('Courses for your plan','Corsi per il tuo piano'), `<a href="#plan/courses">${tr(`${pc.length} of ${(DATA.courses || []).length} courses match your plan`, `${pc.length} corsi su ${(DATA.courses || []).length} adatti al tuo piano`)}</a> <span class="muted">· ${tr(`${pf} free`, `${pf} gratuiti`)}</span>`, 'key') +
       row('tool', tr('New tools and plugins','Nuovi strumenti e plugin'), tr(`${nTools} for ${disc === 'all' ? 'all disciplines' : DISC[disc]}`, `${nTools} per ${disc === 'all' ? 'tutte le discipline' : DISC_IT[disc]}`));
+    const va = $('#v-plan .sub a[data-s=videos]'); if (va) va.innerHTML = esc(tr('Optional videos','Video facoltativi'));
     const ca = $('#v-plan .sub a[data-s=courses]'); if (ca) ca.innerHTML = esc(tr('Courses','Corsi')) + `<span class="cnt" title="${tr(pc.length + ' courses match your plan', pc.length + ' corsi adatti al tuo piano')}" aria-label="${tr(pc.length + ' courses match your plan', pc.length + ' corsi adatti al tuo piano')}">${pc.length}</span>`;
   }
   renderTools();
@@ -192,11 +253,14 @@ function render(){
   const ph = roadmap(list, st);
   const lvl = tr({junior:'As a junior, high-effort topics wait until the last phase.', mid:'', senior:'As a senior, any topic can enter the plan.'}[st.level], {junior:'Per un profilo junior, gli argomenti più impegnativi arrivano nell’ultima fase.', mid:'', senior:'Per un profilo senior, qualsiasi argomento può entrare nel piano.'}[st.level]);
   $('#rmText').textContent = tr(`Three phases of about three months. Each pairs one method or standard with one hands-on skill, chosen by score for the ${tl} role. ${lvl}`, `Tre fasi di circa tre mesi. Ognuna abbina un metodo o una norma a una competenza pratica, scelti in base al punteggio per il ruolo ${tl}. ${lvl}`).trim();
-  const cl = t => { const cs = coursesFor(t.id).slice(0,2); return cs.length ? `<div class="courses"><span class="small muted">${tr('Suggested courses','Corsi suggeriti')}</span>${cs.map(c => `<span class="cl"><a href="#plan/courses" data-course="${cidx(c)}">${esc(c.name)}</a>${costChip(c)}<span class="small muted">${c.rating == null ? '' : '★ ' + c.rating.toFixed(1)}${c.preview ? (c.rating == null ? '' : ' · ') + tr('preview','anteprima') : ''}</span></span>`).join('')}</div>` : ''; };
-  const step = (t, kind) => t ? `<div class="step"><span class="kind">${kind}</span><span class="name">${esc(t.topic)}</span><span>${esc(t.next)}</span><span class="small muted">${tr('Score','Punteggio')} ${t.score}/23 · ${tr('effort','impegno')} ${esc(EFFL(t.effort))}</span>${cl(t)}</div>` : `<div class="step"><span class="kind">${kind}</span><span class="muted">${tr('No further topic scores 13+ for this role.','Nessun altro argomento raggiunge 13+ per questo ruolo.')}</span></div>`;
+  const cl = t => { const cs = coursesFor(t.id, st.goal).slice(0,2); return cs.length ? `<div class="courses"><span class="small muted">${tr('Suggested courses','Corsi suggeriti')}</span>${cs.map(c => `<span class="cl"><a href="#plan/courses" data-course="${cidx(c)}">${esc(c.name)}</a>${costChip(c)}<span class="small muted">${c.rating == null ? '' : '★ ' + c.rating.toFixed(1)}${c.preview ? (c.rating == null ? '' : ' · ') + tr('preview','anteprima') : ''}</span></span>`).join('')}</div>` : ''; };
+  const step = (t, kind) => t ? `<div class="step"><span class="kind">${kind}</span><span class="name">${esc(t.topic)}</span><span>${esc(t.next)}</span><span class="small muted">${esc(VL(t.v))} · ${tr('time to learn','tempo per imparare')}: ${esc({Low:tr('a few weeks','poche settimane'), Medium:tr('about 1–3 months','circa 1–3 mesi'), High:tr('3 months or more','3 mesi o più')}[t.effort] || EFFL(t.effort))}</span>${cl(t)}</div>` : `<div class="step"><span class="kind">${kind}</span><span class="muted">${tr('No further topic scores 13+ for this role.','Nessun altro argomento raggiunge 13+ per questo ruolo.')}</span></div>`;
   $('#phases').innerHTML = ph.map((p,i) => `<li><span class="node" aria-hidden="true">${i+1}</span><span class="when">${tr('Phase','Fase')} ${i+1} · ${tr('months','mesi')} ${i*3+1}–${i*3+3}</span><div class="card">${step(p.m,ic('std') + tr('Method or standard','Metodo o norma'))}${step(p.s,ic('code') + tr('Hands-on skill','Competenza pratica'))}</div></li>`).join('');
   $('#phases').setAttribute('aria-label', tr('Roadmap phases','Fasi della roadmap'));
   if (DATA.courses) renderCourses();
+  if (DATA.videos) renderVideos();
+  renderSaved();
+  requestAnimationFrame(revealSub);
   renderList(list);
 }
 
@@ -223,12 +287,17 @@ function renderTools(){
     </article>`).join('');
 }
 const costKind = c => c.cost === 'Free' ? 'free' : c.cost === '_' ? 'unknown' : 'paid';
-// Best score first: rated courses with 20+ ratings by rating, then rated with fewer, then courses whose page shows no rating.
-const tier = c => c.rating == null ? 2 : (c.ratingCount >= 20 ? 0 : 1);
+// Ranking: trusted first (official bodies, universities, standards and vendors' own learning, or 20+ ratings), then the rest.
+// Within a group: higher rating, then more ratings. Long programmes (university masters) go last; they do not fit one roadmap phase.
+const OFFICIAL = /^(BSI|buildingSMART|Accredia|TÜV|NQA|Microsoft Learn|Autodesk|Politecnico|Università|ANCE|BIMcollab)/;
+const trusted = c => c.kind === 'certification' || OFFICIAL.test(c.provider) || (c.ratingCount || 0) >= 20;
+const tier = c => (c.long ? 2 : 0) + (trusted(c) ? 0 : 1);
 const byScore = (a,b) => tier(a) - tier(b) || (b.rating||0) - (a.rating||0) || (b.ratingCount||0) - (a.ratingCount||0);
 const ratingText = c => c.rating == null ? tr('no rating on page','nessuna valutazione sulla pagina') : `★ ${c.rating.toFixed(1)} (${c.ratingCount.toLocaleString(LANG === 'it' ? 'it-IT' : 'en-US')})`;
-function coursesFor(id){
-  return (DATA.courses || []).filter(c => c.topics.includes(id)).sort(byScore);
+function coursesFor(id, goal){
+  // for the certification goal, the UNI 11337 phase suggests the certification route first
+  const cert = c => goal === 'cert' && id === 'uni11337' && c.kind === 'certification' ? 0 : 1;
+  return (DATA.courses || []).filter(c => c.topics.includes(id) && !c.long).sort((a,b) => cert(a) - cert(b) || byScore(a,b));
 }
 let cfilter = 'plan';
 // Brand colour only: the name is plain text, no logo (logo use is restricted by the companies' brand rules).
@@ -264,11 +333,12 @@ function renderCourses(){
   const platform = c => c.provider.replace(/\s*\(.*$/,'');
   const rate = c => c.rating == null ? tr('No rating on the page','Nessuna valutazione sulla pagina') : `${c.rating.toFixed(1)} (${c.ratingCount.toLocaleString(LANG === 'it' ? 'it-IT' : 'en-US')} ${tr('ratings','valutazioni')}) · ${esc(platform(c))}`;
   const langL = l => l === 'EN' ? tr('English','Inglese') : l === 'IT' ? tr('Italian','Italiano') : tr('Language not stated','Lingua non indicata');
-  $('#courseList').innerHTML = all.filter(fit).sort(byScore).map(c => {
+  const phaseC = c => cfilter === 'plan' ? Math.min(...c.topics.map(id => plan[id] ? plan[id].phase : 9)) : 0;
+  $('#courseList').innerHTML = all.filter(fit).sort((a,b) => phaseC(a) - phaseC(b) || byScore(a,b)).map(c => {
     const inPlan = c.topics.map(id => plan[id]).filter(Boolean).sort((a,b) => a.phase - b.phase)[0];
     const tops = c.topics.map(id => sc[id]).filter(Boolean).sort((a,b) => b.score - a.score);
     const main = inPlan ? inPlan.t : tops[0];
-    const allFits = c.topics.map(id => { const t = sc[id]; return t ? `${esc(t.topic)} <span class="muted">(${esc(VL(t.v))}, ${t.score}/23)</span>` : esc(names[id] || id); }).join('; ');
+    const allFits = c.topics.map(id => { const t = sc[id]; return t ? `${esc(t.topic)} <span class="muted">(${esc(VL(t.v))})</span>` : esc(names[id] || id); }).join('; ');
     const prev = c.preview ? `<a href="${esc(safeUrl(c.preview.url))}" target="_blank" rel="noopener">${ic('play')}${tr('Watch preview','Guarda l’anteprima')}<span class="sr">${tr(' on the official page (opens in a new tab)',' sulla pagina ufficiale (si apre in una nuova scheda)')}</span></a>`
       : c.cost === 'Free' ? '' : `<span class="na">${ic('play')}${tr('Preview not confirmed','Anteprima non confermata')}</span>`;
     const cd = costDetail(c);
@@ -282,8 +352,8 @@ function renderCourses(){
         <li>${ic('globe')}${esc(langL(c.lang))}</li>
         <li>${ic('star')}${rate(c)}</li>
       </ul>
-      ${main ? `<p class="cfit">${ic('fit')}<span><b>${tr('Supports:','Utile per:')}</b> ${esc(main.topic)} <span class="muted">(${esc(VL(main.v))}, ${main.score}/23)</span>${c.topics.length > 1 ? ` <span class="muted">${tr('+ ' + (c.topics.length - 1) + ' more','+ altre ' + (c.topics.length - 1))}</span>` : ''}</span></p>` : ''}
-      <div class="cact"><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${ic('ext')}${tr('Official course page','Pagina ufficiale del corso')}<span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a>${prev}</div>
+      ${main ? `<p class="cfit">${ic('fit')}<span><b>${tr('Supports:','Utile per:')}</b> ${esc(main.topic)} <span class="muted">(${esc(VL(main.v))})</span>${c.topics.length > 1 ? ` <span class="muted">${tr('+ ' + (c.topics.length - 1) + ' more','+ altre ' + (c.topics.length - 1))}</span>` : ''}</span></p>` : ''}
+      <div class="cact"><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${ic('ext')}${tr('Official course page','Pagina ufficiale del corso')}<span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a>${prev}${saveBtn('courses', ckey(c))}</div>
       <details class="cdet"><summary>${tr('More details','Più dettagli')}</summary>
         <p>${esc(c.notes)}</p>
         <p><b>${tr('All supported skills:','Tutte le competenze collegate:')}</b> ${allFits}</p>
@@ -291,6 +361,150 @@ function renderCourses(){
       </details>
     </article>`; }).join('');
 }
+
+// Free YouTube videos: links only, no embedded player. Views and likes are not verified, so order is official channel first, then roadmap phase, then title.
+let vfilter = 'plan';
+function renderVideos(){
+  const all = DATA.videos || [];
+  const names = Object.fromEntries(DATA.topics.map(t => [t.id, t.topic]));
+  let plan = {};
+  try { const st = state(); roadmap(scored(st.target), st).forEach((p,i) => [p.m,p.s].forEach(t => { if (t) plan[t.id] = {phase:i+1, t}; })); } catch(e) {}
+  const sc = (() => { try { return Object.fromEntries(scored(state().target).map(t => [t.id, t])); } catch(e) { return {}; } })();
+  const inPlanV = v => v.topics.some(id => plan[id]);
+  const phaseOf = v => Math.min(...v.topics.map(id => plan[id] ? plan[id].phase : 9));
+  const fit = v => vfilter === 'all' || (vfilter === 'plan' ? inPlanV(v) : vfilter === 'official' ? v.official : v.lang === 'IT');
+  const n = k => k === 'all' ? all.length : k === 'plan' ? all.filter(inPlanV).length : k === 'official' ? all.filter(v => v.official).length : all.filter(v => v.lang === 'IT').length;
+  const opts = [['plan',tr('For your plan','Per il tuo piano')],['all',tr('All videos','Tutti i video')],['official',tr('Official channels','Canali ufficiali')],['it',tr('In Italian','In italiano')]];
+  $('#vfilters').innerHTML = opts.map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${vfilter===k}">${esc(l)} (${n(k)})</button>`).join('');
+  $('#vplanNote').textContent = vfilter === 'plan' ? tr(`Showing the ${n('plan')} of ${all.length} videos that match a skill in your 9-month roadmap. Choose "All videos" to see every video.`, `Sono mostrati i ${n('plan')} video su ${all.length} collegati a una competenza della tua roadmap di 9 mesi. Scegli "Tutti i video" per vederli tutti.`) : '';
+  const langL = l => l === 'EN' ? tr('English','Inglese') : l === 'IT' ? tr('Italian','Italiano') : tr('Language not stated','Lingua non indicata');
+  const list = all.filter(fit).sort((a,b) => (b.official - a.official) || (phaseOf(a) - phaseOf(b)) || a.title.localeCompare(b.title));
+  $('#videoList').innerHTML = list.length ? list.map(v => {
+    const inPlan = v.topics.map(id => plan[id]).filter(Boolean).sort((a,b) => a.phase - b.phase)[0];
+    const main = inPlan ? inPlan.t : v.topics.map(id => sc[id]).filter(Boolean).sort((a,b) => b.score - a.score)[0];
+    const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
+    const allFits = v.topics.map(id => { const t = sc[id]; return t ? `${esc(t.topic)} <span class="muted">(${esc(VL(t.v))})</span>` : esc(names[id] || id); }).join('; ');
+    return `
+    <article class="ccard" aria-label="${esc(v.title)}">
+      ${inPlan ? `<span class="inplan">${ic('fit')}${tr('In your roadmap: phase','Nella tua roadmap: fase')} ${inPlan.phase}</span>` : ''}
+      <a class="cname" href="${esc(url)}" target="_blank" rel="noopener">${esc(v.title)}<span class="sr">${tr(' (YouTube, opens in a new tab)',' (YouTube, si apre in una nuova scheda)')}</span></a>
+      <span class="prov">${esc(v.channel)}</span>
+      <ul class="cfacts">
+        <li>${v.official ? `<span class="vchip">${ic('std')}${tr('Official channel','Canale ufficiale')}</span>` : `<span class="small">${tr('Industry channel','Canale del settore')}</span>`}</li>
+        <li>${ic('globe')}${esc(langL(v.lang))}</li>
+        <li>${ic('star')}${v.stats ? esc(v.stats) : tr('Views and likes not verified','Visualizzazioni e “mi piace” non verificati')}</li>
+      </ul>
+      ${main ? `<p class="cfit">${ic('fit')}<span><b>${tr('Supports:','Utile per:')}</b> ${esc(main.topic)} <span class="muted">(${esc(VL(main.v))})</span>${v.topics.length > 1 ? ` <span class="muted">${tr('+ ' + (v.topics.length - 1) + ' more','+ altre ' + (v.topics.length - 1))}</span>` : ''}</span></p>` : ''}
+      <div class="cact"><a href="${esc(url)}" target="_blank" rel="noopener">${ic('play')}${tr('Watch on YouTube','Guarda su YouTube')}<span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a></div>
+      <details class="cdet"><summary>${tr('More details','Più dettagli')}</summary>
+        ${v.note ? `<p>${esc(v.note)}</p>` : ''}
+        <p><b>${tr('All supported skills:','Tutte le competenze collegate:')}</b> ${allFits}</p>
+        <p class="muted">${tr('Title and channel checked via YouTube oEmbed on','Titolo e canale controllati tramite oEmbed di YouTube il')} ${esc(fmtDate(v.checked))}. ${tr('Publish date, views and likes: not verified.','Data di pubblicazione, visualizzazioni e “mi piace”: non verificati.')}</p>
+      </details>
+    </article>`; }).join('') : `<p class="muted">${vfilter === 'plan' ? tr('No optional video for the skills in your roadmap yet. Choose "All videos" to see the others.','Ancora nessun video facoltativo per le competenze della tua roadmap. Scegli "Tutti i video" per vedere gli altri.') : tr('No video matches this filter yet.','Nessun video corrisponde ancora a questo filtro.')}</p>`;
+
+  // "Search more": plain links to YouTube's own search results (nothing loads from YouTube here)
+  const ytq = id => (DATA.ytSearch && DATA.ytSearch[id]) || {q: names[id] || id, lang: 'EN'};
+  const yurl = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const ylink = id => { const s = ytq(id); return `<a class="ysl" href="${esc(yurl(s.q))}" target="_blank" rel="noopener">${ic('ext')}<span><b>${esc(names[id] || id)}</b> <span class="muted">· “${esc(s.q)}”${s.lang === 'IT' ? ' · ' + tr('in Italian','in italiano') : ''}</span><span class="sr">${tr(' (YouTube search, opens in a new tab)',' (ricerca su YouTube, si apre in una nuova scheda)')}</span></span></a>`; };
+  const planIds = Object.values(plan).sort((a,b) => a.phase - b.phase).map(p => p.t.id);
+  const otherIds = DATA.topics.map(t => t.id).filter(id => !planIds.includes(id)).sort((a,b) => (names[a] || a).localeCompare(names[b] || b));
+  $('#ysearch').innerHTML = `
+    <h3>${ic('play')}${tr('Search more on YouTube','Cerca altro su YouTube')}</h3>
+    <p class="small muted">${tr('These links open YouTube’s own search results in a new tab. The results are ranked by YouTube, not checked by this site.','Questi link aprono i risultati di ricerca di YouTube in una nuova scheda. I risultati sono ordinati da YouTube e non sono controllati da questo sito.')}</p>
+    <form class="ysform" action="https://www.youtube.com/results" method="get" target="_blank" rel="noopener" role="search">
+      <label for="yq">${tr('Search YouTube for','Cerca su YouTube')}</label>
+      <div><input id="yq" name="search_query" type="search" required placeholder="${tr('e.g. IFC property sets tutorial','es. IFC property set tutorial')}" autocomplete="off"><button type="submit" class="btn">${tr('Search','Cerca')}<span class="sr">${tr(' (opens YouTube in a new tab)',' (apre YouTube in una nuova scheda)')}</span></button></div>
+    </form>
+    ${planIds.length ? `<p class="small"><b>${tr('Skills in your roadmap','Competenze della tua roadmap')}</b></p><div class="yslist">${planIds.map(ylink).join('')}</div>` : ''}
+    <details class="cdet"><summary>${tr('All other skills','Tutte le altre competenze')} (${otherIds.length})</summary><div class="yslist">${otherIds.map(ylink).join('')}</div></details>`;
+}
+
+// Keep the current sub-tab visible when the sub-tab bar scrolls sideways (narrow screens)
+function revealSub(){
+  document.querySelectorAll('.view:not([hidden]) .sub').forEach(bar => { const cur = bar.querySelector('a[aria-current]'); if (!cur || bar.scrollWidth <= bar.clientWidth) return;
+    const c = cur.getBoundingClientRect(), r = bar.getBoundingClientRect(); if (c.right > r.right) bar.scrollLeft += c.right - r.right + 16; else if (c.left < r.left) bar.scrollLeft -= r.left - c.left + 16; });
+}
+
+// Italy now: dated, sourced items. Jobs are samples, never statistics.
+function renderItaly(){
+  const n = DATA.italyNow; if (!n) return;
+  const names = Object.fromEntries(DATA.topics.map(t => [t.id, t.topic]));
+  const groups = [['rule','std',tr('Rules, tenders and courts','Norme, gare e sentenze')],['job','user',tr('Job demand (samples)','Domanda di lavoro (campioni)')],['event','cal',tr('Upcoming events','Prossimi eventi')]];
+  const dd = it => fmtDate(it.date) + (it.end ? ' – ' + fmtDate(it.end) : '');
+  $('#itChecked').textContent = tr(`Last checked: ${fmtDate(n.checked)}.`, `Ultimo controllo: ${fmtDate(n.checked)}.`);
+  $('#italyNow').innerHTML = '<div class="inow">' + groups.map(([k,icn,label]) => {
+    const items = n.items.filter(i => i.kind === k).sort((a,b) => k === 'event' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+    if (!items.length) return '';
+    return `<h3>${ic(icn)}${esc(label)}</h3><div class="ilist">${items.map(i => `
+      <article class="icard">
+        <div class="imeta"><span>${ic('cal')}${esc(dd(i))}</span><span class="vchip">${esc(i.status)}</span></div>
+        <h4>${esc(i.title)}</h4>
+        <p>${esc(i.text)}</p>
+        <p class="iwhy"><b>${tr('Why it matters:','Perché conta:')}</b> ${esc(i.why)}</p>
+        ${i.note ? `<p class="small muted"><b>${tr('Not verified:','Non verificato:')}</b> ${esc(i.note)}</p>` : ''}
+        ${(i.topics || []).length ? `<div class="itags" aria-label="${tr('Related skills','Competenze collegate')}">${i.topics.map(id => `<a href="#ref/topics" data-id="${esc(id)}">${esc(names[id] || id)}</a>`).join('')}</div>` : ''}
+        <p class="isrc">${tr('Source:','Fonte:')} ${i.sources.map(([l,u]) => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}<span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a>`).join(' · ')}</p>
+      </article>`).join('')}</div>`;
+  }).join('') + (n.items.some(i => i.kind === 'event') ? '' : '') + '</div>';
+}
+$('#italyNow').addEventListener('click', e => { const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); openTopic(a.dataset.id); } });
+
+// Saved skills and courses: kept only in this browser (localStorage); a list can be moved with a link
+const ckey = c => { let h = 5381; for (const ch of c.url) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(36); };
+let SAVED = {skills:[], courses:[]};
+try { const x = JSON.parse(localStorage.getItem('aecSaved') || '{}'); SAVED = {skills: Array.isArray(x.skills) ? x.skills : [], courses: Array.isArray(x.courses) ? x.courses : []}; } catch(e) {}
+const isSaved = (kind, id) => SAVED[kind].includes(id);
+function storeSaved(){ try { localStorage.setItem('aecSaved', JSON.stringify(SAVED)); return true; } catch(e) { return false; } }
+function toggleSaved(kind, id){
+  SAVED[kind] = isSaved(kind, id) ? SAVED[kind].filter(x => x !== id) : SAVED[kind].concat(id);
+  const ok = storeSaved();
+  document.querySelectorAll(`.savebtn[data-kind="${kind}"][data-sid="${CSS.escape(id)}"]`).forEach(b => setSaveBtn(b, isSaved(kind, id)));
+  renderSaved();
+  if (!ok) { const m = $('#savedMsg'); if (m) m.textContent = tr('Your browser blocks saving here (private mode?). The list will be lost when you close the page.','Il browser qui non permette di salvare (modalità privata?). La lista andrà persa alla chiusura della pagina.'); }
+}
+function setSaveBtn(b, on){ b.setAttribute('aria-pressed', on); b.innerHTML = ic('star') + (on ? tr('Saved','Salvato') : tr('Save','Salva')); }
+const saveBtn = (kind, id) => `<button type="button" class="savebtn" data-kind="${kind}" data-sid="${esc(id)}" aria-pressed="${isSaved(kind, id)}">${ic('star')}${isSaved(kind, id) ? tr('Saved','Salvato') : tr('Save','Salva')}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('.savebtn[data-kind]'); if (b) { e.preventDefault(); e.stopPropagation(); toggleSaved(b.dataset.kind, b.dataset.sid); } }, true);
+const siteBase = () => location.origin + location.pathname;
+const listLink = (sk, co) => siteBase() + '#plan/saved?s=' + sk.map(encodeURIComponent).join(',') + '&c=' + co.map(encodeURIComponent).join(',');
+const skillLink = id => siteBase() + '#skill/' + encodeURIComponent(id);
+async function copyText(t, okMsg){
+  const m = $('#savedMsg') || $('#rcMsg');
+  try { await navigator.clipboard.writeText(t); return okMsg; } catch(e) { return tr('Copy failed. Select and copy this link: ','Copia non riuscita. Seleziona e copia questo link: ') + t; }
+}
+function savedText(){
+  const sc = Object.fromEntries(scored(state().target).map(t => [t.id, t]));
+  const sk = SAVED.skills.map(id => sc[id]).filter(Boolean), co = (DATA.courses || []).filter(c => SAVED.courses.includes(ckey(c)));
+  return [tr('My saved list – AEC Tech Radar','La mia lista salvata – AEC Tech Radar'), '',
+    sk.length ? tr('Skills:','Competenze:') : '', ...sk.map(t => `- ${t.topic} (${VL(t.v)}). ${tr('Next step:','Prossimo passo:')} ${t.next} ${skillLink(t.id)}`),
+    co.length ? '' : '', co.length ? tr('Courses:','Corsi:') : '', ...co.map(c => `- ${c.name} (${c.provider}) ${c.url}`),
+    '', tr('Open this list on another device: ','Apri questa lista su un altro dispositivo: ') + listLink(SAVED.skills, SAVED.courses)].filter((x,i,a) => !(x === '' && a[i-1] === '')).join('\n');
+}
+function renderSaved(){
+  const sa = $('#v-plan .sub a[data-s=saved]'), n = SAVED.skills.length + SAVED.courses.length;
+  if (sa) sa.innerHTML = esc(tr('Saved','Salvati')) + (n ? `<span class="cnt" aria-label="${tr(n + ' saved', n + ' salvati')}">${n}</span>` : '');
+  if (!$('#savedList')) return;
+  const sc = Object.fromEntries(scored(state().target).map(t => [t.id, t]));
+  const sk = SAVED.skills.map(id => sc[id]).filter(Boolean), co = (DATA.courses || []).map((c,i) => [c,i]).filter(([c]) => SAVED.courses.includes(ckey(c)));
+  $('#savedActions').innerHTML = n ? `<button type="button" class="savebtn ghost" data-act="copy">${ic('link')}${tr('Copy link to my list','Copia il link alla lista')}</button><a class="savebtn ghost" href="mailto:?subject=${encodeURIComponent(tr('My saved list – AEC Tech Radar','La mia lista salvata – AEC Tech Radar'))}&body=${encodeURIComponent(savedText())}">${ic('mail')}${tr('Email to myself','Invia a me via email')}</a><button type="button" class="savebtn ghost" data-act="dl">${ic('down')}${tr('Download as text','Scarica come testo')}</button>` : '';
+  $('#savedList').innerHTML = n ? `
+    ${sk.length ? `<h3>${tr('Skills','Competenze')} (${sk.length})</h3><div class="slist">${sk.map(t => `<article class="sitem"><div><span class="pill${t.v === 'Ignore' ? ' dark' : ''}" style="--c:${colorOf(t.v)}">${ic(VICON[t.v])}${esc(VL(t.v))}</span><h4>${esc(t.topic)}</h4><p><b>${tr('Next step:','Prossimo passo:')}</b> ${esc(t.next)}</p></div><div class="sbtns"><a href="#skill/${esc(t.id)}">${tr('Open card','Apri la scheda')}</a>${saveBtn('skills', t.id)}</div></article>`).join('')}</div>` : ''}
+    ${co.length ? `<h3>${tr('Courses','Corsi')} (${co.length})</h3><div class="slist">${co.map(([c,i]) => `<article class="sitem"><div><h4><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}<span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a></h4><p class="muted">${esc(c.provider)}</p></div><div class="sbtns"><a href="#plan/courses" data-course="${i}">${tr('See in courses','Vedi nei corsi')}</a>${saveBtn('courses', ckey(c))}</div></article>`).join('')}</div>` : ''}`
+    : `<p class="muted">${tr('Nothing saved yet. Open a skill on the radar, or a course, and tap ☆ Save.','Ancora niente di salvato. Apri una competenza nel radar, o un corso, e tocca ☆ Salva.')} <a href="#plan/radar">${tr('Go to the radar','Vai al radar')}</a></p>`;
+  // a shared list arriving by link: show it and let the visitor choose to add it
+  const q = new URLSearchParams((location.hash.split('?')[1]) || '');
+  const inS = (q.get('s') || '').split(',').filter(id => sc[id]), inC = (q.get('c') || '').split(',').filter(k => (DATA.courses || []).some(c => ckey(c) === k));
+  const newS = inS.filter(id => !isSaved('skills', id)), newC = inC.filter(k => !isSaved('courses', k));
+  $('#savedImport').innerHTML = (location.hash.includes('?') && (newS.length || newC.length)) ? `<div class="simport"><p>${tr(`This link contains ${newS.length} skill(s) and ${newC.length} course(s) that are not in this browser’s list.`, `Questo link contiene ${newS.length} competenze e ${newC.length} corsi che non sono nella lista di questo browser.`)}</p><p class="small">${newS.map(id => esc(sc[id].topic)).concat(newC.map(k => esc((DATA.courses.find(c => ckey(c) === k) || {}).name))).join(' · ')}</p><div><button type="button" class="savebtn" data-act="import">${ic('star')}${tr('Add them to my list','Aggiungili alla mia lista')}</button></div></div>` : '';
+}
+$('#savedActions') && document.querySelector('[data-sub=saved]').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const m = $('#savedMsg');
+  if (b.dataset.act === 'copy') m.textContent = await copyText(listLink(SAVED.skills, SAVED.courses), tr('Link copied. Open it on another device to see the same list.','Link copiato. Aprilo su un altro dispositivo per vedere la stessa lista.'));
+  if (b.dataset.act === 'dl') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([savedText()], {type:'text/plain'})); a.download = 'aec-tech-radar-saved.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); m.textContent = tr('Download started.','Download avviato.'); }
+  if (b.dataset.act === 'import') { const q = new URLSearchParams(location.hash.split('?')[1] || ''); const sc = new Set(DATA.topics.map(t => t.id)); (q.get('s') || '').split(',').filter(id => sc.has(id) && !isSaved('skills', id)).forEach(id => SAVED.skills.push(id)); (q.get('c') || '').split(',').filter(k => (DATA.courses || []).some(c => ckey(c) === k) && !isSaved('courses', k)).forEach(k => SAVED.courses.push(k)); storeSaved(); history.replaceState(null, '', '#plan/saved'); renderSaved(); m.textContent = tr('Added to your list in this browser.','Aggiunti alla tua lista in questo browser.'); }
+});
 
 function renderWeek(){
   const ch = DATA.changes, last = DATA.lastReview;
@@ -310,12 +524,14 @@ $('#pick').addEventListener('change', () => { save(); render(); });
 $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; renderList(scored(state().target)); });
 $('#tfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tfilter = b.dataset.f; tfilterTouched = true; renderTools(); });
 $('#cfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cfilter = b.dataset.f; renderCourses(); });
+$('#vfilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vfilter = b.dataset.f; renderVideos(); });
 $('#topList').addEventListener('click', e => { const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); openTopic(a.dataset.id); } });
-$('#radarKey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openTopic(b.dataset.id); });
-$('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) openTopic(d.dataset.id); });
-$('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openTopic(d.dataset.id); } });
+$('#radarKey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) selectSkill(b.dataset.id, matchMedia('(max-width: 900px)').matches); });
+$('#rcard').addEventListener('click', async e => { const a = e.target.closest('a[data-open]'); if (a) { e.preventDefault(); openTopic(a.dataset.open); } const c = e.target.closest('[data-copy]'); if (c) $('#rcMsg').textContent = await copyText(skillLink(c.dataset.copy), tr('Link copied. Anyone who opens it sees this card.','Link copiato. Chi lo apre vede questa scheda.')); });
+$('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) selectSkill(d.dataset.id, matchMedia('(max-width: 900px)').matches); });
+$('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectSkill(d.dataset.id, true); } });
 
-const VIEWS = {start:[], plan:['summary','radar','roadmap','courses'], new:['tools','week'], ref:['topics','italy','method','about']};
+const VIEWS = {start:[], plan:['summary','radar','roadmap','courses','videos','saved'], new:['tools','italy','week'], ref:['topics','italy','method','about']};
 const OLD = {top:'plan/radar', overview:'plan/summary', tools:'new/tools', roadmap:'plan/roadmap', topics:'ref/topics', week:'new/week', courses:'plan/courses', method:'ref/method'};
 // GoatCounter: count each tab once per visit to it; works only after count.js has loaded
 function gcCount(o){
@@ -326,13 +542,15 @@ let lastPath = '';
 function route(keepScroll){
   let h = location.hash.slice(1);
   if (OLD[h]) { h = OLD[h]; history.replaceState(null, '', '#' + h); }
-  let [v, s] = h.split('/');
+  if (h.startsWith('skill/')) { const id = decodeURIComponent(h.slice(6)); radarSel = id; h = 'plan/radar'; history.replaceState(null, '', '#plan/radar'); if (DATA) drawRadar(scored(state().target)); }
+  let [v, s] = h.split('?')[0].split('/');
   if (!VIEWS[v]) v = 'start';
   if (VIEWS[v].length && !VIEWS[v].includes(s)) s = VIEWS[v][0];
   document.querySelectorAll('.view').forEach(e => { e.hidden = e.id !== 'v-' + v; });
   document.querySelectorAll('#v-' + v + ' .panel').forEach(p => { p.hidden = p.dataset.sub !== s; });
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   document.querySelectorAll('#v-' + v + ' .sub a').forEach(a => a.dataset.s === s ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  requestAnimationFrame(revealSub);
   if (!keepScroll) window.scrollTo(0, 0);
   const p = location.pathname + '#' + v + (s ? '/' + s : '');
   if (p !== lastPath) { lastPath = p; gcCount({path: p, title: document.title + ' – ' + v + (s ? ' / ' + s : '')}); }
@@ -356,15 +574,19 @@ route();
 
 // Static page texts: English comes from the HTML, Italian from IT_STATIC
 Object.keys(IT_STATIC).forEach(sel => { const el = document.querySelector(sel); if (el) EN_STATIC[sel] = el.innerHTML; });
+// Skill names: Italian names for the site's own topics; new topics added later fall back to English
+const TOPIC_IT = {"iso19650": "Serie ISO 19650 (gestione informativa)", "cde": "Gestione dell’ACDat (CDE)", "uni11337": "Serie UNI 11337 e certificazione dei ruoli", "art43": "Obbligo BIM nei lavori pubblici (D.Lgs. 36/2023, art. 43)", "python": "Python per i dati BIM", "qaqc": "Governance dei dati e qualità del modello (QA/QC)", "powerbi": "Power BI per dashboard BIM", "sql": "SQL e modellazione di database relazionali", "pyrevit": "Revit API e pyRevit", "assetinfo": "Informazioni sugli asset per la gestione (ISO 19650-3, AIR, consegna)", "iso7817": "ISO 7817-1:2024 (livello di fabbisogno informativo)", "ifcopenshell": "IfcOpenShell (Python) e Bonsai", "mcp": "Agenti AI e MCP in Revit", "twins": "Gemelli digitali (dal BIM alla gestione, IoT)", "cam": "CAM edilizia (criteri ambientali minimi, DM 24 nov 2025)", "scan2bim": "Nuvole di punti e scan-to-BIM", "solibri": "Model checking basato su regole (Solibri)", "accadmin": "Amministrazione di hub e progetti Autodesk Forma / ACC", "cobie": "COBie (dati di consegna per il facility management)"};
+function nameTopics(){ if (!DATA) return; DATA.topics.forEach(t => { if (t.topicEn == null) t.topicEn = t.topic; t.topic = LANG === 'it' ? (TOPIC_IT[t.id] || t.topicEn) : t.topicEn; }); }
 function setLang(l, store){
   LANG = l === 'it' ? 'it' : 'en';
+  nameTopics();
   document.documentElement.lang = LANG;
   const src = LANG === 'it' ? IT_STATIC : EN_STATIC;
   Object.keys(IT_STATIC).forEach(sel => { const el = document.querySelector(sel); if (el && src[sel] != null) el.innerHTML = src[sel]; });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   if (store) { try { localStorage.setItem('aecLang', LANG); } catch(e) {} }
   try { if (localStorage.getItem('aecUseful')) { $('#usefulBtns').hidden = true; $('#usefulThanks').hidden = false; } } catch(e) {}
-  if (DATA) { $('#lastReview').textContent = fmtDate(DATA.lastReview); render(); renderWeek(); renderCourses(); }
+  if (DATA) { $('#lastReview').textContent = fmtDate(DATA.lastReview); render(); renderWeek(); renderCourses(); renderItaly(); renderSaved(); }
 }
 document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (!b) return; setLang(b.dataset.lang, true); gcCount({path: 'lang-' + b.dataset.lang, title: 'Language: ' + b.dataset.lang, event: true}); });
 (function(){
@@ -377,6 +599,6 @@ document.querySelector('.lang').addEventListener('click', e => { const b = e.tar
 
 fetch('radar.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   DATA = d; $('#lastReview').textContent = fmtDate(d.lastReview);
-  restore(); render(); renderWeek(); renderCourses();
+  nameTopics(); restore(); render(); renderWeek(); renderCourses(); renderItaly(); renderSaved();
 }).catch(() => { $('#ovText').textContent = tr('The data could not be loaded. Please reload the page.', 'Non è stato possibile caricare i dati. Ricarica la pagina.'); });
 }

@@ -261,7 +261,7 @@
      "https://www.randstad.com/jobs/bim-manager_manchester_47237462/"
     ]
    ],
-   "sourceDate": "not verified",
+   "sourceDate": "2022-11-10",
    "reviewed": "2026-12-10",
    "w": {
     "arc": 1,
@@ -356,7 +356,7 @@
      "https://aecmag.com/bim/giving-ai-actual-write-access-in-revit/"
     ]
    ],
-   "sourceDate": "not verified",
+   "sourceDate": "2026-09-09",
    "reviewed": "2026-12-10",
    "w": {
     "arc": 3,
@@ -385,7 +385,7 @@
      "https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"
     ]
    ],
-   "sourceDate": "not verified",
+   "sourceDate": "2026-02-25",
    "reviewed": "2026-12-10",
    "w": {
     "arc": 1,
@@ -501,7 +501,7 @@
      "https://www.nordicbim.com/en/insights/what-is-the-buildingsmart-ids-standard"
     ]
    ],
-   "sourceDate": "not verified",
+   "sourceDate": "2026-07-08",
    "reviewed": "2026-12-10",
    "w": {
     "arc": 3,
@@ -1012,10 +1012,10 @@
    "name": "BIM 101: ISO 19650 Demystified",
    "provider": "Udemy (BimEnable Training)",
    "url": "https://www.udemy.com/course/bim-101-iso-19650-demystified",
-   "cost": "_",
+   "cost": "$44.99 (Udemy list price seen on 2026-12-22; prices change by country and during sales)",
    "lang": "EN",
    "notes": "5 h 53 m, beginner. Updated 07/2024.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": 4.0,
    "ratingCount": 22,
    "preview": {
@@ -1031,10 +1031,10 @@
    "name": "buildingSMART Professional Certification – Foundation",
    "provider": "buildingSMART International",
    "url": "https://education.buildingsmart.org/foundation/",
-   "cost": "_",
+   "cost": "Exam fee (amount not published on the official page)",
    "lang": "EN",
    "notes": "5 modules: BIM basics, ISO 19650, openBIM and IFC. Training and exam through registered training providers. The step after Entry level.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null
   },
@@ -1046,10 +1046,10 @@
    "name": "buildingSMART – openBIM Practitioner",
    "provider": "buildingSMART International",
    "url": "https://education.buildingsmart.org/openbim-practitioner/",
-   "cost": "_",
+   "cost": "Exam fee (amount not published on the official page)",
    "lang": "EN",
    "notes": "For experienced people: requires Foundation, a 24 h approved course and 2 years of openBIM experience. 2 h exam.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null
   },
@@ -1125,7 +1125,8 @@
    "notes": "Fully online, 60 CFU, one year. Started 12 Nov 2026; late applications 9 Nov 2026 – 19 Feb 2027.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "long": true
   },
   {
    "topics": [
@@ -1137,10 +1138,11 @@
    "url": "https://www.polimi.it/formazione/formazione-oltre-la-laurea/master-universitari-e-corsi-post-laurea/dettaglio-master/3389",
    "cost": "_",
    "lang": "Not stated",
-   "notes": "12 months, Milan. 2026–27 applications closed 12 Oct 2026; watch for the next edition.",
+   "notes": "12 months, Milan. 2026–27 applications closed 12 Oct 2026; watch for the next edition. Duration: 12 months (Oct 2026 – Oct 2027 edition). Fee: not verified, it is in the official call (bando).",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "long": true
   },
   {
    "topics": [
@@ -1179,10 +1181,10 @@
    "name": "Python for Revit: Building Custom Tools",
    "provider": "Udemy (Mark Thompson)",
    "url": "https://www.udemy.com/course/python-revit-custom-tools/",
-   "cost": "_",
+   "cost": "$59.99 (Udemy list price seen on 2026-12-22; prices change by country and during sales)",
    "lang": "EN",
    "notes": "4 h 31 m, uses RevitPythonShell. Updated 06/2024.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": 4.8,
    "ratingCount": 219,
    "preview": {
@@ -1197,10 +1199,10 @@
    "name": "pyRevit for Revit: Tools, Scripts & BIM Automation",
    "provider": "Udemy (Ghasem Ariyani)",
    "url": "https://www.udemy.com/course/pyrevit-for-revit-bim-automate-and-optimize-your-workflow/",
-   "cost": "_",
+   "cost": "$19.99 (Udemy list price seen on 2026-12-22; prices change by country and during sales)",
    "lang": "EN",
    "notes": "6 h 22 m. Updated 08/2026.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": 4.4,
    "ratingCount": 116,
    "preview": {
@@ -1229,12 +1231,13 @@
    "name": "Get started with Power BI (learning path)",
    "provider": "Microsoft Learn",
    "url": "https://learn.microsoft.com/en-us/training/paths/get-started-power-bi/",
-   "cost": "_",
+   "cost": "Free",
    "lang": "EN",
    "notes": "Self-paced. Leads to the Microsoft Data Analyst Associate certification.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "costSource": "https://learn.microsoft.com/en-us/training/support/faq"
   },
   {
    "topics": [
@@ -1301,10 +1304,10 @@
    "name": "BIM ISO 19650 Pro: CDE & Information Management",
    "provider": "Udemy (Amir Karami)",
    "url": "https://www.udemy.com/course/bim-iso-19650-information-management-masterclass-from-zero/",
-   "cost": "_",
+   "cost": "$19.99 (Udemy list price seen on 2026-12-22; prices change by country and during sales)",
    "lang": "EN",
    "notes": "3 h 30 m. Updated 10/2026.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": 4.5,
    "ratingCount": 125,
    "preview": {
@@ -1320,10 +1323,10 @@
    "name": "BIM Coordinator Pro: ISO 19650, Revit & Navisworks",
    "provider": "Udemy (Ghasem Ariyani)",
    "url": "https://www.udemy.com/course/bim-coordinator-masterclass-project-based-with-iso-19650/",
-   "cost": "_",
+   "cost": "$19.99 (Udemy list price seen on 2026-12-22; prices change by country and during sales)",
    "lang": "EN",
    "notes": "2 h 32 m. Updated 9/2026.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": 4.4,
    "ratingCount": 92,
    "preview": {
@@ -1338,10 +1341,10 @@
    "name": "BD01: Using BIM with Databases / SQL",
    "provider": "Udemy (KIT To)",
    "url": "https://www.udemy.com/course/bd01-using-bim-with-databases/",
-   "cost": "_",
+   "cost": "$39.99 (Udemy list price seen on 2026-12-22; prices change by country and during sales)",
    "lang": "EN",
    "notes": "1 h 56 m. Connects Revit to Access and SQL databases. Older (updated 08/2020).",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": 3.8,
    "ratingCount": 17,
    "preview": {
@@ -1356,10 +1359,10 @@
    "name": "Learn to program the Revit API by Boost Your BIM",
    "provider": "Udemy (Harry Mattison)",
    "url": "https://www.udemy.com/course/revitapi/",
-   "cost": "_",
+   "cost": "$189.99 (Udemy list price seen on 2026-12-22; prices change by country and during sales)",
    "lang": "EN",
    "notes": "6 h 26 m. Uses C#, not Python. Updated 03/2019.",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "rating": 4.1,
    "ratingCount": 224,
    "preview": {
@@ -1382,6 +1385,51 @@
    "checked": "2026-12-21",
    "rating": 4.6,
    "ratingCount": 185
+  },
+  {
+   "name": "Find an accredited body for BIM role certification (UNI/PdR 78)",
+   "provider": "Accredia",
+   "url": "https://www.accredia.it/servizio-accreditato/professionisti-bim/",
+   "cost": "Free",
+   "lang": "IT",
+   "checked": "2026-12-22",
+   "topics": [
+    "uni11337"
+   ],
+   "rating": null,
+   "ratingCount": null,
+   "kind": "certification",
+   "notes": "Official page of the Italian accreditation body. Certification of BIM Specialist, Coordinator, Manager and CDE Manager is voluntary, issued by personnel certification bodies accredited under ISO/IEC 17024, valid 5 years. Use its database to compare bodies."
+  },
+  {
+   "name": "BIM role certification rules: prerequisites and exam (RP01 rev. 15)",
+   "provider": "NQA Italia",
+   "url": "https://www.nqa.com/getmedia/9758cd0b-fcbb-49ac-b500-bb25cd7d578b/RP01_REGOL-TECNICO-certificazione-persone-BIM-rev-15.pdf",
+   "cost": "Free",
+   "lang": "IT",
+   "checked": "2026-12-22",
+   "topics": [
+    "uni11337"
+   ],
+   "rating": null,
+   "ratingCount": null,
+   "kind": "certification",
+   "notes": "One certification body's rules (19 Jul 2024): written test (30 questions, 60 min), 2-hour case study, oral up to 30 min. BIM Specialist needs 6 months of technical work and 3 months of BIM work; BIM Coordinator 3 years and 1 year. Use it to prepare; other bodies' rules can differ."
+  },
+  {
+   "name": "UNI 11337-7 certification: BIM Specialist, Coordinator, Manager, CDE Manager",
+   "provider": "TÜV Italia",
+   "url": "https://www.tuvsud.com/it-it/servizi/certificazione-del-personale/figure-professionali-bim-uni-11337-7",
+   "cost": "Exam fee (amount in the body's tariff, not on the page)",
+   "lang": "IT",
+   "checked": "2026-12-22",
+   "topics": [
+    "uni11337"
+   ],
+   "rating": null,
+   "ratingCount": null,
+   "kind": "certification",
+   "notes": "Two written tests and an individual interview, remote or in Limena (PD). Certification valid 5 years."
   }
  ],
  "tools": [
@@ -1916,5 +1964,519 @@
    "checked": "2026-12-21",
    "dateNote": "Release date not verified"
   }
- ]
+ ],
+ "videos": [
+  {
+   "id": "F5RPhkVb0P4",
+   "title": "Normativa BIM: la nuova UNI 11337 Parte 0, un supporto al nuovo Codice dei contratti pubblici",
+   "channel": "ASSOBIM",
+   "official": false,
+   "lang": "IT",
+   "topics": [
+    "uni11337",
+    "art43"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "TLiNxUSBmRE",
+   "title": "La figura del BIM Specialist alla luce della nuova UNI 11337-7",
+   "channel": "Graitec Italia",
+   "official": false,
+   "lang": "IT",
+   "topics": [
+    "uni11337"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "Q0mq0_vdfQM",
+   "title": "Obbligatorietà BIM 2025",
+   "channel": "BIMportale",
+   "official": false,
+   "lang": "IT",
+   "topics": [
+    "art43"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "gZosbg7L5dE",
+   "title": "Approfondimento regole BIM dal 2025 - Avv. Barutta",
+   "channel": "Copernico Centro Studi",
+   "official": false,
+   "lang": "IT",
+   "topics": [
+    "art43"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "DoG_9BbB5z8",
+   "title": "Implementing IFC 4.3 in the Infrastructure Domain - Challenges and Opportunities",
+   "channel": "buildingSMART International",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "ifc43"
+   ],
+   "checked": "2026-10-07",
+   "stats": null
+  },
+  {
+   "id": "5lzMUsai7vU",
+   "title": "Visualize Revit models in Power BI with Speckle",
+   "channel": "Speckle",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "powerbi",
+    "speckle"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "Gw2dOtJAoew",
+   "title": "BS EN ISO 19650-3:2020 launch, the UK BIM Framework & the National Digital Twin Programme",
+   "channel": "BSI Group",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "assetinfo",
+    "iso19650",
+    "twins"
+   ],
+   "checked": "2026-10-20",
+   "stats": null,
+   "note": "BSI is the UK national standards body that publishes BS EN ISO 19650."
+  },
+  {
+   "id": "gie0ryGD3NQ",
+   "title": "buildingSMART Data Dictionary (bSDD) session at InfraBIM Open 2023",
+   "channel": "buildingSMART International",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "bsdd"
+   ],
+   "checked": "2026-11-24",
+   "stats": null
+  },
+  {
+   "id": "95czAkmoIYw",
+   "title": "Il buildingSMART Data Dictionary per i tuoi modelli BIM IFC",
+   "channel": "ACCA software",
+   "official": false,
+   "lang": "IT",
+   "topics": [
+    "bsdd"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "zYV-jznr2Fs",
+   "title": "AEC Data Model API: Latest Features, Delta Queries & Roadmap",
+   "channel": "Autodesk Developer",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "aecdm"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "9YidTm0KExs",
+   "title": "Welcome to Speckle: The open data layer for AEC",
+   "channel": "Speckle",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "speckle"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "tZupdzQhliI",
+   "title": "Autodesk Tandem 2024 Overview",
+   "channel": "Autodesk Tandem",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "twins",
+    "assetinfo"
+   ],
+   "checked": "2026-12-21",
+   "stats": null,
+   "note": "The title says 2024: newer Tandem features are not shown."
+  },
+  {
+   "id": "lLT7l89-gDE",
+   "title": "Driving IFC 5 Alpha Forward with usBIM ifc5 - a Living Testbed for Next Gen openBIM",
+   "channel": "buildingSMART International",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "ifc5"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "sQlxm-gUKlg",
+   "title": "Il principio \"DNSH\" e i Criteri Ambientali Minimi (CAM) nel settore delle costruzioni",
+   "channel": "anceveneto",
+   "official": false,
+   "lang": "IT",
+   "topics": [
+    "cam"
+   ],
+   "checked": "2026-12-21",
+   "stats": null,
+   "note": "Publish date not verified. The building CAM were replaced by the DM of 24 Nov 2025: check that the video covers the current rules."
+  },
+  {
+   "id": "bxYAks4OUUs",
+   "title": "What's New in ReCap Pro 2026: Scan to Mesh Workflow",
+   "channel": "Autodesk Building Solutions",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "scan2bim"
+   ],
+   "checked": "2026-12-21",
+   "stats": null
+  },
+  {
+   "id": "Z7xYO7WqfNQ",
+   "title": "Checking models with Solibri",
+   "channel": "Solibri Inc.",
+   "official": true,
+   "lang": "EN",
+   "topics": [
+    "solibri",
+    "qaqc"
+   ],
+   "checked": "2026-10-27",
+   "stats": null
+  }
+ ],
+ "ytSearch": {
+  "iso19650": {
+   "q": "ISO 19650 explained",
+   "lang": "EN"
+  },
+  "cde": {
+   "q": "common data environment CDE ISO 19650",
+   "lang": "EN"
+  },
+  "uni11337": {
+   "q": "UNI 11337 BIM spiegazione",
+   "lang": "IT"
+  },
+  "art43": {
+   "q": "BIM obbligatorio codice appalti d.lgs. 36/2023 art. 43",
+   "lang": "IT"
+  },
+  "ifc43": {
+   "q": "IFC 4.3 tutorial",
+   "lang": "EN"
+  },
+  "python": {
+   "q": "Python for BIM tutorial",
+   "lang": "EN"
+  },
+  "qaqc": {
+   "q": "BIM model checking quality control tutorial",
+   "lang": "EN"
+  },
+  "powerbi": {
+   "q": "Power BI Revit dashboard tutorial",
+   "lang": "EN"
+  },
+  "sql": {
+   "q": "SQL for beginners tutorial",
+   "lang": "EN"
+  },
+  "ids": {
+   "q": "buildingSMART IDS information delivery specification tutorial",
+   "lang": "EN"
+  },
+  "pyrevit": {
+   "q": "pyRevit tutorial",
+   "lang": "EN"
+  },
+  "assetinfo": {
+   "q": "asset information requirements AIR ISO 19650-3",
+   "lang": "EN"
+  },
+  "dynamo": {
+   "q": "Dynamo for Revit beginners tutorial",
+   "lang": "EN"
+  },
+  "iso7817": {
+   "q": "ISO 7817 level of information need",
+   "lang": "EN"
+  },
+  "bsdd": {
+   "q": "bSDD buildingSMART data dictionary",
+   "lang": "EN"
+  },
+  "bcf": {
+   "q": "BCF BIM collaboration format tutorial",
+   "lang": "EN"
+  },
+  "ifcopenshell": {
+   "q": "IfcOpenShell Python tutorial",
+   "lang": "EN"
+  },
+  "mcp": {
+   "q": "MCP Model Context Protocol Revit",
+   "lang": "EN"
+  },
+  "aecdm": {
+   "q": "Autodesk AEC Data Model API",
+   "lang": "EN"
+  },
+  "speckle": {
+   "q": "Speckle BIM tutorial",
+   "lang": "EN"
+  },
+  "twins": {
+   "q": "digital twin BIM building operations",
+   "lang": "EN"
+  },
+  "ifc5": {
+   "q": "IFC5 buildingSMART",
+   "lang": "EN"
+  },
+  "cam": {
+   "q": "CAM criteri ambientali minimi edilizia",
+   "lang": "IT"
+  },
+  "scan2bim": {
+   "q": "scan to BIM point cloud Revit tutorial",
+   "lang": "EN"
+  },
+  "solibri": {
+   "q": "Solibri model checking tutorial",
+   "lang": "EN"
+  },
+  "accadmin": {
+   "q": "Autodesk Construction Cloud project administration",
+   "lang": "EN"
+  },
+  "cobie": {
+   "q": "COBie BIM handover explained",
+   "lang": "EN"
+  }
+ },
+ "italyNow": {
+  "checked": "2026-12-22",
+  "items": [
+   {
+    "kind": "rule",
+    "date": "2026-12-18",
+    "status": "Proposal, not in force",
+    "title": "EU procurement regulation proposal: BIM only from €25 million",
+    "text": "Article 65 of the European Commission's proposed public procurement regulation (COM(2026) 590) would make BIM mandatory during the execution of public works of at least €25 million, with exceptions. Italian law already requires BIM for new works above €2 million. OICE asks that the EU threshold be a minimum, so Italy can keep its lower one.",
+    "why": "If the proposal became a regulation as written, it could conflict with the Italian €2 million threshold. Nothing changes today.",
+    "topics": [
+     "art43"
+    ],
+    "sources": [
+     [
+      "edilizia.com, 18 Dec 2026",
+      "https://www.edilizia.com/appalti/appalti-europei-regolamento-soa-bim-progettazione/"
+     ]
+    ]
+   },
+   {
+    "kind": "rule",
+    "date": "2026-12-10",
+    "status": "Parliament opinion",
+    "title": "Italian Chamber committee opposes the EU regulation",
+    "text": "On 10 December 2026 the Chamber's EU Policies Committee approved a reasoned opinion against the proposed EU procurement regulation and asked for a directive instead, to protect Codice Appalti rules including the BIM thresholds, CAM and SOA qualification.",
+    "why": "Signals that Italy wants to keep its own BIM rules. The final outcome is not known.",
+    "topics": [
+     "art43",
+     "cam"
+    ],
+    "sources": [
+     [
+      "Edilportale, 14 Dec 2026",
+      "https://www.edilportale.com/news/2026/12/lavori-pubblici/appalti-ue-parere-contrario-della-camera-al-regolamento_112447_11.html"
+     ]
+    ]
+   },
+   {
+    "kind": "rule",
+    "date": "2026-12-15",
+    "status": "Court ruling",
+    "title": "Consiglio di Stato: no BIM offer (oGI) without the authority's organisation act",
+    "text": "Consiglio di Stato, Sez. V, n. 6834/2026 (7 Sep 2026) upheld that a contracting authority could not require an information-management offer (oGI) in a tender where BIM was optional and its organisation act was adopted only after the call.",
+    "why": "For people who write or check BIM tender documents: the authority's organisation act and the link to award criteria matter.",
+    "topics": [
+     "art43",
+     "iso19650"
+    ],
+    "sources": [
+     [
+      "TuttoGare, 15 Dec 2026",
+      "https://app.tuttogare.it/it/gare-bim-sentenza-e-competenze-per-le-stazioni-appaltanti/"
+     ]
+    ]
+   },
+   {
+    "kind": "rule",
+    "date": "2026-10",
+    "status": "Guidelines",
+    "title": "MIT guidelines on digital information management for contracting authorities",
+    "text": "The Ministry of Infrastructure published 'Linee Guida per la gestione informativa digitale per le stazioni appaltanti e gli enti concedenti'. According to the source, they name BIM Manager, CDE Manager and BIM Coordinator as key roles and give the common data environment (ACDat) a central role.",
+    "why": "Public clients are expected to organise around these roles: CDE and information-management skills become more visible in tenders.",
+    "note": "Exact publication date and text not checked on the Ministry's website; the source is a software reseller's blog.",
+    "topics": [
+     "cde",
+     "art43",
+     "iso19650"
+    ],
+    "sources": [
+     [
+      "NTI Group blog, Oct 2026",
+      "https://www.nti-group.com/it/blog/it/2026/bim-appalti-pubblici/"
+     ]
+    ]
+   },
+   {
+    "kind": "job",
+    "date": "2026-12-22",
+    "status": "Sample, not statistics",
+    "title": "What 25 Italian BIM job ads on LinkedIn ask for",
+    "text": "Out of 25 ads (search “BIM”, Italy): Revit 20, Navisworks 11, AutoCAD 11, clash detection 10, Dynamo 7, Autodesk Construction Cloud / BIM 360 7, UNI 11337 5, Solibri 4, CDE 4, Python 4, point clouds 4, a BIM role certification 4, ISO 19650 3, IFC/openBIM 3, information specifications (BEP, EIR, capitolato) 3, Power BI 1, SQL 0, IDS 0. English was asked for in 16. Of the 8 ads that showed a yearly salary on the card, the ranges went from €24,000 to €50,000.",
+    "why": "Italian employers still ask mostly for modelling and coordination tools; data skills such as Python, Power BI and SQL are rare in general BIM ads. They matter for data-focused roles, which this search did not target.",
+    "note": "LinkedIn ranks and personalises results, and some ads were posted weeks earlier. Whether each salary was set by the employer or estimated by LinkedIn was not checked.",
+    "topics": [
+     "dynamo",
+     "accadmin",
+     "uni11337",
+     "solibri",
+     "python",
+     "powerbi",
+     "sql"
+    ],
+    "sources": [
+     [
+      "LinkedIn Jobs, search of 22 Dec 2026",
+      "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119"
+     ]
+    ]
+   },
+   {
+    "kind": "job",
+    "date": "2026-12-18",
+    "status": "Sample, not statistics",
+    "title": "'BIM manager' jobs in Lombardy on Indeed: 41 results",
+    "text": "Indeed reported 41 results; 16 were readable (15 in Milan, 1 in Dalmine). Employers included Mercury Engineering, Webuild, Stantec, Tekne, Matteo Thun & Partners and BIP. Skills named in the readable texts: ISO 19650 (2 listings), UNI 11337 (1), digital twin (2 titles), automation and reality capture (1). Most short texts named no software.",
+    "why": "Standards and digital twin work appear next to modelling. Posting dates were not shown, so some listings may be older.",
+    "topics": [
+     "iso19650",
+     "uni11337",
+     "twins",
+     "scan2bim"
+    ],
+    "sources": [
+     [
+      "Indeed Italia search, copy of 18 Dec 2026",
+      "https://it.indeed.com/q-bim-manager-l-lombardia-offerte-lavoro.html"
+     ]
+    ]
+   },
+   {
+    "kind": "job",
+    "date": "2026-09-30",
+    "status": "Sample, not statistics · older",
+    "title": "'BIM coordinator' jobs in Rome on Indeed: 10 results",
+    "text": "Indeed reported 10 results; 7 were readable. One BIM Coordinator listing (NET Engineering) named Revit, Navisworks or Solibri, BIM Track, the Autodesk COBie extension, IFC exchange, information specifications (Capitolato informativo, BEP, pGI) and a BIM Coordinator certification.",
+    "why": "An example of what a coordinator role in Rome asks for: model checking, COBie and certification next to Revit.",
+    "topics": [
+     "solibri",
+     "cobie",
+     "uni11337",
+     "qaqc"
+    ],
+    "sources": [
+     [
+      "Indeed Italia search, copy of 30 Sep 2026",
+      "https://it.indeed.com/q-bim-coordinator-l-roma,-lazio-offerte-lavoro.html"
+     ]
+    ]
+   },
+   {
+    "kind": "event",
+    "date": "2027-10-21",
+    "end": "2027-10-23",
+    "status": "Trade fair",
+    "title": "SAIE 2027, Bari (Fiera del Levante)",
+    "text": "The building trade fair SAIE is in Bari from 21 to 23 October 2027, then back in Bologna in 2028. Its 2026 programme included BIM talks.",
+    "why": "The largest Italian construction fair; useful for meeting BIM employers and software vendors.",
+    "topics": [],
+    "sources": [
+     [
+      "Ediltecnico, 21 Oct 2026",
+      "https://ediltecnico.it/saie-bari-convegno-rigenerazione-urbana/"
+     ]
+    ]
+   },
+   {
+    "kind": "event",
+    "date": "2027-11-17",
+    "end": "2027-11-20",
+    "status": "Trade fair",
+    "title": "MADE expo 2027 and Smart Building Expo, Rho (Milan)",
+    "text": "MADE expo (architecture, design, construction) runs 17 to 20 November 2027 at Rho; Smart Building Expo runs 17 to 19 November 2027 at the same venue.",
+    "why": "Close to Milan; Smart Building Expo is relevant for digital twins and building data.",
+    "topics": [
+     "twins"
+    ],
+    "sources": [
+     [
+      "Regione Lombardia, 2027 international fair calendar",
+      "https://www.regione.lombardia.it/content/dam/rl/Dec%209712%20All.%20A%20-%20Calendario%20manifestazioni%20fieristiche%20Internazionali%20in%20Lombardia%20per%20l%27anno%202027.pdf"
+     ]
+    ]
+   }
+  ]
+ },
+ "jobSample": {
+  "date": "2026-12-22",
+  "source": "LinkedIn Jobs search “BIM”, location Italy",
+  "url": "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119",
+  "n": 25,
+  "counts": {
+   "iso19650": 3,
+   "uni11337": 5,
+   "cde": 4,
+   "python": 4,
+   "pyrevit": 1,
+   "dynamo": 7,
+   "solibri": 4,
+   "accadmin": 7,
+   "cobie": 1,
+   "powerbi": 1,
+   "sql": 0,
+   "ids": 0,
+   "bcf": 0,
+   "ifc43": 3,
+   "scan2bim": 4,
+   "twins": 0
+  },
+  "note": "First 25 ads LinkedIn listed for a signed-in user; LinkedIn ranks results itself, so this is a sample, not market statistics. IFC counts any mention of IFC or openBIM;"
+ }
 }

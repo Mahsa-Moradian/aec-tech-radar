@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AEC Tech Radar</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="A sourced radar, reviewed every two weeks, of BIM and AEC technology topics for the Italian market. Choose your role, level and goal to get a scored priority list and a roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,13 +152,16 @@ footer{font-size:14px}
 .why{display:block;font-size:13px;color:var(--soft)}
 .story{margin-top:40px;max-width:72ch;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:clamp(18px,3vw,28px)}
 .story p{margin:10px 0 0}
+.story .me{float:left;width:140px;height:140px;border-radius:50%;margin:10px 20px 6px 0}
+.story::after{content:"";display:block;clear:both}
+@media(max-width:420px){.story .me{float:none;display:block;margin:12px 0 4px}}
 .usefulbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .usefulbar p{margin:0}
 #usefulBtns{display:flex;gap:8px}
 #usefulBtns button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 #usefulBtns button:hover{border-color:var(--accent)}
 #usefulBtns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:640px){#v-start .wrap{display:flex;flex-direction:column}#v-start .startgrid{order:1;margin-top:16px}#v-start .howto{order:2}#v-start .story{order:3}#v-start .wrap>h1,#v-start .wrap>.lead{order:0}}
+@media(max-width:640px){#v-start .wrap{display:flex;flex-direction:column}#v-start .startgrid{order:2;margin-top:16px}#v-start .howto{order:1}#v-start .howto h2{margin-top:16px!important;font-size:19px}#v-start .steps li:not(.key) p{display:none}#v-start .steps{gap:8px}#v-start .gamecard{order:3}#v-start .story{order:4}#v-start .wrap>h1,#v-start .wrap>.lead{order:0}}
 main .band{padding-top:clamp(22px,3vw,40px)}
 
 /* icons, timeline, cards */
@@ -206,6 +212,143 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .cchip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid;color:var(--ink);white-space:nowrap}
 .cchip.free{background:light-dark(#e2f3e8,#123a2a);border-color:light-dark(#5fae82,#3d8c62)}
 .cchip.paid{background:var(--a2);border-color:light-dark(#d97aa0,#a8406f)}
+.ysearch{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.ysearch h3{margin:0;display:flex;align-items:center;gap:8px}
+.ysearch p{margin:0}
+.ysform{display:grid;gap:6px}
+.ysform label{font-weight:600;font-size:14px}
+.ysform div{display:flex;gap:8px;flex-wrap:wrap}
+.ysform input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ysform input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.ysform .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.yslist{display:grid;gap:8px;margin-top:6px}
+.ysl{display:flex;gap:8px;align-items:flex-start;font-size:14px;text-decoration:none}
+.ysl .ic{margin-top:3px;flex:none}
+.ysl:hover b,.ysl:focus-visible b{text-decoration:underline}
+.inow h3{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
+.inow .ilist{display:grid;gap:12px}
+.icard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.icard .imeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--soft)}
+.icard .imeta>span:first-child{display:inline-flex;align-items:center;gap:6px}
+.icard h4{margin:0;font-size:17px}
+.icard p{margin:0}
+.icard .iwhy{font-size:14px}
+.icard .itags{display:flex;flex-wrap:wrap;gap:6px}
+.icard .itags a{font-size:12px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.icard .itags a:hover,.icard .itags a:focus-visible{border-color:var(--accent)}
+.icard .isrc{font-size:13px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0 18px;display:grid;gap:8px}
+.rcard h3{margin:0;font-size:20px}
+.rcard h3:focus{outline:none}
+.rcard p{margin:0}
+.rcard .rch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rcard .cact{margin-top:4px}
+.factors{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:6px}
+.factors li{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:14px}
+.factors li .ic{color:var(--soft)}
+.factors .fv{font-weight:700;text-align:right;min-width:72px}
+.fd{display:inline-flex;gap:3px}
+.fd i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--accent);display:block}
+.fd i.on{background:var(--accent)}
+.factors li:nth-child(n+3) .fv{grid-column:3/5}
+.factors li.fjob{grid-template-columns:20px minmax(0,1fr);font-size:13px}
+.kgrp{margin:12px 0 4px}
+.kgrp h4{margin:0 0 6px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.kgrp h4 .ic{color:var(--c)}
+.kchips{display:flex;flex-wrap:wrap;gap:6px}
+.kchips button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:32px;text-align:left}
+.kchips button:hover{border-color:var(--accent)}
+.kchips button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);font-weight:600}
+.kchips .kd{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.kchips .kr .ic{width:14px;height:14px;color:var(--accent)}
+#radar .halo{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:3 3}
+#radar .dot.sel .core{stroke:var(--ink);stroke-width:4}
+#radar .dot{transition:transform .15s}
+#radar .ring{font:800 11px Inter,sans-serif;letter-spacing:.05em;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lg-rm .ic{color:var(--accent)!important}
+.mreasons{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.mreasons li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.mreasons .ic{color:var(--accent);width:22px;height:22px}
+.mreasons i{color:var(--soft);font-style:normal;font-size:13px}
+.mex{background:var(--a2);border-radius:14px;padding:14px 16px;margin:8px 0 14px}
+.mex ol{margin:6px 0 0;padding-left:20px}
+.mwrap{max-width:900px}
+.mwrap>p{max-width:75ch}
+.lead2{font-size:17px}
+.savebtn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;min-height:36px;border-radius:999px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);cursor:pointer}
+.savebtn[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.savebtn[aria-pressed="true"] .ic{fill:currentColor}
+.savebtn.ghost{border-color:var(--line);color:var(--ink)}
+.rcbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sactions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.slist{display:grid;gap:10px;margin:6px 0 18px}
+.sitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.sitem h4{margin:0;font-size:16px}
+.sitem p{margin:0;font-size:14px}
+.sitem .sbtns{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+@media(max-width:520px){.sitem{grid-template-columns:minmax(0,1fr)}.sitem .sbtns{flex-direction:row;align-items:center;flex-wrap:wrap}}
+.simport{background:var(--a2);border-radius:14px;padding:12px 14px;margin:8px 0 16px;display:grid;gap:8px}
+.gamecard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:32px 0 8px}
+.gamecard h2{margin:0 0 4px;font-size:19px}
+.gamecard p{margin:0}
+.gpix{position:relative;width:76px;height:40px;background:#c4d7a4;border-radius:6px;overflow:hidden}
+.gpix i,.gpix b{position:absolute;width:10px;height:10px;background:#243b1f;top:15px}
+.gpix i:nth-child(1){left:10px}.gpix i:nth-child(2){left:21px}.gpix i:nth-child(3){left:32px;border-radius:2px}.gpix i.h{left:43px;border-radius:4px;background:#5a2a3b}
+.gpix b{left:60px;background:#c0104f;border-radius:50%}
+@media(max-width:560px){.gamecard{grid-template-columns:auto minmax(0,1fr)}.gamecard .btn{grid-column:1/-1;justify-self:start}}
+#snakeDlg{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:16px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#snakeDlg{overflow-y:auto}
+@media (max-height:760px){#snakeDlg .snakesteps{display:none}#snakeDlg .shaz{font-size:12px;margin:2px 0 6px}}
+#snakeDlg::backdrop{background:rgba(6,34,46,.6)}
+.snakehead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.snakehead h2{margin:0;font-size:20px}
+.sx{font:inherit;font-size:26px;line-height:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.snakesteps{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.snakesteps li{padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.snakesteps li.done{background:var(--a2);color:var(--ink)}
+.snakesteps li.cur{border-color:var(--accent);color:var(--ink);font-weight:700}
+.snakedisc,.snakebtns{display:flex;flex-wrap:wrap;gap:8px}
+.snakedisc .btn,.snakebtns .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.snakedisc .btn.sug{outline:3px solid var(--ink);outline-offset:2px}
+.snakehud{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.sdots{display:inline-flex;gap:4px}.sdots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--accent)}.sdots i.on{background:var(--accent)}
+.snakeboard{position:relative;overflow:hidden;border-radius:12px}
+#snakeCv{display:block;width:100%;aspect-ratio:1;touch-action:none;border-radius:12px}
+#snakeCv:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#snakeCtl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#snakeCtl p{margin:0}
+#snakeCtl[hidden]{display:none}
+.snakepad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:4px}
+.snakepad button{font-size:18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.snakepad button[data-d=ArrowUp]{grid-column:2}.snakepad button[data-d=ArrowLeft]{grid-column:1;grid-row:2}.snakepad button[data-d=ArrowDown]{grid-column:2;grid-row:2}.snakepad button[data-d=ArrowRight]{grid-column:3;grid-row:2}
+#snake-end h3{margin:12px 0 6px}
+.sscore{font-variant-numeric:tabular-nums}.sscore b{font-size:18px}
+.snakenext{display:flex;align-items:center;gap:10px;min-height:22px}
+.stimer{flex:1;max-width:140px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.stimer i{display:block;height:100%;background:var(--accent);transform-origin:left;}
+.shaz{margin:4px 0 8px;min-height:1.4em}
+#snakeDlg.dead .snakeboard{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.trophy{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;background:radial-gradient(circle at 50% 45%,rgba(255,236,150,.55),rgba(6,34,46,.55) 70%);border-radius:12px;overflow:hidden}
+.trophy[hidden]{display:none}
+.trophy .rays{position:absolute;left:50%;top:44%;width:180%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(255,226,122,.6) 0 11deg,transparent 11deg 30deg);image-rendering:pixelated;mask:radial-gradient(circle,#000 18%,transparent 62%);-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);animation:spin 9s linear infinite}
+.tcup{position:relative;width:46%;animation:rise 1.1s cubic-bezier(.2,1.6,.4,1) both,glow 1.8s ease-in-out 1.1s infinite}
+.tcup svg{display:block;width:100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.tcup::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.75) 53%,transparent 60%);background-size:250% 100%;background-position:150% 0;mask:linear-gradient(#000,#000);mix-blend-mode:overlay;animation:sweep 2.6s steps(12) 1.2s infinite;pointer-events:none}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.sp{position:absolute;width:14px;height:14px;background:#fff8d8;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);animation:tw 1.4s ease-in-out infinite;opacity:0}
+.sp.s1{left:-8%;top:10%;animation-delay:.9s}.sp.s2{right:-6%;top:4%;animation-delay:1.2s;width:18px;height:18px}.sp.s3{left:6%;top:58%;animation-delay:1.5s}.sp.s4{right:2%;top:52%;animation-delay:1.05s;width:10px;height:10px}.sp.s5{left:44%;top:-12%;animation-delay:1.35s}.sp.s6{right:22%;top:78%;animation-delay:1.65s;width:11px;height:11px}
+.tcap{position:relative;margin:0;text-align:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);display:grid;animation:fadeup .6s ease 1s both}
+.tcap span{font-size:13px;letter-spacing:.08em;text-transform:uppercase}.tcap b{font-size:22px;font-family:"Space Grotesk",monospace;letter-spacing:.02em}
+@keyframes rise{from{transform:translateY(70%) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes glow{50%{filter:drop-shadow(0 0 18px rgba(255,214,90,.95))}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes shine{0%,60%,100%{opacity:.15}30%{opacity:.7}}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.trophy .rays,.tcup,.tcup::after,.sp,.tcap{animation:none}.sp{opacity:1}}
+.cf{position:absolute;top:-10px;width:8px;height:12px;animation:cf 1.8s ease-in forwards;z-index:2}
+@keyframes cf{to{transform:translateY(520px) rotate(540deg);opacity:.2}}
+.vchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--ink);background:var(--a2);white-space:nowrap}
 .cchip.unknown{background:transparent;border-style:dashed;border-color:var(--soft)}
 .cdet{font-size:14px}
 .cdet[open] summary{margin-bottom:8px}
@@ -265,7 +408,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 <symbol id="i-ai" viewBox="0 0 24 24"><path d="m11 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
 <symbol id="i-cost" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 <symbol id="i-fit" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
@@ -276,7 +419,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 <symbol id="i-infra" viewBox="0 0 24 24"><path d="M2 18h20M4 18c0-5 3.6-8 8-8s8 3 8 8M8 18v-5M16 18v-5"/></symbol>
 <symbol id="i-land" viewBox="0 0 24 24"><path d="M12 21v-6"/><circle cx="12" cy="9" r="6"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
-<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
 <symbol id="i-course" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 8v6"/></symbol>
 </defs></svg>
@@ -327,9 +470,9 @@ main .band{padding-top:clamp(22px,3vw,40px)}
           </label>
           <label><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-level"/></svg><span id="l-level">Your level</span></span>
             <select id="level">
-              <option value="junior">Junior (0–2 years)</option>
-              <option value="mid" selected>Mid (3–6 years)</option>
-              <option value="senior">Senior (7+ years)</option>
+              <option value="junior">Junior (0–2 yrs)</option>
+              <option value="mid" selected>Mid (3–6 yrs)</option>
+              <option value="senior">Senior (7+ yrs)</option>
             </select>
           </label>
           <label class="full"><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-goal"/></svg><span id="l-goal">Your goal</span></span>
@@ -351,8 +494,14 @@ main .band{padding-top:clamp(22px,3vw,40px)}
         <p class="small muted">By Mahsa Moradian · last review <span id="lastReview"></span>. Facts link to their sources; anything that could not be checked says "not verified". Scores are judgments, not facts.</p>
       </div>
     </div>
+    <div class="gamecard">
+      <div class="gpix" aria-hidden="true"><i></i><i></i><i></i><i class="h"></i><b></b></div>
+      <div><h2>Play: from modeler to data manager</h2><p class="muted">A one-minute snake game. Eat BIM skills, get promoted, and watch the pixels get smoother as you grow. Optional, just for fun.</p></div>
+      <button type="button" class="btn" data-open-snake>Play</button>
+    </div>
     <div class="story">
       <h2>Why I built this</h2>
+      <img class="me" src="mahsa-pixel.png" width="140" height="140" alt="Pixel portrait of Mahsa Moradian">
       <p>Ciao! I'm Mahsa Moradian, and I'm building my career toward BIM data management in Italy.</p>
       <p>When I started in AEC, I felt a constant fear of missing out: new tools, plugins and standards every week, and no clear answer to "what should I learn next?". Later, in my daily work, I kept asking how to stay up to date and do my tasks more professionally.</p>
       <p>This site is the guide I wished I had: free, sourced and clearly scored, so you can see what is worth your time for your role and goal. I hope it saves you time too, and your feedback is very welcome.</p>
@@ -370,6 +519,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       <a href="#plan/radar" data-s="radar">Skills radar</a>
       <a href="#plan/roadmap" data-s="roadmap">9-month roadmap</a>
       <a href="#plan/courses" data-s="courses">Courses</a>
+      <a href="#plan/videos" data-s="videos">Optional videos</a>
+      <a href="#plan/saved" data-s="saved">Saved</a>
     </nav>
 
     <div class="panel" data-sub="summary">
@@ -396,12 +547,13 @@ main .band{padding-top:clamp(22px,3vw,40px)}
         <div>
           <svg id="radar" viewBox="-50 20 740 600" role="group" aria-label="Radar of skills by verdict"></svg>
           <div class="legend">
-            <span style="--c:var(--now)"><svg class="ic" aria-hidden="true"><use href="#i-now"/></svg>Learn now (18+)</span><span style="--c:var(--later)"><svg class="ic" aria-hidden="true"><use href="#i-later"/></svg>Learn later (13–17)</span><span style="--c:var(--watch)"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg>Watch (7–12)</span><span style="--c:var(--ignore)"><svg class="ic" aria-hidden="true"><use href="#i-ignore"/></svg>Ignore (≤6)</span>
+            <span style="--c:var(--now)"><svg class="ic" aria-hidden="true"><use href="#i-now"/></svg>Learn now</span><span style="--c:var(--later)"><svg class="ic" aria-hidden="true"><use href="#i-later"/></svg>Learn later</span><span style="--c:var(--watch)"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg>Watch</span><span style="--c:var(--ignore)"><svg class="ic" aria-hidden="true"><use href="#i-ignore"/></svg>Ignore</span><span class="lg-rm"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Ringed dot: in your roadmap</span>
           </div>
         </div>
         <div>
-          <p class="small muted" style="margin:0">Closer to the centre = more worth learning now. Each slice is a category. Numbers rank the skills by score; tap one to see its details and sources.</p>
-          <ol class="rkey" id="radarKey" aria-label="Radar key"></ol>
+          <p class="small muted" style="margin:0">Closer to the centre = more worth learning now. Each slice is a type of skill. Tap a dot or a name to see why it got its verdict.</p>
+          <div class="rcard" id="rcard" aria-live="polite"></div>
+          <div class="rkey" id="radarKey" aria-label="All skills by verdict"></div>
         </div>
       </div>
     </div>
@@ -412,11 +564,29 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     </div>
 
     <div class="panel" data-sub="courses" hidden>
-      <p class="muted intro">Courses for the skills in the radar, best rated first. Cost and language are what the official page showed on the date checked; prices can change. <b>_</b> means it is not verified whether a course is free or paid.</p>
-      <details class="crank"><summary>How courses are ranked and checked</summary><p>First courses with 20 or more ratings, highest first; then courses with fewer ratings; then courses whose page shows no rating (official, university and free resources). "Watch preview" appears only where the official page shows a free preview; it opens that page, and nothing is embedded here. Course descriptions are in English.</p></details>
+      <p class="muted intro">Courses for the skills in the radar, in the order of your roadmap. Cost and language are what the official page showed on the date checked; prices can change. <b>_</b> means it is not verified whether a course is free or paid.</p>
+      <details class="crank"><summary>How courses are ranked and checked</summary><p>In “For your plan”, courses follow your roadmap: phase 1 first. Within a phase, trusted courses come first: official bodies, universities and vendors’ own learning, or courses with 20 or more ratings; then the rest, higher rating first. University masters go last, because they take longer than one roadmap phase. "Watch preview" appears only where the official page shows a free preview; it opens that page, and nothing is embedded here. Course descriptions are in English.</p></details>
       <div class="filters" id="cfilters"></div>
       <p class="small muted" id="cplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
       <div class="clist" id="courseList"></div>
+      <p class="small muted" style="margin-top:16px">Optional: <a href="#plan/videos">free introductory videos</a> on YouTube for some skills.</p>
+    </div>
+
+    <div class="panel" data-sub="saved" hidden>
+      <p class="muted intro">Skills and courses you saved with <b>☆ Save</b>. They are kept only in this browser, on this device, and are not sent anywhere. To keep them on another device, copy the link to your list or email it to yourself.</p>
+      <div class="sactions" id="savedActions"></div>
+      <p class="small" id="savedMsg" role="status" aria-live="polite"></p>
+      <div id="savedImport"></div>
+      <div id="savedList"></div>
+    </div>
+
+    <div class="panel" data-sub="videos" hidden>
+      <p class="muted intro"><b>Optional.</b> Your roadmap and the <a href="#plan/courses">courses</a> are the main recommendation. These free YouTube videos are only a quick introduction to a skill. Only videos from official channels (the organisation behind the standard or product) and videos in Italian are included. Each one was confirmed to exist, with its title and channel, through YouTube’s official oEmbed service; <b>content quality, views and likes are not verified</b>, so videos are not ranked by popularity.</p>
+      <details class="crank"><summary>How videos are chosen and checked</summary><p>Videos are linked, not embedded, so no YouTube player or Google tracking loads on this site. A video is chosen if it explains a radar skill and comes from an official channel or is in Italian. YouTube does not show a rating, and views and likes could not be checked and the videos were not watched for this list, so no quality or popularity claim is made. Titles and channels are shown as YouTube lists them.</p></details>
+      <div class="filters" id="vfilters"></div>
+      <p class="small muted" id="vplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
+      <div class="clist" id="videoList"></div>
+      <section class="ysearch" id="ysearch" aria-label="Search more on YouTube"></section>
     </div>
   </div>
 </section>
@@ -427,12 +597,18 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     <div class="vhead"><h2>What's new</h2><p class="profile" id="profile2"></p></div>
     <nav class="sub" aria-label="What's new">
       <a href="#new/tools" data-s="tools">Tools and plugins</a>
+      <a href="#new/italy" data-s="italy">Italy now</a>
       <a href="#new/week" data-s="week">Latest review</a>
     </nav>
     <div class="panel" data-sub="tools">
       <p class="muted intro">New features, plugins and add-ins that do a task faster or in a new way, so you can move away from the old method. Each card says what it does, what it replaces, its status and its sources. <b>_</b> means it is not verified whether it is free or paid.</p>
       <div class="filters" id="tfilters"></div>
       <div class="toolgrid" id="toolList"></div>
+    </div>
+    <div class="panel" data-sub="italy" hidden>
+      <p class="muted intro">What changed in the Italian BIM market in the last weeks: rules and tenders, job demand and events. Every item has a date and a source. Job items are <b>small samples from public job searches, not market statistics</b>. LinkedIn posts and jobs are not included, because they can’t be read or counted automatically. Item texts are in English.</p>
+      <p class="small muted" id="itChecked"></p>
+      <div id="italyNow"></div>
     </div>
     <div class="panel" data-sub="week" hidden>
       <p class="muted intro" id="weekText"></p>
@@ -446,14 +622,13 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   <div class="wrap">
     <h2>Reference</h2>
     <nav class="sub" aria-label="Reference">
-      <a href="#ref/topics" data-s="topics">All skills, scored</a>
+      <a href="#ref/topics" data-s="topics">All skills</a>
       <a href="#ref/italy" data-s="italy">Italian context</a>
-      <a href="#ref/method" data-s="method">How scores work</a>
+      <a href="#ref/method" data-s="method">How verdicts are decided</a>
       <a href="#ref/about" data-s="about">About and privacy</a>
     </nav>
     <div class="panel" data-sub="topics">
       <p class="muted intro">Every skill, scored for your target role (<span id="refTarget"></span>). Open one to see the verified status, the next step and the sources.</p>
-      <p class="small scorehow" id="scoreHow2"></p>
       <div class="filters" id="filters"></div>
       <div id="list"></div>
     </div>
@@ -465,15 +640,22 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       </div>
     </div>
     <div class="panel" data-sub="method" hidden>
-      <div class="formula">Score = 2 × Role value + 2 × Italy demand + Maturity − Effort</div>
-      <div class="method">
-        <p><b>Role value (1–5)</b> How much the skill matters for the target role. This is the author's judgment, one weight per role; architecture, structure and MEP modelers have separate weights.</p>
-        <p><b>Italy demand (1–5)</b> Evidence from Italian law and tenders (D.Lgs. 36/2023), UNI roles and Italian job ads. With only foreign evidence the maximum is 3. Same value for every role.</p>
-        <p><b>Maturity</b> Standard or Established +3, Emerging +2, Experimental 0.</p>
-        <p><b>Effort</b> Time to working level next to a full-time job: Low (weeks) 0, Medium (1–3 months) −1, High (3+ months) −2.</p>
-        <p><b>Verdict</b> Learn now 18+, Learn later 13–17, Watch 7–12, Ignore 6 or less.</p>
-        <p><b>Roadmap</b> Each phase pairs one method or standard with one hands-on skill. Junior levels skip high-effort skills in the first two phases. The goal picks the target role.</p>
-        <p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says "not verified" or <b>_</b>.</p>
+      <div class="mwrap">
+        <p class="lead2">Every skill gets one of four verdicts: <b>Learn now</b>, <b>Learn later</b>, <b>Watch</b> or <b>Ignore</b>. The verdict comes from four reasons:</p>
+        <ul class="mreasons">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><b>Value for your role</b> How much the skill matters for the role you are aiming at, from very minor to core. This is the author’s judgment, set separately for each role; architecture, structure and MEP modelers have different values. <i>Counts double.</i></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>Demand in Italy</b> How much Italian law, public tenders, UNI roles and Italian job ads ask for it, from low to strong. If only foreign evidence exists, it can be at most “moderate”. Where available, the card also shows in how many of 25 sampled Italian BIM job ads on LinkedIn the skill appears (dated sample). <i>Counts double.</i></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-std"/></svg><b>How settled</b> An established standard or widely used tool is safer to learn than something still emerging or experimental.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-later"/></svg><b>Time to working level</b> Next to a full-time job: a few weeks, about 1–3 months, or 3 months or more. Longer takes points away.</li>
+        </ul>
+        <div class="mex" id="methodEx"></div>
+        <details class="crank"><summary>Exact formula and limits</summary>
+          <div class="formula">Score = 2 × Value for the role + 2 × Demand in Italy + Settled − Time</div>
+          <p>Value for the role and demand in Italy go from 1 to 5. Settled: standard or established +3, emerging +2, experimental 0. Time: a few weeks 0, 1–3 months −1, 3 months or more −2. The highest possible score is 23.</p>
+          <p>Learn now: the 5 highest-scoring skills, if they have 18 or more. Other skills with 18 or more become Learn later, so the answer to “what should I learn now?” stays short. Learn later: 13 to 17. Watch: 7 to 12. Ignore: 6 or less. When scores are equal, the skill with stronger evidence ranks first, then the one that takes less time.</p>
+        </details>
+        <p><b>Roadmap</b> Each phase pairs one method or standard with one hands-on skill. Junior levels skip skills that take 3 months or more in the first two phases. The goal picks the target role.</p>
+        <p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says “not verified” or <b>_</b>.</p>
       </div>
       <p class="small muted" style="max-width:75ch;margin-top:16px">Download all the data: <a href="radar.json">radar.json</a>.</p>
     </div>
@@ -488,7 +670,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
         <div>
           <h3>Privacy</h3>
           <p><b>Visits</b> are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, which states that it uses no cookies and does not track visitors with unique identifiers. It records which page or tab is opened, not your choices.</p>
-          <p><b>Your role, level and goal</b> are saved only in your own browser, so the site remembers them next time. They are not sent anywhere.</p>
+          <p><b>Your role, level and goal, and the skills and courses you save</b>, are kept only in your own browser, so the site remembers them next time. They are not sent anywhere. A link or email you make from “Saved” contains only the names of the saved items.</p>
           <p><b>Feedback</b> goes through a Google Form. Answers are stored by Google and read only by the author. Your email is optional.</p>
           <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Contact and feedback</a></p>
         </div>
@@ -510,6 +692,43 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 
 <script>window.goatcounter = {no_onload: true};</script>
 <script data-goatcounter="https://mahsamoradian.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="app.js?v=2026-12-21l"></script>
+<dialog id="snakeDlg" aria-labelledby="snakeTitle">
+  <div class="snakehead"><h2 id="snakeTitle">Career snake</h2><button type="button" class="sx" id="snakeClose" aria-label="Close the game">×</button></div>
+  <ol class="snakesteps" id="snakeSteps" aria-label="Career stages"></ol>
+  <div id="snake-intro">
+    <p>Use the arrow keys, swipe on the board, or the buttons. Eat 3 skills to be promoted. Don’t hit the walls or yourself.</p>
+    <p><b>Choose your discipline to start:</b></p>
+    <div class="snakedisc" id="snakeDisc"><button type="button" class="btn" data-disc="arc">Architecture</button><button type="button" class="btn" data-disc="str">Structure</button><button type="button" class="btn" data-disc="mep">MEP</button></div>
+    <p class="small muted" id="snakeBest"></p>
+  </div>
+  <div id="snake-play" hidden>
+    <div class="snakehud"><b id="snakeStage"></b><span class="sdots" id="snakeDots" aria-hidden="true"></span><span class="sscore"><span id="snakeScoreL">Score</span> <b id="snakeScore">0</b></span><span class="small muted" id="snakeBestS"></span></div>
+    <div class="snakenext"><span class="small" id="snakeNext"></span><span class="stimer" aria-hidden="true"><i id="snakeTimer"></i></span></div>
+    <p class="small muted shaz" id="snakeHaz"></p>
+  </div>
+  <div class="snakeboard"><canvas id="snakeCv" tabindex="0" role="img" aria-label="Game board"></canvas>
+    <div class="trophy" id="snakeTrophy" hidden>
+      <div class="rays" aria-hidden="true"></div>
+      <div class="tcup">
+        <svg viewBox="0 0 160 160" aria-hidden="true" shape-rendering="crispEdges"><rect x="20.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="20.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="20.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="25.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="30.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="30.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="30.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="35.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="40.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="40.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="40.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="45.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="50.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="50.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="50.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="55.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="60.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="60.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="60.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="65.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="70.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="70.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="70.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="75.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="80.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="80.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="80.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="85.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="90.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="90.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="90.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="95.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="100.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="100.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="100.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="105.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="110.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="110.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="110.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="115.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="120.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="120.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="120.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="125.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="130.4" y="0.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="130.4" y="0.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="130.4" y="8.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="135.0" cy="5.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="0.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="0.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="0.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="5.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="10.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="10.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="10.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="15.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="20.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="20.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="20.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="25.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="30.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="30.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="30.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="35.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="40.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="40.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="40.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="45.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="50.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="110.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="110.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="115.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="120.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="120.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="120.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="125.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="130.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="130.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="130.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="135.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="140.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="140.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="140.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="145.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="150.4" y="10.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="150.4" y="10.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="150.4" y="18.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="155.0" cy="15.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="0.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="0.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="0.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="5.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="20.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="20.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="20.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="25.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="30.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="30.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="30.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="35.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="40.4" y="20.4" width="9.2" height="9.2" fill="#fff6c4"/><rect x="40.4" y="20.4" width="9.2" height="1.4" fill="#ffffff"/><rect x="40.4" y="28.2" width="9.2" height="1.4" fill="#e8cf6a"/><circle cx="45.0" cy="25.0" r="2.4" fill="#ffffff" opacity=".75"/><rect x="50.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="110.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="110.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="115.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="120.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="120.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="120.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="125.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="130.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="130.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="130.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="135.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="150.4" y="20.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="150.4" y="20.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="150.4" y="28.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="155.0" cy="25.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="0.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="0.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="0.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="5.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="20.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="20.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="20.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="25.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="30.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="30.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="30.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="35.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="40.4" y="30.4" width="9.2" height="9.2" fill="#fff6c4"/><rect x="40.4" y="30.4" width="9.2" height="1.4" fill="#ffffff"/><rect x="40.4" y="38.2" width="9.2" height="1.4" fill="#e8cf6a"/><circle cx="45.0" cy="35.0" r="2.4" fill="#ffffff" opacity=".75"/><rect x="50.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="110.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="110.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="115.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="120.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="120.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="120.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="125.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="130.4" y="30.4" width="9.2" height="9.2" fill="#c48400"/><rect x="130.4" y="30.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="130.4" y="38.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="135.0" cy="35.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="150.4" y="30.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="150.4" y="30.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="150.4" y="38.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="155.0" cy="35.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="0.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="0.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="0.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="5.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="20.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="20.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="20.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="25.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="30.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="30.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="30.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="35.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="40.4" y="40.4" width="9.2" height="9.2" fill="#fff6c4"/><rect x="40.4" y="40.4" width="9.2" height="1.4" fill="#ffffff"/><rect x="40.4" y="48.2" width="9.2" height="1.4" fill="#e8cf6a"/><circle cx="45.0" cy="45.0" r="2.4" fill="#ffffff" opacity=".75"/><rect x="50.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="110.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="110.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="115.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="120.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="120.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="120.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="125.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="130.4" y="40.4" width="9.2" height="9.2" fill="#c48400"/><rect x="130.4" y="40.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="130.4" y="48.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="135.0" cy="45.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="150.4" y="40.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="150.4" y="40.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="150.4" y="48.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="155.0" cy="45.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="10.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="10.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="10.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="15.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="20.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="20.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="20.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="25.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="30.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="30.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="30.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="35.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="40.4" y="50.4" width="9.2" height="9.2" fill="#fff6c4"/><rect x="40.4" y="50.4" width="9.2" height="1.4" fill="#ffffff"/><rect x="40.4" y="58.2" width="9.2" height="1.4" fill="#e8cf6a"/><circle cx="45.0" cy="55.0" r="2.4" fill="#ffffff" opacity=".75"/><rect x="50.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="110.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="110.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="115.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="120.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="120.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="120.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="125.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="130.4" y="50.4" width="9.2" height="9.2" fill="#c48400"/><rect x="130.4" y="50.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="130.4" y="58.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="135.0" cy="55.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="140.4" y="50.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="140.4" y="50.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="140.4" y="58.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="145.0" cy="55.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="20.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="20.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="20.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="25.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="30.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="30.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="30.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="35.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="40.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="40.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="40.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="45.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="50.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="60.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="110.4" y="60.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="110.4" y="68.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="115.0" cy="65.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="120.4" y="60.4" width="9.2" height="9.2" fill="#c48400"/><rect x="120.4" y="60.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="120.4" y="68.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="125.0" cy="65.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="130.4" y="60.4" width="9.2" height="9.2" fill="#c48400"/><rect x="130.4" y="60.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="130.4" y="68.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="135.0" cy="65.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="30.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="30.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="30.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="35.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="40.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="40.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="40.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="45.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="50.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="70.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="70.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="78.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="75.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="70.4" width="9.2" height="9.2" fill="#c48400"/><rect x="110.4" y="70.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="110.4" y="78.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="115.0" cy="75.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="120.4" y="70.4" width="9.2" height="9.2" fill="#c48400"/><rect x="120.4" y="70.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="120.4" y="78.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="125.0" cy="75.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="40.4" y="80.4" width="9.2" height="9.2" fill="#c48400"/><rect x="40.4" y="80.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="40.4" y="88.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="45.0" cy="85.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="50.4" y="80.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="50.4" y="80.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="50.4" y="88.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="55.0" cy="85.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="60.4" y="80.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="80.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="88.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="85.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="80.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="80.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="88.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="85.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="80.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="80.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="88.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="85.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="80.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="80.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="88.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="85.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="80.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="100.4" y="80.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="100.4" y="88.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="105.0" cy="85.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="110.4" y="80.4" width="9.2" height="9.2" fill="#c48400"/><rect x="110.4" y="80.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="110.4" y="88.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="115.0" cy="85.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="60.4" y="90.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="90.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="98.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="95.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="90.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="90.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="98.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="95.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="90.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="90.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="98.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="95.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="90.4" width="9.2" height="9.2" fill="#c48400"/><rect x="90.4" y="90.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="90.4" y="98.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="95.0" cy="95.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="70.4" y="100.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="100.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="108.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="105.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="100.4" width="9.2" height="9.2" fill="#c48400"/><rect x="80.4" y="100.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="80.4" y="108.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="85.0" cy="105.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="70.4" y="110.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="110.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="118.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="115.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="110.4" width="9.2" height="9.2" fill="#c48400"/><rect x="80.4" y="110.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="80.4" y="118.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="85.0" cy="115.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="50.4" y="120.4" width="9.2" height="9.2" fill="#ffe27a"/><rect x="50.4" y="120.4" width="9.2" height="1.4" fill="#fff1b0"/><rect x="50.4" y="128.2" width="9.2" height="1.4" fill="#d9a300"/><circle cx="55.0" cy="125.0" r="2.4" fill="#fff1b0" opacity=".75"/><rect x="60.4" y="120.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="60.4" y="120.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="60.4" y="128.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="65.0" cy="125.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="70.4" y="120.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="70.4" y="120.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="70.4" y="128.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="75.0" cy="125.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="80.4" y="120.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="80.4" y="120.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="80.4" y="128.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="85.0" cy="125.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="90.4" y="120.4" width="9.2" height="9.2" fill="#f2b705"/><rect x="90.4" y="120.4" width="9.2" height="1.4" fill="#ffd84d"/><rect x="90.4" y="128.2" width="9.2" height="1.4" fill="#b37400"/><circle cx="95.0" cy="125.0" r="2.4" fill="#ffd84d" opacity=".75"/><rect x="100.4" y="120.4" width="9.2" height="9.2" fill="#c48400"/><rect x="100.4" y="120.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="100.4" y="128.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="105.0" cy="125.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="40.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="40.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="40.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="45.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="50.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="50.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="50.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="55.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="60.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="60.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="60.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="65.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="70.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="70.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="70.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="75.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="80.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="80.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="80.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="85.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="90.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="90.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="90.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="95.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="100.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="100.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="100.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="105.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="110.4" y="130.4" width="9.2" height="9.2" fill="#c48400"/><rect x="110.4" y="130.4" width="9.2" height="1.4" fill="#e0a21a"/><rect x="110.4" y="138.2" width="9.2" height="1.4" fill="#8a5a00"/><circle cx="115.0" cy="135.0" r="2.4" fill="#e0a21a" opacity=".75"/><rect x="30.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="30.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="30.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="40.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="40.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="40.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="50.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="50.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="50.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="60.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="60.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="60.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="70.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="70.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="70.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="80.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="80.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="80.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="90.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="90.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="90.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="100.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="100.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="100.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="110.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="110.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="110.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="120.4" y="140.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="120.4" y="140.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="120.4" y="148.2" width="9.2" height="1.4" fill="#06222e"/><rect x="30.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="30.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="30.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="40.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="40.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="40.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="50.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="50.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="50.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="60.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="60.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="60.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="70.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="70.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="70.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="80.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="80.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="80.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="90.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="90.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="90.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="100.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="100.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="100.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="110.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="110.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="110.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/><rect x="120.4" y="150.4" width="9.2" height="9.2" fill="#0c3141"/><rect x="120.4" y="150.4" width="9.2" height="1.4" fill="#1d4a5c"/><rect x="120.4" y="158.2" width="9.2" height="1.4" fill="#06222e"/></svg>
+        <i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i><i class="sp s5"></i><i class="sp s6"></i>
+      </div>
+      <p class="tcap"><span id="snakeTrophyCap">Promoted to</span><b id="snakeTrophyName">BIM data manager</b></p>
+    </div>
+  </div>
+  <div id="snakeCtl" hidden>
+    <div class="snakepad" id="snakePad"><button type="button" data-d="ArrowUp" aria-label="Up">▲</button><button type="button" data-d="ArrowLeft" aria-label="Left">◀</button><button type="button" data-d="ArrowDown" aria-label="Down">▼</button><button type="button" data-d="ArrowRight" aria-label="Right">▶</button></div>
+    <p><button type="button" class="savebtn ghost" id="snakePause">Pause</button></p>
+  </div>
+  <div id="snake-end" hidden>
+    <h3 id="snakeEndTitle"></h3>
+    <p id="snakeEndText"></p>
+    <p class="snakebtns"><button type="button" class="btn" id="snakeAgain">Play again</button><button type="button" class="savebtn ghost" id="snakeRoad">See my real roadmap</button><button type="button" class="savebtn ghost" id="snakeOther">Change discipline</button></p>
+    <p class="small muted" id="snakeKeyHint"></p>
+  </div>
+  <p class="sr" id="snakeLive" role="status" aria-live="polite"></p>
+</dialog>
+<script src="app.js?v=2026-12-22n"></script>
+<script src="game.js?v=2026-12-22n"></script>
 </body>
 </html>
