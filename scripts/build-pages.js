@@ -8,7 +8,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
-const BASE = 'https://mahsa-moradian.github.io/aec-tech-radar/';
+const BASE = 'https://mahsa-moradian.github.io/bivio-bim/';
 const data = JSON.parse(fs.readFileSync(path.join(root, 'radar.json'), 'utf8'));
 const IT = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'pages-it.json'), 'utf8'));
 const CHECK = process.argv.includes('--check');
@@ -118,7 +118,7 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
   const up = lang === 'it' ? '../../' : '../';
   const guides = PAGES.filter(p => p !== page).map(p => `<a href="${up}${p[lang]}/">${esc(p.short[lang])}</a>`).join('');
   const ld = {"@context":"https://schema.org","@type":"Article",headline:h1,description:desc,inLanguage:lang,dateModified:modified,url,
-    author:{"@type":"Person",name:"Mahsa Moradian"},publisher:{"@type":"Person",name:"Mahsa Moradian"},isPartOf:{"@type":"WebSite",name:"AEC Tech Radar",url:BASE}};
+    author:{"@type":"Person",name:"Mahsa Moradian"},publisher:{"@type":"Person",name:"Mahsa Moradian"},isPartOf:{"@type":"WebSite",name:"Bivio BIM",url:BASE}};
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -134,12 +134,12 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:site_name" content="AEC Tech Radar">
+<meta property="og:site_name" content="Bivio BIM">
 <meta property="og:locale" content="${lang === 'it' ? 'it_IT' : 'en_GB'}">
 <meta property="og:image" content="${BASE}og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AEC Tech Radar: what to learn next in BIM, for Italy">
+<meta property="og:image:alt" content="Bivio BIM: what to learn next in BIM, for Italy">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
 <link rel="icon" href="${up}icon-32.png" type="image/png" sizes="32x32">
@@ -151,15 +151,15 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="${home}"><img src="${up}icon.svg" alt="" width="28" height="28">AEC Tech Radar</a><a class="lang" href="${otherUrl}" hreflang="${other}" lang="${other}">${lang === 'it' ? 'English' : 'Italiano'}</a></div></header>
+<header class="top"><div class="in"><a class="brand" href="${home}"><img src="${up}icon.svg" alt="" width="28" height="28">Bivio BIM</a><a class="lang" href="${otherUrl}" hreflang="${other}" lang="${other}">${lang === 'it' ? 'English' : 'Italiano'}</a></div></header>
 <main class="wrap">
 <h1>${esc(h1)}</h1>
 <p class="lead">${lead}</p>
 ${body}
-<div class="card"><h2>${l.tr('Get a plan for your role','Ottieni un piano per il tuo ruolo')}</h2><p>${l.tr('Choose your role, level and goal on AEC Tech Radar to get a scored list of skills, a 9-month roadmap and courses. Free, no sign-up.','Scegli ruolo, livello e obiettivo su AEC Tech Radar per avere un elenco di competenze con giudizio, una roadmap di 9 mesi e i corsi. Gratuito, senza registrazione.')}</p><p><a class="cta" href="${home}">${l.tr('Make my learning plan','Crea il mio piano di studio')}</a></p></div>
+<div class="card"><h2>${l.tr('Get a plan for your role','Ottieni un piano per il tuo ruolo')}</h2><p>${l.tr('Choose your role, level and goal on Bivio BIM to get a scored list of skills, a 9-month roadmap and courses. Free, no sign-up.','Scegli ruolo, livello e obiettivo su Bivio BIM per avere un elenco di competenze con giudizio, una roadmap di 9 mesi e i corsi. Gratuito, senza registrazione.')}</p><p><a class="cta" href="${home}">${l.tr('Make my learning plan','Crea il mio piano di studio')}</a></p></div>
 <div class="card"><h2>${l.tr('Other guides','Altre guide')}</h2><div class="guides">${guides}</div></div>
 </main>
-<footer><div class="wrap">AEC Tech Radar · ${l.tr('by','di')} Mahsa Moradian · ${l.tr('last review','ultima revisione')} ${esc(l.date(data.lastReview))} · <a href="${lang === 'it' ? '../../?lang=it#about' : '../#about'}">${l.tr('about','chi sono')}</a> · <a href="${lang === 'it' ? '../../?lang=it#about/privacy' : '../#about/privacy'}">privacy</a><br>${l.tr('Verdicts are the author’s judgment using a published method; facts link to their sources, and anything that could not be checked says “not verified”.','I giudizi sono valutazioni dell’autrice secondo un metodo pubblicato; i fatti rimandano alle fonti, e ciò che non è stato possibile verificare è indicato come “non verificato”.')} <a href="${lang === 'it' ? '../../?lang=it#ref/method' : '../#ref/method'}">${l.tr('How verdicts are decided','Come si decidono i giudizi')}</a></div></footer>
+<footer><div class="wrap">Bivio BIM · ${l.tr('by','di')} Mahsa Moradian · ${l.tr('last review','ultima revisione')} ${esc(l.date(data.lastReview))} · <a href="${lang === 'it' ? '../../?lang=it#about' : '../#about'}">${l.tr('about','chi sono')}</a> · <a href="${lang === 'it' ? '../../?lang=it#about/privacy' : '../#about/privacy'}">privacy</a><br>${l.tr('Verdicts are the author’s judgment using a published method; facts link to their sources, and anything that could not be checked says “not verified”.','I giudizi sono valutazioni dell’autrice secondo un metodo pubblicato; i fatti rimandano alle fonti, e ciò che non è stato possibile verificare è indicato come “non verificato”.')} <a href="${lang === 'it' ? '../../?lang=it#ref/method' : '../#ref/method'}">${l.tr('How verdicts are decided','Come si decidono i giudizi')}</a></div></footer>
 </body>
 </html>
 `;
@@ -180,7 +180,7 @@ function topicPage(page, lang){
   const js = data.jobSample, jc = js && js.counts && js.counts[t.id];
   const job = jc != null ? `<li>${l.tr(`Mentioned in ${jc} of ${js.n} Italian BIM job ads on LinkedIn (a sample from ${l.date(js.date)}, not market statistics).`, `Citata in ${jc} su ${js.n} annunci di lavoro BIM in Italia su LinkedIn (un campione del ${l.date(js.date)}, non statistiche di mercato).`)}</li>` : '';
   const vCoord = verdictFor('coord', t.id), vSpec = verdictFor('spec', t.id);
-  const title = page.h1[lang] + ' | AEC Tech Radar';
+  const title = page.h1[lang] + ' | Bivio BIM';
   const desc = l.tr(`${name}: current status with sources, the next step to learn it, and a verdict for 8 BIM roles in Italy (BIM coordinator: ${l.VL(vCoord)}). Reviewed ${l.date(t.reviewed)}.`,
     `${name}: stato attuale con fonti, il prossimo passo per impararla e un giudizio per 8 ruoli BIM in Italia (BIM coordinator: ${l.VL(vCoord)}). Revisione del ${l.date(t.reviewed)}.`);
   const h1 = page.h1[lang];
@@ -212,7 +212,7 @@ function rolePage(page, lang){
   let uStatus = u.status;
   if (l.it){ const tx = IT.topics.uni11337; uStatus = tx && tx.srcHash === crypto.createHash('sha256').update(u.status + '\n' + u.next).digest('hex').slice(0,12) ? tx.status : (problems.push('uni11337 Italian text out of date'), u.status); }
   const certs = (data.courses || []).filter(c => /certif/i.test(c.name) && c.topics.includes('uni11337'));
-  const title = l.tr('BIM coordinator in Italy: what to learn next, certification and courses | AEC Tech Radar', 'BIM coordinator in Italia: cosa imparare, certificazione e corsi | AEC Tech Radar');
+  const title = l.tr('BIM coordinator in Italy: what to learn next, certification and courses | Bivio BIM', 'BIM coordinator in Italia: cosa imparare, certificazione e corsi | Bivio BIM');
   const desc = l.tr(`What a BIM coordinator in Italy should learn now: ${now.map(t => l.name(t.id)).join(', ')}. UNI 11337-7 certification, courses and sources. Reviewed ${l.date(data.lastReview)}.`,
     `Cosa dovrebbe imparare adesso un BIM coordinator in Italia: ${now.map(t => l.name(t.id)).join(', ')}. Certificazione UNI 11337-7, corsi e fonti. Revisione del ${l.date(data.lastReview)}.`);
   const h1 = l.tr('BIM coordinator in Italy: what to learn next', 'BIM coordinator in Italia: cosa imparare adesso');
