@@ -24,9 +24,11 @@ const EVR = {Strong:2, Medium:1, Weak:0};
 const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 'Watch' : 'Ignore';
 // the guide pages show a mid-level professional (the site also adjusts by level: see LEVEL_ADJ in app.js)
 const MID = {'Standards & methods': 1, 'Regulation': 1, 'openBIM': 1, 'Modelling & coordination': -2};
+const MID_ID = {revit: -3, clash: 0};
+const midAdj = t => MID_ID[t.id] !== undefined ? MID_ID[t.id] : (MID[t.cat] || 0);
 function scored(role){
   const key = ROLES[role];
-  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort] + (MID[t.cat] || 0); return {...t, score, v: verdict(score)}; })
+  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort] + midAdj(t); return {...t, score, v: verdict(score)}; })
     .sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || a.topic.localeCompare(b.topic))
     .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= 5 ? {...t, v: 'Learn later'} : t);
 }
@@ -68,7 +70,8 @@ function L(lang){
     it, tr,
     VL: v => tr(v, {'Learn now':'Da imparare ora','Learn later':'Più avanti','Watch':'Da seguire','Ignore':'Da ignorare'}[v]),
     RL: r => (it ? ROLE_IT : ROLE_EN)[r],
-    name: id => it ? (IT.topicNames[id] || T[id].topic) : T[id].topic,
+    // pages show a mid-level professional, who already models: the Revit skill is the advanced part (as in app.js)
+    name: id => id === 'revit' ? (it ? 'Revit avanzato (template, famiglie condivise, impostazione del worksharing)' : 'Advanced Revit (templates, shared families, worksharing set-up)') : it ? (IT.topicNames[id] || T[id].topic) : T[id].topic,
     dw: n => n >= 5 ? tr('strong','forte') : n === 4 ? tr('clear','chiara') : n === 3 ? tr('moderate','moderata') : tr('low','bassa'),
     mw: m => ({Standard:tr('established standard','norma consolidata'), Established:tr('stable, widely used','stabile, molto diffuso'), Emerging:tr('still emerging','ancora emergente'), Experimental:tr('experimental','sperimentale')}[m] || m),
     ew: e => ({Low:tr('a few weeks','poche settimane'), Medium:tr('about 1–3 months','circa 1–3 mesi'), High:tr('3 months or more','3 mesi o più')}[e] || e),
