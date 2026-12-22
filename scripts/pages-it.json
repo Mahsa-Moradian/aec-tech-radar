@@ -1,0 +1,30 @@
+{
+ "_note": "Italian text for the static guide pages. Each entry translates the English status and next step in radar.json. 'srcHash' is the SHA-256 (first 12 hex) of the English status + newline + next; if the English text changes, build-pages.js stops until this translation is updated.",
+ "topics": {
+  "iso19650": {
+   "srcHash": "2e5917b236f5",
+   "topic": "Serie ISO 19650 (gestione informativa)",
+   "status": "Pubblicate le parti 1-2 (2018), 3 (2020), 4 (2022), 5 (2020) e 6 (2025). È in corso la revisione delle parti 1-3: il DIS della parte 1 è stato votato dal 10 marzo al 3 giugno 2026; ISO indica ISO/DIS 19650-1 allo stadio 40.93 (18 agosto 2026), decisione per una nuova votazione del DIS. Data di pubblicazione finale non verificata.",
+   "next": "Leggi la 19650-1 e la 19650-2 (termini e processo), poi una sintesi delle modifiche del DIS 2026."
+  },
+  "uni11337": {
+   "srcHash": "922e16a01d92",
+   "topic": "Serie UNI 11337 e certificazione dei ruoli",
+   "status": "La UNI 11337-7 definisce 4 ruoli: BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. La UNI 11337-8:2026 (sistemi di gestione BIM delle organizzazioni) è stata pubblicata il 9 aprile 2026 e sostituisce la UNI/PdR 74:2019; termine di transizione Accredia: 8 gennaio 2027. La UNI 11337-11:2026 (e-Permit) è stata pubblicata l’8 settembre 2026.",
+   "next": "Verifica i requisiti per la certificazione di BIM Coordinator o CDE Manager presso un organismo accreditato."
+  },
+  "cde": {
+   "srcHash": "47da6631a284",
+   "topic": "Gestione dell’ACDat (CDE)",
+   "status": "Il D.Lgs. 36/2023 (art. 43, Allegato I.9) richiede alle stazioni appaltanti che usano il BIM di disporre di un ACDat (CDE). La UNI 11337-7 definisce il ruolo di CDE Manager, certificabile secondo la UNI/PdR 78:2020.",
+   "next": "Studia gli stati dei contenitori, i metadati e la codifica dei nomi (ISO 19650-2, UNI 11337-5); confrontali con l’ACDat che usa la tua azienda."
+  },
+  "art43": {
+   "srcHash": "03d0f5641400",
+   "topic": "Obbligo BIM nei lavori pubblici (D.Lgs. 36/2023, art. 43)",
+   "status": "Dal 1° gennaio 2025 il BIM è obbligatorio per le opere di importo stimato superiore a 2 milioni di euro (soglia fissata dal D.Lgs. 209/2024); non per la manutenzione, salvo che l’opera sia stata realizzata con il BIM. Le linee guida del MIT sull’art. 43 sono state pubblicate nel 2026. 9° rapporto OICE (diffuso il 13 aprile 2026): 638 gare BIM nel 2025 per 1.496 milioni di euro; il 27% delle gare per servizi di ingegneria e architettura (13,2% nel 2024); il 35% includeva un capitolato informativo.",
+   "next": "Leggi l’art. 43 e l’Allegato I.9; scorri le linee guida del MIT."
+  }
+ },
+ "topicNames": {"iso19650": "Serie ISO 19650 (gestione informativa)", "cde": "Gestione dell’ACDat (CDE)", "uni11337": "Serie UNI 11337 e certificazione dei ruoli", "art43": "Obbligo BIM nei lavori pubblici (D.Lgs. 36/2023, art. 43)", "python": "Python per i dati BIM", "qaqc": "Governance dei dati e qualità del modello (QA/QC)", "powerbi": "Power BI per dashboard BIM", "sql": "SQL e modellazione di database relazionali", "pyrevit": "Revit API e pyRevit", "assetinfo": "Informazioni sugli asset per la gestione (ISO 19650-3, AIR, consegna)", "iso7817": "ISO 7817-1:2024 (livello di fabbisogno informativo)", "ifcopenshell": "IfcOpenShell (Python) e Bonsai", "mcp": "Agenti AI e MCP in Revit", "twins": "Gemelli digitali (dal BIM alla gestione, IoT)", "cam": "CAM edilizia (criteri ambientali minimi, DM 24 nov 2025)", "scan2bim": "Nuvole di punti e scan-to-BIM", "solibri": "Model checking basato su regole (Solibri)", "accadmin": "Amministrazione di hub e progetti Autodesk Forma / ACC", "cobie": "COBie (dati di consegna per il facility management)"}
+}

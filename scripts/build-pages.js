@@ -1,0 +1,232 @@
+'use strict';
+// Builds the static guide pages (English and Italian) and sitemap.xml from radar.json.
+// These pages exist so search engines can index single topics: the main site is one page with # views.
+//   node scripts/build-pages.js          write the pages
+//   node scripts/build-pages.js --check  fail if the committed pages are out of date (used in CI)
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const root = path.resolve(__dirname, '..');
+const BASE = 'https://mahsa-moradian.github.io/aec-tech-radar/';
+const data = JSON.parse(fs.readFileSync(path.join(root, 'radar.json'), 'utf8'));
+const IT = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'pages-it.json'), 'utf8'));
+const CHECK = process.argv.includes('--check');
+const problems = [];
+
+// ---- same scoring as app.js ----
+const ROLES = {'mod-arc':'arc','mod-str':'str','mod-mep':'mep',spec:'spec',coord:'coord',mgr:'mgr',cde:'cde',dm:'dm'};
+const ROLE_EN = {'mod-arc':'BIM modeler – Architecture','mod-str':'BIM modeler – Structure','mod-mep':'BIM modeler – MEP',spec:'BIM specialist',coord:'BIM coordinator',mgr:'BIM manager',cde:'CDE manager',dm:'BIM data manager'};
+const ROLE_IT = {...ROLE_EN, 'mod-arc':'Modellatore BIM – Architettura','mod-str':'Modellatore BIM – Strutture','mod-mep':'Modellatore BIM – Impianti (MEP)'};
+const MAT = {Standard:3, Established:3, Emerging:2, Experimental:0};
+const EFF = {Low:0, Medium:1, High:2};
+const EVR = {Strong:2, Medium:1, Weak:0};
+const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 'Watch' : 'Ignore';
+function scored(role){
+  const key = ROLES[role];
+  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort]; return {...t, score, v: verdict(score)}; })
+    .sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || a.topic.localeCompare(b.topic))
+    .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= 5 ? {...t, v: 'Learn later'} : t);
+}
+const verdictFor = (role, id) => scored(role).find(t => t.id === id).v;
+
+// ---- pages ----
+const PAGES = [
+  {key:'iso19650', type:'topic', id:'iso19650', en:'iso-19650', it:'it/iso-19650', short:{en:'ISO 19650', it:'ISO 19650'},
+   h1:{en:'ISO 19650 in Italy: status, next step and who should learn it', it:'ISO 19650: stato attuale, cosa studiare e per quali ruoli BIM'}},
+  {key:'uni11337', type:'topic', id:'uni11337', en:'uni-11337', it:'it/uni-11337', short:{en:'UNI 11337', it:'UNI 11337'},
+   h1:{en:'UNI 11337 and BIM role certification in Italy: what to know', it:'UNI 11337 e certificazione dei ruoli BIM: cosa sapere'}},
+  {key:'cde', type:'topic', id:'cde', en:'cde-acdat', it:'it/acdat-cde', short:{en:'CDE (ACDat)', it:'ACDat (CDE)'},
+   h1:{en:'CDE (ACDat) management in Italy: what to learn and for which roles', it:'ACDat (CDE): cosa studiare e per quali ruoli BIM'}},
+  {key:'art43', type:'topic', id:'art43', en:'bim-mandatory-italy', it:'it/obbligo-bim', short:{en:'BIM obligation in Italy', it:'Obbligo BIM'},
+   h1:{en:'BIM obligation in Italian public works (art. 43): what to know', it:'Obbligo BIM negli appalti pubblici (art. 43): cosa sapere'}},
+  {key:'coord', type:'role', role:'coord', en:'bim-coordinator-italy', it:'it/bim-coordinator', short:{en:'BIM coordinator in Italy', it:'BIM coordinator in Italia'}}
+];
+const pageFor = id => PAGES.find(p => p.type === 'topic' && p.id === id);
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//.test(u) ? u : '#';
+const T = Object.fromEntries(data.topics.map(t => [t.id, t]));
+
+function L(lang){
+  const it = lang === 'it';
+  const tr = (en, itx) => it ? itx : en;
+  return {
+    it, tr,
+    VL: v => tr(v, {'Learn now':'Da imparare ora','Learn later':'Più avanti','Watch':'Da seguire','Ignore':'Da ignorare'}[v]),
+    RL: r => (it ? ROLE_IT : ROLE_EN)[r],
+    name: id => it ? (IT.topicNames[id] || T[id].topic) : T[id].topic,
+    dw: n => n >= 5 ? tr('strong','forte') : n === 4 ? tr('clear','chiara') : n === 3 ? tr('moderate','moderata') : tr('low','bassa'),
+    mw: m => ({Standard:tr('established standard','norma consolidata'), Established:tr('stable, widely used','stabile, molto diffuso'), Emerging:tr('still emerging','ancora emergente'), Experimental:tr('experimental','sperimentale')}[m] || m),
+    ew: e => ({Low:tr('a few weeks','poche settimane'), Medium:tr('about 1–3 months','circa 1–3 mesi'), High:tr('3 months or more','3 mesi o più')}[e] || e),
+    evw: e => ({Strong:tr('strong','forti'), Medium:tr('medium','medie'), Weak:tr('weak','deboli')}[e] || e),
+    date: d => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d || ''); if (!m) return d || ''; const mon = (it ? ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'] : ['January','February','March','April','May','June','July','August','September','October','November','December'])[+m[2]-1]; return (m[3] ? (+m[3]) + ' ' : '') + mon + ' ' + m[1]; },
+    lang: l => l === 'EN' ? tr('English','Inglese') : l === 'IT' ? tr('Italian','Italiano') : tr('Language not stated','Lingua non indicata')
+  };
+}
+const VCLS = {'Learn now':'now','Learn later':'later','Watch':'watch','Ignore':'ignore'};
+const clen = c => { const m = /^((?:\d+\s*×\s*)?\d+ h(?: \d+ m)?|\d+ min|\d+ months)\b/.exec(c.notes || ''); return m ? m[1] : ''; };
+const costKind = c => c.cost === 'Free' ? 'free' : c.cost === '_' ? 'unknown' : 'paid';   // same as app.js
+
+function courseList(ids, l){
+  const cs = (data.courses || []).filter(c => c.topics.some(id => ids.includes(id)))
+    .sort((a,b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
+  if (!cs.length) return '';
+  return `<ul class="courses">${cs.map(c => {
+    const k = costKind(c), len = clen(c);
+    const cost = k === 'free' ? l.tr('Free','Gratuito') : k === 'unknown' ? l.tr('Cost not verified','Costo non verificato') : l.tr('Paid','A pagamento');
+    return `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a><span class="m">${esc(c.provider)} · ${esc(cost)} · ${esc(l.lang(c.lang))}${len ? ' · ' + esc(l.tr('Length: ','Durata: ') + (l.it ? len.replace('months','mesi') : len)) : ''}</span></li>`; }).join('')}</ul>`;
+}
+
+const CSS = `:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0c3141);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#3d5a66,#9fbcc8);--line:light-dark(#b9dbe7,#1d4a5c);--accent:light-dark(#c0104f,#ff6b9f);--a2:light-dark(#ffe0ec,#4a1530);--now:light-dark(#d8125f,#ff4f8f);--later:light-dark(#0a6f8f,#4fc3e8);--watch:light-dark(#5f727a,#8aa3ad);--ignore:light-dark(#b8c6cc,#3d5966);--on:light-dark(#ffffff,#06222e)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--accent)}h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.15}
+.top{border-bottom:1px solid var(--line)}.top .in,.wrap{max-width:900px;margin:0 auto;padding:12px 16px}
+.top .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:28px;height:28px;border-radius:6px}.lang{font-size:14px;font-weight:600}
+h1{font-size:clamp(28px,5vw,40px);margin:28px 0 10px}.lead{font-size:18px;color:var(--soft);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0}
+.card h2{font-size:20px;margin:0 0 8px}.card p{margin:6px 0}
+.muted{color:var(--soft)}.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.v{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--on)}
+.v.now{background:var(--now)}.v.later{background:var(--later)}.v.watch{background:var(--watch)}.v.ignore{background:var(--ignore);color:var(--ink)}
+ul.facts,ul.courses,ul.src,ul.skills{padding-left:20px;margin:6px 0}ul.courses li,ul.src li,ul.skills li{margin:6px 0}
+ul.courses .m{display:block;font-size:14px;color:var(--soft)}
+.cta{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;margin:6px 0}
+.guides{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:28px}footer .wrap{font-size:14px;color:var(--soft)}`;
+
+function shell({lang, page, title, desc, h1, lead, body, modified}){
+  const l = L(lang);
+  const url = BASE + page[lang] + '/';
+  const other = lang === 'it' ? 'en' : 'it';
+  const otherUrl = BASE + page[other] + '/';
+  const home = lang === 'it' ? '../../?lang=it' : '../';
+  const up = lang === 'it' ? '../../' : '../';
+  const guides = PAGES.filter(p => p !== page).map(p => `<a href="${up}${p[lang]}/">${esc(p.short[lang])}</a>`).join('');
+  const ld = {"@context":"https://schema.org","@type":"Article",headline:h1,description:desc,inLanguage:lang,dateModified:modified,url,
+    author:{"@type":"Person",name:"Mahsa Moradian"},publisher:{"@type":"Person",name:"Mahsa Moradian"},isPartOf:{"@type":"WebSite",name:"AEC Tech Radar",url:BASE}};
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="${lang}" href="${url}">
+<link rel="alternate" hreflang="${other}" href="${otherUrl}">
+<link rel="alternate" hreflang="x-default" href="${BASE + page.en + '/'}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="AEC Tech Radar">
+<meta property="og:locale" content="${lang === 'it' ? 'it_IT' : 'en_GB'}">
+<link rel="icon" href="${up}icon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>${CSS}</style>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="${home}"><img src="${up}icon.svg" alt="" width="28" height="28">AEC Tech Radar</a><a class="lang" href="${otherUrl}" hreflang="${other}" lang="${other}">${lang === 'it' ? 'English' : 'Italiano'}</a></div></header>
+<main class="wrap">
+<h1>${esc(h1)}</h1>
+<p class="lead">${lead}</p>
+${body}
+<div class="card"><h2>${l.tr('Get a plan for your role','Ottieni un piano per il tuo ruolo')}</h2><p>${l.tr('Choose your role, level and goal on AEC Tech Radar to get a scored list of skills, a 9-month roadmap and courses. Free, no sign-up.','Scegli ruolo, livello e obiettivo su AEC Tech Radar per avere un elenco di competenze con giudizio, una roadmap di 9 mesi e i corsi. Gratuito, senza registrazione.')}</p><p><a class="cta" href="${home}">${l.tr('Make my learning plan','Crea il mio piano di studio')}</a></p></div>
+<div class="card"><h2>${l.tr('Other guides','Altre guide')}</h2><div class="guides">${guides}</div></div>
+</main>
+<footer><div class="wrap">AEC Tech Radar · ${l.tr('by','di')} Mahsa Moradian · ${l.tr('last review','ultima revisione')} ${esc(l.date(data.lastReview))} · <a href="${lang === 'it' ? '../../?lang=it#about' : '../#about'}">${l.tr('about','chi sono')}</a> · <a href="${lang === 'it' ? '../../?lang=it#about/privacy' : '../#about/privacy'}">privacy</a><br>${l.tr('Verdicts are the author’s judgment using a published method; facts link to their sources, and anything that could not be checked says “not verified”.','I giudizi sono valutazioni dell’autrice secondo un metodo pubblicato; i fatti rimandano alle fonti, e ciò che non è stato possibile verificare è indicato come “non verificato”.')} <a href="${lang === 'it' ? '../../?lang=it#ref/method' : '../#ref/method'}">${l.tr('How verdicts are decided','Come si decidono i giudizi')}</a></div></footer>
+</body>
+</html>
+`;
+}
+
+function topicPage(page, lang){
+  const l = L(lang), t = T[page.id];
+  let status = t.status, next = t.next;
+  if (l.it){
+    const tx = IT.topics[page.id];
+    const h = crypto.createHash('sha256').update(t.status + '\n' + t.next).digest('hex').slice(0, 12);
+    if (!tx) problems.push(`missing Italian text for ${page.id} in scripts/pages-it.json`);
+    else if (tx.srcHash !== h) problems.push(`${page.id}: the English status or next step changed (hash ${h}); update its Italian text and srcHash in scripts/pages-it.json`);
+    else { status = tx.status; next = tx.next; }
+  }
+  const name = l.name(t.id);
+  const rows = Object.keys(ROLES).map(r => { const v = verdictFor(r, t.id); return `<tr><td>${esc(l.RL(r))}</td><td><span class="v ${VCLS[v]}">${esc(l.VL(v))}</span></td></tr>`; }).join('');
+  const js = data.jobSample, jc = js && js.counts && js.counts[t.id];
+  const job = jc != null ? `<li>${l.tr(`Mentioned in ${jc} of ${js.n} Italian BIM job ads on LinkedIn (a sample from ${l.date(js.date)}, not market statistics).`, `Citata in ${jc} su ${js.n} annunci di lavoro BIM in Italia su LinkedIn (un campione del ${l.date(js.date)}, non statistiche di mercato).`)}</li>` : '';
+  const vCoord = verdictFor('coord', t.id), vSpec = verdictFor('spec', t.id);
+  const title = page.h1[lang] + ' | AEC Tech Radar';
+  const desc = l.tr(`${name}: current status with sources, the next step to learn it, and a verdict for 8 BIM roles in Italy (BIM coordinator: ${l.VL(vCoord)}). Reviewed ${l.date(t.reviewed)}.`,
+    `${name}: stato attuale con fonti, il prossimo passo per impararla e un giudizio per 8 ruoli BIM in Italia (BIM coordinator: ${l.VL(vCoord)}). Revisione del ${l.date(t.reviewed)}.`);
+  const h1 = page.h1[lang];
+  const lead = esc(l.tr(`${name}, judged for the Italian BIM market. For a BIM specialist the verdict is “${l.VL(vSpec)}”; for a BIM coordinator it is “${l.VL(vCoord)}”.`,
+    `Valutazione per il mercato BIM italiano: ${name}. Per un BIM specialist il giudizio è “${l.VL(vSpec)}”; per un BIM coordinator è “${l.VL(vCoord)}”.`));
+  const body = `
+<div class="card"><h2>${l.tr('Current status','Stato attuale')}</h2><p>${esc(status)}</p><p class="small muted">${l.tr('Latest source','Fonte più recente')}: ${esc(l.date(t.sourceDate))} · ${l.tr('reviewed','revisione')} ${esc(l.date(t.reviewed))}</p></div>
+<div class="card"><h2>${l.tr('Next step','Prossimo passo')}</h2><p>${esc(next)}</p></div>
+<div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="small muted">${l.tr('Why:','Perché:')}</p><ul class="facts small"><li>${l.tr('Demand in Italy','Domanda in Italia')}: ${esc(l.dw(t.demand))} (${t.demand} ${l.tr('of','su')} 5)</li><li>${l.tr('How settled','Quanto è consolidata')}: ${esc(l.mw(t.maturity))}</li><li>${l.tr('Time to working level','Tempo per un livello operativo')}: ${esc(l.ew(t.effort))}</li><li>${l.tr('Evidence','Evidenze')}: ${esc(l.evw(t.evidence))}</li>${job}</ul></div>
+${(() => { const cl = courseList([t.id], l); return cl ? `<div class="card"><h2>${l.tr('Courses','Corsi')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}${l.it ? ' ' + 'Le pagine dei corsi sono nella loro lingua originale.' : ''}</p>${cl}</div>` : ''; })()}
+<div class="card"><h2>${l.tr('Sources','Fonti')}</h2><ul class="src">${t.sources.map(([n,u]) => `<li><a href="${esc(safeUrl(u))}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div>`;
+  return shell({lang, page, title, desc, h1, lead, body, modified: t.reviewed});
+}
+
+function rolePage(page, lang){
+  const l = L(lang), role = page.role;
+  const list = scored(role);
+  const groups = ['Learn now','Learn later','Watch','Ignore'].map(v => {
+    const ts = list.filter(t => t.v === v); if (!ts.length) return '';
+    return `<h3><span class="v ${VCLS[v]}">${esc(l.VL(v))}</span> <span class="small muted">(${ts.length})</span></h3><ul class="skills">${ts.map(t => { const p = pageFor(t.id); const href = p ? `${lang === 'it' ? '../../' : '../'}${p[lang]}/` : null; return `<li>${href ? `<a href="${href}">${esc(l.name(t.id))}</a>` : esc(l.name(t.id))}</li>`; }).join('')}</ul>`; }).join('');
+  const now = list.filter(t => t.v === 'Learn now');
+  const u = T.uni11337;
+  let uStatus = u.status;
+  if (l.it){ const tx = IT.topics.uni11337; uStatus = tx && tx.srcHash === crypto.createHash('sha256').update(u.status + '\n' + u.next).digest('hex').slice(0,12) ? tx.status : (problems.push('uni11337 Italian text out of date'), u.status); }
+  const certs = (data.courses || []).filter(c => /certif/i.test(c.name) && c.topics.includes('uni11337'));
+  const title = l.tr('BIM coordinator in Italy: what to learn next, certification and courses | AEC Tech Radar', 'BIM coordinator in Italia: cosa imparare, certificazione e corsi | AEC Tech Radar');
+  const desc = l.tr(`What a BIM coordinator in Italy should learn now: ${now.map(t => l.name(t.id)).join(', ')}. UNI 11337-7 certification, courses and sources. Reviewed ${l.date(data.lastReview)}.`,
+    `Cosa dovrebbe imparare adesso un BIM coordinator in Italia: ${now.map(t => l.name(t.id)).join(', ')}. Certificazione UNI 11337-7, corsi e fonti. Revisione del ${l.date(data.lastReview)}.`);
+  const h1 = l.tr('BIM coordinator in Italy: what to learn next', 'BIM coordinator in Italia: cosa imparare adesso');
+  const lead = esc(l.tr(`All ${list.length} skills on the radar, judged for the BIM coordinator role in the Italian market. Start with the ${now.length} marked “Learn now”.`,
+    `Tutte le ${list.length} competenze del radar, valutate per il ruolo di BIM coordinator nel mercato italiano. Parti dalle ${now.length} indicate come “Da imparare ora”.`));
+  const body = `
+<div class="card"><h2>${l.tr('Skills by verdict','Competenze per giudizio')}</h2>${groups}<p class="small muted">${l.tr('Each verdict combines value for the role (counts double), demand in Italy (counts double), how settled the skill is, and the time to reach a working level. Only the 5 highest-scoring skills are “Learn now”.','Ogni giudizio combina il valore per il ruolo (conta doppio), la domanda in Italia (conta doppio), quanto è consolidata la competenza e il tempo per un livello operativo. Solo le 5 competenze con il punteggio più alto sono “Da imparare ora”.')}</p></div>
+<div class="card"><h2>${l.tr('Certification in Italy','Certificazione in Italia')}</h2><p>${esc(uStatus)}</p>${certs.length ? `<ul class="src">${certs.map(c => `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a> <span class="small muted">· ${esc(c.provider)}</span></li>`).join('')}</ul>` : ''}<p class="small muted">${l.tr('Rules differ between certification bodies; check the requirements with the body you choose.','Le regole cambiano da un organismo all’altro; verifica i requisiti con l’organismo che scegli.')}</p></div>
+<div class="card"><h2>${l.tr('Courses for the “Learn now” skills','Corsi per le competenze “Da imparare ora”')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}</p>${courseList(now.map(t => t.id), l)}</div>`;
+  return shell({lang, page, title, desc, h1, lead, body, modified: data.lastReview});
+}
+
+// ---- consistency with app.js (Italian topic names) ----
+const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const m = /const TOPIC_IT = (\{[^\n]*?\});/.exec(appJs);
+if (!m) problems.push('could not find TOPIC_IT in app.js');
+else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(IT.topicNames)) problems.push('topicNames in scripts/pages-it.json differ from TOPIC_IT in app.js');
+
+// ---- build ----
+const out = {};
+for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = p.type === 'topic' ? topicPage(p, lang) : rolePage(p, lang);
+const urls = [{loc: BASE, mod: data.lastReview}].concat(PAGES.flatMap(p => ['en','it'].map(lang => ({loc: BASE + p[lang] + '/', mod: p.type === 'topic' ? T[p.id].reviewed : data.lastReview, alt: {en: BASE + p.en + '/', it: BASE + p.it + '/'}}))));
+out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.mod}</lastmod>${u.alt ? `<xhtml:link rel="alternate" hreflang="en" href="${u.alt.en}"/><xhtml:link rel="alternate" hreflang="it" href="${u.alt.it}"/>` : ''}</url>`).join('\n')}
+</urlset>
+`;
+
+if (problems.length){ console.error('Guide pages: ' + problems.length + ' problem(s):\n- ' + problems.join('\n- ')); process.exit(1); }
+let stale = [];
+for (const [f, html] of Object.entries(out)){
+  const fp = path.join(root, f);
+  const cur = fs.existsSync(fp) ? fs.readFileSync(fp, 'utf8') : null;
+  if (cur === html) continue;
+  if (CHECK) stale.push(f); else { fs.mkdirSync(path.dirname(fp), {recursive: true}); fs.writeFileSync(fp, html); }
+}
+if (CHECK && stale.length){ console.error('Guide pages are out of date. Run: node scripts/build-pages.js\n- ' + stale.join('\n- ')); process.exit(1); }
+console.log(CHECK ? `Guide pages up to date (${Object.keys(out).length} files).` : `Wrote ${Object.keys(out).length} files.`);
