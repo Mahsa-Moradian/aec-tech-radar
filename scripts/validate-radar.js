@@ -94,11 +94,51 @@ for (const tool of data.tools || []){
   if (!Array.isArray(tool.sources) || !tool.sources.length || tool.sources.some(x => !Array.isArray(x) || !/^https:\/\//.test(x[1] || ''))) errors.push(`tool ${n}: sources must be [label, https:// URL]`);
 }
 
+const seenVideo = new Set();
+for (const v of data.videos || []){
+  const n = v.id || '(video without id)';
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v.id || '')) errors.push(`video ${n}: id must be an 11-character YouTube id`);
+  if (seenVideo.has(v.id)) errors.push(`video ${n}: duplicate`); seenVideo.add(v.id);
+  for (const field of ['title','channel','lang','checked']) if (!v[field]) errors.push(`video ${n}: missing ${field}`);
+  if (typeof v.official !== 'boolean') errors.push(`video ${n}: official must be true or false`);
+  if (!['EN','IT'].includes(v.lang)) errors.push(`video ${n}: lang must be EN or IT`);
+  if (v.checked && !isDate(v.checked)) errors.push(`video ${n}: invalid checked date`);
+  if (v.stats != null && typeof v.stats !== 'string') errors.push(`video ${n}: stats must be text or null`);
+  if (!Array.isArray(v.topics) || !v.topics.length) errors.push(`video ${n}: no topics`);
+  else for (const id of v.topics) if (!ids.has(id)) errors.push(`video ${n}: unknown topic ${id}`);
+}
+
+for (const [id, ys] of Object.entries(data.ytSearch || {})){
+  if (!ids.has(id)) errors.push(`ytSearch: unknown topic ${id}`);
+  if (!ys || typeof ys.q !== 'string' || !ys.q.trim()) errors.push(`ytSearch ${id}: missing search words`);
+  if (ys && !['EN','IT'].includes(ys.lang)) errors.push(`ytSearch ${id}: lang must be EN or IT`);
+}
+
+if (data.italyNow){
+  if (!isDate(data.italyNow.checked || '')) errors.push('italyNow: invalid checked date');
+  for (const it of data.italyNow.items || []){
+    const n = it.title || '(untitled item)';
+    if (!['rule','job','event'].includes(it.kind)) errors.push(`italyNow ${n}: kind must be rule, job or event`);
+    for (const f of ['date','status','title','text','why']) if (!it[f]) errors.push(`italyNow ${n}: missing ${f}`);
+    if (it.date && !/^20\d{2}-\d{2}(-\d{2})?$/.test(it.date)) errors.push(`italyNow ${n}: invalid date`);
+    if (it.end && !isDate(it.end)) errors.push(`italyNow ${n}: invalid end date`);
+    if (it.kind === 'job' && !/sample/i.test(it.status || '')) errors.push(`italyNow ${n}: job items must be labelled as a sample`);
+    for (const id of it.topics || []) if (!ids.has(id)) errors.push(`italyNow ${n}: unknown topic ${id}`);
+    if (!Array.isArray(it.sources) || !it.sources.length || it.sources.some(x => !Array.isArray(x) || !/^https:\/\//.test(x[1] || ''))) errors.push(`italyNow ${n}: sources must be [label, https:// URL]`);
+  }
+}
+
+if (data.jobSample){
+  const J = data.jobSample;
+  if (!isDate(J.date || '') || !/^https:\/\//.test(J.url || '') || !(J.n > 0)) errors.push('jobSample: needs a date, an https url and n > 0');
+  for (const [id, n] of Object.entries(J.counts || {})){ if (!ids.has(id)) errors.push(`jobSample: unknown topic ${id}`); if (!(Number.isInteger(n) && n >= 0 && n <= J.n)) errors.push(`jobSample ${id}: count must be 0..n`); }
+}
+
 if (errors.length){
   console.error(`Radar validation failed with ${errors.length} error(s):`);
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
 
-console.log(`Validated ${data.topics.length} topics, ${data.changes.length} changes, ${(data.courses||[]).length} courses and ${(data.tools||[]).length} tools.`);
+console.log(`Validated ${data.topics.length} topics, ${data.changes.length} changes, ${(data.courses||[]).length} courses, ${(data.tools||[]).length} tools and ${(data.videos||[]).length} videos.`);
 for (const warning of warnings) console.warn(`WARNING: ${warning}`);
