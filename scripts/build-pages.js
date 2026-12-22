@@ -26,11 +26,15 @@ const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 
 const MID = {'Standards & methods': 1, 'Regulation': 1, 'openBIM': 1, 'Modelling & coordination': -2};
 const MID_ID = {revit: -3, clash: 0};
 const midAdj = t => MID_ID[t.id] !== undefined ? MID_ID[t.id] : (MID[t.cat] || 0);
+// BIM data manager: data skills +3 and at most 2 standards or laws "Learn now" (as dataFocus in app.js)
+const DATA_SKILLS = ['qaqc','powerbi','sql','python','dynamo'];
+const STD_LAW = new Set(['iso19650','uni11337','iso7817','art43','cam']);
 function scored(role){
-  const key = ROLES[role];
-  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort] + midAdj(t); return {...t, score, v: verdict(score)}; })
+  const key = ROLES[role], dm = key === 'dm';
+  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort] + midAdj(t) + (dm && DATA_SKILLS.includes(t.id) ? 3 : 0); return {...t, score, v: verdict(score)}; })
     .sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || a.topic.localeCompare(b.topic))
-    .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= 5 ? {...t, v: 'Learn later'} : t);
+    .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= 5 ? {...t, v: 'Learn later'} : t)
+    .map((t, i, arr) => dm && t.v === 'Learn now' && STD_LAW.has(t.id) && arr.slice(0, i).filter(x => x.v === 'Learn now' && STD_LAW.has(x.id)).length >= 2 ? {...t, v: 'Learn later'} : t);
 }
 const verdictFor = (role, id) => scored(role).find(t => t.id === id).v;
 
@@ -85,7 +89,7 @@ const clen = c => { const m = /^((?:\d+\s*×\s*)?\d+ h(?: \d+ m)?|\d+ min|\d+ mo
 const costKind = c => c.cost === 'Free' ? 'free' : c.cost === '_' ? 'unknown' : 'paid';   // same as app.js
 
 function courseList(ids, l){
-  const cs = (data.courses || []).filter(c => c.topics.some(id => ids.includes(id)))
+  const cs = (data.courses || []).filter(c => c.kind === 'course' && !(c.until && new Date().toISOString().slice(0,10) > c.until) && c.topics.some(id => ids.includes(id)))
     .sort((a,b) => (b.rating || 0) - (a.rating || 0) || a.name.localeCompare(b.name));
   if (!cs.length) return '';
   return `<ul class="courses">${cs.map(c => {
@@ -149,9 +153,7 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
 <link rel="icon" href="${up}icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="${up}fonts/fonts.css?v=2026-12-22" rel="stylesheet">
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
@@ -198,11 +200,12 @@ function topicPage(page, lang){
 <div class="card"><h2>${l.tr('What it is','Che cos’è')}</h2><p>${esc(intro ? intro[lang] : '')}</p></div>
 <div class="card"><h2>${l.tr('Current status','Stato attuale')}</h2><p>${esc(status)}</p><p class="small muted">${l.tr('Latest source','Fonte più recente')}: ${esc(l.date(t.sourceDate))} · ${l.tr('reviewed','revisione')} ${esc(l.date(t.reviewed))}</p></div>
 <div class="card"><h2>${l.tr('Next step','Prossimo passo')}</h2><p>${esc(next)}</p></div>
-<div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><p class="small muted">${l.tr('For a mid-level professional. On the site the verdict also changes with your level and with the skills you already know.','Per un profilo di livello intermedio. Sul sito il giudizio cambia anche con il tuo livello e con le competenze che conosci già.')}</p><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><p class="small muted">${l.tr('For a mid-level professional. For the BIM data manager, data skills (QA/QC, Power BI, SQL, Python, Dynamo) get +3 and at most 2 standards or laws are “Learn now”, as on the site. On the site the verdict also changes with your level and with the skills you already know.','Per un profilo di livello intermedio. Per il BIM data manager le competenze sui dati (QA/QC, Power BI, SQL, Python, Dynamo) hanno +3 e al massimo 2 norme o leggi sono “Da imparare ora”, come sul sito. Sul sito il giudizio cambia anche con il tuo livello e con le competenze che conosci già.')}</p><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="small muted">${l.tr('Why:','Perché:')}</p><ul class="facts small"><li>${l.tr('Demand in Italy','Domanda in Italia')}: ${esc(l.dw(t.demand))} (${t.demand} ${l.tr('of','su')} 5)</li><li>${l.tr('How settled','Quanto è consolidata')}: ${esc(l.mw(t.maturity))}</li><li>${l.tr('Time to working level','Tempo per un livello operativo')}: ${esc(l.ew(t.effort))}</li><li>${l.tr('Evidence','Evidenze')}: ${esc(l.evw(t.evidence))}</li>${job}</ul></div>
+${(() => { const ce = (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes(t.id)); return ce.length ? `<div class="card"><h2>${l.tr('Certification bodies (not courses)','Enti di certificazione (non corsi)')}</h2><p class="small muted">${l.tr('Official pages about role certification. Check the current requirements there before you apply.','Pagine ufficiali sulla certificazione dei ruoli. Prima di candidarti controlla lì i requisiti aggiornati.')}</p><ul class="src">${ce.map(c => `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a> <span class="small muted">(${esc(c.provider)})</span></li>`).join('')}</ul></div>` : ''; })()}
 ${(() => { const cl = courseList([t.id], l); return cl ? `<div class="card"><h2>${l.tr('Courses','Corsi')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}${l.it ? ' ' + 'Le pagine dei corsi sono nella loro lingua originale.' : ''}</p>${cl}</div>` : ''; })()}
 <div class="card"><h2>${l.tr('Sources','Fonti')}</h2><ul class="src">${srcs.map(([n,u]) => `<li><a href="${esc(safeUrl(u))}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div>`;
-  const key = JSON.stringify([status, next, intro && intro[lang], rows, job, srcs, courseList([t.id], l)]);
+  const key = JSON.stringify([status, next, intro && intro[lang], rows, job, srcs, courseList([t.id], l), (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes(t.id)).map(c => c.url)]);
   return shell({lang, page, title, desc, h1, lead, body, modified: changed(page[lang], key)});
 }
 
@@ -216,7 +219,7 @@ function rolePage(page, lang){
   const u = T.uni11337;
   let uStatus = u.status;
   if (l.it){ const tx = IT.topics.uni11337; uStatus = tx && tx.srcHash === crypto.createHash('sha256').update(u.status + '\n' + u.next).digest('hex').slice(0,12) ? tx.status : (problems.push('uni11337 Italian text out of date'), u.status); }
-  const certs = (data.courses || []).filter(c => /certif/i.test(c.name) && c.topics.includes('uni11337'));
+  const certs = (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes('uni11337'));
   const title = l.tr('BIM coordinator in Italy: what to learn next, certification and courses | Bivio BIM', 'BIM coordinator in Italia: cosa imparare, certificazione e corsi | Bivio BIM');
   const desc = l.tr(`What a BIM coordinator in Italy should learn now: ${now.map(t => l.name(t.id)).join(', ')}. UNI 11337-7 certification, courses and sources. Reviewed ${l.date(data.lastReview)}.`,
     `Cosa dovrebbe imparare adesso un BIM coordinator in Italia: ${now.map(t => l.name(t.id)).join(', ')}. Certificazione UNI 11337-7, corsi e fonti. Revisione del ${l.date(data.lastReview)}.`);
@@ -257,4 +260,5 @@ for (const [f, html] of Object.entries(out)){
   if (CHECK) stale.push(f); else { fs.mkdirSync(path.dirname(fp), {recursive: true}); fs.writeFileSync(fp, html); }
 }
 if (CHECK && stale.length){ console.error('Guide pages are out of date. Run: node scripts/build-pages.js\n- ' + stale.join('\n- ')); process.exit(1); }
-console.log(CHECK ? `Guide pages up to date (${Object.keys(out).length} files).` : `Wrote ${Object.keys(out).length} files.`);
+const nPages = Object.keys(out).filter(f => f.endsWith('index.html')).length;
+console.log(CHECK ? `Guide pages up to date (${nPages} pages, plus sitemap.xml and pages-dates.json).` : `Wrote ${nPages} guide pages, sitemap.xml and pages-dates.json.`);

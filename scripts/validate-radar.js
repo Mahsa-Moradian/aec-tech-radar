@@ -20,7 +20,7 @@ const categories = new Set([
 ]);
 
 function isDate(value){
-  return /^\d{4}-\d{2}(-\d{2})?$/.test(value) || value === 'not verified';
+  return /^\d{4}-\d{2}(-\d{2})?$/.test(value) || value === 'not verified' || value === 'date not stated by the sources';
 }
 
 if (!/^20\d{2}-\d{2}-\d{2}$/.test(data.lastReview)) errors.push('lastReview must be a YYYY-MM-DD date');
@@ -83,6 +83,8 @@ for (const change of data.changes || []){
 for (const course of data.courses || []){
   const n = course.name || '(unnamed course)';
   for (const field of ['name','provider','url','cost','lang','checked']) if (!course[field]) errors.push(`course ${n}: missing ${field}`);
+  if (!['course','guide','certification'].includes(course.kind)) errors.push(`course ${n}: kind must be course, guide or certification`);
+  if (course.until !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(course.until)) errors.push(`course ${n}: until must be a date (YYYY-MM-DD)`);
   if (course.url && !/^https:\/\//.test(course.url)) errors.push(`course ${n}: url must be https://`);
   if (!Array.isArray(course.topics) || !course.topics.length) errors.push(`course ${n}: no topics`);
   else for (const id of course.topics) if (!ids.has(id)) errors.push(`course ${n}: unknown topic ${id}`);
