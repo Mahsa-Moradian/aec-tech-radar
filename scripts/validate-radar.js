@@ -60,12 +60,16 @@ for (const topic of data.topics || []){
   } else {
     if (topic.sources.length === 1) warnings.push(`${topic.id}: only one source`);
     for (const source of topic.sources){
-      if (!Array.isArray(source) || source.length !== 2 || !source[0] || !/^https:\/\//.test(source[1])){
-        errors.push(`${topic.id}: source must be [label, https:// URL]`);
+      if (!Array.isArray(source) || (source.length !== 2 && source.length !== 3) || !source[0] || !/^https:\/\//.test(source[1]) || (source.length === 3 && !['training','draft','stdbody','docs','releases','listings','unverified','foreignad'].includes(source[2]))){
+        errors.push(`${topic.id}: source must be [name, https:// URL] or [name, URL, known label]`);
       }
     }
   }
 
+  { const J = data.jobSample, inSample = J && J.counts && J.counts[topic.id] >= 1 && !topic.sources.some(s => s[1] === J.url);
+    const nEv = topic.sources.filter(s => s[2] !== 'foreignad').length + (inSample ? 1 : 0);
+    if (nEv < 2 && !topic.limitedEvidence) errors.push(`${topic.id}: fewer than 2 sources that count as evidence: mark limitedEvidence`);
+    if (nEv >= 2 && topic.limitedEvidence) errors.push(`${topic.id}: ${nEv} sources count as evidence: remove limitedEvidence`); }
   if (topic.evidence === 'Weak') warnings.push(`${topic.id}: weak evidence`);
   if (topic.nextBy !== undefined){
     const groups = new Set(['mod','spec','coord','mgr','cde','dm']);
@@ -89,6 +93,10 @@ for (const course of data.courses || []){
   if (!Array.isArray(course.topics) || !course.topics.length) errors.push(`course ${n}: no topics`);
   else for (const id of course.topics) if (!ids.has(id)) errors.push(`course ${n}: unknown topic ${id}`);
   if (course.rating != null && (typeof course.rating !== 'number' || course.rating < 0 || course.rating > 5)) errors.push(`course ${n}: rating must be 0-5 or null`);
+  if (course.providerRating != null && course.rating != null) errors.push(`course ${n}: a provider's own rating must not also be stored as rating`);
+  if (course.softwareCo !== undefined && !['vendor','reseller'].includes(course.softwareCo)) errors.push(`course ${n}: softwareCo must be vendor or reseller`);
+  if (course.softwareCo && course.kind === 'certification') errors.push(`course ${n}: the software-company note is only for courses and guides`);
+  if (course.juniorStart && !course.topics.every(id => ['iso19650','ifc43'].includes(id))) errors.push(`course ${n}: juniorStart only for ISO 19650 and IFC`);
   if (course.preview && (!/^https:\/\//.test(course.preview.url || '') || !isDate(course.preview.checked || ''))) errors.push(`course ${n}: preview needs an https url and a checked date`);
 }
 

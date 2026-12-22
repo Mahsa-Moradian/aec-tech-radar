@@ -1,42 +1,42 @@
 {
  "iso-19650": {
-  "hash": "3e49af9151442fc4",
+  "hash": "09124d95b0b0d1e2",
   "date": "2026-12-22"
  },
  "it/iso-19650": {
-  "hash": "7a2958e9972c8164",
+  "hash": "dd5b194ebb090eb3",
   "date": "2026-12-22"
  },
  "uni-11337": {
-  "hash": "e24fd0141fac382a",
+  "hash": "589b3e329a3be9dc",
   "date": "2026-12-22"
  },
  "it/uni-11337": {
-  "hash": "94f1d434a839fe89",
+  "hash": "615f6ec98b400268",
   "date": "2026-12-22"
  },
  "cde-acdat": {
-  "hash": "1cd02b84a47bc6ba",
+  "hash": "f60d6b9c80657c38",
   "date": "2026-12-22"
  },
  "it/acdat-cde": {
-  "hash": "a166420ab508a1a0",
+  "hash": "1cb8691a17032305",
   "date": "2026-12-22"
  },
  "bim-mandatory-italy": {
-  "hash": "797df529e3230bc8",
+  "hash": "1307b25a8eb2c823",
   "date": "2026-12-22"
  },
  "it/obbligo-bim": {
-  "hash": "2090488f29616983",
+  "hash": "0ffac06ff8f7c77e",
   "date": "2026-12-22"
  },
  "bim-coordinator-italy": {
-  "hash": "3e18ab47fe35f226",
+  "hash": "2122345cda762403",
   "date": "2026-12-22"
  },
  "it/bim-coordinator": {
-  "hash": "9e5291b88bc8ae44",
+  "hash": "9362c02ad5861ffa",
   "date": "2026-12-22"
  }
 }
