@@ -1040,8 +1040,8 @@
    "text": "The BIM modeler role is now split into Architecture, Structure and MEP, each with its own weights.",
    "effect": "Modeler scores now differ by discipline",
    "source": [
-    "AEC Tech Radar method",
-    "https://mahsa-moradian.github.io/aec-tech-radar/#ref/method"
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
    ]
   },
   {

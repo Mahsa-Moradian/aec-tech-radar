@@ -1,8 +1,10 @@
-# AEC Tech Radar
+# Bivio BIM
+
+*Bivio* is Italian for a fork in the road: the site helps you choose what to learn next in BIM.
 
 A sourced radar, reviewed every two weeks, of BIM and AEC technology topics for the Italian market, by Mahsa Moradian.
 
-Live site: https://mahsa-moradian.github.io/aec-tech-radar/
+Live site: https://mahsa-moradian.github.io/bivio-bim/
 
 ## What it does
 
