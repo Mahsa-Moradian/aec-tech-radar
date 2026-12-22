@@ -1,0 +1,42 @@
+{
+ "iso-19650": {
+  "hash": "7b71fa6bdfc73f2f",
+  "date": "2026-12-22"
+ },
+ "it/iso-19650": {
+  "hash": "d87352df0772a9e9",
+  "date": "2026-12-22"
+ },
+ "uni-11337": {
+  "hash": "3e951e685ba42e73",
+  "date": "2026-12-22"
+ },
+ "it/uni-11337": {
+  "hash": "a8e134feff62671c",
+  "date": "2026-12-22"
+ },
+ "cde-acdat": {
+  "hash": "21c9726aad54d784",
+  "date": "2026-12-22"
+ },
+ "it/acdat-cde": {
+  "hash": "1914b30b0ffdc78d",
+  "date": "2026-12-22"
+ },
+ "bim-mandatory-italy": {
+  "hash": "ebc7220395728bcb",
+  "date": "2026-12-22"
+ },
+ "it/obbligo-bim": {
+  "hash": "b3943901f5ba4a0d",
+  "date": "2026-12-22"
+ },
+ "bim-coordinator-italy": {
+  "hash": "ca996caeb44c11bd",
+  "date": "2026-12-22"
+ },
+ "it/bim-coordinator": {
+  "hash": "d7f12761e2e43884",
+  "date": "2026-12-22"
+ }
+}

@@ -30,6 +30,17 @@ function scored(role){
 }
 const verdictFor = (role, id) => scored(role).find(t => t.id === id).v;
 
+// ---- page dates: a page's date moves only when its content changes (not on every review) ----
+const DATES_FILE = path.join(root, 'scripts', 'pages-dates.json');
+const oldDates = fs.existsSync(DATES_FILE) ? JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')) : {};
+const newDates = {};
+function changed(id, key){
+  const h = crypto.createHash('sha256').update(key).digest('hex').slice(0, 16);
+  const o = oldDates[id];
+  newDates[id] = o && o.hash === h ? o : {hash: h, date: data.lastReview};
+  return newDates[id].date;
+}
+
 // ---- pages ----
 const PAGES = [
   {key:'iso19650', type:'topic', id:'iso19650', en:'iso-19650', it:'it/iso-19650', short:{en:'ISO 19650', it:'ISO 19650'},
@@ -125,6 +136,11 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="AEC Tech Radar">
 <meta property="og:locale" content="${lang === 'it' ? 'it_IT' : 'en_GB'}">
+<meta property="og:image" content="${BASE}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AEC Tech Radar: what to learn next in BIM, for Italy">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
 <link rel="icon" href="${up}icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
@@ -170,14 +186,19 @@ function topicPage(page, lang){
   const h1 = page.h1[lang];
   const lead = esc(l.tr(`${name}, judged for the Italian BIM market. For a BIM specialist the verdict is “${l.VL(vSpec)}”; for a BIM coordinator it is “${l.VL(vCoord)}”.`,
     `Valutazione per il mercato BIM italiano: ${name}. Per un BIM specialist il giudizio è “${l.VL(vSpec)}”; per un BIM coordinator è “${l.VL(vCoord)}”.`));
+  const intro = IT.intro && IT.intro[page.id];
+  if (!intro || !intro.en || !intro.it) problems.push(`missing intro for ${page.id} in scripts/pages-it.json`);
+  const srcs = t.sources.concat(((intro && intro.src) || []).filter(([, u]) => !t.sources.some(([, v]) => v === u)));
   const body = `
+<div class="card"><h2>${l.tr('What it is','Che cos’è')}</h2><p>${esc(intro ? intro[lang] : '')}</p></div>
 <div class="card"><h2>${l.tr('Current status','Stato attuale')}</h2><p>${esc(status)}</p><p class="small muted">${l.tr('Latest source','Fonte più recente')}: ${esc(l.date(t.sourceDate))} · ${l.tr('reviewed','revisione')} ${esc(l.date(t.reviewed))}</p></div>
 <div class="card"><h2>${l.tr('Next step','Prossimo passo')}</h2><p>${esc(next)}</p></div>
 <div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="small muted">${l.tr('Why:','Perché:')}</p><ul class="facts small"><li>${l.tr('Demand in Italy','Domanda in Italia')}: ${esc(l.dw(t.demand))} (${t.demand} ${l.tr('of','su')} 5)</li><li>${l.tr('How settled','Quanto è consolidata')}: ${esc(l.mw(t.maturity))}</li><li>${l.tr('Time to working level','Tempo per un livello operativo')}: ${esc(l.ew(t.effort))}</li><li>${l.tr('Evidence','Evidenze')}: ${esc(l.evw(t.evidence))}</li>${job}</ul></div>
 ${(() => { const cl = courseList([t.id], l); return cl ? `<div class="card"><h2>${l.tr('Courses','Corsi')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}${l.it ? ' ' + 'Le pagine dei corsi sono nella loro lingua originale.' : ''}</p>${cl}</div>` : ''; })()}
-<div class="card"><h2>${l.tr('Sources','Fonti')}</h2><ul class="src">${t.sources.map(([n,u]) => `<li><a href="${esc(safeUrl(u))}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div>`;
-  return shell({lang, page, title, desc, h1, lead, body, modified: t.reviewed});
+<div class="card"><h2>${l.tr('Sources','Fonti')}</h2><ul class="src">${srcs.map(([n,u]) => `<li><a href="${esc(safeUrl(u))}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div>`;
+  const key = JSON.stringify([status, next, intro && intro[lang], rows, job, srcs, courseList([t.id], l)]);
+  return shell({lang, page, title, desc, h1, lead, body, modified: changed(page[lang], key)});
 }
 
 function rolePage(page, lang){
@@ -201,7 +222,8 @@ function rolePage(page, lang){
 <div class="card"><h2>${l.tr('Skills by verdict','Competenze per giudizio')}</h2>${groups}<p class="small muted">${l.tr('Each verdict combines value for the role (counts double), demand in Italy (counts double), how settled the skill is, and the time to reach a working level. Only the 5 highest-scoring skills are “Learn now”.','Ogni giudizio combina il valore per il ruolo (conta doppio), la domanda in Italia (conta doppio), quanto è consolidata la competenza e il tempo per un livello operativo. Solo le 5 competenze con il punteggio più alto sono “Da imparare ora”.')}</p></div>
 <div class="card"><h2>${l.tr('Certification in Italy','Certificazione in Italia')}</h2><p>${esc(uStatus)}</p>${certs.length ? `<ul class="src">${certs.map(c => `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a> <span class="small muted">· ${esc(c.provider)}</span></li>`).join('')}</ul>` : ''}<p class="small muted">${l.tr('Rules differ between certification bodies; check the requirements with the body you choose.','Le regole cambiano da un organismo all’altro; verifica i requisiti con l’organismo che scegli.')}</p></div>
 <div class="card"><h2>${l.tr('Courses for the “Learn now” skills','Corsi per le competenze “Da imparare ora”')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}</p>${courseList(now.map(t => t.id), l)}</div>`;
-  return shell({lang, page, title, desc, h1, lead, body, modified: data.lastReview});
+  const key = JSON.stringify([groups, uStatus, certs.map(c => c.url), courseList(now.map(t => t.id), l)]);
+  return shell({lang, page, title, desc, h1, lead, body, modified: changed(page[lang], key)});
 }
 
 // ---- consistency with app.js (Italian topic names) ----
@@ -213,7 +235,8 @@ else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(IT.topicNames)) pro
 // ---- build ----
 const out = {};
 for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = p.type === 'topic' ? topicPage(p, lang) : rolePage(p, lang);
-const urls = [{loc: BASE, mod: data.lastReview}].concat(PAGES.flatMap(p => ['en','it'].map(lang => ({loc: BASE + p[lang] + '/', mod: p.type === 'topic' ? T[p.id].reviewed : data.lastReview, alt: {en: BASE + p.en + '/', it: BASE + p.it + '/'}}))));
+const urls = [{loc: BASE, mod: data.lastReview}].concat(PAGES.flatMap(p => ['en','it'].map(lang => ({loc: BASE + p[lang] + '/', mod: newDates[p[lang]].date, alt: {en: BASE + p.en + '/', it: BASE + p.it + '/'}}))));
+out['scripts/pages-dates.json'] = JSON.stringify(newDates, null, 1) + '\n';
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.mod}</lastmod>${u.alt ? `<xhtml:link rel="alternate" hreflang="en" href="${u.alt.en}"/><xhtml:link rel="alternate" hreflang="it" href="${u.alt.it}"/>` : ''}</url>`).join('\n')}

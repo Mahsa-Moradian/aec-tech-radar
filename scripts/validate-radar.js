@@ -15,7 +15,8 @@ const efforts = new Set(['Low','Medium','High']);
 const evidence = new Set(['Strong','Medium','Weak']);
 const categories = new Set([
   'Standards & methods','Regulation','openBIM','Data management',
-  'Data & analytics','Automation & coding','Cloud data platforms','AI & digital twins'
+  'Data & analytics','Automation & coding','Cloud data platforms','AI & digital twins',
+  'Modelling & coordination'
 ]);
 
 function isDate(value){
