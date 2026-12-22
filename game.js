@@ -27,11 +27,11 @@
   const STAGES = [
     {name: d => T(`${DISC[d].en} modeler`, `Modellatore ${DISC[d].it}`), foods: d => DISC[d].foods},
     {name: () => 'BIM specialist', foods: () => ['IFC 4.3','BCF issues','Shared parameters']},
-    {name: () => 'BIM coordinator', foods: () => ['Clash detection','Solibri rules','IDS checks']},
+    {name: () => 'BIM coordinator', foods: () => ['Clash detection',T('Solibri rules','Regole Solibri'),'IDS checks']},
     {name: () => 'BIM manager', foods: () => ['ISO 19650','CDE (ACDat)','UNI 11337']},
     {name: () => 'BIM data manager', foods: () => ['Python','SQL','Power BI']}
   ];
-  const HAZ = () => [T('Deadline','Scadenza'), T('Clash','Interferenza'), T('Scope change','Cambio di scope'), T('Missing data','Dati mancanti'), T('Late RFI','RFI in ritardo')];
+  const HAZ = () => [T('Deadline','Scadenza'), T('Clash','Interferenza'), T('Scope change','Cambio di richieste'), T('Missing data','Dati mancanti'), T('Late RFI','RFI in ritardo')];
 
   // colours: stage 0 is a two-tone retro screen, the last stage uses the site palette
   const mix = (a, b, t) => a.map((x,i) => Math.round(x + (b[i]-x)*t));
@@ -40,7 +40,7 @@
   // Board and pieces: snake = square bricks, skill = round (a cross at stage 1), blocks = striped octagons.
   // Dark mode: dark navy board, snake #E1F0F7, skill #E8447A, amber blocks. Each piece has at least 3:1 contrast with the board.
   function palette(st){
-    const d = isDark(), t = st / 4;
+    const d = isDark() || PH, t = st / 4;   // phone: dark navy board in light and dark mode
     if (d) return {bg: 'rgb(11,31,42)', bgA: [11,31,42], fg: [225,240,247], fg2: [176,206,220], grid: 'rgba(225,240,247,.07)', dots: 'rgba(225,240,247,.08)', food: [232,68,122], hz: [242,183,5], stripe: 'rgba(11,31,42,.85)', dark: true};
     const bgA = mix([196,215,164], [255,255,255], t);
     return {bg: rgb(bgA), bgA, fg: mix([36,59,31], [6,34,46], t), fg2: mix([62,92,54], [43,82,100], t), grid: `rgba(36,59,31,${0.18*(1-t)})`, dots: `rgba(6,34,46,${0.05 + 0.02*st})`, food: [192,16,79], hz: [122,74,0], stripe: 'rgba(242,183,5,.95)', dark: false};
@@ -49,7 +49,7 @@
   let disc = 'arc', snake, prev, dir, nextDir, food, obstacles = [], stage, eaten, total, score, tick, foodLeft, foodMax;
   let running = false, paused = false, ended = false, won = false, counting = 0, raf = null, last = 0, acc = 0;
   let queue = [], parts = [], floats = [], shakeT = 0, flashT = 0, flashMsg = '', deadT = 0;
-  const best = () => { try { return JSON.parse(localStorage.getItem('aecSnake') || 'null'); } catch(e) { return null; } };
+  const best = () => { try { return JSON.parse(localStorage.getItem('aecSnake2') || 'null'); } catch(e) { return null; } };
   const say = m => { $g('#snakeLive').textContent = m; };
   const key = (x,y) => x + ',' + y;
 
@@ -102,17 +102,22 @@
     $g('#snakeDots').innerHTML = Array.from({length:PER}, (_,i) => `<i class="${i < eaten || won ? 'on' : ''}"></i>`).join('');
     $g('#snakeNext').textContent = food && !ended ? T(`Next: ${food.name}`, `Prossima: ${food.name}`) : '';
     $g('#snakeScore').textContent = score || 0;
+    const hz = $g('#snakeHearts'); if (hz){ hz.innerHTML = [0,1,2].map(i => i < hearts ? '<b>♥</b>' : '<i>♥</i>').join(''); hz.setAttribute('aria-label', T(`${hearts} of 3 hearts`, `${hearts} cuori su 3`)); hz.setAttribute('role','img'); }
     const b = best(); $g('#snakeBestS').textContent = b && b.score ? T(`Best ${b.score}`, `Record ${b.score}`) : '';
     $g('#snakeHaz').textContent = OB(stage) > 0 && !ended ? T(`Avoid obstacles: ${HAZ().slice(0, Math.min(OB(stage), 5)).join(', ')}`, `Evita gli ostacoli: ${HAZ().slice(0, Math.min(OB(stage), 5)).join(', ')}`) : T('Eat the skill before it disappears.', 'Mangia la competenza prima che sparisca.');
     $g('#snakeSteps').innerHTML = STAGES.map((s,i) => `<li class="${i < stage || won ? 'done' : i === stage ? 'cur' : ''}">${s.name(disc)}</li>`).join('') + (won ? '<li class="done">🏆</li>' : '');
     cv.setAttribute('aria-label', T(`Game board. Stage ${stage + 1} of 5: ${STAGES[stage].name(disc)}. Score ${score || 0}.`, `Campo di gioco. Fase ${stage + 1} di 5: ${STAGES[stage].name(disc)}. Punti ${score || 0}.`));
   }
 
-  let cont = 0;   // phone: one continue after the first crash
-  function setDevice(){ PH = isPhone(); N = PH ? 11 : 14; dlg.classList.toggle('ph', PH); }
+  let cont = 0, hearts = 3;   // phone: one continue after the first crash or after losing all hearts; 3 hearts
+  function setDevice(){ PH = isPhone(); N = PH ? 11 : 14; dlg.classList.toggle('ph', PH);
+    // phone: Pause sits in the top row next to the score, away from the arrows
+    const pb = $g('#snakePause'), home = $g('#snakeCtl p'), top = $g('.snakehud');
+    if (PH && pb.parentElement !== top) top.appendChild(pb); else if (!PH && pb.parentElement !== home) home.appendChild(pb);
+    $g('#snakeHearts').hidden = !PH; }
   function placeSnake(){ const c = Math.floor(N/2); snake = [{x:c-2,y:c},{x:c-3,y:c},{x:c-4,y:c}]; prev = snake.map(p => ({...p})); dir = {x:1,y:0}; nextDir = dir; queue = []; }
   function start(){
-    setDevice(); cont = PH ? 1 : 0;
+    setDevice(); cont = PH ? 1 : 0; hearts = 3;
     const c = Math.floor(N/2);
     snake = [{x:c-2,y:c},{x:c-3,y:c},{x:c-4,y:c}]; prev = snake.map(p => ({...p}));
     dir = {x:1,y:0}; nextDir = dir; stage = 0; eaten = 0; total = 0; score = 0; obstacles = [];
@@ -126,7 +131,7 @@
     cv.focus();
   }
   function resume(){
-    cont = 0; ended = false; won = false; paused = false; parts = []; floats = []; flashMsg = ''; dlg.classList.remove('dead'); $g('#snakeCont').hidden = true;
+    cont = 0; if (hearts <= 0) hearts = 1; ended = false; won = false; paused = false; parts = []; floats = []; flashMsg = ''; dlg.classList.remove('dead'); $g('#snakeCont').hidden = true;
     placeSnake(); placeFood(); placeObstacles(); hud(); show('play'); $g('#snakePause').textContent = T('Pause','Pausa');
     tick = 1000/speed(); acc = 0; last = performance.now();
     counting = reduce ? 0 : 3; running = !counting;
@@ -152,7 +157,7 @@
     snake.unshift(h);
     if (willEat){
       eaten++; total++;
-      const pts = 10*(stage + 1) + Math.round(5*foodLeft);
+      const pts = 10*(stage + 1) + Math.round(10*(stage + 1)*Math.max(0, foodLeft)/foodMax);   // 10 x stage, plus up to 10 x stage for speed: 900 at most
       score += pts; floats.push({x: food.x, y: food.y, t: performance.now(), txt: '+' + pts});
       burst(food.x, food.y, palette(stage).food, 14);
       prev.unshift({...prev[0]});
@@ -174,16 +179,17 @@
     running = false; ended = true; won = !!win;
     const b = best();
     let rec = false;
-    if (!b || !b.score || score > b.score) { try { localStorage.setItem('aecSnake', JSON.stringify({score, stage: win ? 5 : stage, total})); rec = !!b; } catch(e) {} }
+    if (!b || !b.score || score > b.score) { try { localStorage.setItem('aecSnake2', JSON.stringify({score, stage: win ? 5 : stage, total})); rec = !!b; } catch(e) {} }
     hud();
-    $g('#snakeEndTitle').textContent = win ? T('You are a BIM data manager!', 'Sei un BIM data manager!') : T(`Stopped at ${STAGES[stage].name(disc)}`, `Fermato a ${STAGES[stage].name(disc)}`);
+    $g('#snakeEndTitle').textContent = win ? T('You are a BIM data manager!', 'Sei un BIM data manager!') : T(`Level reached: ${STAGES[stage].name(disc)}`, `Livello raggiunto: ${STAGES[stage].name(disc)}`);
     $g('#snakeEndText').textContent = (win
       ? T(`${score} points, 15 skills, from modeler to data manager. In real life this path takes years, not a minute: see which skills matter most for you now.`, `${score} punti, 15 competenze, da modellatore a data manager. Nella realtà questo percorso richiede anni, non un minuto: guarda quali competenze contano di più per te adesso.`)
+      : cause === 'hearts' ? T(`No hearts left: too many skills were missed. ${score} points, stage ${stage + 1} of 5.`, `Niente più cuori: troppe competenze perse. ${score} punti, fase ${stage + 1} di 5.`)
       : T(`You hit ${cause}. ${score} points, stage ${stage + 1} of 5.`, `Hai colpito: ${cause}. ${score} punti, fase ${stage + 1} di 5.`)) + (rec ? T(' New personal best!', ' Nuovo record personale!') : '');
     $g('#snakeKeyHint').textContent = PH ? '' : T('Press Space or Enter to play again.', 'Premi Spazio o Invio per giocare ancora.');
     const canCont = !win && cont > 0;
-    $g('#snakeCont').hidden = !canCont;
-    if (canCont) $g('#snakeEndText').textContent += ' ' + T('You can continue once, with the same stage and score.', 'Puoi continuare una volta, con la stessa fase e lo stesso punteggio.');
+    $g('#snakeCont').hidden = !canCont; $g('#snakeAgain').classList.toggle('alt', canCont);   // only one solid button
+    if (canCont) $g('#snakeEndText').textContent += ' ' + (cause === 'hearts' ? T('You can continue once, with the same stage and score and 1 heart back.', 'Puoi continuare una volta, con la stessa fase, lo stesso punteggio e 1 cuore in più.') : T('You can continue once, with the same stage and score.', 'Puoi continuare una volta, con la stessa fase e lo stesso punteggio.'));
     show('end');
     if (win){ $g('#snakeTrophy').hidden = false; $g('#snakeTrophyName').textContent = 'BIM data manager'; }
     else { deadT = performance.now(); if (!reduce){ dlg.classList.remove('dead'); void dlg.offsetWidth; dlg.classList.add('dead'); } }
@@ -205,8 +211,14 @@
       acc += dt;
       foodLeft -= dt/1000;
       if (foodLeft <= 0){
-        score = Math.max(0, score - 5); floats.push({x: food.x, y: food.y, t: now, txt: T('Too slow −5','Troppo lento −5'), bad: true});
-        placeFood(); hud(); say(T(`Too slow. ${food.name} moved.`, `Troppo lento. ${food.name} si è spostata.`));
+        if (PH){   // phone: a missed skill costs one heart and no points
+          hearts--; floats.push({x: food.x, y: food.y, t: now, txt: '−1 ♥', bad: true});
+          if (hearts <= 0){ hearts = 0; hud(); over(false, 'hearts'); }
+          else { placeFood(); hud(); say(T(`Too slow. ${food.name} moved. ${hearts} hearts left.`, `Troppo lento. ${food.name} si è spostata. Restano ${hearts} cuori.`)); }
+        } else {
+          score = Math.max(0, score - 5); floats.push({x: food.x, y: food.y, t: now, txt: T('Too slow −5','Troppo lento −5'), bad: true});
+          placeFood(); hud(); say(T(`Too slow. ${food.name} moved.`, `Troppo lento. ${food.name} si è spostata.`));
+        }
       }
       while (acc >= tick && running){ acc -= tick; step(); }
     }
@@ -373,25 +385,30 @@
   function rules(){
     const r = PH ? [
       T('Swipe anywhere in the game, or tap the arrows.', 'Scorri in qualsiasi punto del gioco o tocca le frecce.'),
-      T('Eat the pink skill before its ring runs out. 3 skills = promotion.', 'Mangia la competenza rosa prima che finisca il suo cerchio. 3 competenze = promozione.'),
-      T('Don’t hit your tail or the striped blocks. Walls let you through.', 'Non toccare la tua coda o i blocchi a strisce. I bordi ti fanno passare.')
+      T('Eat the pink skill before its ring runs out: faster means more points.', 'Mangia la competenza rosa prima che finisca il suo cerchio: più sei veloce, più punti prendi.'),
+      T('A missed skill costs a heart (you have 3). Don’t hit your tail or the striped blocks.', 'Una competenza persa costa un cuore (ne hai 3). Non toccare la tua coda o i blocchi a strisce.')
     ] : [
       T('Steer with the arrow keys or W A S D.', 'Dirigi con i tasti freccia o W A S D.'),
-      T('Eat the skill before its ring runs out. 3 skills = promotion.', 'Mangia la competenza prima che finisca il suo cerchio. 3 competenze = promozione.'),
+      T('Eat the skill before its ring runs out: faster means more points.', 'Mangia la competenza prima che finisca il suo cerchio: più sei veloce, più punti prendi.'),
       T('Don’t hit the walls, your tail or the striped blocks.', 'Non toccare i bordi, la tua coda o i blocchi a strisce.')
     ];
+    const pts = T('Points per skill: 10 × stage, plus a speed bonus of up to 10 × stage (more time left = more bonus). 900 points at most.', 'Punti per competenza: 10 × fase, più un bonus di velocità fino a 10 × fase (più tempo resta, più bonus). Al massimo 900 punti.');
     const more = PH ? [
       T('The snake starts after a 3-2-1 countdown, at 3 squares per second; each skill makes it a little faster (up to 5.5).', 'Il serpente parte dopo un conto alla rovescia 3-2-1, a 3 caselle al secondo; ogni competenza lo rende un po’ più veloce (fino a 5,5).'),
-      T('5 stages, from modeler to BIM data manager. Striped blocks appear from stage 3.', '5 fasi, da modellatore a BIM data manager. I blocchi a strisce compaiono dalla fase 3.'),
+      T('3 skills = promotion. 5 stages, from modeler to BIM data manager. Striped blocks appear from stage 3.', '3 competenze = promozione. 5 fasi, da modellatore a BIM data manager. I blocchi a strisce compaiono dalla fase 3.'),
+      pts,
+      T('If a skill’s ring runs out, you lose a heart and no points, and the skill moves. No hearts left = game over.', 'Se il cerchio di una competenza finisce, perdi un cuore ma non punti, e la competenza si sposta. Senza cuori la partita finisce.'),
       T('At a wall you come out on the other side.', 'A un bordo esci dal lato opposto.'),
-      T('After your first crash you can continue once, with the same stage and score.', 'Dopo il primo scontro puoi continuare una volta, con la stessa fase e lo stesso punteggio.'),
+      T('After your first crash, or when you run out of hearts, you can continue once with the same stage and score (with 1 heart back if you had none).', 'Dopo il primo scontro, o quando finisci i cuori, puoi continuare una volta con la stessa fase e lo stesso punteggio (con 1 cuore in più se non ne avevi).'),
       T('The small arrows in front of the snake show where it goes; red means the next move is a crash.', 'Le piccole frecce davanti al serpente mostrano dove va; rosse significa che la prossima mossa è uno scontro.'),
-      T('Faster eating gives more points. Pause any time with the Pause button.', 'Più sei veloce, più punti prendi. Metti in pausa quando vuoi con il pulsante Pausa.')
+      T('Pause any time with the Pause button at the top.', 'Metti in pausa quando vuoi con il pulsante Pausa in alto.')
     ] : [
       T('The snake starts after a 3-2-1 countdown.', 'Il serpente parte dopo un conto alla rovescia 3-2-1.'),
-      T('5 stages, from modeler to BIM data manager; each one is faster. Striped blocks appear from stage 2.', '5 fasi, da modellatore a BIM data manager; ognuna è più veloce. I blocchi a strisce compaiono dalla fase 2.'),
+      T('3 skills = promotion. 5 stages, from modeler to BIM data manager; each one is faster. Striped blocks appear from stage 2.', '3 competenze = promozione. 5 fasi, da modellatore a BIM data manager; ognuna è più veloce. I blocchi a strisce compaiono dalla fase 2.'),
+      pts,
+      T('If a skill’s ring runs out, you lose 5 points and the skill moves.', 'Se il cerchio di una competenza finisce, perdi 5 punti e la competenza si sposta.'),
       T('The small arrows in front of the snake show where it goes; red means the next move is a crash.', 'Le piccole frecce davanti al serpente mostrano dove va; rosse significa che la prossima mossa è uno scontro.'),
-      T('Faster eating gives more points. Pause any time with P, Space or the Pause button.', 'Più sei veloce, più punti prendi. Metti in pausa quando vuoi con P, Spazio o il pulsante Pausa.')
+      T('Pause any time with P, Space or the Pause button.', 'Metti in pausa quando vuoi con P, Spazio o il pulsante Pausa.')
     ];
     const el = $g('#snakeRules'); if (!el) return;
     el.innerHTML = `<ol class="snakerules">${r.map(x => `<li>${x}</li>`).join('')}</ol><details class="snakemore"><summary>${T('More rules','Altre regole')}</summary><ul>${more.map(x => `<li>${x}</li>`).join('')}</ul></details>`;

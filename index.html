@@ -358,20 +358,37 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 /* phone: bigger arrow buttons, centred, Pause apart; no role row while playing; board sized so nothing scrolls */
 #snakeDlg.ph[data-mode=play] .snakesteps{display:none}
 #snakeDlg.ph{padding:12px 12px 10px}
-#snakeDlg.ph .snakeboard{width:min(100%,max(200px,calc(100dvh - 345px)))}
+#snakeDlg.ph .snakeboard{width:min(100%,max(200px,calc(100dvh - 390px)))}
 #snakeDlg.ph[data-mode=end] .snakeboard{width:min(100%,max(150px,calc(100dvh - 470px)))}
 #snakeDlg.ph[data-mode=end] .snakesteps{display:none}
+#snakeDlg.ph .snakeboard{margin:8px auto 0}
+#snakeDlg.ph .snakebtns #snakeAgain.alt{background:transparent;color:#fff;border:2px solid #f6dbe8}
 #snakeDlg.ph #snake-end h3{margin:8px 0 4px}#snakeDlg.ph #snake-end p{margin:4px 0}
-#snakeDlg.ph #snakeCtl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:8px}
+#snakeDlg.ph #snakeCtl{display:flex;justify-content:center;margin-top:8px}
 #snakeDlg.ph #snakeCtl[hidden]{display:none}
-#snakeDlg.ph #snakeCtl p{grid-column:1;grid-row:1;justify-self:start}
-#snakeDlg.ph .snakepad{grid-column:2;grid-row:1;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,56px);gap:4px}
-#snakeDlg.ph .snakepad button{font-size:22px}
+#snakeDlg.ph #snakeCtl p{display:none}
+#snakeDlg.ph .snakehud #snakePause{margin-left:auto;min-height:44px;min-width:76px}
+.shearts{font-size:18px;letter-spacing:2px;color:#ff8fb6}.shearts i{font-style:normal;opacity:.3}.shearts b{font-weight:400}
+/* phone: dark plum game window in light and dark mode, page darkened behind it */
+#snakeDlg.ph{background:#3a1030;color:#fff;border:2px solid #e8447a}
+#snakeDlg.ph::backdrop{background:rgba(0,0,0,.85)}
+#snakeDlg.ph .muted,#snakeDlg.ph .small,#snakeDlg.ph .snakesteps li{color:#f6dbe8}
+#snakeDlg.ph .snakesteps li{border-color:#a8577f}#snakeDlg.ph .snakesteps li.done{background:#5c1d49;color:#fff}#snakeDlg.ph .snakesteps li.cur{border-color:#ff8fb6;color:#fff}
+#snakeDlg.ph .sx{background:#fff;color:#3a1030;border-color:#fff}
+#snakeDlg.ph .savebtn.ghost{background:transparent;color:#fff;border:2px solid #f6dbe8}
+#snakeDlg.ph .snakedisc .btn,#snakeDlg.ph .snakebtns .btn{background:#e8447a;color:#1b0616}
+#snakeDlg.ph .snakedisc .btn.sug{outline-color:#fff}
+#snakeDlg.ph .sdots i{border-color:#ff8fb6}#snakeDlg.ph .sdots i.on{background:#ff8fb6}
+#snakeDlg.ph .stimer{background:#6b2a56}#snakeDlg.ph .stimer i{background:#ff8fb6}
+#snakeDlg.ph a{color:#ffb3cf}
+#snakeDlg.ph .snakepad button{border:2px solid #e1f0f7;color:#fff;background:#0b1f2a}
+#snakeDlg.ph .snakepad{grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,64px);gap:6px}
+#snakeDlg.ph .snakepad button{font-size:30px;line-height:1}
 #snakeDlg.ph .snakehud{margin-bottom:4px}#snakeDlg.ph .shaz{margin:2px 0 4px;font-size:12px;min-height:0}
 /* dark mode: the game window is lighter than the page, with a clear light border */
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #snakeDlg{background:#123d50;border:2px solid #9fd8ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #snakeDlg:not(.ph){background:#123d50;border:2px solid #9fd8ea}
 :root:not([data-theme=light]) .snakepad button{border:2px solid #e1f0f7;color:#fff;background:#0b1f2a}}
-:root[data-theme=dark] #snakeDlg{background:#123d50;border:2px solid #9fd8ea}
+:root[data-theme=dark] #snakeDlg:not(.ph){background:#123d50;border:2px solid #9fd8ea}
 :root[data-theme=dark] .snakepad button{border:2px solid #e1f0f7;color:#fff;background:#0b1f2a}
 .snakehead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .snakehead h2{margin:0;font-size:20px}
@@ -807,7 +824,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     <p class="small muted" id="snakeBest"></p>
   </div>
   <div id="snake-play" hidden>
-    <div class="snakehud"><b id="snakeStage"></b><span class="sdots" id="snakeDots" aria-hidden="true"></span><span class="sscore"><span id="snakeScoreL">Score</span> <b id="snakeScore">0</b></span><span class="small muted" id="snakeBestS"></span></div>
+    <div class="snakehud"><b id="snakeStage"></b><span class="sdots" id="snakeDots" aria-hidden="true"></span><span class="sscore"><span id="snakeScoreL">Score</span> <b id="snakeScore">0</b></span><span class="small muted" id="snakeBestS"></span><span class="shearts" id="snakeHearts" hidden></span></div>
     <div class="snakenext"><span class="small" id="snakeNext"></span><span class="stimer" aria-hidden="true"><i id="snakeTimer"></i></span></div>
     <p class="small muted shaz" id="snakeHaz"></p>
   </div>
@@ -834,6 +851,6 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   <p class="sr" id="snakeLive" role="status" aria-live="polite"></p>
 </dialog>
 <script src="app.js?v=2026-12-22z2"></script>
-<script src="game.js?v=2026-12-22z2"></script>
+<script src="game.js?v=2026-12-22z3"></script>
 </body>
 </html>
