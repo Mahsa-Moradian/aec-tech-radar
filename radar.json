@@ -962,6 +962,17 @@
  "changes": [
   {
    "date": "2026-12-22",
+   "topic": "How verdicts and the roadmap are calculated",
+   "kind": "Method change",
+   "text": "Your level now changes the score (juniors: tools; mid level: standards and coordination; seniors: management, data and automation). Clash detection keeps its value for mid and senior coordinators and specialists (asked for in 10 of 25 Italian job ads in the LinkedIn sample). Mid and senior modelers see Advanced Revit instead of basic Revit. The data goal now follows a data path that starts from your current role. Each roadmap phase now has its own result and a short note on why it comes now.",
+   "effect": "Verdicts and roadmap",
+   "source": [
+    "LinkedIn Jobs search “BIM”, Italy (sample of 25 ads, 22 Dec 2026)",
+    "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119"
+   ]
+  },
+  {
+   "date": "2026-12-22",
    "topic": "Courses for Revit, clash detection and Forma / ACC administration",
    "kind": "New courses",
    "text": "Added 5 courses from official Autodesk pages and LinkedIn Learning. Cost is marked not verified where the page does not state it.",
@@ -2687,7 +2698,8 @@
    "ifc43": 3,
    "scan2bim": 4,
    "twins": 0,
-   "revit": 20
+   "revit": 20,
+   "clash": 10
   },
   "note": "First 25 ads LinkedIn listed for a signed-in user; LinkedIn ranks results itself, so this is a sample, not market statistics. IFC counts any mention of IFC or openBIM; Navisworks was asked for in 11 ads and clash detection in 10 (overlap not counted)."
  }
