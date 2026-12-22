@@ -37,6 +37,9 @@
     "mgr": 5,
     "cde": 5,
     "dm": 5
+   },
+   "nextBy": {
+    "mod": "Read the parts of ISO 19650-2 that affect your daily work: information requirements, naming and the status of files you share; the rest of the series can come later."
    }
   },
   {
@@ -70,6 +73,10 @@
     "mgr": 5,
     "cde": 5,
     "dm": 5
+   },
+   "nextBy": {
+    "mod": "Learn how your company's ACDat works: where you save, file naming, and container statuses (work in progress, shared, published).",
+    "dm": "Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5), then look at how your CDE exposes this data for reports and checks."
    }
   },
   {
@@ -107,6 +114,14 @@
     "mgr": 5,
     "cde": 5,
     "dm": 5
+   },
+   "nextBy": {
+    "mod": "Learn the UNI 11337 terms used on your projects (ACDat, capitolato informativo, the LOD scale) and how Part 7 describes the BIM Specialist; certification can come later.",
+    "spec": "Check the requirements for BIM Specialist or BIM Coordinator certification at an accredited body.",
+    "coord": "Check the requirements for BIM Coordinator certification at an accredited body.",
+    "mgr": "Check the requirements for BIM Manager certification at an accredited body.",
+    "cde": "Check the requirements for CDE Manager certification at an accredited body.",
+    "dm": "Learn how UNI 11337 organises information content and flows; BIM data manager is not one of the four certified UNI roles, so a certification here is optional."
    }
   },
   {
@@ -947,6 +962,17 @@
  "changes": [
   {
    "date": "2026-12-22",
+   "topic": "Courses for Revit, clash detection and Forma / ACC administration",
+   "kind": "New courses",
+   "text": "Added 5 courses from official Autodesk pages and LinkedIn Learning. Cost is marked not verified where the page does not state it.",
+   "effect": "Courses",
+   "source": [
+    "Autodesk Learning: Learn Revit in 90 minutes",
+    "https://www.autodesk.com/learn/ondemand/course/learn-revit-in-90-minutes"
+   ]
+  },
+  {
+   "date": "2026-12-22",
    "topic": "Revit modelling for your discipline (families, views, sheets, worksharing)",
    "kind": "New topic",
    "text": "Added: Revit was asked for in 20 of 25 Italian BIM job ads in the LinkedIn sample, but was missing from the radar.",
@@ -1537,6 +1563,77 @@
    "ratingCount": null,
    "kind": "certification",
    "notes": "Two written tests and an individual interview, remote or in Limena (PD). Certification valid 5 years."
+  },
+  {
+   "topics": [
+    "revit"
+   ],
+   "name": "Learn Revit in 90 minutes",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/learn-revit-in-90-minutes",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "90 min of step-by-step video, plus practice exercises, a challenge and a final test. Cost and course language are not stated on the page.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null
+  },
+  {
+   "topics": [
+    "clash",
+    "revit"
+   ],
+   "name": "Identify and resolve clash and constructability issues between Revit and Navisworks",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/identify-and-resolve-clash-and-constructability-issues-between-revit-and",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "Revit and Navisworks Manage. Length, cost and course language are not stated on the page.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null
+  },
+  {
+   "topics": [
+    "clash"
+   ],
+   "name": "Navisworks: Clash Detection",
+   "provider": "LinkedIn Learning (Brian Myers)",
+   "url": "https://www.lynda.com/Navisworks-tutorials/Navisworks-Clash-Detection/2822656-2.html",
+   "cost": "Subscription",
+   "lang": "EN",
+   "notes": "2 h 24 m, intermediate. Released 11 May 2020. Link to the Lynda.com page, now part of LinkedIn Learning.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null
+  },
+  {
+   "topics": [
+    "accadmin"
+   ],
+   "name": "Project Administration (Autodesk Construction Cloud Learning Center)",
+   "provider": "Autodesk Construction Cloud Learning Center",
+   "url": "https://learnacc.autodesk.com/administration-project-administration",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "29 min in 9 lessons: creating and setting up projects, members, roles, company affiliations and permissions. Registration required; cost not stated.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null
+  },
+  {
+   "topics": [
+    "accadmin"
+   ],
+   "name": "Project Administration in Autodesk Forma",
+   "provider": "Autodesk Learning",
+   "url": "https://app.learn-one.autodesk.com/learn/ondemand/curated/project-administration-in-autodesk-construction-cloud",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "9 tutorials: getting started as an administrator, creating and editing projects, Settings, and managing members, roles and permissions. Length and cost not stated.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null
   }
  ],
  "tools": [
