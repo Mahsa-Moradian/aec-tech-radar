@@ -20,9 +20,7 @@
 <meta property="og:image:alt" content="Bivio BIM: what to learn next in BIM, for Italy">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bivio BIM","url":"https://mahsa-moradian.github.io/bivio-bim/","inLanguage":["en","it"],"description":"Free guide for BIM professionals in Italy: which skills to learn next, in what order, and which courses fit.","author":{"@type":"Person","name":"Mahsa Moradian"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css?v=2026-12-22" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0c3141);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#3d5a66,#9fbcc8);
@@ -297,6 +295,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .stype{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--soft);margin-right:4px}
 .stype.off{border-color:var(--accent);color:var(--accent)}
 .legal{display:flex;gap:6px;align-items:flex-start;margin:0}
+.inplan.ended{background:var(--bg);color:var(--soft)}
+.certbox{margin-top:22px}.certbox h3{margin:0 0 4px}.certs{padding-left:18px;display:grid;gap:6px}
 .whynow{margin:-4px 0 10px}
 .pbrief{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--a2)}
 .step.main .kind{color:var(--accent)}
@@ -626,6 +626,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
       <div class="filters" id="cfilters"></div>
       <p class="small muted" id="cplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
       <div class="clist" id="courseList"></div>
+      <div class="certbox" id="guideList"></div>
+      <div class="certbox" id="certList"></div>
       <p class="small muted" style="margin-top:16px">Optional: <a href="#plan/videos">free introductory videos</a> on YouTube for some skills.</p>
     </div>
 
@@ -707,10 +709,10 @@ main .band{padding-top:clamp(22px,3vw,40px)}
         <div class="mex" id="methodEx"></div>
         <details class="crank"><summary>Exact formula and limits</summary>
           <div class="formula">Score = 2 × Value for the role + 2 × Demand in Italy + Settled − Time + Level</div>
-          <p>Value for the role and demand in Italy go from 1 to 5. Settled: standard or established +3, emerging +2, experimental 0. Time: a few weeks 0, 1–3 months −1, 3 months or more −2. Level: junior +2 for modelling and coordination tools; mid level +1 for standards, regulation and openBIM and −2 for modelling tools; senior +2 for data management and analytics, +1 for automation and cloud platforms, −2 for standards and regulation (a senior usually knows them) and −5 for modelling tools. Clash detection is coordination work, so it keeps its value at mid and senior level; Revit gets −3 at mid level and is shown as Advanced Revit. For the data goal, the value for the role is two thirds BIM data manager and one third your current role, so the path starts from what you do now. The data goal also adds a short data path from your current role: +4, +3 and +2 points for its three steps (junior modelers: Revit → Dynamo → Python; mid and senior modelers: Dynamo → Python → SQL; specialists: Dynamo → Python → SQL; coordinators: data quality checks (QA/QC) → Power BI → Python; BIM and CDE managers: Power BI → SQL → Python). Every step that scores 13 or more is in the roadmap, in this order; a step that does not fit is named as coming after the 9 months. These paths are my judgement, not measured data.</p>
+          <p>Value for the role and demand in Italy go from 1 to 5. Settled: standard or established +3, emerging +2, experimental 0. Time: a few weeks 0, 1–3 months −1, 3 months or more −2. Level: junior +2 for modelling and coordination tools; mid level +1 for standards, regulation and openBIM and −2 for modelling tools; senior +2 for data management and analytics, +1 for automation and cloud platforms, −2 for standards and regulation (a senior usually knows them) and −5 for modelling tools. Clash detection is coordination work, so it keeps its value at mid and senior level; Revit gets −3 at mid level and is shown as Advanced Revit. For the data goal, the value for the role is two thirds BIM data manager and one third your current role, so the path starts from what you do now. The data goal also adds a short data path from your current role: +4, +3 and +2 points for its three steps (modelers and specialists: Dynamo → Python → SQL; coordinators: data quality checks (QA/QC) → Power BI → Python; BIM and CDE managers: Power BI → SQL → Python). Every step that scores 13 or more is in the roadmap, in this order; a step that does not fit is named as coming after the 9 months. These paths are my judgement, not measured data. Data focus: for the data goal, and for the BIM data manager role with every goal except UNI 11337, the five data skills (QA/QC, Power BI, SQL, Python, Dynamo) get +3; at most 2 standards or laws (ISO 19650, UNI 11337, ISO 7817, art. 43, CAM) are “Learn now” or in the roadmap; at least 3 data skills are in the roadmap, and phase 1 starts with one of them.</p>
           <p>Learn now: the 5 highest-scoring skills, if they have 18 or more. Other skills with 18 or more become Learn later, so the answer to “what should I learn now?” stays short. Learn later: 13 to 17. Watch: 7 to 12. Ignore: 6 or less. When scores are equal, the skill with stronger evidence ranks first, then the one that takes less time.</p>
         </details>
-        <p><b>Roadmap</b> The six best-scored skills you don't know yet, in score order, two per phase, so the roadmap always follows your top list. Each phase has one main focus; a second skill marked Learn later is an optional extension. Skills you mark “I already know this” leave the plan and the next one takes their place. For junior levels, skills that take 3 months or more go to the last phase. The goal picks the target role; the UNI 11337 goal puts UNI 11337 and ISO 19650 first.</p>
+        <p><b>Roadmap</b> The six best-scored skills you don't know yet, in score order, two per phase, so the roadmap always follows your top list. Each phase has one main focus; a second skill marked Learn later is an optional extension. Skills you mark “I already know this” leave the plan and the next one takes their place. For junior levels, skills that take 3 months or more go to the last phase. The goal picks the target role; the UNI 11337 goal makes phase 1 UNI 11337 (main focus) + ISO 19650, and the other four skills follow the scores. Junior modelers with the data goal start with Revit (main focus) + Dynamo, because the data tools run in Revit, and then have at least Python, SQL and QA/QC. A senior BIM data manager gets IFC 4.3 instead of Dynamo. Skills that open phase 1 by these rules count as “Learn now”.</p>
         <p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says “not verified” or <b>_</b>.</p>
       </div>
       <p class="small muted" style="max-width:75ch;margin-top:16px">Download all the data: <a href="radar.json">radar.json</a>.</p>
@@ -737,7 +739,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
     </div>
     </div>
     <div class="panel" data-sub="policy" hidden>
-      <div class="method"><div><h3>How sources are chosen</h3><p>For each skill I look for the most authoritative source first: the law text or the standard (ISO, UNI, buildingSMART), then accreditation and certification bodies, then public clients' documents. Vendors' own pages are used only for facts about their products. Job ads and job searches are used as small, dated samples of demand, never as market statistics. News articles are used only to point to something that a primary source confirms. Every link in a skill card is labelled with its type.</p><h3 style="margin-top:18px">How recommendations are reviewed</h3><p>The site is reviewed every two weeks. Each skill card shows the date of its source and the date it was last checked. Scores and role weights are my assessment of the evidence, following the method in <a href="#ref/method">How verdicts are decided</a>; they are not objective facts. Research is done with an AI assistant, and every fact is checked against the linked source; what could not be checked says "not verified".</p></div><div><h3>Corrections</h3><p>If something is wrong or out of date, please tell me through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">feedback form</a>. I check the source, fix the data and record each meaningful change to a score, a verdict or a piece of guidance, with its date and source, in <a href="#new/week">Latest review</a>.</p><h3 style="margin-top:18px">Laws, standards and certification</h3><p>This site summarises and links; it does not replace the official texts, accredited certification bodies, training providers or professional advice. Before you act on a legal or certification topic, check the current official source: rules and requirements change.</p></div></div>
+      <div class="method"><div><h3>How sources are chosen</h3><p>For each skill I look for the most authoritative source first: the law text or the standard (ISO, UNI, buildingSMART), then accreditation and certification bodies, then public clients' documents. Vendors' own pages are used only for facts about their products. Job ads and job searches are used as small, dated samples of demand, never as market statistics. News articles are used only to point to something that a primary source confirms. Every link in a skill card is labelled with its type.</p><h3 style="margin-top:18px">How recommendations are reviewed</h3><p>The site is reviewed every two weeks. Each skill card shows the date of its source and the date it was last checked. Scores and role weights are my assessment of the evidence, following the method in <a href="#ref/method">How verdicts are decided</a>; they are not objective facts. Research is done with an AI assistant. I check facts against the linked source wherever I can; what could not be checked says "not verified". Mistakes are still possible, so please tell me if you find one.</p></div><div><h3>Corrections</h3><p>If something is wrong or out of date, please tell me through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">feedback form</a>. I check the source, fix the data and record each meaningful change to a score, a verdict or a piece of guidance, with its date and source, in <a href="#new/week">Latest review</a>.</p><h3 style="margin-top:18px">Laws, standards and certification</h3><p>This site summarises and links; it does not replace the official texts, accredited certification bodies, training providers or professional advice. Before you act on a legal or certification topic, check the current official source: rules and requirements change.</p></div></div>
     </div>
     <div class="panel" data-sub="privacy" hidden>
       <div class="method">
@@ -745,11 +747,12 @@ main .band{padding-top:clamp(22px,3vw,40px)}
           <h3>Who makes it</h3>
           <p>Mahsa Moradian, building a career toward BIM data management in Italy. This is an independent, free project: no vendor sponsors it, and course and tool links are plain links, not affiliate links.</p>
           <h3 style="margin-top:18px">How it is made</h3>
-          <p>Research is done with the help of an AI assistant. Every fact is checked against the source linked next to it; anything that could not be checked says "not verified". Scores and role weights are the author's judgment, using the method in <a href="#ref/method">How verdicts are decided</a>. The site is reviewed every two weeks; the date of the last review is on the start page.</p>
+          <p>Research is done with the help of an AI assistant. Facts are checked against the source linked next to them wherever possible; anything that could not be checked says "not verified". Mistakes are still possible. Scores and role weights are the author's judgment, using the method in <a href="#ref/method">How verdicts are decided</a>. The site is reviewed every two weeks; the date of the last review is on the start page.</p>
         </div>
         <div>
           <h3>Privacy</h3>
           <p><b>Visits</b> are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, which states that it uses no cookies and does not track visitors with unique identifiers. It records which page or tab is opened, not your choices.</p>
+          <p><b>Fonts</b> (Inter and Space Grotesk) are served from this site, so opening a page sends no request to Google or other font services.</p>
           <p><b>Your role, level and goal, the skills you mark as known, and the skills and courses you save</b>, are kept only in your own browser, so the site remembers them next time. They are not sent anywhere. A link or email you make from “Saved” contains only the names of the saved items.</p>
           <p><b>Feedback</b> goes through a Google Form. Answers are stored by Google and read only by the author. Your email is optional.</p>
           <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Contact and feedback</a></p>
@@ -808,7 +811,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   </div>
   <p class="sr" id="snakeLive" role="status" aria-live="polite"></p>
 </dialog>
-<script src="app.js?v=2026-12-22x"></script>
-<script src="game.js?v=2026-12-22x"></script>
+<script src="app.js?v=2026-12-22z"></script>
+<script src="game.js?v=2026-12-22z"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
-   "status": "Parts 1-2 (2018), 3 (2020), 4 (2022), 5 (2020) and 6 (2025) published. Revision of Parts 1-3 under way: the DIS of Part 1 was balloted 10 Mar - 3 Jun 2026; ISO lists ISO/DIS 19650-1 at stage 40.93 (18 Aug 2026), decision for a new DIS ballot. Final publication date not verified.",
+   "status": "Parts 1-2 (2018), 3 (2020), 4 (2022), 5 (2020) and 6 (2025) published. Revision of Parts 1-3 under way: the DIS of Part 1 was balloted 10 Mar - 3 Jun 2026; ISO lists ISO/DIS 19650-1 at stage 40.93 (18 Aug 2026), decision for a new DIS ballot. Not verified: when the revised Parts 1–3 will be published; ISO gives no date.",
    "next": "Read 19650-1 and -2 (terms and process), then a summary of the 2026 DIS changes.",
    "sources": [
     [
@@ -241,10 +241,14 @@
     [
      "OSArch: Speckle validation beta",
      "https://osarch.org/2026/05/06/speckle-model-validation-beta/"
+    ],
+    [
+     "buildingSMART: IDS 1.0 release (rules for automated model checking)",
+     "https://github.com/buildingSMART/IDS/releases/tag/v1.0.0"
     ]
    ],
    "sourceDate": "2026-05-06",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 3,
     "str": 3,
@@ -277,7 +281,7 @@
     ]
    ],
    "sourceDate": "2022-11-10",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 1,
     "str": 1,
@@ -287,7 +291,8 @@
     "mgr": 4,
     "cde": 3,
     "dm": 4
-   }
+   },
+   "sourceNote": "The job-ad sources are from 2022. No newer source was found on 22 Dec 2026; the demand rating needs a new check."
   },
   {
    "id": "sql",
@@ -297,7 +302,7 @@
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
-   "status": "SQL is required in BIM data engineer and data platform roles abroad. Italian demand not verified.",
+   "status": "SQL is required in BIM data engineer and data platform roles abroad. Italian demand: 0 of 25 Italian BIM job ads in the LinkedIn sample (22 Dec 2026) asked for SQL; no Italian source showing demand was found.",
    "next": "Learn SELECT / JOIN / GROUP BY; load two model exports into SQLite and compare them.",
    "sources": [
     [
@@ -309,7 +314,7 @@
      "https://wellfound.com/jobs/4575535-data-platform-developer"
     ]
    ],
-   "sourceDate": "not verified",
+   "sourceDate": "date not stated by the sources",
    "reviewed": "2026-12-10",
    "w": {
     "arc": 1,
@@ -330,7 +335,7 @@
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
-   "status": "Approved as a buildingSMART standard (v1.0) in June 2024: machine-readable requirements checked against IFC. Validators exist (e.g. IfcTester). Adoption in Italian tenders not verified.",
+   "status": "Approved as a buildingSMART standard (v1.0) in June 2024: machine-readable requirements checked against IFC. Validators exist (e.g. IfcTester). Not verified: whether Italian tenders ask for IDS; none was found, but tenders were not searched systematically.",
    "next": "Write one IDS for your discipline (e.g. a required property set on pipes) and test it on an IFC.",
    "sources": [
     [
@@ -369,10 +374,14 @@
     [
      "AEC Magazine: AI write access in Revit",
      "https://aecmag.com/bim/giving-ai-actual-write-access-in-revit/"
+    ],
+    [
+     "pyRevit releases on GitHub (v7.1.0, tested on Revit 2023 to 2027)",
+     "https://github.com/pyrevitlabs/pyRevit/releases"
     ]
    ],
    "sourceDate": "2026-09-09",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 3,
     "str": 3,
@@ -398,10 +407,14 @@
     [
      "BSI/nima webinar",
      "https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"
+    ],
+    [
+     "ISO 19650-3:2020 (operational phase; ISO marks it “to be revised”)",
+     "https://www.iso.org/standard/75109.html"
     ]
    ],
    "sourceDate": "2026-02-25",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 1,
     "str": 1,
@@ -427,10 +440,14 @@
     [
      "Randstad UK job ad",
      "https://www.randstad.com/jobs/bim-manager_manchester_47237462/"
+    ],
+    [
+     "Dynamo Primer (official open-source guide, Dynamo 2.13 and newer)",
+     "https://primer2.dynamobim.org/"
     ]
    ],
-   "sourceDate": "not verified",
-   "reviewed": "2026-12-10",
+   "sourceDate": "date not stated by the sources",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 4,
     "str": 4,
@@ -456,10 +473,14 @@
     [
      "ISO 7817-1:2024",
      "https://www.iso.org/standard/82914.html"
+    ],
+    [
+     "UNITRAIN (UNI): course on UNI EN 17412-1, level of information need (June 2022)",
+     "https://www.uni.com/wp-content/uploads/Corso_UNI_livello_fabbisogno_BIM_100622-1.pdf"
     ]
    ],
    "sourceDate": "2024-06",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 3,
     "str": 3,
@@ -469,7 +490,8 @@
     "mgr": 4,
     "cde": 3,
     "dm": 4
-   }
+   },
+   "courseNote": "No current course found on 22 Dec 2026 (the UNITRAIN course on EN 17412-1 was a single session in June 2022)."
   },
   {
    "id": "bsdd",
@@ -485,10 +507,14 @@
     [
      "buildingSMART: bSDD",
      "https://www.buildingsmart.org/?p=29545"
+    ],
+    [
+     "buildingSMART: official bSDD repository (documentation and import templates)",
+     "https://github.com/buildingSMART/bSDD"
     ]
    ],
-   "sourceDate": "not verified",
-   "reviewed": "2026-12-10",
+   "sourceDate": "date not stated by the sources",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 1,
     "str": 1,
@@ -498,7 +524,8 @@
     "mgr": 3,
     "cde": 3,
     "dm": 4
-   }
+   },
+   "courseNote": "No good course found on 22 Dec 2026. The official bSDD repository has an import tutorial."
   },
   {
    "id": "bcf",
@@ -514,10 +541,14 @@
     [
      "Nordic BIM: buildingSMART standards",
      "https://www.nordicbim.com/en/insights/what-is-the-buildingsmart-ids-standard"
+    ],
+    [
+     "buildingSMART: BCF-XML specification (release 3.0 branch)",
+     "https://github.com/buildingSMART/BCF-XML"
     ]
    ],
    "sourceDate": "2026-07-08",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 3,
     "str": 3,
@@ -543,10 +574,14 @@
     [
      "OSArch: Bonsai 0.8.5",
      "https://osarch.org/2026/04/17/bonsai-0-8-5-released/"
+    ],
+    [
+     "IfcOpenShell and Bonsai releases on GitHub (Bonsai 0.9.1 alpha builds, Oct 2026)",
+     "https://github.com/IfcOpenShell/IfcOpenShell/releases"
     ]
    ],
    "sourceDate": "2026-04-17",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 1,
     "str": 1,
@@ -589,7 +624,8 @@
     "mgr": 3,
     "cde": 2,
     "dm": 4
-   }
+   },
+   "courseNote": "No good course found on 22 Dec 2026."
   },
   {
    "id": "aecdm",
@@ -605,10 +641,14 @@
     [
      "APS blog: DevCon 2026",
      "https://aps.autodesk.com/blog/building-agentic-ai-whats-new-autodesk-platform-services"
+    ],
+    [
+     "Autodesk blog: AEC Data Model APIs (16 Dec 2026)",
+     "https://www.autodesk.com/blogs/aec/2026/12/16/connecting-workflows-beyond-the-file-with-aec-data-model-apis/"
     ]
    ],
-   "sourceDate": "2026-04-15",
-   "reviewed": "2026-12-10",
+   "sourceDate": "2026-12-16",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 1,
     "str": 1,
@@ -637,7 +677,7 @@
     ]
    ],
    "sourceDate": "2026-08-31",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 2,
     "str": 2,
@@ -647,7 +687,9 @@
     "mgr": 2,
     "cde": 3,
     "dm": 3
-   }
+   },
+   "limitedEvidence": true,
+   "courseNote": "No good course found on 22 Dec 2026."
   },
   {
    "id": "twins",
@@ -663,10 +705,14 @@
     [
      "Autodesk blog: BIM data specialists",
      "https://www.autodesk.com/blogs/aec/2026/06/29/bim-data-specialists/"
+    ],
+    [
+     "ISO/IEC 30173:2023 Digital twin: concepts and terminology",
+     "https://www.iso.org/standard/81442.html"
     ]
    ],
    "sourceDate": "2026-06-29",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 1,
     "str": 1,
@@ -676,7 +722,8 @@
     "mgr": 3,
     "cde": 3,
     "dm": 3
-   }
+   },
+   "courseNote": "No good course found on 22 Dec 2026."
   },
   {
    "id": "ifc5",
@@ -692,10 +739,14 @@
     [
      "buildingSMART IFC5",
      "https://ifc5.technical.buildingsmart.org/"
+    ],
+    [
+     "buildingSMART: IFC5 development repository (alpha, not for production)",
+     "https://github.com/buildingSMART/IFC5-development"
     ]
    ],
    "sourceDate": "2026-07-08",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-22",
    "w": {
     "arc": 1,
     "str": 1,
@@ -705,7 +756,8 @@
     "mgr": 2,
     "cde": 2,
     "dm": 3
-   }
+   },
+   "courseNote": "No course found on 22 Dec 2026: IFC5 is still an alpha."
   },
   {
    "id": "cam",
@@ -826,7 +878,7 @@
    "maturity": "Established",
    "effort": "Low",
    "evidence": "Medium",
-   "status": "In March 2026 Autodesk Construction Cloud took the Forma brand: Autodesk Docs became Forma Data Management and BIM Collaborate Pro became Forma Design Collaboration. New hubs get default roles (Administrator, Power Collaborator, Collaborator). The CNR BIM document (May 2025) lists BIM 360 and ACC as example CDE platforms, though CNR's own ACDat is from ACCA. Share of Italian projects on ACC not verified.",
+   "status": "In March 2026 Autodesk Construction Cloud took the Forma brand: Autodesk Docs became Forma Data Management and BIM Collaborate Pro became Forma Design Collaboration. New hubs get default roles (Administrator, Power Collaborator, Collaborator). The CNR BIM document (May 2025) lists BIM 360 and ACC as example CDE platforms, though CNR's own ACDat is from ACCA. Not verified: how many Italian projects use ACC/Forma; no source with this figure was found.",
    "next": "Set up a test project: folder structure, permissions, naming and a review workflow that follow ISO 19650 container states.",
    "sources": [
     [
@@ -859,7 +911,7 @@
    "maturity": "Established",
    "effort": "Low",
    "evidence": "Weak",
-   "status": "COBie is a US format (NBIMS-US, version 2.2 on the NIBS site) for delivering maintenance data at handover. In Italy only one example was found: the CNR BIM document (May 2025) lists COBie among delivery formats. Wider Italian demand not verified; UNI 11337 and Italian capitolati use their own handover structures.",
+   "status": "COBie is a US format (NBIMS-US, version 2.2 on the NIBS site) for delivering maintenance data at handover. In Italy only one example was found: the CNR BIM document (May 2025) lists COBie among delivery formats. Not verified: whether other Italian clients ask for COBie (only the CNR document was found); UNI 11337 and Italian capitolati use their own handover structures.",
    "next": "Learn the COBie sheets (Facility, Space, Type, Component) and map them to the asset data your clients ask for; go deeper only if a client requires it.",
    "sources": [
     [
@@ -929,7 +981,7 @@
    "maturity": "Established",
    "effort": "Low",
    "evidence": "Medium",
-   "status": "Navisworks 2027 redesigned the Clash Detective: test folders, a Clash Test Matrix to create many tests at once, and bulk renaming of results (release date not verified). In the sample of 25 Italian BIM job ads on LinkedIn (22 Dec 2026), 11 asked for Navisworks and 10 for clash detection; Jooble listed 22 Italian job offers for Navisworks. Rule-based checking in Solibri is a separate skill on this radar.",
+   "status": "Navisworks 2027 redesigned the Clash Detective: test folders, a Clash Test Matrix to create many tests at once, and bulk renaming of results (the forum post does not give the release date). In the sample of 25 Italian BIM job ads on LinkedIn (22 Dec 2026), 11 asked for Navisworks and 10 for clash detection; Jooble listed 22 Italian job offers for Navisworks. Rule-based checking in Solibri is a separate skill on this radar.",
    "next": "Run clash tests between your discipline and the others in Navisworks, group and assign the results, and report them as BCF issues.",
    "sources": [
     [
@@ -960,6 +1012,28 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-22",
+   "topic": "Plans for the data goal and the BIM data manager role",
+   "kind": "Method change",
+   "text": "For the data goal, and for the BIM data manager role with every goal except UNI 11337, the five data skills (QA/QC, Power BI, SQL, Python, Dynamo) get +3; at most 2 standards or laws are “Learn now” or in the roadmap; every plan has at least 3 data skills and starts phase 1 with one. Modelers’ data path is now Dynamo → Python → SQL. “Learn now” skills always come before the others in the roadmap. Exceptions: junior modelers start with Revit + Dynamo, then Python, SQL and QA/QC; a senior BIM data manager gets IFC 4.3 instead of Dynamo. For the UNI 11337 goal, phase 1 is now UNI 11337 + ISO 19650 and the other skills follow the scores; skills that open phase 1 by rule count as “Learn now”.",
+   "effect": "Verdicts and roadmap",
+   "source": [
+    "LinkedIn Jobs search “BIM”, Italy (sample of 25 ads, 22 Dec 2026)",
+    "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "Sources and courses",
+   "kind": "Sources",
+   "text": "Added a second source to 11 skills that had only one; Speckle is marked “limited evidence”. The Power BI sources are from 2022 and no newer one was found, so the card says so. Added 6 checked courses (scan-to-BIM, CAM edilizia in Italian, Solibri, BCF, COBie, ISO 19650-3) and 2 guides (Navisworks Quick Start Guide, AEC Data Model API tutorials); the Dynamo Primer link now points to the current edition. Each item now has a type: course, guide or certification, and only courses are counted. For 6 skills no good course was found, and the card says so. “Not verified” notes now say exactly what is not verified.",
+   "effect": "Sources and courses",
+   "source": [
+    "Dynamo Primer",
+    "https://primer2.dynamobim.org/"
+   ]
+  },
   {
    "date": "2026-12-22",
    "topic": "How verdicts and the roadmap are calculated",
@@ -1147,7 +1221,8 @@
    "notes": "8 h, self-paced, BSI certificate. Price as shown on the page on 6 Nov 2026.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1165,7 +1240,8 @@
    "preview": {
     "url": "https://www.udemy.com/course/bim-101-iso-19650-demystified",
     "checked": "2026-12-21"
-   }
+   },
+   "kind": "course"
   },
   {
    "topics": [
@@ -1180,7 +1256,8 @@
    "notes": "5 modules: BIM basics, ISO 19650, openBIM and IFC. Training and exam through registered training providers. The step after Entry level.",
    "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "certification"
   },
   {
    "topics": [
@@ -1195,7 +1272,8 @@
    "notes": "For experienced people: requires Foundation, a 24 h approved course and 2 years of openBIM experience. 2 h exam.",
    "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "certification"
   },
   {
    "topics": [
@@ -1211,7 +1289,8 @@
    "notes": "10 short video episodes plus GitHub materials. Needs beginner Python.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1226,7 +1305,8 @@
    "notes": "University course materials in a public repository: IFC, IfcOpenShell, Bonsai, Python.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "guide"
   },
   {
    "topics": [
@@ -1240,7 +1320,8 @@
    "notes": "4 h, certificate after 3 exams. Needs a BIMcollab ID and a BIMcollab Zoom licence or trial.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1254,7 +1335,8 @@
    "notes": "129 min on demand, certificate of attendance.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1270,7 +1352,8 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "long": true
+   "long": true,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1286,7 +1369,8 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "long": true
+   "long": true,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1300,7 +1384,8 @@
    "notes": "12 h on demand plus Accredia certification exam. Announced for ANCE Macerata member companies; eligibility not confirmed.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1315,7 +1400,8 @@
    "notes": "Course material (MIT licence): Python, IfcOpenShell, Dynamo, matplotlib. 2 × 4 h.",
    "checked": "2026-12-21",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "guide"
   },
   {
    "topics": [
@@ -1334,7 +1420,8 @@
    "preview": {
     "url": "https://www.udemy.com/course/python-revit-custom-tools/",
     "checked": "2026-12-21"
-   }
+   },
+   "kind": "course"
   },
   {
    "topics": [
@@ -1352,21 +1439,8 @@
    "preview": {
     "url": "https://www.udemy.com/course/pyrevit-for-revit-bim-automate-and-optimize-your-workflow/",
     "checked": "2026-12-21"
-   }
-  },
-  {
-   "topics": [
-    "dynamo"
-   ],
-   "name": "The Dynamo Primer",
-   "provider": "Autodesk Dynamo team",
-   "url": "https://primer.dynamobim.org/",
-   "cost": "Free",
-   "lang": "EN",
-   "notes": "Open-source online book (Apache 2.0). Written for Dynamo 2.0, so some screens are older.",
-   "checked": "2026-12-21",
-   "rating": null,
-   "ratingCount": null
+   },
+   "kind": "course"
   },
   {
    "topics": [
@@ -1381,7 +1455,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "costSource": "https://learn.microsoft.com/en-us/training/support/faq"
+   "costSource": "https://learn.microsoft.com/en-us/training/support/faq",
+   "kind": "course"
   },
   {
    "topics": [
@@ -1395,7 +1470,8 @@
    "notes": "50 min overview of ISO 19650. Published 19 Mar 2020. Certificate of completion.",
    "checked": "2026-12-21",
    "rating": 4.5,
-   "ratingCount": 787
+   "ratingCount": 787,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1410,7 +1486,8 @@
    "notes": "3 h 36 m, intermediate. Python inside Dynamo and the Revit API. Published 14 Dec 2018.",
    "checked": "2026-12-21",
    "rating": 4.7,
-   "ratingCount": 323
+   "ratingCount": 323,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1424,7 +1501,8 @@
    "notes": "3 h 5 m, intermediate. Power Query, data model, DAX, dashboards. Published 24 Nov 2026.",
    "checked": "2026-12-21",
    "rating": 4.3,
-   "ratingCount": 6
+   "ratingCount": 6,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1438,7 +1516,8 @@
    "notes": "4 h 36 m, beginner. Published 7 Feb 2023.",
    "checked": "2026-12-21",
    "rating": 4.8,
-   "ratingCount": 20204
+   "ratingCount": 20204,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1457,7 +1536,8 @@
    "preview": {
     "url": "https://www.udemy.com/course/bim-iso-19650-information-management-masterclass-from-zero/",
     "checked": "2026-12-21"
-   }
+   },
+   "kind": "course"
   },
   {
    "topics": [
@@ -1476,7 +1556,8 @@
    "preview": {
     "url": "https://www.udemy.com/course/bim-coordinator-masterclass-project-based-with-iso-19650/",
     "checked": "2026-12-21"
-   }
+   },
+   "kind": "course"
   },
   {
    "topics": [
@@ -1494,7 +1575,8 @@
    "preview": {
     "url": "https://www.udemy.com/course/bd01-using-bim-with-databases/",
     "checked": "2026-12-21"
-   }
+   },
+   "kind": "course"
   },
   {
    "topics": [
@@ -1512,7 +1594,8 @@
    "preview": {
     "url": "https://www.udemy.com/course/revitapi/",
     "checked": "2026-12-21"
-   }
+   },
+   "kind": "course"
   },
   {
    "topics": [
@@ -1528,7 +1611,8 @@
    "notes": "3 courses: BIM fundamentals, coordination, field BIM. Covers ISO 19650 and CDE. Certificate.",
    "checked": "2026-12-21",
    "rating": 4.6,
-   "ratingCount": 185
+   "ratingCount": 185,
+   "kind": "course"
   },
   {
    "name": "Find an accredited body for BIM role certification (UNI/PdR 78)",
@@ -1587,7 +1671,8 @@
    "notes": "90 min of step-by-step video, plus practice exercises, a challenge and a final test. Cost and course language are not stated on the page.",
    "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1602,7 +1687,8 @@
    "notes": "Revit and Navisworks Manage. Length, cost and course language are not stated on the page.",
    "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1616,7 +1702,8 @@
    "notes": "2 h 24 m, intermediate. Released 11 May 2020. Link to the Lynda.com page, now part of LinkedIn Learning.",
    "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1630,7 +1717,8 @@
    "notes": "29 min in 9 lessons: creating and setting up projects, members, roles, company affiliations and permissions. Registration required; cost not stated.",
    "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "course"
   },
   {
    "topics": [
@@ -1644,7 +1732,144 @@
    "notes": "9 tutorials: getting started as an administrator, creating and editing projects, Settings, and managing members, roles and permissions. Length and cost not stated.",
    "checked": "2026-12-22",
    "rating": null,
-   "ratingCount": null
+   "ratingCount": null,
+   "kind": "guide"
+  },
+  {
+   "topics": [
+    "dynamo"
+   ],
+   "name": "The Dynamo Primer",
+   "provider": "Dynamo (open source, started by Autodesk)",
+   "url": "https://primer2.dynamobim.org/",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Free open-source guide (Apache 2.0) for Dynamo 2.13 and newer, written by the Dynamo team and contributors. Self-paced. Level and length not stated; other language versions not verified.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide"
+  },
+  {
+   "topics": [
+    "clash"
+   ],
+   "name": "Navisworks Quick Start Guide",
+   "provider": "Autodesk Learning",
+   "url": "https://autodesk.com/learn/ondemand/curated/navisworks-quick-start-guide",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "11 tutorials, foundational level; 3 of them cover clash tests, reviewing clashes and assigning them. Total length and cost not stated.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide"
+  },
+  {
+   "topics": [
+    "scan2bim"
+   ],
+   "name": "Introduction to ReCap Professional",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/introduction-to-recap-professional",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "Importing laser scans, registering them into point clouds, navigating, measuring and scan regions. Covers the point-cloud half of scan-to-BIM only: the page does not mention modelling in Revit. Level, length and cost not stated.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "cam"
+   ],
+   "name": "I nuovi CAM in Edilizia 2025-2026",
+   "provider": "Maggioli Editore",
+   "url": "https://ediltecnico.it/corso-nuovi-cam-edilizia-2025-2026/",
+   "cost": "€47.58",
+   "lang": "IT",
+   "notes": "3 h live online course (5 Feb 2026); the recording stays available for 365 days. Covers DM 24 Nov 2025, the technical specifications, tender clauses and the CAM report. Attendance certificate usable for self-certified CFP. Level not stated.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "solibri"
+   ],
+   "name": "Solibri Desktop Core Skills Training (Q4 2026)",
+   "provider": "Solibri",
+   "url": "https://www.solibri.com/events/solibri-desktop-core-skill-training-nov",
+   "cost": "Included with a Solibri maintenance or subscription agreement",
+   "lang": "EN",
+   "notes": "6 h in 2 live online sessions with an approved trainer, introductory level. Interface, IFC model review, basic checking and simple reports; the page does not mention rulesets or BCF. Exact date not stated. No later dates were listed on Solibri's training page on 22 Dec 2026, so it is marked as ended after 31 Dec 2026.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "until": "2026-12-31"
+  },
+  {
+   "topics": [
+    "bcf"
+   ],
+   "name": "BCF Manager Revit",
+   "provider": "BIMcollab Academy",
+   "url": "https://academy.bimcollab.com/course/bcfmanagerrevit",
+   "cost": "Free",
+   "lang": "_",
+   "notes": "1 h, self-paced, beginner. Free with a BIMcollab ID. Managing BCF issues in Revit with BIMcollab's BCF Manager (a vendor tool). Language not stated; the page is in English.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "cobie"
+   ],
+   "name": "COBie Preparation workflow",
+   "provider": "BIMcollab Academy",
+   "url": "https://academy.bimcollab.com/course/cobie-preparation-workflow",
+   "cost": "Free",
+   "lang": "_",
+   "notes": "2 h, self-paced, expert level, with an exam (80% to pass) and a certificate. Free with a BIMcollab ID; needs a BIMcollab space, and advanced parts need a BIMcollab Zoom licence. Language not stated; the page is in English.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "assetinfo"
+   ],
+   "name": "ISO 19650 Part 3: BIM in the operational phase",
+   "provider": "BSI Training Academy (Italy)",
+   "url": "https://www.bsigroup.com/it-IT/training-courses/bim-iso-19650-3-information-management-in-the-operational-phase-training-course/",
+   "cost": "€600 + VAT",
+   "lang": "EN",
+   "notes": "1 day, remote, specialist level. The page is in Italian; course materials are in English. Needs basic BIM knowledge. Covers asset information requirements, information delivery, the CDE for asset management and the asset information model.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "aecdm"
+   ],
+   "name": "AEC Data Model API: tutorials",
+   "provider": "Autodesk Platform Services",
+   "url": "https://aps.autodesk.com/en/docs/aecdatamodel/v1/tutorials/before_you_begin/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "Official developer tutorials (set-up, first queries, geometry, custom properties). Needs a Forma Data Management licence, a hub enabled for the AEC Data Model and Revit 2024 or later files. Level, length and cost not stated.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide"
   }
  ],
  "tools": [
