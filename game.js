@@ -167,6 +167,7 @@
     $g(win ? '#snakeRoad' : '#snakeAgain').focus();
   }
   function show(which){
+    dlg.dataset.mode = which;
     ['intro','play','end'].forEach(k => { $g('#snake-' + k).hidden = k !== which; });
     $g('#snakeCtl').hidden = which !== 'play';
   }
@@ -331,6 +332,9 @@
   $g('#snakeOther').addEventListener('click', () => { show('intro'); introText(); setTimeout(() => { const f = dlg.querySelector('#snakeDisc .sug') || dlg.querySelector('#snakeDisc button'); f && f.focus(); }, 20); });
   $g('#snakeRoad').addEventListener('click', () => { dlg.close(); location.hash = 'plan/roadmap'; });
   $g('#snakeClose').addEventListener('click', () => dlg.close());
+  // leaving the page (back button, a link, a new #view) closes the game
+  window.addEventListener('hashchange', () => { if (dlg.open) dlg.close(); });
+  window.addEventListener('pagehide', () => { if (dlg.open) dlg.close(); });
   dlg.addEventListener('close', () => { running = false; ended = true; cancelAnimationFrame(raf); $g('#snakeTrophy').hidden = true; });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 

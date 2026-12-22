@@ -1,5 +1,5 @@
 {
- "lastReview": "2026-12-21",
+ "lastReview": "2026-12-22",
  "country": "Italy",
  "topics": [
   {
@@ -868,9 +868,116 @@
     "cde": 3,
     "dm": 4
    }
+  },
+  {
+   "id": "revit",
+   "topic": "Revit modelling for your discipline (families, views, sheets, worksharing)",
+   "cat": "Modelling & coordination",
+   "demand": 5,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Revit 2027 was launched in April 2026; updates 2027.1 to 2027.4 followed, the latest (Nov 2026) adding prompt-driven automation with Autodesk Assistant and Dynamo. In a sample of 25 Italian BIM job ads on LinkedIn (22 Dec 2026), 20 asked for Revit; Jooble listed 181 Italian job offers for Revit (page of Oct 2026). Both are samples, not market statistics.",
+   "next": "Get fluent in your discipline's model: families and types, views and sheets, worksharing, and IFC export; then learn your company's template and naming rules.",
+   "sources": [
+    [
+     "Autodesk: What's new in Revit 2027",
+     "https://www.autodesk.com/blogs/aec/2026/04/07/whats-new-in-revit-2027/"
+    ],
+    [
+     "Autodesk: What's new in Revit 2027.3 and 2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ],
+    [
+     "Jooble: Revit job offers in Italy",
+     "https://it.jooble.org/lavoro-revit"
+    ]
+   ],
+   "sourceDate": "2026-11-10",
+   "reviewed": "2026-12-22",
+   "w": {
+    "arc": 5,
+    "str": 5,
+    "mep": 5,
+    "spec": 4,
+    "coord": 4,
+    "mgr": 3,
+    "cde": 2,
+    "dm": 2
+   }
+  },
+  {
+   "id": "clash",
+   "topic": "Clash detection and model coordination (Navisworks)",
+   "cat": "Modelling & coordination",
+   "demand": 4,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "Navisworks 2027 redesigned the Clash Detective: test folders, a Clash Test Matrix to create many tests at once, and bulk renaming of results (release date not verified). In the sample of 25 Italian BIM job ads on LinkedIn (22 Dec 2026), 11 asked for Navisworks and 10 for clash detection; Jooble listed 22 Italian job offers for Navisworks. Rule-based checking in Solibri is a separate skill on this radar.",
+   "next": "Run clash tests between your discipline and the others in Navisworks, group and assign the results, and report them as BCF issues.",
+   "sources": [
+    [
+     "Autodesk forum: Navisworks 2027, what's new",
+     "https://forums.autodesk.com/t5/navisworks-forum/product-update-navisworks-2027-what-s-new/m-p/14121733"
+    ],
+    [
+     "Graitec: Navisworks 2027, novità",
+     "https://graitec.com/it/blog/navisworks-2027-novita/"
+    ],
+    [
+     "Jooble: Navisworks job offers in Italy",
+     "https://it.jooble.org/lavoro-navisworks"
+    ]
+   ],
+   "sourceDate": "2026-12-22",
+   "reviewed": "2026-12-22",
+   "w": {
+    "arc": 3,
+    "str": 3,
+    "mep": 4,
+    "spec": 4,
+    "coord": 5,
+    "mgr": 3,
+    "cde": 2,
+    "dm": 2
+   }
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-22",
+   "topic": "Revit modelling for your discipline (families, views, sheets, worksharing)",
+   "kind": "New topic",
+   "text": "Added: Revit was asked for in 20 of 25 Italian BIM job ads in the LinkedIn sample, but was missing from the radar.",
+   "effect": "New topic",
+   "source": [
+    "Jooble: Revit job offers in Italy",
+    "https://it.jooble.org/lavoro-revit"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "Clash detection and model coordination (Navisworks)",
+   "kind": "New topic",
+   "text": "Added: Navisworks (11 of 25) and clash detection (10 of 25) in the LinkedIn sample.",
+   "effect": "New topic",
+   "source": [
+    "Jooble: Navisworks job offers in Italy",
+    "https://it.jooble.org/lavoro-navisworks"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "BS EN ISO 19650-3:2020 launch video",
+   "kind": "Correction",
+   "text": "The 2020 launch video of Part 3 was listed first for ISO 19650; it is now listed only for asset information and digital twins.",
+   "effect": "Video list",
+   "source": [
+    "BSI Group on YouTube",
+    "https://www.youtube.com/watch?v=Gw2dOtJAoew"
+   ]
+  },
   {
    "date": "2026-12-21",
    "topic": "CAM edilizia (Italian minimum environmental criteria, DM 24 Nov 2025)",
@@ -2048,7 +2155,6 @@
    "lang": "EN",
    "topics": [
     "assetinfo",
-    "iso19650",
     "twins"
    ],
    "checked": "2026-10-20",
@@ -2276,6 +2382,14 @@
   "cobie": {
    "q": "COBie BIM handover explained",
    "lang": "EN"
+  },
+  "revit": {
+   "q": "Revit tutorial for beginners",
+   "lang": "EN"
+  },
+  "clash": {
+   "q": "Navisworks clash detection tutorial",
+   "lang": "EN"
   }
  },
  "italyNow": {
@@ -2475,8 +2589,9 @@
    "bcf": 0,
    "ifc43": 3,
    "scan2bim": 4,
-   "twins": 0
+   "twins": 0,
+   "revit": 20
   },
-  "note": "First 25 ads LinkedIn listed for a signed-in user; LinkedIn ranks results itself, so this is a sample, not market statistics. IFC counts any mention of IFC or openBIM;"
+  "note": "First 25 ads LinkedIn listed for a signed-in user; LinkedIn ranks results itself, so this is a sample, not market statistics. IFC counts any mention of IFC or openBIM; Navisworks was asked for in 11 ads and clash detection in 10 (overlap not counted)."
  }
 }
