@@ -22,9 +22,11 @@ const MAT = {Standard:3, Established:3, Emerging:2, Experimental:0};
 const EFF = {Low:0, Medium:1, High:2};
 const EVR = {Strong:2, Medium:1, Weak:0};
 const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 'Watch' : 'Ignore';
+// the guide pages show a mid-level professional (the site also adjusts by level: see LEVEL_ADJ in app.js)
+const MID = {'Standards & methods': 1, 'Regulation': 1, 'openBIM': 1, 'Modelling & coordination': -2};
 function scored(role){
   const key = ROLES[role];
-  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort]; return {...t, score, v: verdict(score)}; })
+  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort] + (MID[t.cat] || 0); return {...t, score, v: verdict(score)}; })
     .sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || a.topic.localeCompare(b.topic))
     .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= 5 ? {...t, v: 'Learn later'} : t);
 }
@@ -193,7 +195,7 @@ function topicPage(page, lang){
 <div class="card"><h2>${l.tr('What it is','Che cos’è')}</h2><p>${esc(intro ? intro[lang] : '')}</p></div>
 <div class="card"><h2>${l.tr('Current status','Stato attuale')}</h2><p>${esc(status)}</p><p class="small muted">${l.tr('Latest source','Fonte più recente')}: ${esc(l.date(t.sourceDate))} · ${l.tr('reviewed','revisione')} ${esc(l.date(t.reviewed))}</p></div>
 <div class="card"><h2>${l.tr('Next step','Prossimo passo')}</h2><p>${esc(next)}</p></div>
-<div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><p class="small muted">${l.tr('For a mid-level professional. On the site the verdict also changes with your level and with the skills you already know.','Per un profilo di livello intermedio. Sul sito il giudizio cambia anche con il tuo livello e con le competenze che conosci già.')}</p><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="small muted">${l.tr('Why:','Perché:')}</p><ul class="facts small"><li>${l.tr('Demand in Italy','Domanda in Italia')}: ${esc(l.dw(t.demand))} (${t.demand} ${l.tr('of','su')} 5)</li><li>${l.tr('How settled','Quanto è consolidata')}: ${esc(l.mw(t.maturity))}</li><li>${l.tr('Time to working level','Tempo per un livello operativo')}: ${esc(l.ew(t.effort))}</li><li>${l.tr('Evidence','Evidenze')}: ${esc(l.evw(t.evidence))}</li>${job}</ul></div>
 ${(() => { const cl = courseList([t.id], l); return cl ? `<div class="card"><h2>${l.tr('Courses','Corsi')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}${l.it ? ' ' + 'Le pagine dei corsi sono nella loro lingua originale.' : ''}</p>${cl}</div>` : ''; })()}
 <div class="card"><h2>${l.tr('Sources','Fonti')}</h2><ul class="src">${srcs.map(([n,u]) => `<li><a href="${esc(safeUrl(u))}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div>`;
@@ -216,8 +218,8 @@ function rolePage(page, lang){
   const desc = l.tr(`What a BIM coordinator in Italy should learn now: ${now.map(t => l.name(t.id)).join(', ')}. UNI 11337-7 certification, courses and sources. Reviewed ${l.date(data.lastReview)}.`,
     `Cosa dovrebbe imparare adesso un BIM coordinator in Italia: ${now.map(t => l.name(t.id)).join(', ')}. Certificazione UNI 11337-7, corsi e fonti. Revisione del ${l.date(data.lastReview)}.`);
   const h1 = l.tr('BIM coordinator in Italy: what to learn next', 'BIM coordinator in Italia: cosa imparare adesso');
-  const lead = esc(l.tr(`All ${list.length} skills on the radar, judged for the BIM coordinator role in the Italian market. Start with the ${now.length} marked “Learn now”.`,
-    `Tutte le ${list.length} competenze del radar, valutate per il ruolo di BIM coordinator nel mercato italiano. Parti dalle ${now.length} indicate come “Da imparare ora”.`));
+  const lead = esc(l.tr(`All ${list.length} skills on the radar, judged for a mid-level BIM coordinator in the Italian market. Start with the ${now.length} marked “Learn now”.`,
+    `Tutte le ${list.length} competenze del radar, valutate per un BIM coordinator di livello intermedio nel mercato italiano. Parti dalle ${now.length} indicate come “Da imparare ora”.`));
   const body = `
 <div class="card"><h2>${l.tr('Skills by verdict','Competenze per giudizio')}</h2>${groups}<p class="small muted">${l.tr('Each verdict combines value for the role (counts double), demand in Italy (counts double), how settled the skill is, and the time to reach a working level. Only the 5 highest-scoring skills are “Learn now”.','Ogni giudizio combina il valore per il ruolo (conta doppio), la domanda in Italia (conta doppio), quanto è consolidata la competenza e il tempo per un livello operativo. Solo le 5 competenze con il punteggio più alto sono “Da imparare ora”.')}</p></div>
 <div class="card"><h2>${l.tr('Certification in Italy','Certificazione in Italia')}</h2><p>${esc(uStatus)}</p>${certs.length ? `<ul class="src">${certs.map(c => `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a> <span class="small muted">· ${esc(c.provider)}</span></li>`).join('')}</ul>` : ''}<p class="small muted">${l.tr('Rules differ between certification bodies; check the requirements with the body you choose.','Le regole cambiano da un organismo all’altro; verifica i requisiti con l’organismo che scegli.')}</p></div>

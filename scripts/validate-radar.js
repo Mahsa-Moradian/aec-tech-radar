@@ -67,6 +67,11 @@ for (const topic of data.topics || []){
   }
 
   if (topic.evidence === 'Weak') warnings.push(`${topic.id}: weak evidence`);
+  if (topic.nextBy !== undefined){
+    const groups = new Set(['mod','spec','coord','mgr','cde','dm']);
+    if (typeof topic.nextBy !== 'object' || !topic.nextBy) errors.push(`${topic.id}: nextBy must be an object`);
+    else for (const [k, val] of Object.entries(topic.nextBy)) if (!groups.has(k) || typeof val !== 'string' || !val) errors.push(`${topic.id}: nextBy.${k} must be a text for mod, spec, coord, mgr, cde or dm`);
+  }
 }
 
 for (const change of data.changes || []){
