@@ -24,6 +24,10 @@
     [
      "BSI/nima webinar on proposed changes",
      "https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"
+    ],
+    [
+     "Normattiva: D.Lgs. 36/2023, Annex I.9, art. 1(7): for public works the UNI EN ISO 19650 series applies (UNI 11337 as a useful reference)",
+     "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~all1.9"
     ]
    ],
    "sourceDate": "2026-08-18",
@@ -178,7 +182,8 @@
     ],
     [
      "Nordic BIM: IFC 4.3",
-     "https://www.nordicbim.com/knowledge/en/ifc-4.3"
+     "https://www.nordicbim.com/knowledge/en/ifc-4.3",
+     "unverified"
     ]
    ],
    "sourceDate": "2024-03",
@@ -200,7 +205,7 @@
    "cat": "Automation & coding",
    "demand": 4,
    "maturity": "Established",
-   "effort": "Medium",
+   "effort": "High",
    "evidence": "Medium",
    "status": "Python (often with SQL and Power BI) is a requirement in BIM data roles, e.g. BIM data engineer ads asking for Python data analysis, BIM manager ads asking for Dynamo/Python/Revit API scripting. Italian demand not measured.",
    "next": "pandas: read a Revit schedule export, check rules, output a report.",
@@ -210,8 +215,9 @@
      "https://www.autodesk.com/blogs/aec/2026/06/29/bim-data-specialists/"
     ],
     [
-     "Itransition job ad",
-     "https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation"
+     "Itransition job ad (Austria, Germany, Poland, Switzerland)",
+     "https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation",
+     "foreignad"
     ]
    ],
    "sourceDate": "2026-06-29",
@@ -245,6 +251,14 @@
     [
      "buildingSMART: IDS 1.0 release (rules for automated model checking)",
      "https://github.com/buildingSMART/IDS/releases/tag/v1.0.0"
+    ],
+    [
+     "Normattiva: D.Lgs. 36/2023, Annex I.9, art. 1: design verification uses the information models; at handover the models and a report on compliance with the information requirements are checked by the testing body",
+     "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~all1.9"
+    ],
+    [
+     "UNI 11337-5:2017 (UNI store, contents preview): verification levels V1–V3 for data and models, and coordination levels 1–3 with clash and inconsistency matrices",
+     "https://store.uni.com/uni-11337-5-2017"
     ]
    ],
    "sourceDate": "2026-05-06",
@@ -264,7 +278,7 @@
    "id": "powerbi",
    "topic": "Power BI for BIM dashboards",
    "cat": "Data & analytics",
-   "demand": 4,
+   "demand": 3,
    "maturity": "Established",
    "effort": "Low",
    "evidence": "Medium",
@@ -272,12 +286,8 @@
    "next": "Build one dashboard from a model export (quantities, missing parameters by category).",
    "sources": [
     [
-     "AECOM job ad",
-     "https://startup.jobs/bim-data-analytics-manager-digital-technology-aecom-3860850"
-    ],
-    [
-     "Randstad UK job ad",
-     "https://www.randstad.com/jobs/bim-manager_manchester_47237462/"
+     "LinkedIn: sample of 25 Italian BIM job ads (1 mention Power BI)",
+     "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119"
     ]
    ],
    "sourceDate": "2022-11-10",
@@ -292,7 +302,8 @@
     "cde": 3,
     "dm": 4
    },
-   "sourceNote": "The job-ad sources are from 2022. No newer source was found on 22 Dec 2026; the demand rating needs a new check."
+   "sourceNote": "The job-ad sources are from 2022. No newer source was found on 22 Dec 2026; the demand rating needs a new check.",
+   "limitedEvidence": true
   },
   {
    "id": "sql",
@@ -306,12 +317,9 @@
    "next": "Learn SELECT / JOIN / GROUP BY; load two model exports into SQLite and compare them.",
    "sources": [
     [
-     "Itransition job ad",
-     "https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation"
-    ],
-    [
-     "BIM Track job ad",
-     "https://wellfound.com/jobs/4575535-data-platform-developer"
+     "Itransition job ad (Austria, Germany, Poland, Switzerland)",
+     "https://www.itransition.com/careers/uz/bim-data-engineer-geodata-automation",
+     "foreignad"
     ]
    ],
    "sourceDate": "date not stated by the sources",
@@ -325,7 +333,8 @@
     "mgr": 2,
     "cde": 3,
     "dm": 5
-   }
+   },
+   "limitedEvidence": true
   },
   {
    "id": "ids",
@@ -364,9 +373,9 @@
    "id": "pyrevit",
    "topic": "Revit API and pyRevit",
    "cat": "Automation & coding",
-   "demand": 4,
+   "demand": 3,
    "maturity": "Established",
-   "effort": "Medium",
+   "effort": "High",
    "evidence": "Medium",
    "status": "Revit API / Dynamo / Python scripting is listed in BIM manager ads; pyRevit is also used as the bridge for AI agents in Revit.",
    "next": "Write read-only pyRevit scripts: parameter audit by category, export to CSV.",
@@ -377,7 +386,8 @@
     ],
     [
      "pyRevit releases on GitHub (v7.1.0, tested on Revit 2023 to 2027)",
-     "https://github.com/pyrevitlabs/pyRevit/releases"
+     "https://github.com/pyrevitlabs/pyRevit/releases",
+     "releases"
     ]
    ],
    "sourceDate": "2026-09-09",
@@ -432,18 +442,15 @@
    "cat": "Automation & coding",
    "demand": 4,
    "maturity": "Established",
-   "effort": "Low",
+   "effort": "Medium",
    "evidence": "Medium",
    "status": "Still listed in BIM manager and BIM data analyst ads, mostly as desirable.",
    "next": "Automate one repetitive modelling task; use a graph only where it is faster than a script.",
    "sources": [
     [
-     "Randstad UK job ad",
-     "https://www.randstad.com/jobs/bim-manager_manchester_47237462/"
-    ],
-    [
      "Dynamo Primer (official open-source guide, Dynamo 2.13 and newer)",
-     "https://primer2.dynamobim.org/"
+     "https://primer2.dynamobim.org/",
+     "docs"
     ]
    ],
    "sourceDate": "date not stated by the sources",
@@ -476,7 +483,8 @@
     ],
     [
      "UNITRAIN (UNI): course on UNI EN 17412-1, level of information need (June 2022)",
-     "https://www.uni.com/wp-content/uploads/Corso_UNI_livello_fabbisogno_BIM_100622-1.pdf"
+     "https://www.uni.com/wp-content/uploads/Corso_UNI_livello_fabbisogno_BIM_100622-1.pdf",
+     "training"
     ]
    ],
    "sourceDate": "2024-06",
@@ -506,11 +514,13 @@
    "sources": [
     [
      "buildingSMART: bSDD",
-     "https://www.buildingsmart.org/?p=29545"
+     "https://www.buildingsmart.org/?p=29545",
+     "stdbody"
     ],
     [
      "buildingSMART: official bSDD repository (documentation and import templates)",
-     "https://github.com/buildingSMART/bSDD"
+     "https://github.com/buildingSMART/bSDD",
+     "stdbody"
     ]
    ],
    "sourceDate": "date not stated by the sources",
@@ -540,7 +550,8 @@
    "sources": [
     [
      "Nordic BIM: buildingSMART standards",
-     "https://www.nordicbim.com/en/insights/what-is-the-buildingsmart-ids-standard"
+     "https://www.nordicbim.com/en/insights/what-is-the-buildingsmart-ids-standard",
+     "unverified"
     ],
     [
      "buildingSMART: BCF-XML specification (release 3.0 branch)",
@@ -566,7 +577,7 @@
    "cat": "openBIM",
    "demand": 2,
    "maturity": "Established",
-   "effort": "Medium",
+   "effort": "High",
    "evidence": "Medium",
    "status": "Bonsai 0.8.5 released April 2026; IfcOpenShell added command-line and AI tools (ifcquery, ifcedit, ifcopenshell-mcp). Rare in Italian job ads.",
    "next": "Open an IFC with ifcopenshell and list elements missing a property.",
@@ -577,7 +588,8 @@
     ],
     [
      "IfcOpenShell and Bonsai releases on GitHub (Bonsai 0.9.1 alpha builds, Oct 2026)",
-     "https://github.com/IfcOpenShell/IfcOpenShell/releases"
+     "https://github.com/IfcOpenShell/IfcOpenShell/releases",
+     "releases"
     ]
    ],
    "sourceDate": "2026-04-17",
@@ -599,7 +611,7 @@
    "cat": "AI & digital twins",
    "demand": 2,
    "maturity": "Emerging",
-   "effort": "Medium",
+   "effort": "High",
    "evidence": "Medium",
    "status": "Autodesk's official Revit MCP server is a technical preview, supported only on Revit 2027.2, with Read, Write and Experimental servers (Write/Experimental can modify the model). Several community MCP servers run through pyRevit.",
    "next": "Test read-only queries on a copy of a model; note what is reliable.",
@@ -738,11 +750,13 @@
    "sources": [
     [
      "buildingSMART IFC5",
-     "https://ifc5.technical.buildingsmart.org/"
+     "https://ifc5.technical.buildingsmart.org/",
+     "draft"
     ],
     [
      "buildingSMART: IFC5 development repository (alpha, not for production)",
-     "https://github.com/buildingSMART/IFC5-development"
+     "https://github.com/buildingSMART/IFC5-development",
+     "draft"
     ]
    ],
    "sourceDate": "2026-07-08",
@@ -957,7 +971,8 @@
     ],
     [
      "Jooble: Revit job offers in Italy",
-     "https://it.jooble.org/lavoro-revit"
+     "https://it.jooble.org/lavoro-revit",
+     "listings"
     ]
    ],
    "sourceDate": "2026-11-10",
@@ -994,7 +1009,8 @@
     ],
     [
      "Jooble: Navisworks job offers in Italy",
-     "https://it.jooble.org/lavoro-navisworks"
+     "https://it.jooble.org/lavoro-navisworks",
+     "listings"
     ]
    ],
    "sourceDate": "2026-12-22",
@@ -1012,6 +1028,49 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-22",
+   "topic": "ISO 19650, QA/QC",
+   "kind": "Sources",
+   "text": "Added the official Italian sources behind their demand: D.Lgs. 36/2023 Annex I.9 (Normattiva) for both, and UNI 11337-5:2017 (verification and coordination levels) for QA/QC.",
+   "effect": "No score change",
+   "source": [
+    "Normattiva",
+    "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~all1.9"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "pyRevit / Revit API",
+   "kind": "Sources",
+   "text": "Demand lowered from 4 to 3: no Italian source and 1 of 25 Italian job ads. The Italian job-ad sample now counts as one source for every skill that appears in it.",
+   "effect": "pyRevit score −2",
+   "source": null
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "Python, pyRevit, IfcOpenShell, AI agents and MCP, Dynamo",
+   "kind": "Method change",
+   "text": "Time to working level checked against 4–6 hours of study a week next to a full-time job: Python, pyRevit, IfcOpenShell and MCP are now \"3 months or more\"; Dynamo is now \"about 1–3 months\". A skill that needs 3 months or more is marked as taking longer than its phase; a \"Learn now\" skill is never optional.",
+   "effect": "Scores of these skills −1",
+   "source": null
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "Power BI, SQL, Dynamo, Python",
+   "kind": "Sources",
+   "text": "Removed three foreign job ads (AECOM USA, Randstad UK, BIM Track). The Itransition ad is kept only as a foreign job ad, not as evidence for Italy. Power BI demand lowered from 4 to 3: only foreign evidence and 1 of 25 Italian job ads. Skills with fewer than two sources are marked \"limited evidence\".",
+   "effect": "Power BI score −2",
+   "source": null
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "Courses",
+   "kind": "New courses",
+   "text": "Added two Italian courses that prepare for buildingSMART qualification: Blumatica \"Fondamenti BIM\" (Foundation exam) and ACCA \"IFC openBIM expert\" (individual qualification exam).",
+   "effect": "No score change",
+   "source": null
+  },
   {
    "date": "2026-12-22",
    "topic": "Plans for the data goal and the BIM data manager role",
@@ -1235,7 +1294,7 @@
    "lang": "EN",
    "notes": "5 h 53 m, beginner. Updated 07/2024.",
    "checked": "2026-12-22",
-   "rating": 4.0,
+   "rating": 4,
    "ratingCount": 22,
    "preview": {
     "url": "https://www.udemy.com/course/bim-101-iso-19650-demystified",
@@ -1321,7 +1380,8 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1336,7 +1396,8 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1456,7 +1517,8 @@
    "rating": null,
    "ratingCount": null,
    "costSource": "https://learn.microsoft.com/en-us/training/support/faq",
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1627,7 +1689,8 @@
    "rating": null,
    "ratingCount": null,
    "kind": "certification",
-   "notes": "Official page of the Italian accreditation body. Certification of BIM Specialist, Coordinator, Manager and CDE Manager is voluntary, issued by personnel certification bodies accredited under ISO/IEC 17024, valid 5 years. Use its database to compare bodies."
+   "notes": "Official page of the Italian accreditation body. Certification of BIM Specialist, Coordinator, Manager and CDE Manager is voluntary, issued by personnel certification bodies accredited under ISO/IEC 17024, valid 5 years. Use its database to compare bodies.",
+   "accreditor": true
   },
   {
    "name": "BIM role certification rules: prerequisites and exam (RP01 rev. 15)",
@@ -1661,6 +1724,23 @@
   },
   {
    "topics": [
+    "uni11337"
+   ],
+   "name": "UNI 11337-7 certification: BIM Specialist, Coordinator, Manager, CDE Manager",
+   "provider": "ICMQ",
+   "url": "https://www.icmq.it/certificazione-personale/esperti-bim.php",
+   "cost": "Exam fee (not on the public page; ICMQ price lists need a quote number)",
+   "lang": "IT",
+   "level": "Professional (access requirements for each role)",
+   "length": "not stated",
+   "notes": "Accredited by Accredia under ISO/IEC 17024 (accreditation no. 00064) for CDE Manager, BIM Manager, BIM Coordinator and BIM Specialist to UNI 11337-7:2018 and UNI/PdR 78:2020 (Accredia database, checked 22 Dec 2026). Exam: written test, practical test and oral test. BIM Specialist: choose architecture, structure, MEP or infrastructure. Valid 5 years, with a yearly check of maintenance documents and an oral exam at renewal.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "certification"
+  },
+  {
+   "topics": [
     "revit"
    ],
    "name": "Learn Revit in 90 minutes",
@@ -1672,7 +1752,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1688,7 +1769,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1718,7 +1800,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1733,7 +1816,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1763,7 +1847,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1778,7 +1863,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1809,7 +1895,8 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "until": "2026-12-31"
+   "until": "2026-12-31",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1824,7 +1911,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1839,7 +1927,8 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
@@ -1869,7 +1958,128 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "softwareCo": "vendor"
+  },
+  {
+   "topics": [
+    "iso19650"
+   ],
+   "name": "BIM Management Basics",
+   "provider": "Plannerly",
+   "url": "https://plannerly.com/courses/basic/",
+   "cost": "Free",
+   "lang": "Not stated",
+   "level": "Level 1 of 3 (basics)",
+   "length": "1 h 9 m",
+   "notes": "1 h 9 m: 3 topics (Docs, Scope, Verify), 32 lessons. Free, with a free certificate of completion. The certificate is Plannerly's own, not an official ISO 19650 certification. Course language not stated; the page is in English.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "providerRating": 4.91,
+   "providerRatingCount": 2976,
+   "softwareCo": "vendor",
+   "kind": "course",
+   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification."
+  },
+  {
+   "topics": [
+    "iso19650"
+   ],
+   "name": "Advanced BIM Workflows",
+   "provider": "Plannerly",
+   "url": "https://plannerly.com/courses/advanced/",
+   "cost": "Free",
+   "lang": "Not stated",
+   "level": "Level 2 of 3",
+   "length": "1 h 3 m",
+   "notes": "1 h 3 m: 3 topics, 9 lessons and 2 short quizzes. Free, with a free certificate of completion. The certificate is Plannerly's own, not an official ISO 19650 certification. Prerequisites not stated. Course language not stated; the page is in English.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "providerRating": 4.87,
+   "providerRatingCount": 1210,
+   "softwareCo": "vendor",
+   "kind": "course",
+   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification."
+  },
+  {
+   "topics": [
+    "iso19650"
+   ],
+   "name": "ISO 19650 Expert",
+   "provider": "Plannerly",
+   "url": "https://plannerly.com/courses/expert/",
+   "cost": "Free",
+   "lang": "Not stated",
+   "level": "Level 3 of 3 (expert)",
+   "length": "2 h 30 m",
+   "notes": "2 h 30 m: 5 topics, 23 lessons. Free, with a free certificate of completion. The certificate is Plannerly's own, not an official ISO 19650 certification. The page says every lesson is open; prerequisites not stated. Course language not stated; the page is in English.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "providerRating": 4.92,
+   "providerRatingCount": 2066,
+   "softwareCo": "vendor",
+   "kind": "course",
+   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification."
+  },
+  {
+   "topics": [
+    "iso19650",
+    "ifc43"
+   ],
+   "name": "buildingSMART Entry Level: free course, exam and badge",
+   "provider": "buildingSMART International (via IBIMI buildingSMART Italia)",
+   "url": "https://www.ibimi.it/certificazione/badge-entry-level/",
+   "cost": "Free",
+   "lang": "Not stated",
+   "level": "Entry (little or no BIM experience)",
+   "length": "30 min",
+   "notes": "30 min on-demand video course, self-paced. Free online exam on the buildingSMART International platform: 10 questions in 10 minutes, up to 3 attempts (24 h apart). Passing gives the buildingSMART Entry Level badge: a digital badge, not a certificate. No expiry, no prerequisites. Course and exam are free. Course language not stated; the IBIMI page is in Italian. The next step is the Foundation certification.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "juniorStart": true,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "iso19650",
+    "ifc43"
+   ],
+   "name": "Fondamenti BIM (e-learning)",
+   "provider": "Blumatica",
+   "url": "https://www.blumatica.it/corso-elearning/2408/",
+   "cost": "€127 + VAT; with the buildingSMART exam and qualification €287 + VAT",
+   "lang": "IT",
+   "level": "Basics (for construction professionals)",
+   "length": "14 h",
+   "notes": "14 h e-learning, modules in order. Prepares for the buildingSMART Foundation exam (the page says it prepares for the professional certification exam \"Foundation\" and follows the buildingSMART Learning Outcome Framework). Covers BIM history, Italian rules, technical specifications, the roles (BIM Manager, CDE Manager, BIM Coordinator, BIM Specialist) and openBIM. Course page, programme and CFP credits are Italian; a course language is not stated separately. Listed by IBIMI buildingSMART Italia as a recognised training body for \"BIM Fondamenti\".",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "softwareCo": "vendor",
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "ifc43",
+    "iso19650"
+   ],
+   "name": "Corso online per IFC openBIM expert",
+   "provider": "ACCA software",
+   "url": "https://www.acca.it/corso-ifc-open-bim-expert",
+   "cost": "€199 + VAT (exam not included); with the exam €324 (reduced from €399, checked 22 Dec 2026; VAT not stated on the page)",
+   "lang": "IT",
+   "level": "Basics (no requirements)",
+   "length": "12 h",
+   "notes": "12 h: 6 h of on-demand video in 3 modules plus 6 h of self-study, access for 12 months. Prepares for the buildingSMART individual qualification exam (\"Qualificazione Individuale\"; IBIMI lists this course under \"BIM Fondamenti\"). Exam alone: €150, paid to buildingSMART International; a second attempt costs €100 more. Covers openBIM, IFC, MVD, IDM, BCF and the BIM roles. The page gives 12 CFP for architects in one place and 20 CFP in another. Course page in Italian; a course language is not stated separately.",
+   "checked": "2026-12-22",
+   "rating": null,
+   "ratingCount": null,
+   "softwareCo": "vendor",
+   "kind": "course"
   }
  ],
  "tools": [

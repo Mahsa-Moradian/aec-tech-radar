@@ -9,9 +9,14 @@
   const T = (en, it) => document.documentElement.lang === 'it' ? it : en;
   const $g = s => dlg.querySelector(s);
   const cv = $g('#snakeCv'), ctx = cv.getContext('2d');
-  const N = 14;                                   // grid cells per side
+  // Phone (touch screen, small viewport): smaller board, slower, walls wrap, longer timer, blocks from stage 3, one continue.
+  // Desktop difficulty stays as it was.
+  const isPhone = () => matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) <= 600;
+  let PH = isPhone();
+  let N = PH ? 11 : 14;                           // grid cells per side
   const PER = 3;                                  // skills per stage
-  const OBST = [0, 3, 5, 7, 9];                   // obstacles per stage
+  const OBST_D = [0, 3, 5, 7, 9], OBST_P = [0, 0, 3, 4, 5];   // obstacles per stage (desktop, phone)
+  const OB = st => (PH ? OBST_P : OBST_D)[st];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const DISC = {
@@ -32,10 +37,13 @@
   const mix = (a, b, t) => a.map((x,i) => Math.round(x + (b[i]-x)*t));
   const rgb = (a, al) => al == null ? `rgb(${a[0]},${a[1]},${a[2]})` : `rgba(${a[0]},${a[1]},${a[2]},${al})`;
   const isDark = () => matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light';
+  // Board and pieces: snake = square bricks, skill = round (a cross at stage 1), blocks = striped octagons.
+  // Dark mode: dark navy board, snake #E1F0F7, skill #E8447A, amber blocks. Each piece has at least 3:1 contrast with the board.
   function palette(st){
     const d = isDark(), t = st / 4;
-    return {bg: rgb(mix([196,215,164], d ? [12,49,65] : [255,255,255], t)), fg: mix([36,59,31], d ? [255,107,159] : [192,16,79], t),
-      grid: `rgba(36,59,31,${0.18*(1-t)})`, food: mix([36,59,31], d ? [120,200,230] : [0,110,150], t), hz: mix([90,42,20], d ? [230,190,90] : [40,52,60], t)};
+    if (d) return {bg: 'rgb(11,31,42)', bgA: [11,31,42], fg: [225,240,247], fg2: [176,206,220], grid: 'rgba(225,240,247,.07)', dots: 'rgba(225,240,247,.08)', food: [232,68,122], hz: [242,183,5], stripe: 'rgba(11,31,42,.85)', dark: true};
+    const bgA = mix([196,215,164], [255,255,255], t);
+    return {bg: rgb(bgA), bgA, fg: mix([36,59,31], [6,34,46], t), fg2: mix([62,92,54], [43,82,100], t), grid: `rgba(36,59,31,${0.18*(1-t)})`, dots: `rgba(6,34,46,${0.05 + 0.02*st})`, food: [192,16,79], hz: [122,74,0], stripe: 'rgba(242,183,5,.95)', dark: false};
   }
 
   let disc = 'arc', snake, prev, dir, nextDir, food, obstacles = [], stage, eaten, total, score, tick, foodLeft, foodMax;
@@ -73,12 +81,12 @@
     // first skill of the game: straight ahead, no turn needed
     if (stage === 0 && total === 0 && eaten === 0){ const h = snake[0], q = {x: h.x + dir.x*4, y: h.y + dir.y*4}; if (q.x >= 0 && q.y >= 0 && q.x < N && q.y < N) p = q; }
     food = {...p, name: STAGES[stage].foods(disc)[eaten % PER]};
-    foodMax = foodLeft = reduce ? 12 : stage === 0 ? 11 : Math.max(4.2, 8 - stage*0.9);   // seconds before the skill moves away
+    foodMax = foodLeft = (reduce ? 12 : stage === 0 ? 11 : Math.max(4.2, 8 - stage*0.9)) * (PH ? 1.5 : 1);   // seconds before the skill moves away (phone: 50% longer)
   }
   function placeObstacles(){
     obstacles = [];
     const names = HAZ();
-    for (let tries = 0; tries < 200 && obstacles.length < OBST[stage]; tries++){
+    for (let tries = 0; tries < 200 && obstacles.length < OB(stage); tries++){
       const c = freeCells(4).filter(p => p.x > 0 && p.y > 0 && p.x < N-1 && p.y < N-1);
       const p = c[Math.floor(Math.random()*c.length)]; if (!p) break;
       if (food && p.x === food.x && p.y === food.y) continue;
@@ -87,30 +95,43 @@
       if (food && !reachable(snake[0], food, blocked)) obstacles.pop();
     }
   }
-  function speed(){ if (stage === 0) return reduce ? 4 : 4.5 + eaten*0.4; return reduce ? 5 + stage*0.4 : 6 + stage*0.8 + eaten*0.25; }   // cells per second
+  function speed(){ if (PH) return Math.min(5.5, 3 + 2.5*(stage*PER + eaten)/(STAGES.length*PER - 1));   // phone: 3 to 5.5 cells per second
+    if (stage === 0) return reduce ? 4 : 4.5 + eaten*0.4; return reduce ? 5 + stage*0.4 : 6 + stage*0.8 + eaten*0.25; }   // cells per second
   function hud(){
     $g('#snakeStage').textContent = STAGES[stage].name(disc);
     $g('#snakeDots').innerHTML = Array.from({length:PER}, (_,i) => `<i class="${i < eaten || won ? 'on' : ''}"></i>`).join('');
     $g('#snakeNext').textContent = food && !ended ? T(`Next: ${food.name}`, `Prossima: ${food.name}`) : '';
     $g('#snakeScore').textContent = score || 0;
     const b = best(); $g('#snakeBestS').textContent = b && b.score ? T(`Best ${b.score}`, `Record ${b.score}`) : '';
-    $g('#snakeHaz').textContent = stage > 0 && !ended ? T(`Avoid obstacles: ${HAZ().slice(0, Math.min(OBST[stage], 5)).join(', ')}`, `Evita gli ostacoli: ${HAZ().slice(0, Math.min(OBST[stage], 5)).join(', ')}`) : T('Eat the skill before it disappears.', 'Mangia la competenza prima che sparisca.');
+    $g('#snakeHaz').textContent = OB(stage) > 0 && !ended ? T(`Avoid obstacles: ${HAZ().slice(0, Math.min(OB(stage), 5)).join(', ')}`, `Evita gli ostacoli: ${HAZ().slice(0, Math.min(OB(stage), 5)).join(', ')}`) : T('Eat the skill before it disappears.', 'Mangia la competenza prima che sparisca.');
     $g('#snakeSteps').innerHTML = STAGES.map((s,i) => `<li class="${i < stage || won ? 'done' : i === stage ? 'cur' : ''}">${s.name(disc)}</li>`).join('') + (won ? '<li class="done">🏆</li>' : '');
     cv.setAttribute('aria-label', T(`Game board. Stage ${stage + 1} of 5: ${STAGES[stage].name(disc)}. Score ${score || 0}.`, `Campo di gioco. Fase ${stage + 1} di 5: ${STAGES[stage].name(disc)}. Punti ${score || 0}.`));
   }
 
+  let cont = 0;   // phone: one continue after the first crash
+  function setDevice(){ PH = isPhone(); N = PH ? 11 : 14; dlg.classList.toggle('ph', PH); }
+  function placeSnake(){ const c = Math.floor(N/2); snake = [{x:c-2,y:c},{x:c-3,y:c},{x:c-4,y:c}]; prev = snake.map(p => ({...p})); dir = {x:1,y:0}; nextDir = dir; queue = []; }
   function start(){
+    setDevice(); cont = PH ? 1 : 0;
     const c = Math.floor(N/2);
     snake = [{x:c-2,y:c},{x:c-3,y:c},{x:c-4,y:c}]; prev = snake.map(p => ({...p}));
     dir = {x:1,y:0}; nextDir = dir; stage = 0; eaten = 0; total = 0; score = 0; obstacles = [];
     ended = false; won = false; paused = false; parts = []; floats = []; flashMsg = '';
-    $g('#snakeTrophy').hidden = true; dlg.classList.remove('dead');
+    $g('#snakeTrophy').hidden = true; dlg.classList.remove('dead'); $g('#snakeCont').hidden = true;
     placeFood(); hud(); show('play'); $g('#snakePause').textContent = T('Pause','Pausa');
     tick = 1000/speed(); acc = 0; last = performance.now();
     counting = reduce ? 0 : 3; running = !counting;
     if (counting) countdown(); else say(T(`Go! Stage 1: ${STAGES[0].name(disc)}.`, `Via! Fase 1: ${STAGES[0].name(disc)}.`));
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     cv.focus();
+  }
+  function resume(){
+    cont = 0; ended = false; won = false; paused = false; parts = []; floats = []; flashMsg = ''; dlg.classList.remove('dead'); $g('#snakeCont').hidden = true;
+    placeSnake(); placeFood(); placeObstacles(); hud(); show('play'); $g('#snakePause').textContent = T('Pause','Pausa');
+    tick = 1000/speed(); acc = 0; last = performance.now();
+    counting = reduce ? 0 : 3; running = !counting;
+    if (counting) countdown(); else say(T('Continue: same stage and score.', 'Continua: stessa fase e stesso punteggio.'));
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); cv.focus();
   }
   function countdown(){
     say(T('Get ready', 'Preparati'));
@@ -123,6 +144,7 @@
     dir = nextDir;
     prev = snake.map(p => ({...p}));
     const h = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+    if (PH){ h.x = (h.x + N) % N; h.y = (h.y + N) % N; }   // phone: at a wall the snake comes out on the other side
     const willEat = food && h.x === food.x && h.y === food.y;
     const bodyHit = snake.some((p,i) => (willEat || i < snake.length - 1) && p.x === h.x && p.y === h.y);
     const obs = obstacles.find(o => o.x === h.x && o.y === h.y);
@@ -139,7 +161,7 @@
         stage++; eaten = 0;
         placeFood(); placeObstacles(); hud();
         shakeT = performance.now();
-        say(T(`Promoted to ${STAGES[stage].name(disc)}! Faster, with ${OBST[stage]} obstacles.`, `Promozione: ${STAGES[stage].name(disc)}! Più veloce, con ${OBST[stage]} ostacoli.`));
+        say(OB(stage) ? T(`Promoted to ${STAGES[stage].name(disc)}! Faster, with ${OB(stage)} obstacles.`, `Promozione: ${STAGES[stage].name(disc)}! Più veloce, con ${OB(stage)} ostacoli.`) : T(`Promoted to ${STAGES[stage].name(disc)}! Faster.`, `Promozione: ${STAGES[stage].name(disc)}! Più veloce.`));
         flash(T(`Promoted: ${STAGES[stage].name(disc)}`, `Promozione: ${STAGES[stage].name(disc)}`));
       } else {
         const ate = food.name; placeFood(); hud();
@@ -158,13 +180,16 @@
     $g('#snakeEndText').textContent = (win
       ? T(`${score} points, 15 skills, from modeler to data manager. In real life this path takes years, not a minute: see which skills matter most for you now.`, `${score} punti, 15 competenze, da modellatore a data manager. Nella realtà questo percorso richiede anni, non un minuto: guarda quali competenze contano di più per te adesso.`)
       : T(`You hit ${cause}. ${score} points, stage ${stage + 1} of 5.`, `Hai colpito: ${cause}. ${score} punti, fase ${stage + 1} di 5.`)) + (rec ? T(' New personal best!', ' Nuovo record personale!') : '');
-    $g('#snakeKeyHint').textContent = T('Press Space or Enter to play again.', 'Premi Spazio o Invio per giocare ancora.');
+    $g('#snakeKeyHint').textContent = PH ? '' : T('Press Space or Enter to play again.', 'Premi Spazio o Invio per giocare ancora.');
+    const canCont = !win && cont > 0;
+    $g('#snakeCont').hidden = !canCont;
+    if (canCont) $g('#snakeEndText').textContent += ' ' + T('You can continue once, with the same stage and score.', 'Puoi continuare una volta, con la stessa fase e lo stesso punteggio.');
     show('end');
     if (win){ $g('#snakeTrophy').hidden = false; $g('#snakeTrophyName').textContent = 'BIM data manager'; }
     else { deadT = performance.now(); if (!reduce){ dlg.classList.remove('dead'); void dlg.offsetWidth; dlg.classList.add('dead'); } }
     say($g('#snakeEndTitle').textContent + '. ' + $g('#snakeEndText').textContent);
     if (win && !reduce) confetti();
-    $g(win ? '#snakeRoad' : '#snakeAgain').focus();
+    $g(win ? '#snakeRoad' : canCont ? '#snakeCont' : '#snakeAgain').focus();
   }
   function show(which){
     dlg.dataset.mode = which;
@@ -203,7 +228,7 @@
     ctx.fillStyle = P.bg; ctx.fillRect(-6,-6,size+12,size+12);
     // board: stage 0 is a pixel grid, later stages a studded brick baseplate
     if (s === 0){ ctx.fillStyle = P.grid; for (let i = 1; i < N; i++){ ctx.fillRect(i*C, 0, 1, size); ctx.fillRect(0, i*C, size, 1); } }
-    else { ctx.fillStyle = `rgba(6,34,46,${0.05 + 0.02*s})`; for (let x = 0; x < N; x++) for (let y = 0; y < N; y++){ ctx.beginPath(); ctx.arc(x*C + C/2, y*C + C/2, C*0.2, 0, Math.PI*2); ctx.fill(); } }
+    else { ctx.fillStyle = P.dots; for (let x = 0; x < N; x++) for (let y = 0; y < N; y++){ ctx.beginPath(); ctx.arc(x*C + C/2, y*C + C/2, C*0.2, 0, Math.PI*2); ctx.fill(); } }
     if (!snake) return;
     // a brick: flat pixels at stage 0, then bevel, studs, shine and glow as the career grows
     const brick = (cx, cy, col, opt) => {
@@ -223,15 +248,16 @@
         if (s >= 3){ ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(X - r*0.35, Y - r*0.35, r*0.32, 0, Math.PI*2); ctx.fill(); }
       }
     };
-    // obstacles: dark bricks with hazard stripes
+    // obstacles: striped octagons (a different shape from the square snake bricks and the round skill)
+    const oct = (x, y, inset) => { const k = C*0.3, a0 = x + inset, b0 = y + inset, w = C - 2*inset; ctx.beginPath();
+      ctx.moveTo(a0 + k, b0); ctx.lineTo(a0 + w - k, b0); ctx.lineTo(a0 + w, b0 + k); ctx.lineTo(a0 + w, b0 + w - k); ctx.lineTo(a0 + w - k, b0 + w); ctx.lineTo(a0 + k, b0 + w); ctx.lineTo(a0, b0 + w - k); ctx.lineTo(a0, b0 + k); ctx.closePath(); };
     obstacles.forEach(o => {
-      brick(o.x, o.y, P.hz, {flat:true});
-      if (s === 0) return;
-      const x = o.x*C, y = o.y*C, pad = C*0.16;
-      ctx.save(); ctx.beginPath(); ctx.rect(x+pad, y+pad, C-2*pad, C-2*pad); ctx.clip();
-      ctx.strokeStyle = 'rgba(242,183,5,.9)'; ctx.lineWidth = Math.max(2, C*0.12);
-      for (let k = -C; k < C*2; k += C*0.34){ ctx.beginPath(); ctx.moveTo(x + k, y); ctx.lineTo(x + k - C, y + C); ctx.stroke(); }
+      const x = o.x*C, y = o.y*C, g = Math.max(1, C*0.06);
+      ctx.save(); oct(x, y, g); ctx.fillStyle = rgb(P.hz); ctx.fill(); ctx.clip();
+      ctx.strokeStyle = P.stripe; ctx.lineWidth = Math.max(2, C*0.11);
+      for (let k = -C; k < C*2; k += C*0.32){ ctx.beginPath(); ctx.moveTo(x + k, y); ctx.lineTo(x + k - C, y + C); ctx.stroke(); }
       ctx.restore();
+      ctx.save(); oct(x, y, g); ctx.lineWidth = Math.max(1.5, C*0.06); ctx.strokeStyle = P.dark ? 'rgba(255,226,140,.9)' : 'rgba(60,36,0,.9)'; ctx.stroke(); ctx.restore();
     });
     const pts = snake.map(p => ({x:p.x, y:p.y}));
     // food: one bright brick with a countdown ring
@@ -240,31 +266,26 @@
       const blink = left < 0.3 && !reduce && Math.floor(now/120) % 2;
       if (!blink){
         if (s === 0){ ctx.fillStyle = rgb(P.food); const k = C/4; [[1,0],[0,1],[2,1],[1,2],[1,1]].forEach(([a,b]) => ctx.fillRect(food.x*C + k*0.5 + a*k, food.y*C + k*0.5 + b*k, k, k)); }
-        else brick(food.x, food.y, P.food, {glow:true});
+        else { ctx.save(); if (s === 4 && !reduce){ ctx.shadowColor = rgb(P.food); ctx.shadowBlur = 8; } ctx.fillStyle = rgb(P.food); ctx.beginPath(); ctx.arc(cx, cy, C*0.4, 0, Math.PI*2); ctx.fill(); ctx.restore();
+          ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.arc(cx - C*0.12, cy - C*0.12, C*0.11, 0, Math.PI*2); ctx.fill(); }
       }
       ctx.save(); ctx.strokeStyle = left < 0.3 ? '#e0393e' : rgb(P.food); ctx.globalAlpha = 0.85; ctx.lineWidth = s === 0 ? 2 : 3;
-      if (s === 0){ ctx.beginPath(); ctx.arc(cx, cy, C*0.52, -Math.PI/2, -Math.PI/2 + Math.PI*2*left); ctx.stroke(); }
-      else { // square ring around the brick, drawn as a stepped outline
-        const x0 = food.x*C - 2, y0 = food.y*C - 2, L = C + 4, per = 4*L, len = per*left;
-        ctx.beginPath(); ctx.moveTo(x0 + L/2, y0);
-        const segs = [[x0 + L, y0], [x0 + L, y0 + L], [x0, y0 + L], [x0, y0], [x0 + L/2, y0]];
-        let px = x0 + L/2, py = y0, rem = len;
-        for (const [qx, qy] of segs){ const d = Math.abs(qx - px) + Math.abs(qy - py); if (rem >= d){ ctx.lineTo(qx, qy); rem -= d; px = qx; py = qy; } else { ctx.lineTo(px + Math.sign(qx - px)*rem, py + Math.sign(qy - py)*rem); break; } }
-        ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(cx, cy, C*0.54, -Math.PI/2, -Math.PI/2 + Math.PI*2*left); ctx.stroke();   // timer ring
       ctx.restore();
     }
     // snake: one brick per cell; later stages alternate two shades like stacked bricks
     const fg = P.fg;
     for (let i = pts.length - 1; i >= 0; i--){
       const p = pts[i];
-      const col = s === 0 ? (i === 0 ? fg : mix(fg, [255,255,255], 0.08)) : i === 0 ? fg : (i % 2 ? mix(fg, [255,255,255], s >= 4 ? 0.28 : 0.16) : mix(fg, P.food, s >= 4 ? 0.35 : 0.08));
+      const col = i === 0 || s === 0 ? fg : (i % 2 ? P.fg2 : fg);
       brick(p.x, p.y, col, {glow: i === 0});
     }
     // direction cue: a chevron in the cell the snake moves into next (red if that cell is a crash)
     if (!ended && snake){
       const nd = queue.length ? queue[queue.length-1] : nextDir, hh = snake[0];
       const nx = hh.x + nd.x, ny = hh.y + nd.y;
-      const bad = nx < 0 || ny < 0 || nx >= N || ny >= N || obstacles.some(o => o.x === nx && o.y === ny) || snake.slice(0, -1).some(p => p.x === nx && p.y === ny);
+      const wx = PH ? (nx + N) % N : nx, wy = PH ? (ny + N) % N : ny;
+      const bad = (!PH && (nx < 0 || ny < 0 || nx >= N || ny >= N)) || obstacles.some(o => o.x === wx && o.y === wy) || snake.slice(0, -1).some(p => p.x === wx && p.y === wy);
       const out = nx < 0 || ny < 0 || nx >= N || ny >= N, f = out ? 0.2 : 0.95;
       const hp = pts[0], cx = (hp.x + nd.x*f)*C + C/2, cy = (hp.y + nd.y*f)*C + C/2;
       const pulse = counting ? 0.6 + 0.4*Math.abs(Math.sin(now/220)) : 0.85;
@@ -277,8 +298,8 @@
     // eyes
     const h = pts[0], ex = h.x*C + C/2, ey = h.y*C + C/2, o = C*0.18;
     const ox = dir.y !== 0 ? o : 0, oy = dir.x !== 0 ? o : 0, fx = dir.x*C*0.12, fy = dir.y*C*0.12;
-    if (ended && !won){ ctx.strokeStyle = s === 0 ? 'rgb(196,215,164)' : '#fff'; ctx.lineWidth = 2; [[-1],[1]].forEach(([k]) => { const X = ex + k*ox + fx, Y = ey + k*oy + fy, d = C*0.08; ctx.beginPath(); ctx.moveTo(X-d, Y-d); ctx.lineTo(X+d, Y+d); ctx.moveTo(X+d, Y-d); ctx.lineTo(X-d, Y+d); ctx.stroke(); }); }
-    else if (s === 0){ ctx.fillStyle = 'rgb(196,215,164)'; ctx.fillRect(ex - ox + fx - 1.5, ey - oy + fy - 1.5, 3, 3); ctx.fillRect(ex + ox + fx - 1.5, ey + oy + fy - 1.5, 3, 3); }
+    if (ended && !won){ ctx.strokeStyle = P.dark ? '#0b1f2a' : s === 0 ? 'rgb(196,215,164)' : '#fff'; ctx.lineWidth = 2; [[-1],[1]].forEach(([k]) => { const X = ex + k*ox + fx, Y = ey + k*oy + fy, d = C*0.08; ctx.beginPath(); ctx.moveTo(X-d, Y-d); ctx.lineTo(X+d, Y+d); ctx.moveTo(X+d, Y-d); ctx.lineTo(X-d, Y+d); ctx.stroke(); }); }
+    else if (s === 0){ ctx.fillStyle = P.dark ? '#0b1f2a' : 'rgb(196,215,164)'; ctx.fillRect(ex - ox + fx - 1.5, ey - oy + fy - 1.5, 3, 3); ctx.fillRect(ex + ox + fx - 1.5, ey + oy + fy - 1.5, 3, 3); }
     else { const e = Math.max(3, C*0.17); [[-1],[1]].forEach(([k]) => { const X = ex + k*ox + fx, Y = ey + k*oy + fy; ctx.fillStyle = '#fff'; ctx.fillRect(X - e/2, Y - e/2, e, e); ctx.fillStyle = '#06222e'; ctx.fillRect(X - e/4 + dir.x*e/4, Y - e/4 + dir.y*e/4, e/2, e/2); }); }
     // particles and floating points
     parts = parts.filter(p => p.life > 0);
@@ -297,7 +318,7 @@
       const fs = big ? Math.round(size/5) : Math.max(13, Math.round(size/22));
       ctx.font = `800 ${fs}px ${s === 0 ? 'monospace' : 'Inter, sans-serif'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       if (big){ ctx.fillStyle = rgb(P.fg); ctx.fillText(flashMsg, size/2, size*0.25); }
-      else { ctx.fillStyle = s >= 3 ? 'rgba(6,34,46,.85)' : 'rgba(36,59,31,.9)'; const tw = ctx.measureText(flashMsg).width + 24; rr((size - tw)/2, size*0.42, tw, fs*2, s === 0 ? 0 : 10); ctx.fillStyle = '#fff'; ctx.fillText(flashMsg, size/2, size*0.42 + fs); }
+      else { ctx.fillStyle = P.dark ? 'rgba(232,68,122,.95)' : s >= 3 ? 'rgba(6,34,46,.85)' : 'rgba(36,59,31,.9)'; const tw = ctx.measureText(flashMsg).width + 24; rr((size - tw)/2, size*0.42, tw, fs*2, s === 0 ? 0 : 10); ctx.fillStyle = '#fff'; ctx.fillText(flashMsg, size/2, size*0.42 + fs); }
       ctx.restore();
     }
   }
@@ -319,16 +340,18 @@
     } else if (!$g('#snake-end').hidden && (e.key === ' ' || e.key === 'Enter') && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A'){ e.preventDefault(); queue = []; start(); }
   });
   let tx = null, ty = null;
-  cv.addEventListener('pointerdown', e => { tx = e.clientX; ty = e.clientY; });
-  cv.addEventListener('pointermove', e => { if (tx === null) return; const dx = e.clientX - tx, dy = e.clientY - ty; if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return; turn(Math.abs(dx) > Math.abs(dy) ? {x: Math.sign(dx), y:0} : {x:0, y: Math.sign(dy)}); tx = e.clientX; ty = e.clientY; });
-  cv.addEventListener('pointerup', () => { tx = null; });
-  cv.addEventListener('pointercancel', () => { tx = null; });
-  cv.addEventListener('touchmove', e => { if (running) e.preventDefault(); }, {passive:false});
+  const swipeOk = e => dlg.dataset.mode === 'play' && !e.target.closest('button, a');
+  dlg.addEventListener('pointerdown', e => { if (!swipeOk(e)) return; tx = e.clientX; ty = e.clientY; });
+  dlg.addEventListener('pointermove', e => { if (tx === null) return; const dx = e.clientX - tx, dy = e.clientY - ty; if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return; turn(Math.abs(dx) > Math.abs(dy) ? {x: Math.sign(dx), y:0} : {x:0, y: Math.sign(dy)}); tx = e.clientX; ty = e.clientY; });
+  dlg.addEventListener('pointerup', () => { tx = null; });
+  dlg.addEventListener('pointercancel', () => { tx = null; });
+  dlg.addEventListener('touchmove', e => { if (dlg.dataset.mode === 'play') e.preventDefault(); }, {passive:false});
   $g('#snakePad').addEventListener('pointerdown', e => { const b = e.target.closest('button[data-d]'); if (b){ e.preventDefault(); turn(DIRS[b.dataset.d]); } });
   $g('#snakePad').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b && e.detail === 0) turn(DIRS[b.dataset.d]); });
   $g('#snakePause').addEventListener('click', togglePause);
   dlg.addEventListener('click', e => { const b = e.target.closest('#snakeDisc button[data-disc]'); if (!b) return; disc = b.dataset.disc; queue = []; start(); });
   $g('#snakeAgain').addEventListener('click', () => { queue = []; start(); });
+  $g('#snakeCont').addEventListener('click', () => { if (cont > 0) resume(); });
   $g('#snakeOther').addEventListener('click', () => { show('intro'); introText(); setTimeout(() => { const f = dlg.querySelector('#snakeDisc .sug') || dlg.querySelector('#snakeDisc button'); f && f.focus(); }, 20); });
   $g('#snakeRoad').addEventListener('click', () => { dlg.close(); location.hash = 'plan/roadmap'; });
   $g('#snakeClose').addEventListener('click', () => dlg.close());
@@ -344,10 +367,37 @@
     [['ArrowUp','Up','Su'],['ArrowLeft','Left','Sinistra'],['ArrowDown','Down','Giù'],['ArrowRight','Right','Destra']].forEach(([d,en,it]) => $g(`#snakePad [data-d=${d}]`).setAttribute('aria-label', T(en,it)));
     $g('#snakeScoreL').textContent = T('Score','Punti');
     $g('#snakeOther').textContent = T('Change discipline','Cambia disciplina');
+    $g('#snakeCont').textContent = T('Continue (once)','Continua (una volta)');
     $g('#snakeTrophyCap').textContent = T('Promoted to','Promozione a');
   }
+  function rules(){
+    const r = PH ? [
+      T('Swipe anywhere in the game, or tap the arrows.', 'Scorri in qualsiasi punto del gioco o tocca le frecce.'),
+      T('Eat the pink skill before its ring runs out. 3 skills = promotion.', 'Mangia la competenza rosa prima che finisca il suo cerchio. 3 competenze = promozione.'),
+      T('Don’t hit your tail or the striped blocks. Walls let you through.', 'Non toccare la tua coda o i blocchi a strisce. I bordi ti fanno passare.')
+    ] : [
+      T('Steer with the arrow keys or W A S D.', 'Dirigi con i tasti freccia o W A S D.'),
+      T('Eat the skill before its ring runs out. 3 skills = promotion.', 'Mangia la competenza prima che finisca il suo cerchio. 3 competenze = promozione.'),
+      T('Don’t hit the walls, your tail or the striped blocks.', 'Non toccare i bordi, la tua coda o i blocchi a strisce.')
+    ];
+    const more = PH ? [
+      T('The snake starts after a 3-2-1 countdown, at 3 squares per second; each skill makes it a little faster (up to 5.5).', 'Il serpente parte dopo un conto alla rovescia 3-2-1, a 3 caselle al secondo; ogni competenza lo rende un po’ più veloce (fino a 5,5).'),
+      T('5 stages, from modeler to BIM data manager. Striped blocks appear from stage 3.', '5 fasi, da modellatore a BIM data manager. I blocchi a strisce compaiono dalla fase 3.'),
+      T('At a wall you come out on the other side.', 'A un bordo esci dal lato opposto.'),
+      T('After your first crash you can continue once, with the same stage and score.', 'Dopo il primo scontro puoi continuare una volta, con la stessa fase e lo stesso punteggio.'),
+      T('The small arrows in front of the snake show where it goes; red means the next move is a crash.', 'Le piccole frecce davanti al serpente mostrano dove va; rosse significa che la prossima mossa è uno scontro.'),
+      T('Faster eating gives more points. Pause any time with the Pause button.', 'Più sei veloce, più punti prendi. Metti in pausa quando vuoi con il pulsante Pausa.')
+    ] : [
+      T('The snake starts after a 3-2-1 countdown.', 'Il serpente parte dopo un conto alla rovescia 3-2-1.'),
+      T('5 stages, from modeler to BIM data manager; each one is faster. Striped blocks appear from stage 2.', '5 fasi, da modellatore a BIM data manager; ognuna è più veloce. I blocchi a strisce compaiono dalla fase 2.'),
+      T('The small arrows in front of the snake show where it goes; red means the next move is a crash.', 'Le piccole frecce davanti al serpente mostrano dove va; rosse significa che la prossima mossa è uno scontro.'),
+      T('Faster eating gives more points. Pause any time with P, Space or the Pause button.', 'Più sei veloce, più punti prendi. Metti in pausa quando vuoi con P, Spazio o il pulsante Pausa.')
+    ];
+    const el = $g('#snakeRules'); if (!el) return;
+    el.innerHTML = `<ol class="snakerules">${r.map(x => `<li>${x}</li>`).join('')}</ol><details class="snakemore"><summary>${T('More rules','Altre regole')}</summary><ul>${more.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
+  }
   function introText(){
-    labels(); snake = null; stage = 0; eaten = 0; food = null; ended = false; won = false; score = 0; obstacles = [];
+    setDevice(); labels(); rules(); snake = null; stage = 0; eaten = 0; food = null; ended = false; won = false; score = 0; obstacles = [];
     $g('#snakeTrophy').hidden = true; hud();
     const b = best();
     $g('#snakeBest').textContent = b && b.score ? T(`Your best: ${b.score} points${b.stage >= 5 ? ', BIM data manager reached' : ''}.`, `Il tuo record: ${b.score} punti${b.stage >= 5 ? ', BIM data manager raggiunto' : ''}.`) : T('Five stages, each faster. Can you reach BIM data manager?', 'Cinque fasi, ognuna più veloce. Riesci ad arrivare a BIM data manager?');
