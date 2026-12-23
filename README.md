@@ -28,9 +28,11 @@ Score = 2 × Role value + 2 × Italy demand + Settled − Time + Level (+ data p
 - Time: Low 0, Medium −1, High −2.
 - Level: points by category and level (`LEVEL_ADJ`, `LEVEL_ADJ_ID` in `app.js`).
 - Data points: data focus +3 for five data skills; data path +4, +3, +2 for its three steps (data goal).
+- “Check what changed” (`Check`): ISO 19650, UNI 11337 and art. 43 for senior coordinators, BIM managers and CDE managers, except for the UNI 11337 goal. They stay out of the roadmap.
+- Coordinators, goal “current role”: clash detection is in phase 1. BIM manager and BIM data manager: the goal “next role” is not offered.
 - Verdict: Learn now ≥ 18 (at most 5 skills), Learn later 13–17, Watch 7–12, Ignore ≤ 6.
 - Equal scores: earlier data path step, stronger evidence, shorter time, higher role value, then alphabetical order (English name).
-- `only` in a topic limits it to some roles (today: three MEP skills for MEP modelers).
+- `only` in a topic limits it to some roles (today: three MEP skills for MEP modelers, two BIM management skills for the other roles except modelers). For the goal “Get stronger in my current role”, the roadmap has at least one of them.
 
 The full method, with every rule for goals and levels, is on the site under Reference → How verdicts are decided.
 

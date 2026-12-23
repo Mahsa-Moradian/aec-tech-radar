@@ -86,6 +86,8 @@
   "cobie": "COBie (dati di consegna per il facility management)",
   "revitmep": "Sistemi e connettori MEP in Revit (canali, tubazioni, elettrico)",
   "mepparams": "Parametri, famiglie e abachi MEP",
-  "mepopenings": "Coordinamento delle forometrie tra impianti e strutture"
+  "mepopenings": "Coordinamento delle forometrie tra impianti e strutture",
+  "infoplans": "Requisiti e piani informativi (capitolato informativo, oGI, pGI)",
+  "bimorg": "Organizzazione BIM e standard aziendali"
  }
 }

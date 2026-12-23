@@ -26,8 +26,8 @@
      "https://wearenima.im/proposed-changes-to-iso-19650-outlined-in-bsi-nima-webinar/"
     ],
     [
-     "Normattiva: D.Lgs. 36/2023, Annex I.9, art. 1(7): for public works the UNI EN ISO 19650 series applies (UNI 11337 as a useful reference)",
-     "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~all1.9"
+     "D.Lgs. 36/2023, Annex I.9 (text updated to D.Lgs. 209/2024, Servizio Contratti Pubblici), art. 1(7): for public works the UNI EN ISO 19650 series applies (UNI 11337 as a useful reference)",
+     "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
     ]
    ],
    "sourceDate": "2026-08-18",
@@ -45,7 +45,8 @@
    "nextBy": {
     "mod": "Read the parts of ISO 19650-2 that affect your daily work: information requirements, naming and the status of files you share; the rest of the series can come later."
    },
-   "demandBasis": "law"
+   "demandBasis": "law",
+   "nextCheck": "Compare the changes proposed in ISO/DIS 19650-1 with your own procedures. It is still a draft: do not change your templates yet."
   },
   {
    "id": "cde",
@@ -97,6 +98,10 @@
    "next": "Check the requirements for BIM Coordinator or CDE Manager certification at an accredited body.",
    "sources": [
     [
+     "D.Lgs. 36/2023, Annex I.9, art. 1(7) (Servizio Contratti Pubblici): the UNI 11337 series is named as a useful reference for public works",
+     "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
+    ],
+    [
      "Accredia: UNI/PdR 78 press release",
      "https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf"
     ],
@@ -129,7 +134,8 @@
     "cde": "Check the requirements for CDE Manager certification at an accredited body.",
     "dm": "Learn how UNI 11337 organises information content and flows; BIM data manager is not one of the four certified UNI roles, so a certification here is optional."
    },
-   "demandBasis": "law"
+   "demandBasis": "law",
+   "nextCheck": "Check two 2026 parts against your company's procedures: UNI 11337-8 (management systems, replaces UNI/PdR 74:2019) and UNI 11337-11 (e-Permit)."
   },
   {
    "id": "art43",
@@ -142,6 +148,10 @@
    "status": "Since 1 Jan 2025 BIM is mandatory for new works and for work on existing buildings with estimated cost above EUR 2 million (threshold set by D.Lgs. 209/2024). For protected heritage buildings (art. 10, c. 1, D.Lgs. 42/2004) the threshold is instead the EU works threshold of art. 14, c. 1, let. a): EUR 5,404,000 from 1 Jan 2026. Not for ordinary or extraordinary maintenance unless the asset was built with BIM. MIT guidelines on art. 43 published in 2026. OICE 9th report (reported 13 Apr 2026): 638 BIM tenders in 2025 worth EUR 1,496 million; 27% of engineering/architecture service tenders (13.2% in 2024); 35% included a capitolato informativo.",
    "next": "Read art. 43 and Allegato I.9; skim the MIT guidelines.",
    "sources": [
+    [
+     "Normattiva: D.Lgs. 36/2023, art. 43 (text in force since 31 Dec 2024)",
+     "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~art43"
+    ],
     [
      "codiceappalti.it: art. 43 text",
      "https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649"
@@ -175,7 +185,8 @@
     "cde": 4,
     "dm": 4
    },
-   "demandBasis": "law"
+   "demandBasis": "law",
+   "nextCheck": "Check that your tender and project templates use the thresholds in force since 1 January 2025 and the 2026 MIT guidelines."
   },
   {
    "id": "ifc43",
@@ -271,8 +282,8 @@
      "https://github.com/buildingSMART/IDS/releases/tag/v1.0.0"
     ],
     [
-     "Normattiva: D.Lgs. 36/2023, Annex I.9, art. 1: design verification uses the information models; at handover the models and a report on compliance with the information requirements are checked by the testing body",
-     "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~all1.9"
+     "D.Lgs. 36/2023, Annex I.9 (text updated to D.Lgs. 209/2024, Servizio Contratti Pubblici), art. 1: design verification uses the information models; at handover the models and a report on compliance with the information requirements are checked by the testing body",
+     "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
     ],
     [
      "UNI 11337-5:2017 (UNI store, contents preview): verification levels V1–V3 for data and models, and coordination levels 1–3 with clash and inconsistency matrices",
@@ -333,7 +344,7 @@
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
-   "status": "SQL is required in BIM data engineer and data platform roles abroad. Italian demand: 0 of 25 Italian BIM job ads in the LinkedIn sample (22 Dec 2026) asked for SQL; no Italian source showing demand was found.",
+   "status": "SQL is required in BIM data engineer and data platform roles abroad. Italian demand: 0 of 25 Italian BIM job ads in the LinkedIn sample (22 Dec 2026) asked for SQL; no Italian source showing demand was found. It is in the plans for data goals because the author judges it useful for the BIM data manager role (extra points for data skills), not because Italian job ads ask for it.",
    "next": "Learn SELECT / JOIN / GROUP BY; load two model exports into SQLite and compare them.",
    "sources": [
     [
@@ -343,7 +354,7 @@
     ]
    ],
    "sourceDate": "date not stated by the sources",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-23",
    "w": {
     "arc": 1,
     "str": 1,
@@ -1126,7 +1137,7 @@
    "maturity": "Established",
    "effort": "Low",
    "evidence": "Medium",
-   "status": "BibLus lists project-required properties, classifications and schedules among the tasks of a MEP BIM modeler (updated 26 Nov 2026). Polistudio asks for the Revit family editor and prefers basic quantity extraction; a NETtoWORK ad (about 2025, read only in search results) lists parametric families and project parameters. Not measured in the LinkedIn sample.",
+   "status": "BibLus lists project-required properties, classifications and schedules among the tasks of a MEP BIM modeler (updated 26 Nov 2026). Two Italian MEP job ads were opened on 23 Dec 2026: Politecna Europa asks for quantity schedules from the Revit model, and Polistudio asks for the family editor and prefers basic quantity extraction. Neither names parameters explicitly. Not measured in the LinkedIn sample.",
    "next": "Take one equipment family, fill the parameters your project requires, and build a schedule that shows which values are missing.",
    "sources": [
     [
@@ -1139,9 +1150,9 @@
      "listings"
     ],
     [
-     "NETtoWORK: BIM Specialist MEP job ad (about 2025; read only in search results)",
-     "https://www.nettowork.it/posizioni-aperte/bim-specialist-mep/",
-     "unverified"
+     "Politecna Europa (Turin): BIM Specialist for mechanical systems (page modified 26 Feb 2026)",
+     "https://politecna-europa.com/en/jobs/bim-specialist-impianti-meccanici/",
+     "listings"
     ]
    ],
    "sourceDate": "2026-11-26",
@@ -1201,9 +1212,135 @@
     "mod-mep"
    ],
    "demandBasis": "weak"
+  },
+  {
+   "id": "infoplans",
+   "topic": "Information requirements and plans (capitolato informativo, oGI, pGI)",
+   "cat": "BIM management",
+   "demand": 5,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "D.Lgs. 36/2023, Annex I.9, art. 1, c. 8–10: for public works in BIM the client writes the capitolato informativo; bidders answer with the oGI (information management offer) when the tender is awarded on the most economically advantageous offer; the winner writes the pGI (information management plan) after signing the contract and before the work starts, and the client approves it. Not measured in the LinkedIn sample as a separate skill.",
+   "next": "Take a real public capitolato informativo and write a 2-page oGI outline that answers it.",
+   "sources": [
+    [
+     "D.Lgs. 36/2023, Annex I.9, art. 1, c. 8–10 (Servizio Contratti Pubblici)",
+     "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
+    ],
+    [
+     "Ministry of Defence: capitolato informativo, Nov 2023 (real example, written before the 2024 changes to the Code)",
+     "https://www.difesa.it/assets/allegati/34395/09_capitolato_informativo_firmato.pdf"
+    ]
+   ],
+   "sourceDate": "2024-12-31",
+   "reviewed": "2026-12-23",
+   "w": {
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
+    "spec": 3,
+    "coord": 4,
+    "mgr": 5,
+    "cde": 4,
+    "dm": 3
+   },
+   "only": [
+    "spec",
+    "coord",
+    "mgr",
+    "cde",
+    "dm"
+   ],
+   "demandBasis": "law"
+  },
+  {
+   "id": "bimorg",
+   "topic": "BIM organisation and company standards",
+   "cat": "BIM management",
+   "demand": 5,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Strong",
+   "status": "D.Lgs. 36/2023, Annex I.9, art. 1, c. 2: before using BIM, contracting authorities must have a training plan, a plan for hardware and software, and an organisational act with roles, responsibilities and standards. This duty is for contracting authorities, not for private companies. For companies the reference is UNI 11337-8:2026 (management system for digital processes): any organisation can ask for certification and no source checked makes it mandatory.",
+   "next": "Write a one-page BIM organisation plan for your company: roles, standards, training and tools.",
+   "sources": [
+    [
+     "D.Lgs. 36/2023, Annex I.9, art. 1, c. 2 (Servizio Contratti Pubblici)",
+     "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
+    ],
+    [
+     "Accredia: circular DC 20/2026 on UNI 11337-8:2026",
+     "https://www.accredia.it/wp-content/uploads/2026/05/Circolare_tecnica_DC_20-2026_ITA-Accreditamento-sistemi-di-gestione-dei-processi-digitalizzati-nei-settori-costruzioni-e-immobiliare-UNI-11337-8.pdf"
+    ]
+   ],
+   "sourceDate": "2026-05",
+   "reviewed": "2026-12-23",
+   "w": {
+    "arc": 1,
+    "str": 1,
+    "mep": 1,
+    "spec": 1,
+    "coord": 3,
+    "mgr": 5,
+    "cde": 3,
+    "dm": 2
+   },
+   "only": [
+    "spec",
+    "coord",
+    "mgr",
+    "cde",
+    "dm"
+   ],
+   "demandBasis": "law"
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-23",
+   "topic": "BIM management skills",
+   "kind": "New topic",
+   "text": "New category “BIM management” with two skills for specialists, coordinators, BIM managers, CDE managers and data managers: information requirements and plans (capitolato informativo, oGI, pGI), and BIM organisation and company standards. Four checked courses added for information plans, art. 43, CAM and Solibri.",
+   "effect": "New skills in the plans of these roles",
+   "source": [
+    "D.Lgs. 36/2023, Annex I.9",
+    "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "Senior roles and coordinators",
+   "kind": "Method change",
+   "text": "Senior coordinators, BIM managers and CDE managers no longer get ISO 19650, UNI 11337 and art. 43 as skills to learn (except for the UNI 11337 goal): these are shown as “Check what changed”. Coordinators who want to get stronger in their role have clash detection in phase 1. BIM managers and BIM data managers no longer see the goal “Move to the next role”, because it gave the same plan as the current role.",
+   "effect": "Verdicts and roadmap",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "“Learn now” and MEP plans",
+   "kind": "Method change",
+   "text": "In plans for data goals, a third standard or law no longer takes a “Learn now” place: the next skill takes it. In 8 profiles this adds a fifth “Learn now” skill. For MEP modelers who want to get stronger in their role, the roadmap now always has at least one MEP skill (changes the mid-level plan). “Learn now” skills now also come first in the skills list.",
+   "effect": "One more “Learn now” skill in 8 profiles",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "Art. 43, UNI 11337, MEP parameters, SQL",
+   "kind": "Sources",
+   "text": "The art. 43 text and its thresholds were checked on Normattiva. The annex that names UNI 11337 is now linked on the UNI 11337 card, and a link to that annex that opened the wrong page was replaced. MEP parameters now rests on two job ads that were opened. The SQL card says that its place in data plans is the author’s judgment.",
+   "effect": "No score change",
+   "source": [
+    "Normattiva: art. 43",
+    "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~art43"
+   ]
+  },
   {
    "date": "2026-12-23",
    "topic": "CAM edilizia",
@@ -1263,8 +1400,8 @@
    "text": "Added the official Italian sources behind their demand: D.Lgs. 36/2023 Annex I.9 (Normattiva) for both, and UNI 11337-5:2017 (verification and coordination levels) for QA/QC.",
    "effect": "No score change",
    "source": [
-    "Normattiva",
-    "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~all1.9"
+    "D.Lgs. 36/2023, Annex I.9",
+    "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
    ]
   },
   {
@@ -1613,7 +1750,8 @@
   },
   {
    "topics": [
-    "art43"
+    "art43",
+    "infoplans"
    ],
    "name": "Linee guida MIT 2026 per la gestione informativa digitale",
    "provider": "ACCA software (BibLus)",
@@ -2341,6 +2479,67 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course"
+  },
+  {
+   "checked": "2026-12-23",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "topics": [
+    "infoplans",
+    "art43"
+   ],
+   "name": "Gestione Informativa dei Dati: normativa, appalti e processi BIM avanzati",
+   "provider": "IQUA NQA Italia",
+   "url": "https://iqua.it/formazione/formazione-bim/gestione-informativa-dei-dati",
+   "cost": "€120 + VAT",
+   "lang": "IT",
+   "notes": "8 h online, on demand. D.Lgs. 36/2023 and Annex I.9, capitolato informativo, oGI and pGI, ACDat, model validation. For BIM professionals; does not cover modelling."
+  },
+  {
+   "checked": "2026-12-23",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "topics": [
+    "infoplans"
+   ],
+   "name": "Capitolato informativo e piano di gestione: conoscerli e redigerli",
+   "provider": "Serteco (Riccardo Fontana)",
+   "url": "https://www.serteco.biz/corsi/videocorsi/capitolato-informativo-e-piano-di-gestione-conoscerli-e-redigerli",
+   "cost": "€60 + VAT",
+   "lang": "IT",
+   "notes": "3 h recorded video course. How to read a capitolato informativo and prepare the offer and the information management plan. Only 2 reviews on the page."
+  },
+  {
+   "checked": "2026-12-23",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "topics": [
+    "cam"
+   ],
+   "name": "Esperto CAM Edilizia: nuova edizione",
+   "provider": "Naturalnzeb",
+   "url": "https://www.naturalnzeb.it/corso/esperto-cam-edilizia-nuova-edizione/",
+   "cost": "€299 + VAT",
+   "lang": "IT",
+   "notes": "16 h on demand. DM 24 Nov 2025, criteria for buildings and products, CAM report exercise. The kit includes a guide to criterion 2.1.3 (BIM)."
+  },
+  {
+   "checked": "2026-12-23",
+   "rating": 4.4,
+   "ratingCount": 308,
+   "kind": "course",
+   "topics": [
+    "solibri"
+   ],
+   "name": "Model Checking for BIM with Solibri",
+   "provider": "Udemy (Stefan Boeykens)",
+   "url": "https://www.udemy.com/course/model-checking-for-bim-with-solibri/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "3 h 26 m recorded course on model checking with Solibri, last updated Feb 2025."
   }
  ],
  "tools": [
