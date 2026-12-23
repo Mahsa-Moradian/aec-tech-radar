@@ -487,7 +487,7 @@ function factorRows(t, roleLabel){
     ${(() => { const J = DATA.jobSample, n = J && J.counts ? J.counts[t.id] : null; return n == null ? '' : `<li class="fjob">${ic('tool')}<span class="fl">${tr(`In ${n} of ${J.n} Italian BIM job ads on LinkedIn`, `In ${n} annunci BIM italiani su ${J.n} (LinkedIn)`)} <span class="muted">(${tr('sample of','campione del')} ${esc(fmtDate(J.date))})</span></span></li>`; })()}
     ${row('std', tr('How settled','Quanto è consolidato'), esc(m))}
     ${row('later', tr('Time to working level','Tempo per un livello operativo') + kd(tr('author’s estimate','stima dell’autrice')), esc(e))}
-    ${t.la ? row('level', tr('Your level','Il tuo livello'), esc((t.la > 0 ? '+' : '') + t.la + ' ' + tr('points','punti'))) : ''}
+    ${t.la ? row('level', tr('Your level','Il tuo livello'), esc((t.la > 0 ? '+' : '−') + Math.abs(t.la) + ' ' + (Math.abs(t.la) === 1 ? tr('point','punto') : tr('points','punti')))) : ''}
     ${t.df ? row('chart', tr('Data focus','Focus sui dati'), esc('+' + t.df + ' ' + tr('points','punti'))) : ''}
     ${t.pb ? row('code', tr(`Your data path, step ${t.pstep}`, `Il tuo percorso dati, passo ${t.pstep}`), esc('+' + t.pb + ' ' + tr('points','punti'))) : ''}
   </ul>`;
@@ -637,7 +637,7 @@ function render(){
     $('#startPreview').innerHTML =
       row('now', tr('First skills to learn','Prime competenze da imparare'), [ph0s[0].m, ph0s[0].s].filter(Boolean).map((t, i) => `${i + 1}. ${esc(t.topic)}`).join('<br>')) +
       row('map', tr('Your 9-month roadmap','La tua roadmap di 9 mesi'), tr(`3 phases · ${ids.size} skills`, `3 fasi · ${ids.size} competenze`) + (on ? `<br><span class="small muted">${esc(on)}</span>` : '')) +
-      row('course', tr('Courses for your plan','Corsi per il tuo piano'), `<a href="#plan/courses">${tr(`${pc.length} of ${COURSES().length} courses match the plan for this profile`, `${pc.length} corsi su ${COURSES().length} adatti al piano di questo profilo`)}</a> <span class="muted">· ${tr(`${pf} free`, `${pf} gratuiti`)}</span>${COURSES().length > pc.length ? `<br><span class="small muted">${tr(`The other ${COURSES().length - pc.length} are for skills outside your roadmap; they are under "All courses".`, `Gli altri ${COURSES().length - pc.length} riguardano competenze fuori dalla tua roadmap; li trovi in "Tutti i corsi".`)}</span>` : ''}`, 'key') +
+      row('course', tr('Courses for your plan','Corsi per il tuo piano'), `<a href="#plan/courses">${tr(`${pc.length} of ${COURSES().length} courses match the plan for this profile`, `${pc.length} corsi su ${COURSES().length} adatti al piano di questo profilo`)}</a> <span class="muted">· ${tr(`${pf} free`, `${pf} ${pf === 1 ? 'gratuito' : 'gratuiti'}`)}</span>${COURSES().length > pc.length ? `<br><span class="small muted">${tr(`The other ${COURSES().length - pc.length} are for skills outside your roadmap; they are under "All courses".`, `Gli altri ${COURSES().length - pc.length} riguardano competenze fuori dalla tua roadmap; li trovi in "Tutti i corsi".`)}</span>` : ''}`, 'key') +
       row('tool', tr('New tools and plugins','Nuovi strumenti e plugin'), tr(`${nTools} for ${disc === 'all' ? 'all disciplines' : DISC[disc]}`, `${nTools} per ${disc === 'all' ? 'tutte le discipline' : DISC_IT[disc]}`));
     const words = ph0s.flatMap(p => [p.m, p.s]).filter(Boolean); const u = list.find(t => t.id === 'uni11337'); if (u && !words.includes(u)) words.push(u);
     $('#startWords').innerHTML = `<summary>${tr('New to these terms? What each skill in this plan is','Termini nuovi? Cosa sono le competenze di questo piano')}</summary><ul>${words.map(t => `<li><b>${esc(t.topic)}</b>: ${esc(defOf(t))}.</li>`).join('')}</ul>`;
@@ -991,7 +991,7 @@ function restore(){
 }
 function save(){ try { const st = state(); localStorage.setItem('aecRadar', JSON.stringify({role:st.role, level:st.level, goal:st.goal})); } catch(e) {} }
 
-$('#pick').addEventListener('change', () => { save(); render(); });
+$('#pick').addEventListener('change', () => { radarSel = null; save(); render(); });  // a new profile opens the radar on its own first skill
 // "I already know this": the skill leaves the plan and the next one takes its place
 document.addEventListener('click', e => {
   const k = e.target.closest('[data-known]'); const r = e.target.closest('[data-known-reset]');
