@@ -46,7 +46,8 @@
     "mod": "Read the parts of ISO 19650-2 that affect your daily work: information requirements, naming and the status of files you share; the rest of the series can come later."
    },
    "demandBasis": "law",
-   "nextCheck": "Compare the changes proposed in ISO/DIS 19650-1 with your own procedures. It is still a draft: do not change your templates yet."
+   "nextCheck": "Compare the changes proposed in ISO/DIS 19650-1 with your own procedures. It is still a draft: do not change your templates yet.",
+   "nextSenior": "Compare one of your projects with the ISO 19650-2 process, step by step, and write down what is missing; then check what the 2026 draft (DIS) would change."
   },
   {
    "id": "cde",
@@ -84,7 +85,8 @@
     "mod": "Learn how your company's ACDat works: where you save, file naming, and container statuses (work in progress, shared, published).",
     "dm": "Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5), then look at how your CDE exposes this data for reports and checks."
    },
-   "demandBasis": "law"
+   "demandBasis": "law",
+   "nextSenior": "Audit your company's CDE on one live project against ISO 19650-2: container states, metadata, naming and permissions. List the 5 main gaps and who fixes each one."
   },
   {
    "id": "uni11337",
@@ -225,7 +227,8 @@
     "cde": 3,
     "dm": 5
    },
-   "demandBasis": "docs"
+   "demandBasis": "docs",
+   "nextSenior": "Define your company's IFC export settings and property mapping, then test them on models of two disciplines in a free viewer."
   },
   {
    "id": "python",
@@ -302,7 +305,8 @@
     "cde": 4,
     "dm": 5
    },
-   "demandBasis": "docs"
+   "demandBasis": "docs",
+   "nextSenior": "Check the data quality of 3 recent models, agree the parameter and naming rules with the teams, then automate the 3 checks that catch the most errors."
   },
   {
    "id": "powerbi",
@@ -500,7 +504,8 @@
     "cde": 1,
     "dm": 3
    },
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "nextSenior": "Choose one task that your whole team repeats, automate it in Dynamo, and write a one-page guide so that others can use it."
   },
   {
    "id": "iso7817",
@@ -971,7 +976,8 @@
     "cde": 5,
     "dm": 3
    },
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "nextSenior": "Write a standard ACC project template for your company (folders, permissions, naming, review workflow) and test it on one project."
   },
   {
    "id": "cobie",
@@ -1083,7 +1089,8 @@
     "cde": 2,
     "dm": 2
    },
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "nextSenior": "Write the clash strategy for one project: which tests, tolerances and priorities, and who solves what by when. Then follow the number of open clashes week by week."
   },
   {
    "id": "revitmep",
@@ -1252,7 +1259,8 @@
     "cde",
     "dm"
    ],
-   "demandBasis": "law"
+   "demandBasis": "law",
+   "nextSenior": "Take a real public capitolato informativo, write a 2-page oGI outline that answers it, then turn it into a reusable template for your company's tenders."
   },
   {
    "id": "bimorg",
@@ -1297,6 +1305,28 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-23",
+   "topic": "BIM data manager, junior and mid",
+   "kind": "Correction",
+   "text": "IFC 4.3 was “Learn now” although the roadmap left it out, while Python was in the roadmap as “Learn later”. Python is now “Learn now” and IFC 4.3 is “Learn later”. An automatic check now compares the verdicts with the roadmap in every plan. The goal “BIM data” is no longer offered to BIM data managers, because it gave the same plan as the current role.",
+   "effect": "Verdicts",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "Plain words, first steps and equal scores",
+   "kind": "Method change",
+   "text": "Every skill has a one-line definition. The plan says why the highest-ranked skill is not always the first to study. Seniors get first steps for their level on eight skills. Skills that differ only by alphabetical order are now described as equal priority.",
+   "effect": "Texts; scores unchanged",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
   {
    "date": "2026-12-23",
    "topic": "BIM management skills",
@@ -2509,7 +2539,7 @@
    "url": "https://www.serteco.biz/corsi/videocorsi/capitolato-informativo-e-piano-di-gestione-conoscerli-e-redigerli",
    "cost": "€60 + VAT",
    "lang": "IT",
-   "notes": "3 h recorded video course. How to read a capitolato informativo and prepare the offer and the information management plan. Only 2 reviews on the page."
+   "notes": "3 h recorded video course. How to read a capitolato informativo and prepare the offer and the information management plan. Only 2 reviews on the page. The page names neither D.Lgs. 36/2023 nor D.Lgs. 209/2024 and shows no date: ask if it is up to date before you buy."
   },
   {
    "checked": "2026-12-23",
