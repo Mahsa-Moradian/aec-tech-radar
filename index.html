@@ -507,6 +507,13 @@ main .band{padding-top:16px}
 }
 @media(max-width:380px){.tabs a{padding:0 7px;font-size:13px}}
 @media(max-width:860px){.tabs .lg{display:none}.tabs .sm{display:inline}}
+/* phones: details open with one tap, 23 Dec 2026 */
+.ccard[hidden]{display:none}
+.fold summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);padding:7px 0}
+.fold .fbody{display:grid;gap:8px;padding-bottom:4px}
+.fold p{margin:0}.fold .fbody>h3{display:none}.certbox .fold{border-top:1px solid var(--line);padding-top:6px}.certbox .fold summary{font-size:16px}
+.morebtn{font:inherit;font-weight:600;min-height:48px;border-radius:24px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);cursor:pointer}
+.morebtn:focus-visible,.fold summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -685,7 +692,7 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="roadmap" hidden>
-      <p class="muted intro" id="rmText"></p>
+      <div class="muted intro" id="rmText"></div>
       <ol class="timeline" id="phases" aria-label="Roadmap phases"></ol>
     </div>
 
@@ -867,7 +874,7 @@ main .band{padding-top:16px}
   <p class="sr" id="pmLive" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-23o"></script>
+<script src="app.js?v=2026-12-23p"></script>
 <script src="game.js?v=2026-12-22z5"></script>
 </body>
 </html>
