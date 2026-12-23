@@ -1401,7 +1401,7 @@
    "date": "2026-12-23",
    "topic": "When you know a skill",
    "kind": "Method change",
-   "text": "Every skill now has a short practical test (“You know it when you can…”). Before a skill leaves the plan with “I already know this”, the site shows the test. The method page explains the three steps and what 9 months can and cannot give.",
+   "text": "Every skill now has a short practical test (“You know it when you can…”). Before a skill leaves the plan with “I already know this”, the site shows the test. The method page explains the three steps, and the roadmap shows the study hours of the whole plan.",
    "effect": "Scores unchanged",
    "source": [
     "Bivio BIM method",
@@ -1412,7 +1412,7 @@
    "date": "2026-12-23",
    "topic": "MEP systems",
    "kind": "Method change",
-   "text": "MEP modelers choose their main system: HVAC, plumbing and drainage, electrical or fire protection. The Revit exercise, the result and the test change; the scores do not, because demand for each system was not measured. MEP plans now have at least one MEP skill when a place is free. Two checked MEP courses added.",
+   "text": "MEP modelers choose their main system: HVAC, plumbing and drainage, electrical or fire protection. The Revit exercise, the result and the test change; the scores do not, because demand for each system was not measured. MEP plans now have an MEP skill when a place is free, but clash detection keeps its place. HVAC covers both air and water systems. Two checked MEP courses added. Above junior level, Revit no longer suggests a beginner course.",
    "effect": "New MEP skill in some MEP plans",
    "source": [
     "Bivio BIM method",
@@ -2274,7 +2274,24 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "for": "junior"
+  },
+  {
+   "topics": [
+    "revit"
+   ],
+   "name": "Build any Revit Family: Content creation for all skill levels",
+   "provider": "Udemy (Chris Senior)",
+   "url": "https://www.udemy.com/course/build-any-revit-family-tuition-for-all-levels-of-experience/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "4 h 31 m, updated Mar 2026. Templates and hosting, parametric, nested and shared families, formulas and type catalogues. It does not cover project templates or worksharing.",
+   "checked": "2026-12-23",
+   "rating": 4.6,
+   "ratingCount": 40,
+   "kind": "course",
+   "for": "senior"
   },
   {
    "topics": [
