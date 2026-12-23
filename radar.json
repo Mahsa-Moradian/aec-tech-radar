@@ -12,6 +12,7 @@
    "evidence": "Strong",
    "status": "Parts 1-2 (2018), 3 (2020), 4 (2022), 5 (2020) and 6 (2025) published. Revision of Parts 1-3 under way: the DIS of Part 1 was balloted 10 Mar - 3 Jun 2026; ISO lists ISO/DIS 19650-1 at stage 40.93 (18 Aug 2026), decision for a new DIS ballot. Not verified: when the revised Parts 1–3 will be published; ISO gives no date.",
    "next": "Read 19650-1 and -2 (terms and process), then a summary of the 2026 DIS changes.",
+   "nextIt": "Leggi la 19650-1 e la 19650-2 (termini e processo), poi una sintesi delle modifiche del DIS 2026.",
    "sources": [
     [
      "ISO: ISO/DIS 19650-1 stage",
@@ -45,9 +46,14 @@
    "nextBy": {
     "mod": "Read the parts of ISO 19650-2 that affect your daily work: information requirements, naming and the status of files you share; the rest of the series can come later."
    },
+   "nextByIt": {
+    "mod": "Leggi le parti della ISO 19650-2 che riguardano il tuo lavoro quotidiano: requisiti informativi, codifica dei nomi e stato dei file che condividi; il resto della serie può venire dopo."
+   },
    "demandBasis": "law",
    "nextCheck": "Compare the changes proposed in ISO/DIS 19650-1 with your own procedures. It is still a draft: do not change your templates yet.",
-   "nextSenior": "Compare one of your projects with the ISO 19650-2 process, step by step, and write down what is missing; then check what the 2026 draft (DIS) would change."
+   "nextCheckIt": "Confronta le modifiche proposte nella ISO/DIS 19650-1 con le tue procedure. È ancora una bozza: non modificare per ora i tuoi modelli di documento.",
+   "nextSenior": "Compare one of your projects with the ISO 19650-2 process, step by step, and write down what is missing; then check what the 2026 draft (DIS) would change.",
+   "nextSeniorIt": "Confronta un tuo progetto con il processo della ISO 19650-2, passo per passo, e annota cosa manca; poi verifica cosa cambierebbe con la bozza del 2026 (DIS)."
   },
   {
    "id": "cde",
@@ -59,6 +65,7 @@
    "evidence": "Strong",
    "status": "D.Lgs. 36/2023 (art. 43, Allegato I.9) requires contracting authorities using BIM to have a CDE (ACDat). UNI 11337-7 defines the CDE Manager role, certifiable under UNI/PdR 78:2020.",
    "next": "Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5); compare with the CDE your company uses.",
+   "nextIt": "Studia gli stati dei contenitori, i metadati e la codifica dei nomi (ISO 19650-2, UNI 11337-5); confrontali con l’ACDat che usa la tua azienda.",
    "sources": [
     [
      "TeamSystem: BIM obligation and ACDat",
@@ -85,8 +92,13 @@
     "mod": "Learn how your company's ACDat works: where you save, file naming, and container statuses (work in progress, shared, published).",
     "dm": "Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5), then look at how your CDE exposes this data for reports and checks."
    },
+   "nextByIt": {
+    "mod": "Impara come funziona l’ACDat della tua azienda: dove salvi, come nomini i file e quali sono gli stati dei contenitori (in lavorazione, condiviso, pubblicato).",
+    "dm": "Studia gli stati dei contenitori, i metadati e la codifica dei nomi (ISO 19650-2, UNI 11337-5), poi guarda come il tuo ACDat rende disponibili questi dati per report e controlli."
+   },
    "demandBasis": "law",
    "nextSenior": "Audit your company's CDE on one live project against ISO 19650-2: container states, metadata, naming and permissions. List the 5 main gaps and who fixes each one.",
+   "nextSeniorIt": "Verifica l’ACDat della tua azienda su un progetto in corso rispetto alla ISO 19650-2: stati dei contenitori, metadati, codifica e permessi. Elenca le 5 lacune principali e chi deve risolverle.",
    "needs": [
     "iso19650"
    ]
@@ -101,6 +113,7 @@
    "evidence": "Strong",
    "status": "UNI 11337-7 defines 4 roles: BIM Specialist, BIM Coordinator, BIM Manager, CDE Manager, certified under UNI/PdR 78:2020. UNI 11337-8:2026 (BIM management systems of organisations) published 9 Apr 2026, replacing UNI/PdR 74:2019; Accredia transition deadline 8 Jan 2027. UNI 11337-11:2026 (e-Permit) published 8 Sep 2026.",
    "next": "Check the requirements for BIM Coordinator or CDE Manager certification at an accredited body.",
+   "nextIt": "Verifica i requisiti per la certificazione di BIM Coordinator o CDE Manager presso un organismo accreditato.",
    "sources": [
     [
      "D.Lgs. 36/2023, Annex I.9, art. 1(7) (Servizio Contratti Pubblici): the UNI 11337 series is named as a useful reference for public works",
@@ -139,8 +152,17 @@
     "cde": "Check the requirements for CDE Manager certification at an accredited body.",
     "dm": "Learn how UNI 11337 organises information content and flows; BIM data manager is not one of the four certified UNI roles, so a certification here is optional."
    },
+   "nextByIt": {
+    "mod": "Impara i termini della UNI 11337 usati nei tuoi progetti (ACDat, capitolato informativo, la scala dei LOD) e come la Parte 7 descrive il BIM Specialist; la certificazione può venire dopo.",
+    "spec": "Verifica i requisiti per la certificazione di BIM Specialist o BIM Coordinator presso un organismo accreditato.",
+    "coord": "Verifica i requisiti per la certificazione di BIM Coordinator presso un organismo accreditato.",
+    "mgr": "Verifica i requisiti per la certificazione di BIM Manager presso un organismo accreditato.",
+    "cde": "Verifica i requisiti per la certificazione di CDE Manager presso un organismo accreditato.",
+    "dm": "Impara come la UNI 11337 organizza contenuti e flussi informativi; il BIM data manager non è uno dei quattro ruoli UNI certificati, quindi qui la certificazione è facoltativa."
+   },
    "demandBasis": "law",
    "nextCheck": "Check two 2026 parts against your company's procedures: UNI 11337-8 (management systems, replaces UNI/PdR 74:2019) and UNI 11337-11 (e-Permit).",
+   "nextCheckIt": "Confronta due parti del 2026 con le procedure della tua azienda: UNI 11337-8 (sistemi di gestione, sostituisce la UNI/PdR 74:2019) e UNI 11337-11 (e-Permit).",
    "helps": [
     "iso19650"
    ]
@@ -155,6 +177,7 @@
    "evidence": "Strong",
    "status": "Since 1 Jan 2025 BIM is mandatory for new works and for work on existing buildings with estimated cost above EUR 2 million (threshold set by D.Lgs. 209/2024). For protected heritage buildings (art. 10, c. 1, D.Lgs. 42/2004) the threshold is instead the EU works threshold of art. 14, c. 1, let. a): EUR 5,404,000 from 1 Jan 2026. Not for ordinary or extraordinary maintenance unless the asset was built with BIM. MIT guidelines on art. 43 published in 2026. OICE 9th report (reported 13 Apr 2026): 638 BIM tenders in 2025 worth EUR 1,496 million; 27% of engineering/architecture service tenders (13.2% in 2024); 35% included a capitolato informativo.",
    "next": "Read art. 43 and Allegato I.9; skim the MIT guidelines.",
+   "nextIt": "Leggi l’art. 43 e l’Allegato I.9; scorri le linee guida del MIT.",
    "sources": [
     [
      "Normattiva: D.Lgs. 36/2023, art. 43 (text in force since 31 Dec 2024)",
@@ -194,7 +217,8 @@
     "dm": 4
    },
    "demandBasis": "law",
-   "nextCheck": "Check that your tender and project templates use the thresholds in force since 1 January 2025 and the 2026 MIT guidelines."
+   "nextCheck": "Check that your tender and project templates use the thresholds in force since 1 January 2025 and the 2026 MIT guidelines.",
+   "nextCheckIt": "Verifica che i tuoi modelli per gare e progetti usino le soglie in vigore dal 1° gennaio 2025 e le linee guida MIT del 2026."
   },
   {
    "id": "ifc43",
@@ -206,6 +230,7 @@
    "evidence": "Strong",
    "status": "Published by ISO in March 2024 as ISO 16739-1:2024. Main additions are for infrastructure (roads, rail, alignment); small changes for buildings.",
    "next": "Learn the entity / property set / classification structure; inspect an IFC export of your own model.",
+   "nextIt": "Impara la struttura di entità, property set e classificazioni; esamina un export IFC di un tuo modello.",
    "sources": [
     [
      "ISO 16739-1:2024",
@@ -234,7 +259,8 @@
     "dm": 5
    },
    "demandBasis": "docs",
-   "nextSenior": "Define your company's IFC export settings and property mapping, then test them on models of two disciplines in a free viewer."
+   "nextSenior": "Define your company's IFC export settings and property mapping, then test them on models of two disciplines in a free viewer.",
+   "nextSeniorIt": "Definisci le impostazioni di export IFC e la mappatura delle proprietà della tua azienda, poi provale su modelli di due discipline in un visualizzatore gratuito."
   },
   {
    "id": "python",
@@ -246,6 +272,7 @@
    "evidence": "Medium",
    "status": "Python (often with SQL and Power BI) is a requirement in BIM data roles abroad, for example BIM data engineer ads that ask for Python data analysis. Italian demand: 4 of 25 Italian BIM job ads in the LinkedIn sample (22 Dec 2026) asked for Python. This is a small sample, not market statistics.",
    "next": "pandas: read a Revit schedule export, check rules, output a report.",
+   "nextIt": "pandas: leggi un export di un abaco di Revit, controlla le regole e produci un report.",
    "sources": [
     [
      "Autodesk blog: BIM data specialists",
@@ -281,6 +308,7 @@
    "evidence": "Medium",
    "status": "Model governance and QA/QC appear in senior BIM manager ads; tools ship validation features (Speckle Model Validation beta, May 2026; IDS checkers).",
    "next": "Write your company's parameter and naming rules as a checklist, then automate 3 checks.",
+   "nextIt": "Scrivi le regole aziendali per parametri e codifica come checklist, poi automatizza 3 controlli.",
    "sources": [
     [
      "OSArch: Speckle validation beta",
@@ -312,7 +340,8 @@
     "dm": 5
    },
    "demandBasis": "docs",
-   "nextSenior": "Check the data quality of 3 recent models, agree the parameter and naming rules with the teams, then automate the 3 checks that catch the most errors."
+   "nextSenior": "Check the data quality of 3 recent models, agree the parameter and naming rules with the teams, then automate the 3 checks that catch the most errors.",
+   "nextSeniorIt": "Controlla la qualità dei dati di 3 modelli recenti, concorda con i team le regole per parametri e codifica, poi automatizza i 3 controlli che trovano più errori."
   },
   {
    "id": "powerbi",
@@ -324,6 +353,7 @@
    "evidence": "Medium",
    "status": "Power BI is listed in BIM manager and BIM data analyst ads (e.g. AECOM BIM & Data Analytics Manager; Randstad BIM manager as desirable).",
    "next": "Build one dashboard from a model export (quantities, missing parameters by category).",
+   "nextIt": "Costruisci una dashboard da un export del modello (quantità, parametri mancanti per categoria).",
    "sources": [
     [
      "LinkedIn: sample of 25 Italian BIM job ads (1 mention Power BI)",
@@ -359,6 +389,7 @@
    "evidence": "Medium",
    "status": "SQL is required in BIM data engineer and data platform roles abroad. Italian demand: 0 of 25 Italian BIM job ads in the LinkedIn sample (22 Dec 2026) asked for SQL; no Italian source showing demand was found. It is in the plans for data goals because the author judges it useful for the BIM data manager role (extra points for data skills), not because Italian job ads ask for it.",
    "next": "Learn SELECT / JOIN / GROUP BY; load two model exports into SQLite and compare them.",
+   "nextIt": "Impara SELECT / JOIN / GROUP BY; carica due export del modello in SQLite e confrontali.",
    "sources": [
     [
      "Itransition job ad (Austria, Germany, Poland, Switzerland)",
@@ -391,6 +422,7 @@
    "evidence": "Strong",
    "status": "Approved as a buildingSMART standard (v1.0) in June 2024: machine-readable requirements checked against IFC. Validators exist (e.g. IfcTester). Not verified: whether Italian tenders ask for IDS; none was found, but tenders were not searched systematically.",
    "next": "Write one IDS for your discipline (e.g. a required property set on pipes) and test it on an IFC.",
+   "nextIt": "Scrivi un IDS per la tua disciplina (per esempio un property set obbligatorio sulle tubazioni) e provalo su un IFC.",
    "sources": [
     [
      "buildingSMART IDS v1.0 release",
@@ -428,6 +460,7 @@
    "evidence": "Medium",
    "status": "Revit API / Dynamo / Python scripting is listed in BIM manager ads; pyRevit is also used as the bridge for AI agents in Revit.",
    "next": "Write read-only pyRevit scripts: parameter audit by category, export to CSV.",
+   "nextIt": "Scrivi script pyRevit in sola lettura: controllo dei parametri per categoria ed esportazione in CSV.",
    "sources": [
     [
      "AEC Magazine: AI write access in Revit",
@@ -470,6 +503,7 @@
    "evidence": "Medium",
    "status": "ISO 19650-3:2020 covers the operational phase; in the revision Part 3 becomes implementation guidelines for the new Part 2. Job ads list AIR, EIR and digital handover.",
    "next": "Learn the OIR / AIR / EIR chain; map one handover deliverable to fields.",
+   "nextIt": "Impara la catena OIR / AIR / EIR; collega un documento di consegna ai campi dei dati.",
    "sources": [
     [
      "BSI/nima webinar",
@@ -507,6 +541,7 @@
    "evidence": "Medium",
    "status": "Still listed in BIM manager and BIM data analyst ads, mostly as desirable.",
    "next": "Automate one repetitive modelling task; use a graph only where it is faster than a script.",
+   "nextIt": "Automatizza un’attività di modellazione ripetitiva; usa un grafo solo dove è più veloce di uno script.",
    "sources": [
     [
      "Dynamo Primer (official open-source guide, Dynamo 2.13 and newer)",
@@ -528,6 +563,7 @@
    },
    "demandBasis": "ads",
    "nextSenior": "Choose one task that your whole team repeats, automate it in Dynamo, and write a one-page guide so that others can use it.",
+   "nextSeniorIt": "Scegli un’attività che tutto il team ripete, automatizzala in Dynamo e scrivi una guida di una pagina perché altri possano usarla.",
    "needs": [
     "revit"
    ]
@@ -542,6 +578,7 @@
    "evidence": "Strong",
    "status": "Published June 2024: how to specify the geometry, information and documentation needed per purpose and milestone. Referenced by the ISO 19650 revision.",
    "next": "Compare with LOG / LOI in UNI 11337-4.",
+   "nextIt": "Confrontalo con LOG / LOI della UNI 11337-4.",
    "sources": [
     [
      "ISO 7817-1:2024",
@@ -581,6 +618,7 @@
    "evidence": "Medium",
    "status": "An online service (not a standard) hosting data dictionaries, including one for IFC 4.3; can be referenced from IFC and IDS.",
    "next": "Look up the IFC 4.3 classes you use most.",
+   "nextIt": "Cerca le classi IFC 4.3 che usi di più.",
    "sources": [
     [
      "buildingSMART: bSDD",
@@ -621,6 +659,7 @@
    "evidence": "Medium",
    "status": "buildingSMART standard for exchanging issues between tools. Current version not checked in this review.",
    "next": "Export issues from your checking tool as BCF and open them in another tool.",
+   "nextIt": "Esporta in BCF le segnalazioni del tuo strumento di controllo e aprile in un altro strumento.",
    "sources": [
     [
      "Nordic BIM: buildingSMART standards",
@@ -659,6 +698,7 @@
    "evidence": "Medium",
    "status": "Bonsai 0.8.5 released April 2026; IfcOpenShell added command-line and AI tools (ifcquery, ifcedit, ifcopenshell-mcp). Rare in Italian job ads.",
    "next": "Open an IFC with ifcopenshell and list elements missing a property.",
+   "nextIt": "Apri un IFC con ifcopenshell ed elenca gli elementi a cui manca una proprietà.",
    "sources": [
     [
      "OSArch: Bonsai 0.8.5",
@@ -698,6 +738,7 @@
    "evidence": "Medium",
    "status": "Autodesk's official Revit MCP server is a technical preview, supported only on Revit 2027.2, with Read, Write and Experimental servers (Write/Experimental can modify the model). Several community MCP servers run through pyRevit.",
    "next": "Test read-only queries on a copy of a model; note what is reliable.",
+   "nextIt": "Prova query in sola lettura su una copia di un modello; annota cosa è affidabile.",
    "sources": [
     [
      "Autodesk blog: Revit Public MCP Server",
@@ -737,6 +778,7 @@
    "evidence": "Strong",
    "status": "GraphQL API giving granular Revit data from Autodesk cloud projects; read access available, extensibility partly in beta; Plant 3D data added in public beta in April 2026.",
    "next": "Watch; revisit once Python and SQL are solid.",
+   "nextIt": "Segui gli sviluppi; torna su questo tema quando Python e SQL sono solidi.",
    "sources": [
     [
      "APS blog: DevCon 2026",
@@ -774,6 +816,7 @@
    "evidence": "Medium",
    "status": "Open-source AEC data platform; 2026 releases added Model Validation beta (May) and an AI assistant on published model data (Aug).",
    "next": "Optional: publish one model and connect it to Power BI.",
+   "nextIt": "Facoltativo: pubblica un modello e collegalo a Power BI.",
    "sources": [
     [
      "Speckle blog (Aug 2026)",
@@ -809,6 +852,7 @@
    "evidence": "Weak",
    "status": "Often cited in industry content; no single standard and no Italian demand data verified.",
    "next": "Watch for real Italian projects or tenders that ask for it.",
+   "nextIt": "Cerca progetti o gare italiane reali che lo richiedono.",
    "sources": [
     [
      "Autodesk blog: BIM data specialists",
@@ -848,6 +892,7 @@
    "evidence": "Medium",
    "status": "Alpha version under development by buildingSMART (modular, JSON-based); examples are for education and testing only.",
    "next": "Read one overview a year; no study time now.",
+   "nextIt": "Leggi una panoramica all’anno; per ora non dedicarci tempo di studio.",
    "sources": [
     [
      "buildingSMART IFC5",
@@ -888,6 +933,7 @@
    "evidence": "Strong",
    "status": "DM 24 November 2025 (GU n. 281, 3 Dec 2025) replaces DM 23 June 2022 as amended by DM 5 August 2024. Mandatory in public design and works contracts under art. 57 of D.Lgs. 36/2023 from early February 2026 (most sources give 2 Feb 2026; another gives 1 Feb). Criterion 2.1.3, “Progettazione in BIM”, applies to projects under art. 43, c. 1 or 2: the awarded designer puts the environmental information linked to the chapter 2 specifications into the BIM data, proposes it in the information management offer (oGI) and, after the client approves it, in the information management plan (pGI). The criterion was read in a copy of the decree published by ANIT; not verified on the Gazzetta Ufficiale.",
    "next": "Read criterion 2.1.3 and the criteria for your discipline, then check which environmental data (recycled content, product declarations) the oGI and pGI of your project ask for.",
+   "nextIt": "Leggi il criterio 2.1.3 e i criteri della tua disciplina, poi verifica quali dati ambientali (contenuto di riciclato, dichiarazioni di prodotto) chiedono l’oGI e il pGI del tuo progetto.",
    "sources": [
     [
      "DM 24 Nov 2025: decree text and Annex 1 (copy published by ANIT), criterion 2.1.3",
@@ -921,6 +967,9 @@
    "demandBasis": "law",
    "nextBy": {
     "mod": "Ask your coordinator which CAM properties the project's pGI requires for your discipline, then add them to one material or product type and show them in a schedule."
+   },
+   "nextByIt": {
+    "mod": "Chiedi al tuo coordinatore quali proprietà CAM richiede il pGI del progetto per la tua disciplina, poi aggiungile a un tipo di materiale o prodotto e mostrale in un abaco."
    }
   },
   {
@@ -933,6 +982,7 @@
    "evidence": "Medium",
    "status": "Italian public clients ask for as-built models of existing assets: the Ministry of Defence capitolato informativo (Nov 2023) lists point-cloud processing software for existing-state modelling, and the CNR BIM document (May 2025) defines Scan to BIM by laser scanner or photogrammetry. ReCap Pro 2027 (30 Jul 2026) added mesh classification with IFC 4 export; Solibri 26.6 (30 Jun 2026) added point-cloud validation (.las, .laz, .e57).",
    "next": "Link a point cloud in Revit and model one room of an existing building; learn E57/RCP and how tolerance is stated in the client's specification.",
+   "nextIt": "Collega una nuvola di punti in Revit e modella un locale di un edificio esistente; impara i formati E57/RCP e come il capitolato indica la tolleranza.",
    "sources": [
     [
      "Difesa: capitolato informativo",
@@ -974,6 +1024,7 @@
    "evidence": "Medium",
    "status": "Italian public documents ask for model and code checking (Ministry of Defence capitolato, 2023) and name Solibri with Navisworks for clash checking (CNR, May 2025). Solibri 26.6 (30 Jun 2026) improved IDS rule checking and added an AI assistant in beta for Premium. In April 2026 Solibri moved to Starter/Essential/Advanced/Premium tiers; Solibri Office, Site and Anywhere became legacy products.",
    "next": "Run a ruleset on one IFC model, export the issues as BCF, and compare a Solibri check with the same IDS check in a free tool.",
+   "nextIt": "Esegui un set di regole su un modello IFC, esporta le segnalazioni in BCF e confronta un controllo Solibri con lo stesso controllo IDS in uno strumento gratuito.",
    "sources": [
     [
      "Solibri 26.6 release notes",
@@ -1016,6 +1067,7 @@
    "evidence": "Medium",
    "status": "In March 2026 Autodesk Construction Cloud took the Forma brand: Autodesk Docs became Forma Data Management and BIM Collaborate Pro became Forma Design Collaboration. New hubs get default roles (Administrator, Power Collaborator, Collaborator). The CNR BIM document (May 2025) lists BIM 360 and ACC as example CDE platforms, though CNR's own ACDat is from ACCA. Not verified: how many Italian projects use ACC/Forma; no source with this figure was found.",
    "next": "Set up a test project: folder structure, permissions, naming and a review workflow that follow ISO 19650 container states.",
+   "nextIt": "Configura un progetto di prova: struttura delle cartelle, permessi, codifica e un flusso di revisione che segua gli stati dei contenitori ISO 19650.",
    "sources": [
     [
      "Autodesk: Forma March 2026 construction releases",
@@ -1040,6 +1092,7 @@
    },
    "demandBasis": "ads",
    "nextSenior": "Write a standard ACC project template for your company (folders, permissions, naming, review workflow) and test it on one project.",
+   "nextSeniorIt": "Prepara un modello di progetto ACC standard per la tua azienda (cartelle, permessi, codifica, flusso di revisione) e provalo su un progetto.",
    "needs": [
     "cde"
    ]
@@ -1054,6 +1107,7 @@
    "evidence": "Weak",
    "status": "COBie is a US format (NBIMS-US, version 2.2 on the NIBS site) for delivering maintenance data at handover. In Italy only one example was found: the CNR BIM document (May 2025) lists COBie among delivery formats. Not verified: whether other Italian clients ask for COBie (only the CNR document was found); UNI 11337 and Italian capitolati use their own handover structures.",
    "next": "Learn the COBie sheets (Facility, Space, Type, Component) and map them to the asset data your clients ask for; go deeper only if a client requires it.",
+   "nextIt": "Impara i fogli COBie (Facility, Space, Type, Component) e collegali ai dati degli asset che chiedono i tuoi committenti; approfondisci solo se un committente lo richiede.",
    "sources": [
     [
      "NIBS: COBie 2.2",
@@ -1092,6 +1146,7 @@
    "evidence": "Medium",
    "status": "Revit 2027 was launched in April 2026; updates 2027.1 to 2027.4 followed, the latest (Nov 2026) adding prompt-driven automation with Autodesk Assistant and Dynamo. In a sample of 25 Italian BIM job ads on LinkedIn (22 Dec 2026), 20 asked for Revit; Jooble listed 181 Italian job offers for Revit (page of Oct 2026). Both are samples, not market statistics.",
    "next": "Get fluent in your discipline's model: families and types, views and sheets, worksharing, and IFC export; then learn your company's template and naming rules.",
+   "nextIt": "Diventa sicuro nel modello della tua disciplina: famiglie e tipi, viste e tavole, worksharing ed export IFC; poi impara il template e le regole di codifica della tua azienda.",
    "sources": [
     [
      "Autodesk: What's new in Revit 2027",
@@ -1131,6 +1186,7 @@
    "evidence": "Medium",
    "status": "Navisworks 2027 redesigned the Clash Detective: test folders, a Clash Test Matrix to create many tests at once, and bulk renaming of results (the forum post does not give the release date). In the sample of 25 Italian BIM job ads on LinkedIn (22 Dec 2026), 11 asked for Navisworks and 10 for clash detection; Jooble listed 22 Italian job offers for Navisworks. Rule-based checking in Solibri is a separate skill on this radar.",
    "next": "Run clash tests between your discipline and the others in Navisworks, group and assign the results, and report them as BCF issues.",
+   "nextIt": "Esegui in Navisworks i controlli delle interferenze tra la tua disciplina e le altre, raggruppa e assegna i risultati, e segnalali in BCF.",
    "sources": [
     [
      "Autodesk forum: Navisworks 2027, what's new",
@@ -1159,7 +1215,8 @@
     "dm": 2
    },
    "demandBasis": "ads",
-   "nextSenior": "Write the clash strategy for one project: which tests, tolerances and priorities, and who solves what by when. Then follow the number of open clashes week by week."
+   "nextSenior": "Write the clash strategy for one project: which tests, tolerances and priorities, and who solves what by when. Then follow the number of open clashes week by week.",
+   "nextSeniorIt": "Scrivi la strategia di clash detection di un progetto: quali controlli, tolleranze e priorità, e chi risolve cosa ed entro quando. Poi segui ogni settimana il numero di interferenze aperte."
   },
   {
    "id": "revitmep",
@@ -1171,6 +1228,7 @@
    "evidence": "Medium",
    "status": "Revit 2027 covers mechanical, piping and electrical systems, connectors, spaces and checks such as the System Inspector (Autodesk help). Two Italian BIM Specialist MEP ads checked on 23 Dec 2026 ask for MEP modelling in Revit; one also asks for the family editor. How often MEP ads ask for it was not measured: the LinkedIn sample does not count it separately.",
    "next": "Model one small ventilation or plumbing system from equipment to terminals, assign the right system types, and fix every open connector before you share the model.",
+   "nextIt": "Modella un piccolo impianto di ventilazione o idrico dalle apparecchiature ai terminali, assegna i tipi di sistema corretti e chiudi tutti i connettori aperti prima di condividere il modello.",
    "sources": [
     [
      "Autodesk: Revit 2027 help, MEP",
@@ -1218,6 +1276,7 @@
    "evidence": "Medium",
    "status": "BibLus lists project-required properties, classifications and schedules among the tasks of a MEP BIM modeler (updated 26 Nov 2026). Two Italian MEP job ads were opened on 23 Dec 2026: Politecna Europa asks for quantity schedules from the Revit model, and Polistudio asks for the family editor and prefers basic quantity extraction. Neither names parameters explicitly. Not measured in the LinkedIn sample.",
    "next": "Take one equipment family, fill the parameters your project requires, and build a schedule that shows which values are missing.",
+   "nextIt": "Prendi una famiglia di apparecchiatura, compila i parametri richiesti dal progetto e crea un abaco che mostra i valori mancanti.",
    "sources": [
     [
      "BibLus: what a MEP BIM modeler does (updated 26 Nov 2026)",
@@ -1264,6 +1323,7 @@
    "evidence": "Medium",
    "status": "Usual Italian workflow: the MEP designer requests the openings in walls and slabs, and the structural side approves or rejects them (Ingenio). BibLus lists openings and sleeves among the information a MEP BIM modeler provides. IFC 4.3 has a property set for this (Pset_ProvisionForVoid). No Italian job ad that names this skill was found.",
    "next": "In a sample model, request the openings for one duct route through a wall and a slab, record size, level and status, and check them with the structural model.",
+   "nextIt": "In un modello di prova, richiedi le forometrie per un percorso di canali attraverso una parete e un solaio, registra dimensioni, quota e stato, e verificale con il modello strutturale.",
    "sources": [
     [
      "Ingenio: workflow to coordinate openings in BIM models",
@@ -1311,6 +1371,7 @@
    "evidence": "Strong",
    "status": "D.Lgs. 36/2023, Annex I.9, art. 1, c. 8–10: for public works in BIM the client writes the capitolato informativo; bidders answer with the oGI (information management offer) when the tender is awarded on the most economically advantageous offer; the winner writes the pGI (information management plan) after signing the contract and before the work starts, and the client approves it. Not measured in the LinkedIn sample as a separate skill.",
    "next": "Take a real public capitolato informativo and write a 2-page oGI outline that answers it.",
+   "nextIt": "Prendi un capitolato informativo pubblico reale e scrivi una bozza di oGI di 2 pagine che gli risponda.",
    "sources": [
     [
      "D.Lgs. 36/2023, Annex I.9, art. 1, c. 8–10 (Servizio Contratti Pubblici)",
@@ -1342,6 +1403,7 @@
    ],
    "demandBasis": "law",
    "nextSenior": "Take a real public capitolato informativo, write a 2-page oGI outline that answers it, then turn it into a reusable template for your company's tenders.",
+   "nextSeniorIt": "Prendi un capitolato informativo pubblico reale, scrivi una bozza di oGI di 2 pagine che gli risponda, poi trasformala in un modello riutilizzabile per le gare della tua azienda.",
    "needs": [
     "iso19650"
    ],
@@ -1360,6 +1422,7 @@
    "evidence": "Strong",
    "status": "D.Lgs. 36/2023, Annex I.9, art. 1, c. 2: before using BIM, contracting authorities must have a training plan, a plan for hardware and software, and an organisational act with roles, responsibilities and standards. This duty is for contracting authorities, not for private companies. For companies the reference is UNI 11337-8:2026 (management system for digital processes): any organisation can ask for certification and no source checked makes it mandatory.",
    "next": "Write a one-page BIM organisation plan for your company: roles, standards, training and tools.",
+   "nextIt": "Scrivi un piano di organizzazione BIM di una pagina per la tua azienda: ruoli, standard, formazione e strumenti.",
    "sources": [
     [
      "D.Lgs. 36/2023, Annex I.9, art. 1, c. 2 (Servizio Contratti Pubblici)",

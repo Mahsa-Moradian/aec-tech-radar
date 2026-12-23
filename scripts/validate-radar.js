@@ -49,6 +49,8 @@ for (const topic of data.topics || []){
     else if (want !== topic.demand) errors.push(`${topic.id}: demand ${topic.demand} does not follow the rule (${topic.demandBasis} gives ${want})`);
     if (adScore !== null && adScore > topic.demand) errors.push(`${topic.id}: the job ads give a higher demand (${adScore})`);
   }
+  for (const k of ['next','nextSenior','nextCheck']) if (!!topic[k] !== !!topic[k + 'It']) errors.push(`${topic.id}: ${k} and ${k}It are needed together (English and Italian)`);
+  if (Object.keys(topic.nextBy || {}).join() !== Object.keys(topic.nextByIt || {}).join()) errors.push(`${topic.id}: nextBy and nextByIt need the same roles`);
   if (['iso19650','uni11337','art43'].includes(topic.id) && !topic.nextCheck) errors.push(`${topic.id}: nextCheck is needed (senior "Check what changed")`);
   if (topic.only !== undefined && (!Array.isArray(topic.only) || !topic.only.length || topic.only.some(r => !['mod-arc','mod-str','mod-mep','spec','coord','mgr','cde','dm'].includes(r)))) errors.push(`${topic.id}: only must list roles`);
   if (!isDate(topic.sourceDate)) errors.push(`${topic.id}: invalid sourceDate`);
