@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Bivio BIM: what to learn next in BIM, for Italy">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bivio BIM","url":"https://mahsa-moradian.github.io/bivio-bim/","inLanguage":["en","it"],"description":"Free guide for BIM professionals in Italy: which skills to learn next, in what order, and which courses fit.","author":{"@type":"Person","name":"Mahsa Moradian"}}</script>
-<link href="fonts/fonts.css?v=2026-12-22" rel="stylesheet">
+<link href="fonts/fonts.css?v=2026-12-23" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0c3141);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#3d5a66,#9fbcc8);
@@ -481,6 +481,32 @@ html[lang=it]{--pillw:158px}
 .pick select{padding-inline:6px 0;font-weight:500;letter-spacing:-.02em}
 }
 @media(max-width:480px){details.topic summary{gap:10px}html[lang=it]{--pillw:140px}html:not([lang=it]){--pillw:108px}}
+/* simpler phone layout, one main button on the first page, 23 Dec 2026 */
+.sm{display:none}
+.getlist li.key,.steps li.key{border:1px solid var(--line);box-shadow:none}
+#v-start .startgrid h2,#v-start .howto h2,#v-start .promocard h2,#v-start .meintro h2{font-size:22px}
+#v-start .steps b{font-size:16px}
+#v-start .getlist .gk,#v-start .steps p{font-size:14px}
+#v-start .pmplay{font-size:16px}
+#v-start .btn{min-height:50px;padding:0 28px;font-size:18px}
+@media(max-width:640px){
+.lg{display:none}.sm{display:inline}
+.top{top:-40px}
+.top .in{padding-block:6px;row-gap:4px}
+.top .brand,.top .lang{height:34px}
+.top .tabs{flex-wrap:nowrap;justify-content:space-between}
+.tabs a{padding:0 11px;font-size:14px}
+main .band{padding-top:16px}
+.vhead{gap:2px 24px}
+.vhead h2{font-size:24px;margin:0}
+.profile{border:0;border-radius:0;padding:0;background:none;color:var(--soft);line-height:1.4;margin:4px 0 0}
+.sub{margin:10px 0 16px}
+#v-plan .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-plan .sub a{text-align:center;padding:6px 4px}
+#v-start .btn{display:flex;justify-content:center}
+}
+@media(max-width:380px){.tabs a{padding:0 7px;font-size:13px}}
+@media(max-width:860px){.tabs .lg{display:none}.tabs .sm{display:inline}}
 </style>
 </head>
 <body>
@@ -522,9 +548,9 @@ html[lang=it]{--pillw:158px}
   <div class="in">
     <a class="brand" href="#start"><img src="icon.svg" alt="" width="28" height="28">Bivio BIM</a>
     <nav class="tabs" aria-label="Main">
-      <a href="#start" data-v="start">Start here</a>
-      <a href="#plan" data-v="plan">My plan</a>
-      <a href="#new" data-v="new">What's new</a>
+      <a href="#start" data-v="start"><span class="lg">Start here</span><span class="sm">Start</span></a>
+      <a href="#plan" data-v="plan"><span class="lg">My plan</span><span class="sm">Plan</span></a>
+      <a href="#new" data-v="new"><span class="lg">What's new</span><span class="sm">News</span></a>
       <a href="#ref" data-v="ref">Reference</a>
       <a href="#about" data-v="about">About</a>
     </nav>
@@ -615,10 +641,10 @@ html[lang=it]{--pillw:158px}
     <div class="vhead"><h2>My plan</h2><p class="profile" id="profile1"></p></div>
     <nav class="sub" aria-label="My plan">
       <a href="#plan/summary" data-s="summary">Summary</a>
-      <a href="#plan/radar" data-s="radar">Skills radar</a>
-      <a href="#plan/roadmap" data-s="roadmap">9-month roadmap</a>
+      <a href="#plan/radar" data-s="radar"><span class="lg">Skills radar</span><span class="sm">Radar</span></a>
+      <a href="#plan/roadmap" data-s="roadmap"><span class="lg">9-month roadmap</span><span class="sm">Roadmap</span></a>
       <a href="#plan/courses" data-s="courses">Courses</a>
-      <a href="#plan/videos" data-s="videos">Optional videos</a>
+      <a href="#plan/videos" data-s="videos"><span class="lg">Optional videos</span><span class="sm">Videos</span></a>
       <a href="#plan/saved" data-s="saved">Saved</a>
     </nav>
 
@@ -664,7 +690,7 @@ html[lang=it]{--pillw:158px}
     </div>
 
     <div class="panel" data-sub="courses" hidden>
-      <p class="muted intro">Courses for the skills in the radar, in the order of your roadmap. Cost and language are what the official page showed on the date checked; prices can change. <b>_</b> means it is not verified whether a course is free or paid.</p>
+      <p class="muted intro">Courses for the skills in the radar, in the order of your roadmap. Cost and language are what the official page showed on the date checked; prices can change. “Cost not verified” means that the official page did not confirm whether a course is free or paid.</p>
       <details class="crank"><summary>How courses are ranked and checked</summary><p>In “For your plan”, courses follow your roadmap: phase 1 first. Within a phase, courses rated on an independent platform (Udemy, Coursera, LinkedIn Learning) come first, higher rating first; then all others: official bodies, universities and vendors’ own learning first, then the rest. Ratings that a provider publishes about its own courses are shown with the label “rating from the provider’s own site” and do not count for the order; free courses are not moved up because they are free. For junior level, in the ISO 19650 and IFC lists, the free buildingSMART Entry Level course is marked “Suggested start for juniors”, never above Revit or Navisworks courses. Courses and guides by software companies carry the note “By a software company. The course may also show its own product.”; those by resellers “By a software reseller.” University masters go last, because they take longer than one roadmap phase. "Watch preview" appears only where the official page shows a free preview; it opens that page, and nothing is embedded here. Course descriptions are in English.</p></details>
       <div class="filters" id="cfilters"></div>
       <p class="small muted" id="cplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
@@ -703,7 +729,7 @@ html[lang=it]{--pillw:158px}
       <a href="#new/week" data-s="week">Latest review</a>
     </nav>
     <div class="panel" data-sub="tools">
-      <p class="muted intro">New features, plugins and add-ins that do a task faster or in a new way, so you can move away from the old method. Each card says what it does, what it replaces, its status and its sources. <b>_</b> means it is not verified whether it is free or paid.</p>
+      <p class="muted intro">New features, plugins and add-ins that do a task faster or in a new way, so you can move away from the old method. Each card says what it does, what it replaces, its status and its sources. “Not verified” means that no official page confirmed whether it is free or paid.</p>
       <div class="filters" id="tfilters"></div>
       <div class="toolgrid" id="toolList"></div>
     </div>
@@ -756,7 +782,7 @@ html[lang=it]{--pillw:158px}
           <p><b>BIM management and senior level.</b> The two BIM management skills are shown to specialists, coordinators, BIM managers, CDE managers and data managers (mid level +1, senior +2). Senior coordinators, BIM managers and CDE managers usually know ISO 19650, UNI 11337 and art. 43 already: these get “Check what changed” instead of a place in the roadmap, except for the UNI 11337 goal. Coordinators who want to get stronger in their role always have clash detection in phase 1. BIM managers and BIM data managers do not see the goal “Move to the next role”, and BIM data managers do not see the BIM data goal either, because they would repeat the same plan. For junior and mid-level BIM data managers, Python is always “Learn now”.</p><p><b>Demand in Italy, from 1 to 5.</b> The highest line that applies decides. <b>5</b>: Italian public-works law requires it or names it, or it is in at least half of the sampled job ads. <b>4</b>: a quarter to half of the ads, or Italian law or official documents ask for this kind of work. <b>3</b>: 10% to 25% of the ads, one Italian official document or adopted standard, or at least two Italian job ads for a skill of a single discipline. <b>2</b>: fewer ads, or only foreign, vendor or industry evidence. <b>1</b>: no evidence. The sample is small (25 ads), so one or two ads can change a rating. Three MEP skills are shown and scored only for MEP modelers; for the goal “Get stronger in my current role”, their roadmap always has at least one of them.</p><p>Learn now: the 5 highest-scoring skills, if they have 18 or more. Other skills with 18 or more become Learn later, so the answer to “what should I learn now?” stays short. Learn later: 13 to 17. Watch: 7 to 12. Ignore: 6 or less. In the list and in the roadmap, “Learn now” skills come first; the others follow by score. A rule for your goal can make one of two skills with the same score “Learn now” and the other “Learn later”. When score and verdict are equal, the skills have equal priority. To set an order, these rules apply one after the other: the earlier step of your data path, stronger evidence, a shorter time to learn, a higher value for the role and, last, alphabetical order of the English name (a fixed rule, not a judgement of value).</p>
         </details>
         <p><b>Roadmap</b> Six skills you don't know yet, two per phase, mostly in score order; the rules for your goal and level, described here, can move a skill earlier or later. Each phase has one main focus; a second skill marked Learn later is an optional extension. Skills you mark “I already know this” leave the plan and the next one takes their place. For junior levels, skills that take 3 months or more go to the last phase. The goal picks the target role; the UNI 11337 goal makes phase 1 UNI 11337 (main focus) + ISO 19650, and the other four skills follow the scores. Junior modelers with the data goal start with Revit (main focus) + Dynamo, because the data tools run in Revit, and then have at least Python, SQL and QA/QC. Skills that open phase 1 by these rules count as “Learn now”.</p>
-        <p><b>What to learn first</b> Some skills build on others: for example, CDE management builds on ISO 19650, and Dynamo on Revit basics. If a plan puts a skill before the one it builds on, the basic one moves in front, but never ahead of a “Learn now” skill when it is not “Learn now” itself; the scores and the six skills stay the same. If something you need is not in your plan, or comes later, the roadmap tells you. These links are my judgement, not measured data.</p><p><b>When do you know a skill?</b> There are three steps: 1. I understand it (I can explain it); 2. I can do it (I pass the practical test on the card without a video or help); 3. I can use it at work (I did it on another project and someone checked it). On this site a skill counts as known from step 2. The plans need about 170–290 hours: 5–8 hours a week for 9 months, by my estimates. The roadmap shows the total for your plan. It leads to step 2, not to expert level. The tests are my judgement, not an official exam.</p><p><b>Building services (MEP)</b> MEP modelers choose their main system. The exercise, the result and the test change, not the scores, because demand for each system was not measured. MEP plans have an MEP skill when a place is free; clash detection keeps its place, because it is daily work in MEP.</p><p><b>How stable are the plans?</b> The weights (2 for value, 2 for demand) are my choice. I tested other weights on all 87 plans. With 2.5 and 1.5, or 1.5 and 2.5, on average 5.6 and 5.5 of the 6 skills stay the same; with 3 and 1, or 1 and 3, 5.3 and 4.7. The order changes more often. So trust the group of six skills more than their exact order.</p><p><b>Kinds of information</b> Each reason says where it comes from: Italian law or official documents, sampled job ads, limited evidence, the author’s estimate or the author’s judgement. The verdict and the plan are recommendations of this site, not facts.</p><p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says “not verified” or <b>_</b>.</p>
+        <p><b>What to learn first</b> Some skills build on others: for example, CDE management builds on ISO 19650, and Dynamo on Revit basics. If a plan puts a skill before the one it builds on, the basic one moves in front, but never ahead of a “Learn now” skill when it is not “Learn now” itself; the scores and the six skills stay the same. If something you need is not in your plan, or comes later, the roadmap tells you. These links are my judgement, not measured data.</p><p><b>When do you know a skill?</b> There are three steps: 1. I understand it (I can explain it); 2. I can do it (I pass the practical test on the card without a video or help); 3. I can use it at work (I did it on another project and someone checked it). On this site a skill counts as known from step 2. The plans need about 170–290 hours: 5–8 hours a week for 9 months, by my estimates. The roadmap shows the total for your plan. It leads to step 2, not to expert level. The tests are my judgement, not an official exam.</p><p><b>Building services (MEP)</b> MEP modelers choose their main system. The exercise, the result and the test change, not the scores, because demand for each system was not measured. MEP plans have an MEP skill when a place is free; clash detection keeps its place, because it is daily work in MEP.</p><p><b>How stable are the plans?</b> The weights (2 for value, 2 for demand) are my choice. I tested other weights on all 87 plans. With 2.5 and 1.5, or 1.5 and 2.5, on average 5.6 and 5.5 of the 6 skills stay the same; with 3 and 1, or 1 and 3, 5.3 and 4.7. The order changes more often. So trust the group of six skills more than their exact order.</p><p><b>Kinds of information</b> Each reason says where it comes from: Italian law or official documents, sampled job ads, limited evidence, the author’s estimate or the author’s judgement. The verdict and the plan are recommendations of this site, not facts.</p><p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says “not verified”.</p>
       </div>
       <p class="small muted" style="max-width:75ch;margin-top:16px">Download all the data: <a href="radar.json">radar.json</a>.</p>
     </div>
@@ -841,7 +867,7 @@ html[lang=it]{--pillw:158px}
   <p class="sr" id="pmLive" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-23n"></script>
+<script src="app.js?v=2026-12-23o"></script>
 <script src="game.js?v=2026-12-22z5"></script>
 </body>
 </html>
