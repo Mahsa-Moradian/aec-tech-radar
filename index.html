@@ -159,11 +159,9 @@ footer{font-size:14px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600}
 .startgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:28px}
 @media(max-width:820px){.startgrid{grid-template-columns:minmax(0,1fr)}}
-.toplist{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}
+.toplist{margin:10px 0 0;padding-left:22px;display:grid;gap:12px}
 .toplist li span{color:var(--soft);font-size:14px}
-.toplist.one{list-style:none;padding-left:0}
-.toplist .tgh{display:block;font-weight:700;color:var(--ink,inherit);font-size:14px}
-.toplist .tg{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;list-style:disc}
+.toplist .tst{display:block}
 #tieNote:empty{display:none}
 .why{display:block;font-size:13px;color:var(--soft)}
 .story{margin-top:40px;max-width:72ch;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:clamp(18px,3vw,28px)}
@@ -265,6 +263,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .icard .itags a:hover,.icard .itags a:focus-visible{border-color:var(--accent)}
 .icard .isrc{font-size:13px}
 .rcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0 18px;display:grid;gap:8px}
+.rcard{scroll-margin-top:84px}
 .rcard h3{margin:0;font-size:20px}
 .rcard h3:focus{outline:none}
 .rcard p{margin:0}
@@ -282,7 +281,10 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .kgrp{margin:12px 0 4px}
 .kgrp h4{margin:0 0 6px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
 .kgrp h4 .ic{color:var(--c)}
-.kchips{display:flex;flex-wrap:wrap;gap:6px}
+#radarKey{display:block}
+.kgrp+.kgrp{margin-top:20px}
+.kchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px 12px}
+.kchips button{width:auto;grid-template-columns:none}
 .kchips button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:32px;text-align:left}
 .kchips button:hover{border-color:var(--accent)}
 .kchips button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);font-weight:600}
@@ -452,6 +454,23 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .sub .cnt{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent);color:var(--on);vertical-align:1px}
 .sprof{font-size:14px;margin:0}
 @media(max-width:520px){.steps .sic{display:none}.steps li a{grid-column:2}}
+/* alignment, 23 Dec 2026 */
+details.topic summary .pill{justify-self:start}
+details.topic summary{grid-template-columns:var(--pillw,118px) minmax(0,1fr) auto}
+html[lang=it]{--pillw:158px}
+.ccard .swnote{display:flex;gap:6px;align-items:flex-start;margin:0}
+.ccard .swnote .ic{flex:none;margin-top:3px}
+.tool .by{margin-top:3px;gap:2px 6px}
+.tool .by .pbrand{margin-right:0}
+.rcard p>.ic{margin-right:6px;vertical-align:-3px}
+@media(max-width:640px){
+.sub{flex-wrap:wrap;overflow-x:visible;gap:6px;border-bottom:0;margin-bottom:16px}
+.sub a{margin-right:0;padding:7px 11px;font-size:14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.sub a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
+.pick{padding-inline:12px}
+.pick select{padding-inline:6px 0;font-weight:500;letter-spacing:-.02em}
+}
+@media(max-width:480px){details.topic summary{gap:10px}html[lang=it]{--pillw:140px}html:not([lang=it]){--pillw:108px}}
 </style>
 </head>
 <body>
@@ -618,11 +637,11 @@ main .band{padding-top:clamp(22px,3vw,40px)}
           </div>
         </div>
         <div>
-          <p class="small muted" style="margin:0">Closer to the centre = more worth learning now. Each slice is a type of skill. Tap a dot or a name to see why it got its verdict. Numbers only match each dot to its name; they are not a ranking.</p>
+          <p class="small muted" style="margin:0">Closer to the centre = more worth learning now. Each slice is a type of skill. Tap a dot or a name to see why it got its verdict. Numbers 1 to 6 follow the order of your roadmap; the others only match a dot to its name.</p>
           <div class="rcard" id="rcard" aria-live="polite"></div>
-          <div class="rkey" id="radarKey" aria-label="All skills by verdict"></div>
         </div>
       </div>
+      <div class="rkey" id="radarKey" aria-label="All skills by verdict"></div>
     </div>
 
     <div class="panel" data-sub="roadmap" hidden>
@@ -807,7 +826,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
   </div>
   <p class="sr" id="pmLive" role="status" aria-live="polite"></p>
 </dialog>
-<script src="app.js?v=2026-12-23i"></script>
+<script src="app.js?v=2026-12-23j"></script>
 <script src="game.js?v=2026-12-22z5"></script>
 </body>
 </html>

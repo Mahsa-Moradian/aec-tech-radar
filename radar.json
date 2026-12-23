@@ -1401,7 +1401,7 @@
    "date": "2026-12-23",
    "topic": "What to learn first",
    "kind": "Method change",
-   "text": "Skills now have prerequisites (“learn first”) and helpful skills. When a plan put a skill before the one it builds on, the basic one now moves in front (never ahead of a “Learn now” skill when it is not one itself); scores and the six skills do not change. The page “How it works” also shows how stable the plans are when the weights change, and each reason is marked as official source, job ads, estimate or author’s judgement.",
+   "text": "Skills now have prerequisites (“learn first”) and helpful skills. When a plan put a skill before the one it builds on, the basic one now moves in front (never ahead of a “Learn now” skill when it is not one itself); scores and the six skills do not change. The summary, the radar and the skills list now use the same order as the roadmap. The page “How verdicts are decided” also shows how stable the plans are when the weights change, and each reason is marked as official source, job ads, estimate or author’s judgement.",
    "effect": "Order of some roadmaps",
    "source": [
     "Bivio BIM method",
