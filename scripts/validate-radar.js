@@ -41,6 +41,15 @@ for (const topic of data.topics || []){
   if (!Number.isInteger(topic.demand) || topic.demand < 1 || topic.demand > 5){
     errors.push(`${topic.id}: demand must be an integer from 1 to 5`);
   }
+  { // demand follows one written rule (see the method page): the basis decides the rating
+    const J = data.jobSample, n = J && J.counts ? J.counts[topic.id] : undefined, share = n === undefined ? null : n / J.n;
+    const adScore = share === null ? null : share >= 0.5 ? 5 : share >= 0.25 ? 4 : share >= 0.1 ? 3 : n >= 1 ? 2 : 1;
+    const want = topic.demandBasis === 'ads' ? adScore : {law: 5, docs: 4, doc: 3, disc: 3, weak: 2, none: 1}[topic.demandBasis];
+    if (want == null) errors.push(`${topic.id}: demandBasis must be law, docs, doc, disc, ads, weak or none (ads needs a job-ad count)`);
+    else if (want !== topic.demand) errors.push(`${topic.id}: demand ${topic.demand} does not follow the rule (${topic.demandBasis} gives ${want})`);
+    if (adScore !== null && adScore > topic.demand) errors.push(`${topic.id}: the job ads give a higher demand (${adScore})`);
+  }
+  if (topic.only !== undefined && (!Array.isArray(topic.only) || !topic.only.length || topic.only.some(r => !['mod-arc','mod-str','mod-mep','spec','coord','mgr','cde','dm'].includes(r)))) errors.push(`${topic.id}: only must list roles`);
   if (!isDate(topic.sourceDate)) errors.push(`${topic.id}: invalid sourceDate`);
   if (!isDate(topic.reviewed)) errors.push(`${topic.id}: invalid reviewed date`);
 

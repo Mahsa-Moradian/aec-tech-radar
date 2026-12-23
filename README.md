@@ -11,22 +11,28 @@ Live site: https://mahsa-moradian.github.io/bivio-bim/
 Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator, manager, CDE manager, BIM data manager), their level and their goal. The page then shows:
 
 - the radar of all topics, scored for the target role;
-- an overview with the five most important topics and the Italian context;
-- a 9-month roadmap that pairs one method or standard with one hands-on skill per phase;
+- an overview with the five top topics, grouped when they have equal priority;
+- a 9-month roadmap with two skills per phase, mostly in score order;
 - every topic with its verified status, next step and sources;
 - the latest review's changes and the full change history.
 
-Everything runs in the visitor's browser. Nothing is sent to a server.
+The plan is calculated in the visitor's browser: role, level, goal and saved items stay there. Visits are counted with GoatCounter, which records the page or tab opened (and a few actions, such as changing the language), not the visitor's choices. The feedback form is a Google Form.
 
 ## Scoring
 
-Score = 2 × Role value + 2 × Italy demand + Maturity − Effort
+Score = 2 × Role value + 2 × Italy demand + Settled − Time + Level (+ data points for data-focused plans)
 
-- Role value (1–5): how much the topic matters for the target role (author's judgment, one weight per role).
-- Italy demand (1–5): evidence from Italian law and tenders (D.Lgs. 36/2023 art. 43), UNI 11337 roles and Italian job ads. With only foreign evidence the maximum is 3.
-- Maturity: Standard or Established +3, Emerging +2, Experimental 0.
-- Effort: Low 0, Medium −1, High −2.
-- Verdict: Learn now ≥ 18, Learn later 13–17, Watch 7–12, Ignore ≤ 6.
+- Role value (1–5): how much the topic matters for the target role (author's judgment, one weight per role). For the data goal: two thirds BIM data manager, one third current role.
+- Italy demand (1–5): one written rule, checked by `scripts/validate-radar.js` through the field `demandBasis`. 5: public-works law requires or names it, or half or more of the sampled ads. 4: a quarter to half of the ads, or law or official documents ask for this kind of work. 3: 10–25% of the ads, one official document or adopted standard, or two ads for a single-discipline skill. 2: fewer ads or only foreign or industry evidence. 1: none.
+- Settled: Standard or Established +3, Emerging +2, Experimental 0.
+- Time: Low 0, Medium −1, High −2.
+- Level: points by category and level (`LEVEL_ADJ`, `LEVEL_ADJ_ID` in `app.js`).
+- Data points: data focus +3 for five data skills; data path +4, +3, +2 for its three steps (data goal).
+- Verdict: Learn now ≥ 18 (at most 5 skills), Learn later 13–17, Watch 7–12, Ignore ≤ 6.
+- Equal scores: earlier data path step, stronger evidence, shorter time, higher role value, then alphabetical order (English name).
+- `only` in a topic limits it to some roles (today: three MEP skills for MEP modelers).
+
+The full method, with every rule for goals and levels, is on the site under Reference → How verdicts are decided.
 
 ## Files
 
@@ -35,7 +41,7 @@ Score = 2 × Role value + 2 × Italy demand + Maturity − Effort
 | `index.html` | Page layout and design |
 | `app.js` | Scoring, roadmap and rendering logic |
 | `radar.json` | The data: topics, facts, sources, role weights and change history |
-| `game.js` | The optional Career snake game |
+| `game.js` | The optional game “Promoted!” |
 | `scripts/build-pages.js` | Builds the static guide pages (English and Italian) and `sitemap.xml` from `radar.json` |
 | `scripts/pages-it.json` | Short “what it is” intros (English and Italian) and Italian text for the guide pages |
 | `scripts/pages-dates.json` | Generated: the date each guide page's content last changed, used for the sitemap |

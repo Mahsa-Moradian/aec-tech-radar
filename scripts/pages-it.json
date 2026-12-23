@@ -83,6 +83,9 @@
   "scan2bim": "Nuvole di punti e scan-to-BIM",
   "solibri": "Model checking basato su regole (Solibri)",
   "accadmin": "Amministrazione di hub e progetti Autodesk Forma / ACC",
-  "cobie": "COBie (dati di consegna per il facility management)"
+  "cobie": "COBie (dati di consegna per il facility management)",
+  "revitmep": "Sistemi e connettori MEP in Revit (canali, tubazioni, elettrico)",
+  "mepparams": "Parametri, famiglie e abachi MEP",
+  "mepopenings": "Coordinamento delle forometrie tra impianti e strutture"
  }
 }

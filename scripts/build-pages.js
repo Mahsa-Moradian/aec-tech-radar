@@ -24,15 +24,15 @@ const EVR = {Strong:2, Medium:1, Weak:0};
 const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 'Watch' : 'Ignore';
 // the guide pages show a mid-level professional (the site also adjusts by level: see LEVEL_ADJ in app.js)
 const MID = {'Standards & methods': 1, 'Regulation': 1, 'openBIM': 1, 'Modelling & coordination': -2};
-const MID_ID = {revit: -3, clash: 0};
+const MID_ID = {revit: -3, clash: 0, mepopenings: 0};
 const midAdj = t => MID_ID[t.id] !== undefined ? MID_ID[t.id] : (MID[t.cat] || 0);
 // BIM data manager: data skills +3 and at most 2 standards or laws "Learn now" (as dataFocus in app.js)
 const DATA_SKILLS = ['qaqc','powerbi','sql','python','dynamo'];
 const STD_LAW = new Set(['iso19650','uni11337','iso7817','art43','cam']);
 function scored(role){
   const key = ROLES[role], dm = key === 'dm';
-  return data.topics.map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort] + midAdj(t) + (dm && DATA_SKILLS.includes(t.id) ? 3 : 0); return {...t, score, v: verdict(score)}; })
-    .sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || a.topic.localeCompare(b.topic))
+  return data.topics.filter(t => !t.only || t.only.includes(role)).map(t => { const score = 2*t.w[key] + 2*t.demand + MAT[t.maturity] - EFF[t.effort] + midAdj(t) + (dm && DATA_SKILLS.includes(t.id) ? 3 : 0); return {...t, score, v: verdict(score)}; })
+    .sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || b.w[key] - a.w[key] || a.topic.localeCompare(b.topic))
     .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= 5 ? {...t, v: 'Learn later'} : t)
     .map((t, i, arr) => dm && t.v === 'Learn now' && STD_LAW.has(t.id) && arr.slice(0, i).filter(x => x.v === 'Learn now' && STD_LAW.has(x.id)).length >= 2 ? {...t, v: 'Learn later'} : t);
 }
