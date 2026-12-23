@@ -33,6 +33,7 @@ Score = 2 × Role value + 2 × Italy demand + Settled − Time + Level (+ data p
 - One-line definitions: `DEF` in `app.js` (English and Italian), one for every topic. First steps for seniors: `nextSenior` in `radar.json`.
 - `scripts/check-plans.js` (part of `npm run check`) builds every plan and stops if a “Learn now” skill is missing from its roadmap or comes before one it needs.
 - Prerequisites: `needs` (moves in front in the roadmap) and `helps` (text only) in `radar.json`; the author's judgement.
+- `KNOW` in `app.js`: one practical test per skill (English and Italian), shown on the cards and before “I already know this”; `MEP_SYS`: the exercises for each MEP system. Both are the author's judgement.
 - `node scripts/sensitivity.js` shows how the plans change with other weights; its results are quoted on the method page.
 - Verdict: Learn now ≥ 18 (at most 5 skills), Learn later 13–17, Watch 7–12, Ignore ≤ 6.
 - Equal scores: earlier data path step, stronger evidence, shorter time, higher role value, then alphabetical order (English name).

@@ -454,6 +454,14 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .sub .cnt{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent);color:var(--on);vertical-align:1px}
 .sprof{font-size:14px;margin:0}
 @media(max-width:520px){.steps .sic{display:none}.steps li a{grid-column:2}}
+/* practical tests */
+.ktest{display:block;font-size:14px;border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+label[hidden]{display:none!important}
+#knowDlg{width:min(480px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);color:var(--ink)}
+#knowDlg::backdrop{background:rgba(0,20,28,.55)}
+#knowDlg h2{margin:0 0 8px;font-size:22px}#knowDlg p{margin:0 0 10px}
+#knowDlg .kq{font-weight:600;border-left:3px solid var(--accent);padding-left:10px}
+.kbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 /* alignment, 23 Dec 2026 */
 details.topic summary .pill{justify-self:start}
 details.topic summary{grid-template-columns:var(--pillw,118px) minmax(0,1fr) auto}
@@ -564,6 +572,10 @@ html[lang=it]{--pillw:158px}
             </select>
           </label>
           <p class="full small muted" style="margin:0">Market: <b>Italy</b>. Laws, certifications and job demand are researched for Italy only.</p>
+          <label class="full" id="sysW" hidden><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span id="l-sys">Your main system</span></span>
+            <select id="sys"><option value="all" selected>All systems / not sure</option><option value="hvac">HVAC</option><option value="plumb">Plumbing and drainage</option><option value="elec">Electrical</option><option value="fire">Fire protection</option></select>
+          </label>
+          <p class="full small muted" id="sysNote" style="margin:0" hidden></p>
           <p class="full small muted" id="dmNote" style="margin:0" hidden></p>
         </form>
         <p style="margin-top:16px"><a class="btn" href="#plan">2 · See my plan</a></p>
@@ -744,7 +756,7 @@ html[lang=it]{--pillw:158px}
           <p><b>BIM management and senior level.</b> The two BIM management skills are shown to specialists, coordinators, BIM managers, CDE managers and data managers (mid level +1, senior +2). Senior coordinators, BIM managers and CDE managers usually know ISO 19650, UNI 11337 and art. 43 already: these get “Check what changed” instead of a place in the roadmap, except for the UNI 11337 goal. Coordinators who want to get stronger in their role always have clash detection in phase 1. BIM managers and BIM data managers do not see the goal “Move to the next role”, and BIM data managers do not see the BIM data goal either, because they would repeat the same plan. For junior and mid-level BIM data managers, Python is always “Learn now”.</p><p><b>Demand in Italy, from 1 to 5.</b> The highest line that applies decides. <b>5</b>: Italian public-works law requires it or names it, or it is in at least half of the sampled job ads. <b>4</b>: a quarter to half of the ads, or Italian law or official documents ask for this kind of work. <b>3</b>: 10% to 25% of the ads, one Italian official document or adopted standard, or at least two Italian job ads for a skill of a single discipline. <b>2</b>: fewer ads, or only foreign, vendor or industry evidence. <b>1</b>: no evidence. The sample is small (25 ads), so one or two ads can change a rating. Three MEP skills are shown and scored only for MEP modelers; for the goal “Get stronger in my current role”, their roadmap always has at least one of them.</p><p>Learn now: the 5 highest-scoring skills, if they have 18 or more. Other skills with 18 or more become Learn later, so the answer to “what should I learn now?” stays short. Learn later: 13 to 17. Watch: 7 to 12. Ignore: 6 or less. In the list and in the roadmap, “Learn now” skills come first; the others follow by score. A rule for your goal can make one of two skills with the same score “Learn now” and the other “Learn later”. When score and verdict are equal, the skills have equal priority. To set an order, these rules apply one after the other: the earlier step of your data path, stronger evidence, a shorter time to learn, a higher value for the role and, last, alphabetical order of the English name (a fixed rule, not a judgement of value).</p>
         </details>
         <p><b>Roadmap</b> Six skills you don't know yet, two per phase, mostly in score order; the rules for your goal and level, described here, can move a skill earlier or later. Each phase has one main focus; a second skill marked Learn later is an optional extension. Skills you mark “I already know this” leave the plan and the next one takes their place. For junior levels, skills that take 3 months or more go to the last phase. The goal picks the target role; the UNI 11337 goal makes phase 1 UNI 11337 (main focus) + ISO 19650, and the other four skills follow the scores. Junior modelers with the data goal start with Revit (main focus) + Dynamo, because the data tools run in Revit, and then have at least Python, SQL and QA/QC. Skills that open phase 1 by these rules count as “Learn now”.</p>
-        <p><b>What to learn first</b> Some skills build on others: for example, CDE management builds on ISO 19650, and Dynamo on Revit basics. If a plan puts a skill before the one it builds on, the basic one moves in front, but never ahead of a “Learn now” skill when it is not “Learn now” itself; the scores and the six skills stay the same. If something you need is not in your plan, or comes later, the roadmap tells you. These links are my judgement, not measured data.</p><p><b>How stable are the plans?</b> The weights (2 for value, 2 for demand) are my choice. I tested other weights on all 87 plans. With 2.5 and 1.5, or 1.5 and 2.5, on average 5.6 and 5.4 of the 6 skills stay the same; with 3 and 1, or 1 and 3, 5.3 and 4.7. The order changes more often. So trust the group of six skills more than their exact order.</p><p><b>Kinds of information</b> Each reason says where it comes from: Italian law or official documents, sampled job ads, limited evidence, the author’s estimate or the author’s judgement. The verdict and the plan are recommendations of this site, not facts.</p><p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says “not verified” or <b>_</b>.</p>
+        <p><b>What to learn first</b> Some skills build on others: for example, CDE management builds on ISO 19650, and Dynamo on Revit basics. If a plan puts a skill before the one it builds on, the basic one moves in front, but never ahead of a “Learn now” skill when it is not “Learn now” itself; the scores and the six skills stay the same. If something you need is not in your plan, or comes later, the roadmap tells you. These links are my judgement, not measured data.</p><p><b>When do you know a skill?</b> There are three steps: 1. I understand it (I can explain it); 2. I can do it (I pass the practical test on the card without a video or help); 3. I can use it at work (I did it on another project and someone checked it). On this site a skill counts as known from step 2. The 9-month plan, at about 5 hours a week, is about 195 hours, or about 32 per skill: it leads to step 2, not to expert level. The tests are my judgement, not an official exam.</p><p><b>Building services (MEP)</b> MEP modelers choose their main system. The exercise, the result and the test change, not the scores, because demand for each system was not measured. Every MEP plan has at least one MEP skill when a place is free.</p><p><b>How stable are the plans?</b> The weights (2 for value, 2 for demand) are my choice. I tested other weights on all 87 plans. With 2.5 and 1.5, or 1.5 and 2.5, on average 5.6 and 5.5 of the 6 skills stay the same; with 3 and 1, or 1 and 3, 5.3 and 4.8. The order changes more often. So trust the group of six skills more than their exact order.</p><p><b>Kinds of information</b> Each reason says where it comes from: Italian law or official documents, sampled job ads, limited evidence, the author’s estimate or the author’s judgement. The verdict and the plan are recommendations of this site, not facts.</p><p><b>Tools and plugins</b> Listed when an official vendor page confirms them. A date or price that could not be confirmed says “not verified” or <b>_</b>.</p>
       </div>
       <p class="small muted" style="max-width:75ch;margin-top:16px">Download all the data: <a href="radar.json">radar.json</a>.</p>
     </div>
@@ -828,7 +840,8 @@ html[lang=it]{--pillw:158px}
   </div>
   <p class="sr" id="pmLive" role="status" aria-live="polite"></p>
 </dialog>
-<script src="app.js?v=2026-12-23k"></script>
+<dialog id="knowDlg" aria-labelledby="knowT"></dialog>
+<script src="app.js?v=2026-12-23l"></script>
 <script src="game.js?v=2026-12-22z5"></script>
 </body>
 </html>

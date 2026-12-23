@@ -1399,6 +1399,28 @@
  "changes": [
   {
    "date": "2026-12-23",
+   "topic": "When you know a skill",
+   "kind": "Method change",
+   "text": "Every skill now has a short practical test (“You know it when you can…”). Before a skill leaves the plan with “I already know this”, the site shows the test. The method page explains the three steps and what 9 months can and cannot give.",
+   "effect": "Scores unchanged",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "MEP systems",
+   "kind": "Method change",
+   "text": "MEP modelers choose their main system: HVAC, plumbing and drainage, electrical or fire protection. The Revit exercise, the result and the test change; the scores do not, because demand for each system was not measured. MEP plans now have at least one MEP skill when a place is free. Two checked MEP courses added.",
+   "effect": "New MEP skill in some MEP plans",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
    "topic": "What to learn first",
    "kind": "Method change",
    "text": "Skills now have prerequisites (“learn first”) and helpful skills. When a plan put a skill before the one it builds on, the basic one now moves in front (never ahead of a “Learn now” skill when it is not one itself); scores and the six skills do not change. The summary, the radar and the skills list now use the same order as the roadmap. The page “How verdicts are decided” also shows how stable the plans are when the weights change, and each reason is marked as official source, job ads, estimate or author’s judgement.",
@@ -2611,6 +2633,38 @@
    "checked": "2026-12-23",
    "rating": null,
    "ratingCount": null,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "revitmep",
+    "mepparams"
+   ],
+   "name": "Revit MEP 2025 from Zero to Hero",
+   "provider": "Udemy (Munir Hamad)",
+   "url": "https://www.udemy.com/course/revit-mep-2025-from-zero-to-hero/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "10 h 55 m, updated Jan 2025. HVAC, plumbing, fire protection and electrical; schedules and MEP families.",
+   "checked": "2026-12-23",
+   "rating": 4.7,
+   "ratingCount": 183,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "revitmep",
+    "mepparams"
+   ],
+   "name": "Revit MEP Full Course: Zero to Advanced Project Modeling",
+   "provider": "Udemy (Amir Karami)",
+   "url": "https://www.udemy.com/course/revit-mep-full-course-zero-to-advanced-project-modeling/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "11 h 37 m, updated Nov 2026. HVAC, plumbing, drainage, firefighting and electrical on one project.",
+   "checked": "2026-12-23",
+   "rating": 4.3,
+   "ratingCount": 75,
    "kind": "course"
   },
   {
