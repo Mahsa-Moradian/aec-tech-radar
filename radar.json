@@ -136,7 +136,7 @@
    "maturity": "Standard",
    "effort": "Low",
    "evidence": "Strong",
-   "status": "Since 1 Jan 2025 BIM is mandatory for works with estimated cost above EUR 2 million (threshold set by D.Lgs. 209/2024); not for maintenance unless the asset was built with BIM. MIT guidelines on art. 43 published in 2026. OICE 9th report (reported 13 Apr 2026): 638 BIM tenders in 2025 worth EUR 1,496 million; 27% of engineering/architecture service tenders (13.2% in 2024); 35% included a capitolato informativo.",
+   "status": "Since 1 Jan 2025 BIM is mandatory for new works and for work on existing buildings with estimated cost above EUR 2 million (threshold set by D.Lgs. 209/2024). For protected heritage buildings (art. 10, c. 1, D.Lgs. 42/2004) the threshold is instead the EU works threshold of art. 14, c. 1, let. a): EUR 5,404,000 from 1 Jan 2026. Not for ordinary or extraordinary maintenance unless the asset was built with BIM. MIT guidelines on art. 43 published in 2026. OICE 9th report (reported 13 Apr 2026): 638 BIM tenders in 2025 worth EUR 1,496 million; 27% of engineering/architecture service tenders (13.2% in 2024); 35% included a capitolato informativo.",
    "next": "Read art. 43 and Allegato I.9; skim the MIT guidelines.",
    "sources": [
     [
@@ -150,10 +150,18 @@
     [
      "LavoriPubblici: OICE report on 2025 BIM tenders",
      "https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838"
+    ],
+    [
+     "European Commission: EU works threshold EUR 5,404,000 from 1 Jan 2026 (C(2025) 7085)",
+     "https://data.consilium.europa.eu/doc/document/ST-14409-2025-INIT/it/pdf"
+    ],
+    [
+     "Regione Veneto: EU thresholds from 1 Jan 2026",
+     "https://www.regione.veneto.it/web/lavori-pubblici/soglie-comunitarie"
     ]
    ],
    "sourceDate": "2026-04-13",
-   "reviewed": "2026-12-21",
+   "reviewed": "2026-12-23",
    "w": {
     "arc": 2,
     "str": 2,
@@ -1028,6 +1036,28 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-23",
+   "topic": "Bivio BIM method",
+   "kind": "Update",
+   "text": "Skills with the same score and verdict are now shown as one group with equal priority, and the order used to choose where to start is explained. The last tie-break now uses the English skill name in both languages, so the Italian site gives the same plans as the English one (before, 4 of 96 profiles differed).",
+   "effect": "Italian plans for 4 profiles now match the English ones",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "BIM obligation in Italian public works (art. 43)",
+   "kind": "Correction",
+   "text": "The card gave only the EUR 2 million threshold. Added that the obligation also covers work on existing buildings, and that protected heritage buildings use the EU works threshold of art. 14, c. 1, let. a): EUR 5,404,000 from 1 Jan 2026. The art. 43 wording was checked on codiceappalti.it; not verified on Normattiva.",
+   "effect": "No score change",
+   "source": [
+    "European Commission: C(2025) 7085",
+    "https://data.consilium.europa.eu/doc/document/ST-14409-2025-INIT/it/pdf"
+   ]
+  },
   {
    "date": "2026-12-22",
    "topic": "ISO 19650, QA/QC",
@@ -2943,8 +2973,8 @@
     "date": "2026-12-18",
     "status": "Proposal, not in force",
     "title": "EU procurement regulation proposal: BIM only from €25 million",
-    "text": "Article 65 of the European Commission's proposed public procurement regulation (COM(2026) 590) would make BIM mandatory during the execution of public works of at least €25 million, with exceptions. Italian law already requires BIM for new works above €2 million. OICE asks that the EU threshold be a minimum, so Italy can keep its lower one.",
-    "why": "If the proposal became a regulation as written, it could conflict with the Italian €2 million threshold. Nothing changes today.",
+    "text": "Article 65 of the European Commission's proposed public procurement regulation (COM(2026) 590) would make BIM mandatory during the execution of public works of at least €25 million, with exceptions. Italian law already requires BIM above €2 million, for new works and for work on existing buildings (for protected heritage buildings the EU threshold applies). OICE asks that the EU threshold be a minimum, so Italy can keep its lower one.",
+    "why": "If the proposal became a regulation as written, it could conflict with the Italian thresholds. Nothing changes today.",
     "topics": [
      "art43"
     ],
