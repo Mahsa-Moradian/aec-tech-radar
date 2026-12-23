@@ -154,6 +154,13 @@ if (data.italyNow){
   }
 }
 
+// prerequisites: known skills only, never the skill itself, and no circles
+const byId = Object.fromEntries((data.topics || []).map(t => [t.id, t]));
+for (const t of data.topics || []) for (const k of ['needs','helps']) for (const id of t[k] || []) if (!byId[id] || id === t.id) errors.push(`${t.id}: ${k} has an unknown skill (${id})`);
+const seen = {};
+const walk = (id, trail) => { if (trail.includes(id)) { errors.push(`needs: circle ${trail.concat(id).join(' > ')}`); return; } if (seen[id]) return; for (const n of (byId[id] || {}).needs || []) walk(n, trail.concat(id)); seen[id] = true; };
+Object.keys(byId).forEach(id => walk(id, []));
+
 if (data.jobSample){
   const J = data.jobSample;
   if (!isDate(J.date || '') || !/^https:\/\//.test(J.url || '') || !(J.n > 0)) errors.push('jobSample: needs a date, an https url and n > 0');

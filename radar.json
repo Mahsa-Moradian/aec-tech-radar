@@ -86,7 +86,10 @@
     "dm": "Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5), then look at how your CDE exposes this data for reports and checks."
    },
    "demandBasis": "law",
-   "nextSenior": "Audit your company's CDE on one live project against ISO 19650-2: container states, metadata, naming and permissions. List the 5 main gaps and who fixes each one."
+   "nextSenior": "Audit your company's CDE on one live project against ISO 19650-2: container states, metadata, naming and permissions. List the 5 main gaps and who fixes each one.",
+   "needs": [
+    "iso19650"
+   ]
   },
   {
    "id": "uni11337",
@@ -137,7 +140,10 @@
     "dm": "Learn how UNI 11337 organises information content and flows; BIM data manager is not one of the four certified UNI roles, so a certification here is optional."
    },
    "demandBasis": "law",
-   "nextCheck": "Check two 2026 parts against your company's procedures: UNI 11337-8 (management systems, replaces UNI/PdR 74:2019) and UNI 11337-11 (e-Permit)."
+   "nextCheck": "Check two 2026 parts against your company's procedures: UNI 11337-8 (management systems, replaces UNI/PdR 74:2019) and UNI 11337-11 (e-Permit).",
+   "helps": [
+    "iso19650"
+   ]
   },
   {
    "id": "art43",
@@ -338,7 +344,10 @@
    },
    "sourceNote": "The job-ad sources are from 2022. No newer source was found on 22 Dec 2026; the demand rating needs a new check.",
    "limitedEvidence": true,
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "helps": [
+    "qaqc"
+   ]
   },
   {
    "id": "sql",
@@ -404,7 +413,10 @@
     "cde": 3,
     "dm": 5
    },
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "needs": [
+    "ifc43"
+   ]
   },
   {
    "id": "pyrevit",
@@ -439,7 +451,14 @@
     "cde": 2,
     "dm": 4
    },
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "needs": [
+    "revit",
+    "python"
+   ],
+   "helps": [
+    "dynamo"
+   ]
   },
   {
    "id": "assetinfo",
@@ -473,7 +492,10 @@
     "cde": 4,
     "dm": 4
    },
-   "demandBasis": "doc"
+   "demandBasis": "doc",
+   "needs": [
+    "iso19650"
+   ]
   },
   {
    "id": "dynamo",
@@ -505,7 +527,10 @@
     "dm": 3
    },
    "demandBasis": "ads",
-   "nextSenior": "Choose one task that your whole team repeats, automate it in Dynamo, and write a one-page guide so that others can use it."
+   "nextSenior": "Choose one task that your whole team repeats, automate it in Dynamo, and write a one-page guide so that others can use it.",
+   "needs": [
+    "revit"
+   ]
   },
   {
    "id": "iso7817",
@@ -541,7 +566,10 @@
     "dm": 4
    },
    "courseNote": "No current course found on 22 Dec 2026 (the UNITRAIN course on EN 17412-1 was a single session in June 2022).",
-   "demandBasis": "doc"
+   "demandBasis": "doc",
+   "helps": [
+    "iso19650"
+   ]
   },
   {
    "id": "bsdd",
@@ -578,7 +606,10 @@
     "dm": 4
    },
    "courseNote": "No good course found on 22 Dec 2026. The official bSDD repository has an import tutorial.",
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "helps": [
+    "ifc43"
+   ]
   },
   {
    "id": "bcf",
@@ -613,7 +644,10 @@
     "cde": 3,
     "dm": 3
    },
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "helps": [
+    "clash"
+   ]
   },
   {
    "id": "ifcopenshell",
@@ -648,7 +682,11 @@
     "cde": 2,
     "dm": 4
    },
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "needs": [
+    "ifc43",
+    "python"
+   ]
   },
   {
    "id": "mcp",
@@ -683,7 +721,11 @@
     "dm": 4
    },
    "courseNote": "No good course found on 22 Dec 2026.",
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "helps": [
+    "revit",
+    "python"
+   ]
   },
   {
    "id": "aecdm",
@@ -717,7 +759,10 @@
     "cde": 3,
     "dm": 4
    },
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "needs": [
+    "python"
+   ]
   },
   {
    "id": "speckle",
@@ -749,7 +794,10 @@
    },
    "limitedEvidence": true,
    "courseNote": "No good course found on 22 Dec 2026.",
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "helps": [
+    "python"
+   ]
   },
   {
    "id": "twins",
@@ -784,7 +832,11 @@
     "dm": 3
    },
    "courseNote": "No good course found on 22 Dec 2026.",
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "helps": [
+    "assetinfo",
+    "ifc43"
+   ]
   },
   {
    "id": "ifc5",
@@ -821,7 +873,10 @@
     "dm": 3
    },
    "courseNote": "No course found on 22 Dec 2026: IFC5 is still an alpha.",
-   "demandBasis": "none"
+   "demandBasis": "none",
+   "needs": [
+    "ifc43"
+   ]
   },
   {
    "id": "cam",
@@ -904,7 +959,10 @@
     "cde": 1,
     "dm": 2
    },
-   "demandBasis": "docs"
+   "demandBasis": "docs",
+   "helps": [
+    "revit"
+   ]
   },
   {
    "id": "solibri",
@@ -942,7 +1000,11 @@
     "cde": 3,
     "dm": 4
    },
-   "demandBasis": "docs"
+   "demandBasis": "docs",
+   "helps": [
+    "ifc43",
+    "qaqc"
+   ]
   },
   {
    "id": "accadmin",
@@ -977,7 +1039,10 @@
     "dm": 3
    },
    "demandBasis": "ads",
-   "nextSenior": "Write a standard ACC project template for your company (folders, permissions, naming, review workflow) and test it on one project."
+   "nextSenior": "Write a standard ACC project template for your company (folders, permissions, naming, review workflow) and test it on one project.",
+   "needs": [
+    "cde"
+   ]
   },
   {
    "id": "cobie",
@@ -1011,7 +1076,11 @@
     "cde": 3,
     "dm": 4
    },
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "helps": [
+    "assetinfo",
+    "ifc43"
+   ]
   },
   {
    "id": "revit",
@@ -1134,7 +1203,10 @@
    "only": [
     "mod-mep"
    ],
-   "demandBasis": "disc"
+   "demandBasis": "disc",
+   "needs": [
+    "revit"
+   ]
   },
   {
    "id": "mepparams",
@@ -1177,7 +1249,10 @@
    "only": [
     "mod-mep"
    ],
-   "demandBasis": "disc"
+   "demandBasis": "disc",
+   "needs": [
+    "revitmep"
+   ]
   },
   {
    "id": "mepopenings",
@@ -1218,7 +1293,13 @@
    "only": [
     "mod-mep"
    ],
-   "demandBasis": "weak"
+   "demandBasis": "weak",
+   "needs": [
+    "revitmep"
+   ],
+   "helps": [
+    "clash"
+   ]
   },
   {
    "id": "infoplans",
@@ -1260,7 +1341,14 @@
     "dm"
    ],
    "demandBasis": "law",
-   "nextSenior": "Take a real public capitolato informativo, write a 2-page oGI outline that answers it, then turn it into a reusable template for your company's tenders."
+   "nextSenior": "Take a real public capitolato informativo, write a 2-page oGI outline that answers it, then turn it into a reusable template for your company's tenders.",
+   "needs": [
+    "iso19650"
+   ],
+   "helps": [
+    "art43",
+    "uni11337"
+   ]
   },
   {
    "id": "bimorg",
@@ -1301,10 +1389,25 @@
     "cde",
     "dm"
    ],
-   "demandBasis": "law"
+   "demandBasis": "law",
+   "helps": [
+    "iso19650",
+    "uni11337"
+   ]
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-23",
+   "topic": "What to learn first",
+   "kind": "Method change",
+   "text": "Skills now have prerequisites (“learn first”) and helpful skills. When a plan put a skill before the one it builds on, the basic one now moves in front (never ahead of a “Learn now” skill when it is not one itself); scores and the six skills do not change. The page “How it works” also shows how stable the plans are when the weights change, and each reason is marked as official source, job ads, estimate or author’s judgement.",
+   "effect": "Order of some roadmaps",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
   {
    "date": "2026-12-23",
    "topic": "BIM data manager, junior and mid",
