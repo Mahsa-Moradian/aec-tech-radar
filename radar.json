@@ -1,5 +1,5 @@
 {
- "lastReview": "2026-12-22",
+ "lastReview": "2026-12-23",
  "country": "Italy",
  "topics": [
   {
@@ -44,7 +44,8 @@
    },
    "nextBy": {
     "mod": "Read the parts of ISO 19650-2 that affect your daily work: information requirements, naming and the status of files you share; the rest of the series can come later."
-   }
+   },
+   "demandBasis": "law"
   },
   {
    "id": "cde",
@@ -81,7 +82,8 @@
    "nextBy": {
     "mod": "Learn how your company's ACDat works: where you save, file naming, and container statuses (work in progress, shared, published).",
     "dm": "Learn container states, metadata and naming (ISO 19650-2, UNI 11337-5), then look at how your CDE exposes this data for reports and checks."
-   }
+   },
+   "demandBasis": "law"
   },
   {
    "id": "uni11337",
@@ -126,7 +128,8 @@
     "mgr": "Check the requirements for BIM Manager certification at an accredited body.",
     "cde": "Check the requirements for CDE Manager certification at an accredited body.",
     "dm": "Learn how UNI 11337 organises information content and flows; BIM data manager is not one of the four certified UNI roles, so a certification here is optional."
-   }
+   },
+   "demandBasis": "law"
   },
   {
    "id": "art43",
@@ -171,7 +174,8 @@
     "mgr": 5,
     "cde": 4,
     "dm": 4
-   }
+   },
+   "demandBasis": "law"
   },
   {
    "id": "ifc43",
@@ -192,6 +196,10 @@
      "Nordic BIM: IFC 4.3",
      "https://www.nordicbim.com/knowledge/en/ifc-4.3",
      "unverified"
+    ],
+    [
+     "codiceappalti.it: art. 43 text (platforms must work with open, non-proprietary formats)",
+     "https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649"
     ]
    ],
    "sourceDate": "2024-03",
@@ -205,17 +213,18 @@
     "mgr": 4,
     "cde": 3,
     "dm": 5
-   }
+   },
+   "demandBasis": "docs"
   },
   {
    "id": "python",
    "topic": "Python for BIM data",
    "cat": "Automation & coding",
-   "demand": 4,
+   "demand": 3,
    "maturity": "Established",
    "effort": "High",
    "evidence": "Medium",
-   "status": "Python (often with SQL and Power BI) is a requirement in BIM data roles, e.g. BIM data engineer ads asking for Python data analysis, BIM manager ads asking for Dynamo/Python/Revit API scripting. Italian demand not measured.",
+   "status": "Python (often with SQL and Power BI) is a requirement in BIM data roles abroad, for example BIM data engineer ads that ask for Python data analysis. Italian demand: 4 of 25 Italian BIM job ads in the LinkedIn sample (22 Dec 2026) asked for Python. This is a small sample, not market statistics.",
    "next": "pandas: read a Revit schedule export, check rules, output a report.",
    "sources": [
     [
@@ -229,7 +238,7 @@
     ]
    ],
    "sourceDate": "2026-06-29",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-23",
    "w": {
     "arc": 2,
     "str": 2,
@@ -239,7 +248,8 @@
     "mgr": 2,
     "cde": 3,
     "dm": 5
-   }
+   },
+   "demandBasis": "ads"
   },
   {
    "id": "qaqc",
@@ -280,13 +290,14 @@
     "mgr": 4,
     "cde": 4,
     "dm": 5
-   }
+   },
+   "demandBasis": "docs"
   },
   {
    "id": "powerbi",
    "topic": "Power BI for BIM dashboards",
    "cat": "Data & analytics",
-   "demand": 3,
+   "demand": 2,
    "maturity": "Established",
    "effort": "Low",
    "evidence": "Medium",
@@ -311,13 +322,14 @@
     "dm": 4
    },
    "sourceNote": "The job-ad sources are from 2022. No newer source was found on 22 Dec 2026; the demand rating needs a new check.",
-   "limitedEvidence": true
+   "limitedEvidence": true,
+   "demandBasis": "ads"
   },
   {
    "id": "sql",
    "topic": "SQL and relational data modelling",
    "cat": "Data & analytics",
-   "demand": 3,
+   "demand": 2,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
@@ -342,13 +354,14 @@
     "cde": 3,
     "dm": 5
    },
-   "limitedEvidence": true
+   "limitedEvidence": true,
+   "demandBasis": "weak"
   },
   {
    "id": "ids",
    "topic": "IDS 1.0 (Information Delivery Specification)",
    "cat": "openBIM",
-   "demand": 3,
+   "demand": 2,
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
@@ -375,13 +388,14 @@
     "mgr": 4,
     "cde": 3,
     "dm": 5
-   }
+   },
+   "demandBasis": "weak"
   },
   {
    "id": "pyrevit",
    "topic": "Revit API and pyRevit",
    "cat": "Automation & coding",
-   "demand": 3,
+   "demand": 2,
    "maturity": "Established",
    "effort": "High",
    "evidence": "Medium",
@@ -409,7 +423,8 @@
     "mgr": 2,
     "cde": 2,
     "dm": 4
-   }
+   },
+   "demandBasis": "ads"
   },
   {
    "id": "assetinfo",
@@ -442,7 +457,8 @@
     "mgr": 4,
     "cde": 4,
     "dm": 4
-   }
+   },
+   "demandBasis": "doc"
   },
   {
    "id": "dynamo",
@@ -472,7 +488,8 @@
     "mgr": 2,
     "cde": 1,
     "dm": 3
-   }
+   },
+   "demandBasis": "ads"
   },
   {
    "id": "iso7817",
@@ -507,7 +524,8 @@
     "cde": 3,
     "dm": 4
    },
-   "courseNote": "No current course found on 22 Dec 2026 (the UNITRAIN course on EN 17412-1 was a single session in June 2022)."
+   "courseNote": "No current course found on 22 Dec 2026 (the UNITRAIN course on EN 17412-1 was a single session in June 2022).",
+   "demandBasis": "doc"
   },
   {
    "id": "bsdd",
@@ -543,13 +561,14 @@
     "cde": 3,
     "dm": 4
    },
-   "courseNote": "No good course found on 22 Dec 2026. The official bSDD repository has an import tutorial."
+   "courseNote": "No good course found on 22 Dec 2026. The official bSDD repository has an import tutorial.",
+   "demandBasis": "weak"
   },
   {
    "id": "bcf",
    "topic": "BCF (BIM Collaboration Format)",
    "cat": "openBIM",
-   "demand": 3,
+   "demand": 2,
    "maturity": "Standard",
    "effort": "Low",
    "evidence": "Medium",
@@ -577,7 +596,8 @@
     "mgr": 3,
     "cde": 3,
     "dm": 3
-   }
+   },
+   "demandBasis": "weak"
   },
   {
    "id": "ifcopenshell",
@@ -611,7 +631,8 @@
     "mgr": 2,
     "cde": 2,
     "dm": 4
-   }
+   },
+   "demandBasis": "weak"
   },
   {
    "id": "mcp",
@@ -645,7 +666,8 @@
     "cde": 2,
     "dm": 4
    },
-   "courseNote": "No good course found on 22 Dec 2026."
+   "courseNote": "No good course found on 22 Dec 2026.",
+   "demandBasis": "weak"
   },
   {
    "id": "aecdm",
@@ -678,7 +700,8 @@
     "mgr": 2,
     "cde": 3,
     "dm": 4
-   }
+   },
+   "demandBasis": "weak"
   },
   {
    "id": "speckle",
@@ -709,7 +732,8 @@
     "dm": 3
    },
    "limitedEvidence": true,
-   "courseNote": "No good course found on 22 Dec 2026."
+   "courseNote": "No good course found on 22 Dec 2026.",
+   "demandBasis": "weak"
   },
   {
    "id": "twins",
@@ -743,7 +767,8 @@
     "cde": 3,
     "dm": 3
    },
-   "courseNote": "No good course found on 22 Dec 2026."
+   "courseNote": "No good course found on 22 Dec 2026.",
+   "demandBasis": "weak"
   },
   {
    "id": "ifc5",
@@ -779,7 +804,8 @@
     "cde": 2,
     "dm": 3
    },
-   "courseNote": "No course found on 22 Dec 2026: IFC5 is still an alpha."
+   "courseNote": "No course found on 22 Dec 2026: IFC5 is still an alpha.",
+   "demandBasis": "none"
   },
   {
    "id": "cam",
@@ -789,9 +815,13 @@
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
-   "status": "DM 24 November 2025 (GU n. 281, 3 Dec 2025) replaces DM 23 June 2022 as amended by DM 5 August 2024. Mandatory in public design and works contracts under art. 57 of D.Lgs. 36/2023 from early February 2026 (ANCE and CNI give 2 Feb 2026; another source gives 1 Feb). New chapters include dual water networks (2.3.14), rainwater harvesting (2.3.15), taps and sanitaryware (2.4.16) and building systems (2.4.17). The decree summaries checked do not mention BIM; using the model to document CAM compliance is practice, not a stated requirement.",
-   "next": "Read the CAM criteria for your discipline, then add the needed properties (recycled content, product certifications) to your model and schedules.",
+   "status": "DM 24 November 2025 (GU n. 281, 3 Dec 2025) replaces DM 23 June 2022 as amended by DM 5 August 2024. Mandatory in public design and works contracts under art. 57 of D.Lgs. 36/2023 from early February 2026 (most sources give 2 Feb 2026; another gives 1 Feb). Criterion 2.1.3, “Progettazione in BIM”, applies to projects under art. 43, c. 1 or 2: the awarded designer puts the environmental information linked to the chapter 2 specifications into the BIM data, proposes it in the information management offer (oGI) and, after the client approves it, in the information management plan (pGI). The criterion was read in a copy of the decree published by ANIT; not verified on the Gazzetta Ufficiale.",
+   "next": "Read criterion 2.1.3 and the criteria for your discipline, then check which environmental data (recycled content, product declarations) the oGI and pGI of your project ask for.",
    "sources": [
+    [
+     "DM 24 Nov 2025: decree text and Annex 1 (copy published by ANIT), criterion 2.1.3",
+     "https://www.anit.it/wp-content/uploads/2025/12/CAM-Edilizia-ANIT-testo-del-decreto-e-allegato-1.pdf"
+    ],
     [
      "ANCE: new CAM decree, rules from 2026",
      "https://ance.it/2025/12/cam-edilizia-pubblicato-il-nuovo-decreto-tutte-le-novita-operative-dal-2026/"
@@ -806,16 +836,20 @@
     ]
    ],
    "sourceDate": "2026-04-10",
-   "reviewed": "2026-12-21",
+   "reviewed": "2026-12-23",
    "w": {
-    "arc": 4,
+    "arc": 2,
     "str": 2,
-    "mep": 3,
+    "mep": 2,
     "spec": 3,
     "coord": 3,
     "mgr": 4,
     "cde": 2,
     "dm": 3
+   },
+   "demandBasis": "law",
+   "nextBy": {
+    "mod": "Ask your coordinator which CAM properties the project's pGI requires for your discipline, then add them to one material or product type and show them in a schedule."
    }
   },
   {
@@ -853,7 +887,8 @@
     "mgr": 2,
     "cde": 1,
     "dm": 2
-   }
+   },
+   "demandBasis": "docs"
   },
   {
    "id": "solibri",
@@ -890,13 +925,14 @@
     "mgr": 4,
     "cde": 3,
     "dm": 4
-   }
+   },
+   "demandBasis": "docs"
   },
   {
    "id": "accadmin",
    "topic": "Autodesk Forma / ACC hub and project administration",
    "cat": "Cloud data platforms",
-   "demand": 3,
+   "demand": 4,
    "maturity": "Established",
    "effort": "Low",
    "evidence": "Medium",
@@ -923,7 +959,8 @@
     "mgr": 4,
     "cde": 5,
     "dm": 3
-   }
+   },
+   "demandBasis": "ads"
   },
   {
    "id": "cobie",
@@ -956,7 +993,8 @@
     "mgr": 3,
     "cde": 3,
     "dm": 4
-   }
+   },
+   "demandBasis": "ads"
   },
   {
    "id": "revit",
@@ -994,7 +1032,8 @@
     "mgr": 3,
     "cde": 2,
     "dm": 2
-   }
+   },
+   "demandBasis": "ads"
   },
   {
    "id": "clash",
@@ -1032,10 +1071,169 @@
     "mgr": 3,
     "cde": 2,
     "dm": 2
-   }
+   },
+   "demandBasis": "ads"
+  },
+  {
+   "id": "revitmep",
+   "topic": "Revit MEP systems and connectors (duct, pipe, electrical)",
+   "cat": "Modelling & coordination",
+   "demand": 3,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "Revit 2027 covers mechanical, piping and electrical systems, connectors, spaces and checks such as the System Inspector (Autodesk help). Two Italian BIM Specialist MEP ads checked on 23 Dec 2026 ask for MEP modelling in Revit; one also asks for the family editor. How often MEP ads ask for it was not measured: the LinkedIn sample does not count it separately.",
+   "next": "Model one small ventilation or plumbing system from equipment to terminals, assign the right system types, and fix every open connector before you share the model.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027 help, MEP",
+     "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-MEPEng/files/GUID-195C2C6C-5E2C-422E-A44D-FB3FDFDE276A.htm",
+     "docs"
+    ],
+    [
+     "PSE Milano: BIM Specialist MEP job ad (14 Oct 2026, now closed)",
+     "https://www.glassdoor.it/job-listing/bim-specialist-mep-pse-milano-srl-JV_IC2828653_KO0,18_KE19,33.htm?jl=1010295078657",
+     "listings"
+    ],
+    [
+     "Polistudio: BIM Specialist MEP job ad (page modified 10 Nov 2026)",
+     "https://polistudio.net/lavora-con-noi/",
+     "listings"
+    ]
+   ],
+   "sourceDate": "2026-11-10",
+   "reviewed": "2026-12-23",
+   "w": {
+    "arc": 1,
+    "str": 1,
+    "mep": 5,
+    "spec": 4,
+    "coord": 2,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-mep"
+   ],
+   "demandBasis": "disc"
+  },
+  {
+   "id": "mepparams",
+   "topic": "MEP parameters, families and schedules",
+   "cat": "Data management",
+   "demand": 3,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "BibLus lists project-required properties, classifications and schedules among the tasks of a MEP BIM modeler (updated 26 Nov 2026). Polistudio asks for the Revit family editor and prefers basic quantity extraction; a NETtoWORK ad (about 2025, read only in search results) lists parametric families and project parameters. Not measured in the LinkedIn sample.",
+   "next": "Take one equipment family, fill the parameters your project requires, and build a schedule that shows which values are missing.",
+   "sources": [
+    [
+     "BibLus: what a MEP BIM modeler does (updated 26 Nov 2026)",
+     "https://biblus.acca.it/chi-e-il-mep-bim-modeler/"
+    ],
+    [
+     "Polistudio: BIM Specialist MEP job ad (page modified 10 Nov 2026)",
+     "https://polistudio.net/lavora-con-noi/",
+     "listings"
+    ],
+    [
+     "NETtoWORK: BIM Specialist MEP job ad (about 2025; read only in search results)",
+     "https://www.nettowork.it/posizioni-aperte/bim-specialist-mep/",
+     "unverified"
+    ]
+   ],
+   "sourceDate": "2026-11-26",
+   "reviewed": "2026-12-23",
+   "w": {
+    "arc": 1,
+    "str": 1,
+    "mep": 4,
+    "spec": 4,
+    "coord": 3,
+    "mgr": 2,
+    "cde": 1,
+    "dm": 2
+   },
+   "only": [
+    "mod-mep"
+   ],
+   "demandBasis": "disc"
+  },
+  {
+   "id": "mepopenings",
+   "topic": "Openings coordination between MEP and structure (forometrie)",
+   "cat": "Modelling & coordination",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "Usual Italian workflow: the MEP designer requests the openings in walls and slabs, and the structural side approves or rejects them (Ingenio). BibLus lists openings and sleeves among the information a MEP BIM modeler provides. IFC 4.3 has a property set for this (Pset_ProvisionForVoid). No Italian job ad that names this skill was found.",
+   "next": "In a sample model, request the openings for one duct route through a wall and a slab, record size, level and status, and check them with the structural model.",
+   "sources": [
+    [
+     "Ingenio: workflow to coordinate openings in BIM models",
+     "https://www.ingenio-web.it/articoli/workflow-per-il-coordinamento-delle-forometrie-nei-modelli-bim/"
+    ],
+    [
+     "BibLus: what a MEP BIM modeler does (updated 26 Nov 2026)",
+     "https://biblus.acca.it/chi-e-il-mep-bim-modeler/"
+    ],
+    [
+     "buildingSMART: IFC 4.3, Pset_ProvisionForVoid",
+     "https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/Pset_ProvisionForVoid.htm"
+    ]
+   ],
+   "sourceDate": "2026-11-26",
+   "reviewed": "2026-12-23",
+   "w": {
+    "arc": 1,
+    "str": 1,
+    "mep": 4,
+    "spec": 3,
+    "coord": 4,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-mep"
+   ],
+   "demandBasis": "weak"
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-23",
+   "topic": "CAM edilizia",
+   "kind": "Correction",
+   "text": "The card said the decree summaries checked do not mention BIM. This was incomplete: criterion 2.1.3 of the decree is about design in BIM and applies to projects under art. 43. The duty is on the awarded designer, so the value for architecture and MEP modelers is now “minor”, the same as for art. 43.",
+   "effect": "Architecture modeler score −4, MEP modeler −2",
+   "source": [
+    "DM 24 Nov 2025: decree text and Annex 1 (copy published by ANIT), criterion 2.1.3",
+    "https://www.anit.it/wp-content/uploads/2025/12/CAM-Edilizia-ANIT-testo-del-decreto-e-allegato-1.pdf"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "Demand in Italy: one rule for all skills",
+   "kind": "Method change",
+   "text": "Demand now follows one written rule based on Italian law, official documents and the share of job ads. ACC/Forma goes from 3 to 4 (7 of 25 ads). Python goes from 4 to 3 (4 of 25). Power BI, SQL, IDS, BCF and pyRevit go from 3 to 2 (0 or 1 of 25 ads and no Italian official document found). Among equal scores, the higher value for the role now comes before alphabetical order. One exception that changed no plan was removed (senior BIM data manager: IFC 4.3 instead of Dynamo).",
+   "effect": "ACC score +2; the other six −2",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "Three MEP skills",
+   "kind": "New topic",
+   "text": "Added for MEP modelers only: Revit MEP systems and connectors; MEP parameters, families and schedules; openings coordination with structure. Two courses added.",
+   "effect": "New skills in MEP modeler plans",
+   "source": null
+  },
   {
    "date": "2026-12-23",
    "topic": "Bivio BIM method",
@@ -2109,6 +2307,39 @@
    "rating": null,
    "ratingCount": null,
    "softwareCo": "vendor",
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "revitmep",
+    "mepparams",
+    "mepopenings"
+   ],
+   "name": "Revit MEP Beginners to Advanced (Contractor Services)",
+   "provider": "Udemy (BIM it! AEC)",
+   "url": "https://www.udemy.com/course/revit-mep-beginners-to-advanced/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "21 h 42 m, updated Nov 2026. HVAC, plumbing, fire fighting and electrical; schedules, clash detection and wall openings (with Dynamo). About 2,000 ratings.",
+   "checked": "2026-12-23",
+   "rating": 4.7,
+   "ratingCount": 2000,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "revitmep",
+    "mepparams"
+   ],
+   "name": "Revit: MEP Families",
+   "provider": "LinkedIn Learning (Eric Wing)",
+   "url": "https://www.lynda.com/Revit-tutorials/Revit-MEP-Families-REVISION/2823069-2.html",
+   "cost": "Subscription",
+   "lang": "EN",
+   "notes": "5 h 48 m, beginner. Released 21 May 2021. Parameters, connectors, HVAC, pipe and electrical families. Link to the Lynda.com page, now part of LinkedIn Learning.",
+   "checked": "2026-12-23",
+   "rating": null,
+   "ratingCount": null,
    "kind": "course"
   }
  ],
