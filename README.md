@@ -4,7 +4,7 @@
 
 A sourced radar, reviewed every two weeks, of BIM and AEC technology topics for the Italian market, by Mahsa Moradian.
 
-Live site: https://mahsa-moradian.github.io/bivio-bim/
+Live site: https://biviobim.com/
 
 ## What it does
 
