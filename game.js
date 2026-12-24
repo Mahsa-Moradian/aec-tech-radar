@@ -1,5 +1,6 @@
 // Promoted!: a short, silly 8-bit snake game made of toy bricks. It teaches nothing.
-// 4 levels: Modeler > Specialist > Coordinator > Data Manager. Eat 2 things = promotion, 8 things = the cup.
+// 4 levels: Modeler > Specialist > Coordinator > Data Manager. Eat 3 things = promotion, 12 things = the cup.
+// Between two levels the snake stands still: first the message, then a short countdown.
 // Walls let you through; only your own tail or a block ends a try. "Try again" restarts the same level
 // with the same speed, blocks and length. Nothing is stored or sent.
 (() => {
@@ -11,14 +12,14 @@
   const isPhone = () => matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) <= 600;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = 13, P = 16;                    // 13 x 13 squares, 16 pixels per square
-  const PER = 2, START = 3;                // things per level, starting length
+  const PER = 3, START = 3, HOLD = 1800;   // things per level, starting length, how long the promotion message stays (ms)
   const LEVELS = [
     {en: 'Modeler', it: 'Modellatore', hat: '⛑️', blocks: 0},
     {en: 'Specialist', it: 'Specialista', hat: '🧢', blocks: 3},
     {en: 'Coordinator', it: 'Coordinatore', hat: '🎧', blocks: 4},
     {en: 'Data Manager', it: 'Data Manager', hat: '👑', blocks: 5}
   ];
-  const FOOD = ['☕', '🍕', '🍩', '🥐', '🍦', '🎂', '🍌', '🚀'], TOTAL = LEVELS.length * PER;
+  const FOOD = ['☕', '🍕', '🍩', '🥐', '🍦', '🍎', '🧀', '🍔', '🍓', '🎂', '🍌', '🚀'], TOTAL = LEVELS.length * PER;
   const lvName = i => T(LEVELS[i].en, LEVELS[i].it);
   const SKY = '#7fb2f5', BLUE = '#1a56a8', BOARD = '#17303f', ICE = '#ffffff', INK = '#0b1f2a';   // the site's own colours; the food is the only warm colour
   let PH = isPhone();
@@ -178,11 +179,11 @@
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     cv.focus({preventScroll: true});
   }
-  function countdown(){
-    say(T('Get ready', 'Preparati'));
+  function countdown(next){
+    if (!next) say(T('Get ready', 'Preparati'));
     const stepC = () => { if (!dlg.open || ended) return;
       if (counting > 0){ message(String(counting), '', true, 550); counting--; cdTimer = setTimeout(stepC, 600); }
-      else { message(T('Go!', 'Via!'), '', true, 500); running = true; last = performance.now(); acc = 0; say(T(`Go! ${lvName(level)}.`, `Via! ${lvName(level)}.`)); } };
+      else { message(T('Go!', 'Via!'), '', true, 400); say(T(`Go! ${lvName(level)}.`, `Via! ${lvName(level)}.`)); cdTimer = setTimeout(() => { if (!dlg.open || ended) return; message(''); running = true; last = performance.now(); acc = 0; }, 400); } };
     stepC();
   }
   function message(a, b, big, ms){
@@ -209,7 +210,10 @@
       if (level === LEVELS.length - 1) return win();
       level++; eaten = 0; levelLen[level] = snake.length;
       food = null; placeBlocks(); placeFood();
-      message(T('Promoted! Same salary.', 'Promosso! Stesso stipendio.'), T('More meetings for you!', 'Più riunioni per te!'));
+      // the snake stops while the message covers the board, so the player can look at the new blocks before it moves again
+      running = false;
+      message(T('Promoted! Same salary.', 'Promosso! Stesso stipendio.'), T('More meetings for you!', 'Più riunioni per te!'), false, HOLD);
+      clearTimeout(cdTimer); cdTimer = setTimeout(() => { if (!dlg.open || ended) return; counting = reduce ? 0 : 2; countdown(true); }, HOLD);
       say(T(`Promoted! Same salary. ${lvName(level)}. More meetings for you!`, `Promosso! Stesso stipendio. ${lvName(level)}. Più riunioni per te!`));
     } else { placeFood(); say(T(`Yum! ${done()} of ${TOTAL}.`, `Gnam! ${done()} su ${TOTAL}.`)); }
     hud(); tick = 1000/speed();
