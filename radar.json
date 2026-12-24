@@ -1461,6 +1461,17 @@
  ],
  "changes": [
   {
+   "date": "2026-12-24",
+   "topic": "MIT guidelines on digital information management",
+   "kind": "Correction",
+   "text": "“Italy now” dated the guidelines October 2026, which was the date of a blog post about them. The Ministry published them on 23 February 2026. The date is corrected, and the Ministry's page and text replace the blog as sources.",
+   "effect": "Scores unchanged",
+   "source": [
+    "MIT: guidelines published",
+    "https://www.mit.gov.it/comunicazione/news/pubblicate-le-linee-guida-per-la-gestione-informativa-digitale-per-le-stazioni-0"
+   ]
+  },
+  {
    "date": "2026-12-23",
    "topic": "When you know a skill",
    "kind": "Method change",
@@ -3720,12 +3731,11 @@
    },
    {
     "kind": "rule",
-    "date": "2026-10",
-    "status": "Guidelines",
+    "date": "2026-02-23",
+    "status": "Guidelines · older",
     "title": "MIT guidelines on digital information management for contracting authorities",
-    "text": "The Ministry of Infrastructure published 'Linee Guida per la gestione informativa digitale per le stazioni appaltanti e gli enti concedenti'. According to the source, they name BIM Manager, CDE Manager and BIM Coordinator as key roles and give the common data environment (ACDat) a central role.",
+    "text": "The Ministry of Infrastructure published 'Linee Guida per la gestione informativa digitale per le stazioni appaltanti e gli enti concedenti'. They describe three roles (sections 2.4.1–2.4.3): the manager of digital processes (BIM Manager), the manager of the common data environment, ACDat (CDE Manager), and the coordinator of information flows (BIM Coordinator).",
     "why": "Public clients are expected to organise around these roles: CDE and information-management skills become more visible in tenders.",
-    "note": "Exact publication date and text not checked on the Ministry's website; the source is a software reseller's blog.",
     "topics": [
      "cde",
      "art43",
@@ -3733,8 +3743,12 @@
     ],
     "sources": [
      [
-      "NTI Group blog, Oct 2026",
-      "https://www.nti-group.com/it/blog/it/2026/bim-appalti-pubblici/"
+      "MIT, 23 Feb 2026",
+      "https://www.mit.gov.it/comunicazione/news/pubblicate-le-linee-guida-per-la-gestione-informativa-digitale-per-le-stazioni-0"
+     ],
+     [
+      "MIT: text of the guidelines (PDF)",
+      "https://www.mit.gov.it/nfsmitgov/files/media/notizia/2026-02/2%20-%20Allegato%201_LG_23.02.2026.pdf"
      ]
     ]
    },
