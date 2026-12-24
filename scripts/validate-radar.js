@@ -165,6 +165,22 @@ const seen = {};
 const walk = (id, trail) => { if (trail.includes(id)) { errors.push(`needs: circle ${trail.concat(id).join(' > ')}`); return; } if (seen[id]) return; for (const n of (byId[id] || {}).needs || []) walk(n, trail.concat(id)); seen[id] = true; };
 Object.keys(byId).forEach(id => walk(id, []));
 
+// Italian texts: "it" holds the translation and "it.src" a hash of the English text it was made from,
+// so an English text cannot change without its Italian version
+const srcOf = (o, keys) => require('node:crypto').createHash('sha256').update(keys.map(k => o[k] || '').join('\n')).digest('hex').slice(0, 12);
+const checkIt = (o, keys, required, n) => {
+  if (!o.it) { errors.push(`${n}: Italian text missing ("it")`); return; }
+  for (const k of required) if (o[k] && !o.it[k]) errors.push(`${n}: Italian "${k}" missing`);
+  const h = srcOf(o, keys);
+  if (o.it.src !== h) errors.push(`${n}: the English text changed; update the Italian text, then set it.src to ${h}`);
+};
+// tool names and version notes may stay as they are in Italian, so only the sentences are required
+for (const t of data.tools || []) checkIt(t, ['name','status','cost','what','instead','dateNote'], ['status','cost','what','instead'], `tool ${t.name}`);
+for (const i of (data.italyNow || {}).items || []) checkIt(i, ['status','title','text','why','note'], ['status','title','text','why','note'], `italyNow ${i.title}`);
+for (const c of data.changes || []) checkIt(c, ['topic','text','effect'], ['topic','text','effect'], `change ${c.date} ${c.topic}`);
+for (const t of data.topics || []) checkIt(t, ['status'], ['status'], `topic ${t.id}`);
+if (data.jobSample) checkIt(data.jobSample, ['source','note'], ['source','note'], 'jobSample');
+
 if (data.jobSample){
   const J = data.jobSample;
   if (!isDate(J.date || '') || !/^https:\/\//.test(J.url || '') || !(J.n > 0)) errors.push('jobSample: needs a date, an https url and n > 0');
