@@ -14,11 +14,16 @@ Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator
 - an overview with the five top topics, grouped when they have equal priority;
 - a 9-month roadmap with two skills per phase, mostly in score order;
 - every topic with its verified status, next step and sources;
+- “My road”: the plan as a road with three steps to tick per skill (learn, practise, test yourself), progress and the next step;
 - the latest review's changes and the full change history.
 
-The plan is calculated in the visitor's browser: role, level, goal and saved items stay there. Visits are counted with GoatCounter, which records the page or tab opened (and a few actions, such as changing the language), not the visitor's choices. The feedback form is a Google Form.
+The plan is calculated in the visitor's browser: role, level, goal, road and saved items stay there. Visits are counted with GoatCounter, which records the page or tab opened (and a few actions, such as changing the language or starting a road), not the visitor's choices. The feedback form is a Google Form.
 
 The newsletter sign-up is a button to a page hosted by Brevo, one per language (`NEWSLETTER` in `app.js`), so the site itself loads nothing from Brevo. While a link is empty, the section and its privacy text stay hidden in that language.
+
+## My road
+
+A started road is kept in the visitor’s browser (`aecRoad` in localStorage): profile, six skills, steps from 0 to 3 per skill. It never changes by itself: when a review changes the plan for that profile, the visitor sees what changed and chooses to update or keep it. The private link (`#plan/road?r=…&s=…`) holds the same data and nothing about the person; it is after the `#`, so it is not sent to the server. If a topic id in `radar.json` is renamed or removed, that skill leaves existing roads.
 
 ## Scoring
 
