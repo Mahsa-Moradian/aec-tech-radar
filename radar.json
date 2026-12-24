@@ -6,7 +6,7 @@
    "id": "iso19650",
    "topic": "ISO 19650 series (information management)",
    "cat": "Standards & methods",
-   "demand": 5,
+   "demand": 3,
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
@@ -49,7 +49,8 @@
    "nextByIt": {
     "mod": "Leggi le parti della ISO 19650-2 che riguardano il tuo lavoro quotidiano: requisiti informativi, codifica dei nomi e stato dei file che condividi; il resto della serie può venire dopo."
    },
-   "demandBasis": "law",
+   "demandBasis": "ads",
+   "legal": "law",
    "nextCheck": "Compare the changes proposed in ISO/DIS 19650-1 with your own procedures. It is still a draft: do not change your templates yet.",
    "nextCheckIt": "Confronta le modifiche proposte nella ISO/DIS 19650-1 con le tue procedure. È ancora una bozza: non modificare per ora i tuoi modelli di documento.",
    "nextSenior": "Compare one of your projects with the ISO 19650-2 process, step by step, and write down what is missing; then check what the 2026 draft (DIS) would change.",
@@ -59,7 +60,7 @@
    "id": "cde",
    "topic": "CDE management (ACDat)",
    "cat": "Data management",
-   "demand": 5,
+   "demand": 3,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Strong",
@@ -96,7 +97,8 @@
     "mod": "Impara come funziona l’ACDat della tua azienda: dove salvi, come nomini i file e quali sono gli stati dei contenitori (in lavorazione, condiviso, pubblicato).",
     "dm": "Studia gli stati dei contenitori, i metadati e la codifica dei nomi (ISO 19650-2, UNI 11337-5), poi guarda come il tuo ACDat rende disponibili questi dati per report e controlli."
    },
-   "demandBasis": "law",
+   "demandBasis": "ads",
+   "legal": "law",
    "nextSenior": "Audit your company's CDE on one live project against ISO 19650-2: container states, metadata, naming and permissions. List the 5 main gaps and who fixes each one.",
    "nextSeniorIt": "Verifica l’ACDat della tua azienda su un progetto in corso rispetto alla ISO 19650-2: stati dei contenitori, metadati, codifica e permessi. Elenca le 5 lacune principali e chi deve risolverle.",
    "needs": [
@@ -107,7 +109,7 @@
    "id": "uni11337",
    "topic": "UNI 11337 series and role certification",
    "cat": "Standards & methods",
-   "demand": 5,
+   "demand": 3,
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
@@ -160,7 +162,8 @@
     "cde": "Verifica i requisiti per la certificazione di CDE Manager presso un organismo accreditato.",
     "dm": "Impara come la UNI 11337 organizza contenuti e flussi informativi; il BIM data manager non è uno dei quattro ruoli UNI certificati, quindi qui la certificazione è facoltativa."
    },
-   "demandBasis": "law",
+   "demandBasis": "ads",
+   "legal": "law",
    "nextCheck": "Check two 2026 parts against your company's procedures: UNI 11337-8 (management systems, replaces UNI/PdR 74:2019) and UNI 11337-11 (e-Permit).",
    "nextCheckIt": "Confronta due parti del 2026 con le procedure della tua azienda: UNI 11337-8 (sistemi di gestione, sostituisce la UNI/PdR 74:2019) e UNI 11337-11 (e-Permit).",
    "helps": [
@@ -171,7 +174,7 @@
    "id": "art43",
    "topic": "BIM obligation in Italian public works (D.Lgs. 36/2023, art. 43)",
    "cat": "Regulation",
-   "demand": 5,
+   "demand": 2,
    "maturity": "Standard",
    "effort": "Low",
    "evidence": "Strong",
@@ -216,7 +219,8 @@
     "cde": 4,
     "dm": 4
    },
-   "demandBasis": "law",
+   "demandBasis": "unmeasured",
+   "legal": "law",
    "nextCheck": "Check that your tender and project templates use the thresholds in force since 1 January 2025 and the 2026 MIT guidelines.",
    "nextCheckIt": "Verifica che i tuoi modelli per gare e progetti usino le soglie in vigore dal 1° gennaio 2025 e le linee guida MIT del 2026."
   },
@@ -224,7 +228,7 @@
    "id": "ifc43",
    "topic": "IFC 4.3 (ISO 16739-1:2024)",
    "cat": "openBIM",
-   "demand": 4,
+   "demand": 3,
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
@@ -258,7 +262,8 @@
     "cde": 3,
     "dm": 5
    },
-   "demandBasis": "docs",
+   "demandBasis": "ads",
+   "legal": "docs",
    "nextSenior": "Define your company's IFC export settings and property mapping, then test them on models of two disciplines in a free viewer.",
    "nextSeniorIt": "Definisci le impostazioni di export IFC e la mappatura delle proprietà della tua azienda, poi provale su modelli di due discipline in un visualizzatore gratuito."
   },
@@ -296,13 +301,14 @@
     "cde": 3,
     "dm": 5
    },
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "legal": "none"
   },
   {
    "id": "qaqc",
    "topic": "Data governance and model quality (QA/QC)",
    "cat": "Data management",
-   "demand": 4,
+   "demand": 2,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
@@ -339,7 +345,8 @@
     "cde": 4,
     "dm": 5
    },
-   "demandBasis": "docs",
+   "demandBasis": "unmeasured",
+   "legal": "docs",
    "nextSenior": "Check the data quality of 3 recent models, agree the parameter and naming rules with the teams, then automate the 3 checks that catch the most errors.",
    "nextSeniorIt": "Controlla la qualità dei dati di 3 modelli recenti, concorda con i team le regole per parametri e codifica, poi automatizza i 3 controlli che trovano più errori."
   },
@@ -375,6 +382,7 @@
    "sourceNote": "The job-ad sources are from 2022. No newer source was found on 22 Dec 2026; the demand rating needs a new check.",
    "limitedEvidence": true,
    "demandBasis": "ads",
+   "legal": "none",
    "helps": [
     "qaqc"
    ]
@@ -383,7 +391,7 @@
    "id": "sql",
    "topic": "SQL and relational data modelling",
    "cat": "Data & analytics",
-   "demand": 2,
+   "demand": 1,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
@@ -410,13 +418,14 @@
     "dm": 5
    },
    "limitedEvidence": true,
-   "demandBasis": "weak"
+   "demandBasis": "ads",
+   "legal": "none"
   },
   {
    "id": "ids",
    "topic": "IDS 1.0 (Information Delivery Specification)",
    "cat": "openBIM",
-   "demand": 2,
+   "demand": 1,
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
@@ -445,7 +454,8 @@
     "cde": 3,
     "dm": 5
    },
-   "demandBasis": "weak",
+   "demandBasis": "ads",
+   "legal": "none",
    "needs": [
     "ifc43"
    ]
@@ -485,6 +495,7 @@
     "dm": 4
    },
    "demandBasis": "ads",
+   "legal": "none",
    "needs": [
     "revit",
     "python"
@@ -497,7 +508,7 @@
    "id": "assetinfo",
    "topic": "Asset information for operations (ISO 19650-3, AIR, handover)",
    "cat": "Data management",
-   "demand": 3,
+   "demand": 2,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
@@ -526,7 +537,8 @@
     "cde": 4,
     "dm": 4
    },
-   "demandBasis": "doc",
+   "demandBasis": "unmeasured",
+   "legal": "docs",
    "needs": [
     "iso19650"
    ]
@@ -562,6 +574,7 @@
     "dm": 3
    },
    "demandBasis": "ads",
+   "legal": "none",
    "nextSenior": "Choose one task that your whole team repeats, automate it in Dynamo, and write a one-page guide so that others can use it.",
    "nextSeniorIt": "Scegli un’attività che tutto il team ripete, automatizzala in Dynamo e scrivi una guida di una pagina perché altri possano usarla.",
    "needs": [
@@ -572,7 +585,7 @@
    "id": "iso7817",
    "topic": "ISO 7817-1:2024 (Level of information need)",
    "cat": "Standards & methods",
-   "demand": 3,
+   "demand": 2,
    "maturity": "Standard",
    "effort": "Low",
    "evidence": "Strong",
@@ -603,7 +616,8 @@
     "dm": 4
    },
    "courseNote": "No current course found on 22 Dec 2026 (the UNITRAIN course on EN 17412-1 was a single session in June 2022).",
-   "demandBasis": "doc",
+   "demandBasis": "unmeasured",
+   "legal": "docs",
    "helps": [
     "iso19650"
    ]
@@ -644,7 +658,8 @@
     "dm": 4
    },
    "courseNote": "No good course found on 22 Dec 2026. The official bSDD repository has an import tutorial.",
-   "demandBasis": "weak",
+   "demandBasis": "unmeasured",
+   "legal": "none",
    "helps": [
     "ifc43"
    ]
@@ -653,7 +668,7 @@
    "id": "bcf",
    "topic": "BCF (BIM Collaboration Format)",
    "cat": "openBIM",
-   "demand": 2,
+   "demand": 1,
    "maturity": "Standard",
    "effort": "Low",
    "evidence": "Medium",
@@ -683,7 +698,8 @@
     "cde": 3,
     "dm": 3
    },
-   "demandBasis": "weak",
+   "demandBasis": "ads",
+   "legal": "none",
    "helps": [
     "clash"
    ]
@@ -722,7 +738,8 @@
     "cde": 2,
     "dm": 4
    },
-   "demandBasis": "weak",
+   "demandBasis": "unmeasured",
+   "legal": "none",
    "needs": [
     "ifc43",
     "python"
@@ -762,7 +779,8 @@
     "dm": 4
    },
    "courseNote": "No good course found on 22 Dec 2026.",
-   "demandBasis": "weak",
+   "demandBasis": "unmeasured",
+   "legal": "none",
    "helps": [
     "revit",
     "python"
@@ -801,7 +819,8 @@
     "cde": 3,
     "dm": 4
    },
-   "demandBasis": "weak",
+   "demandBasis": "unmeasured",
+   "legal": "none",
    "needs": [
     "python"
    ]
@@ -837,7 +856,8 @@
    },
    "limitedEvidence": true,
    "courseNote": "No good course found on 22 Dec 2026.",
-   "demandBasis": "weak",
+   "demandBasis": "unmeasured",
+   "legal": "none",
    "helps": [
     "python"
    ]
@@ -846,7 +866,7 @@
    "id": "twins",
    "topic": "Digital twins (BIM to operations, IoT)",
    "cat": "AI & digital twins",
-   "demand": 2,
+   "demand": 1,
    "maturity": "Emerging",
    "effort": "High",
    "evidence": "Weak",
@@ -876,7 +896,8 @@
     "dm": 3
    },
    "courseNote": "No good course found on 22 Dec 2026.",
-   "demandBasis": "weak",
+   "demandBasis": "ads",
+   "legal": "none",
    "helps": [
     "assetinfo",
     "ifc43"
@@ -919,6 +940,7 @@
    },
    "courseNote": "No course found on 22 Dec 2026: IFC5 is still an alpha.",
    "demandBasis": "none",
+   "legal": "none",
    "needs": [
     "ifc43"
    ]
@@ -927,7 +949,7 @@
    "id": "cam",
    "topic": "CAM edilizia (Italian minimum environmental criteria, DM 24 Nov 2025)",
    "cat": "Regulation",
-   "demand": 5,
+   "demand": 2,
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
@@ -964,7 +986,8 @@
     "cde": 2,
     "dm": 3
    },
-   "demandBasis": "law",
+   "demandBasis": "unmeasured",
+   "legal": "law",
    "nextBy": {
     "mod": "Ask your coordinator which CAM properties the project's pGI requires for your discipline, then add them to one material or product type and show them in a schedule."
    },
@@ -976,7 +999,7 @@
    "id": "scan2bim",
    "topic": "Point clouds and scan-to-BIM",
    "cat": "Standards & methods",
-   "demand": 4,
+   "demand": 3,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
@@ -1009,7 +1032,8 @@
     "cde": 1,
     "dm": 2
    },
-   "demandBasis": "docs",
+   "demandBasis": "ads",
+   "legal": "docs",
    "helps": [
     "revit"
    ]
@@ -1018,7 +1042,7 @@
    "id": "solibri",
    "topic": "Rule-based model checking (Solibri)",
    "cat": "openBIM",
-   "demand": 4,
+   "demand": 3,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Medium",
@@ -1051,7 +1075,8 @@
     "cde": 3,
     "dm": 4
    },
-   "demandBasis": "docs",
+   "demandBasis": "ads",
+   "legal": "docs",
    "helps": [
     "ifc43",
     "qaqc"
@@ -1091,6 +1116,7 @@
     "dm": 3
    },
    "demandBasis": "ads",
+   "legal": "none",
    "nextSenior": "Write a standard ACC project template for your company (folders, permissions, naming, review workflow) and test it on one project.",
    "nextSeniorIt": "Prepara un modello di progetto ACC standard per la tua azienda (cartelle, permessi, codifica, flusso di revisione) e provalo su un progetto.",
    "needs": [
@@ -1131,6 +1157,7 @@
     "dm": 4
    },
    "demandBasis": "ads",
+   "legal": "none",
    "helps": [
     "assetinfo",
     "ifc43"
@@ -1174,7 +1201,8 @@
     "cde": 2,
     "dm": 2
    },
-   "demandBasis": "ads"
+   "demandBasis": "ads",
+   "legal": "none"
   },
   {
    "id": "clash",
@@ -1215,6 +1243,7 @@
     "dm": 2
    },
    "demandBasis": "ads",
+   "legal": "none",
    "nextSenior": "Write the clash strategy for one project: which tests, tolerances and priorities, and who solves what by when. Then follow the number of open clashes week by week.",
    "nextSeniorIt": "Scrivi la strategia di clash detection di un progetto: quali controlli, tolleranze e priorità, e chi risolve cosa ed entro quando. Poi segui ogni settimana il numero di interferenze aperte."
   },
@@ -1262,6 +1291,7 @@
     "mod-mep"
    ],
    "demandBasis": "disc",
+   "legal": "none",
    "needs": [
     "revit"
    ]
@@ -1309,6 +1339,7 @@
     "mod-mep"
    ],
    "demandBasis": "disc",
+   "legal": "none",
    "needs": [
     "revitmep"
    ]
@@ -1353,7 +1384,8 @@
    "only": [
     "mod-mep"
    ],
-   "demandBasis": "weak",
+   "demandBasis": "unmeasured",
+   "legal": "none",
    "needs": [
     "revitmep"
    ],
@@ -1365,7 +1397,7 @@
    "id": "infoplans",
    "topic": "Information requirements and plans (capitolato informativo, oGI, pGI)",
    "cat": "BIM management",
-   "demand": 5,
+   "demand": 2,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Strong",
@@ -1401,7 +1433,8 @@
     "cde",
     "dm"
    ],
-   "demandBasis": "law",
+   "demandBasis": "unmeasured",
+   "legal": "law",
    "nextSenior": "Take a real public capitolato informativo, write a 2-page oGI outline that answers it, then turn it into a reusable template for your company's tenders.",
    "nextSeniorIt": "Prendi un capitolato informativo pubblico reale, scrivi una bozza di oGI di 2 pagine che gli risponda, poi trasformala in un modello riutilizzabile per le gare della tua azienda.",
    "needs": [
@@ -1416,7 +1449,7 @@
    "id": "bimorg",
    "topic": "BIM organisation and company standards",
    "cat": "BIM management",
-   "demand": 5,
+   "demand": 2,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Strong",
@@ -1452,7 +1485,8 @@
     "cde",
     "dm"
    ],
-   "demandBasis": "law",
+   "demandBasis": "unmeasured",
+   "legal": "law",
    "helps": [
     "iso19650",
     "uni11337"
@@ -1460,6 +1494,17 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-24",
+   "topic": "Job demand and legal weight",
+   "kind": "Method change",
+   "text": "“Demand in Italy” mixed two things: what the law names and what job ads ask for. They are now separate. Job demand (1 to 5) comes only from Italian job ads and counts double. Legal weight adds 2 points when Italian public-works law requires or names a skill, and 1 point for official documents or adopted standards. A skill that was not counted in the ads gets a low job demand (2) until it is measured.",
+   "effect": "Scores, verdicts and most plans",
+   "source": [
+    "Bivio BIM method",
+    "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
+   ]
+  },
   {
    "date": "2026-12-24",
    "topic": "MIT guidelines on digital information management",

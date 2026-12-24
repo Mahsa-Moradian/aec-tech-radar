@@ -41,13 +41,14 @@ for (const topic of data.topics || []){
   if (!Number.isInteger(topic.demand) || topic.demand < 1 || topic.demand > 5){
     errors.push(`${topic.id}: demand must be an integer from 1 to 5`);
   }
-  { // demand follows one written rule (see the method page): the basis decides the rating
+  { // job demand follows one written rule (see the method page): the count in the job-ad sample decides, when there is one
     const J = data.jobSample, n = J && J.counts ? J.counts[topic.id] : undefined, share = n === undefined ? null : n / J.n;
     const adScore = share === null ? null : share >= 0.5 ? 5 : share >= 0.25 ? 4 : share >= 0.1 ? 3 : n >= 1 ? 2 : 1;
-    const want = topic.demandBasis === 'ads' ? adScore : {law: 5, docs: 4, doc: 3, disc: 3, weak: 2, none: 1}[topic.demandBasis];
-    if (want == null) errors.push(`${topic.id}: demandBasis must be law, docs, doc, disc, ads, weak or none (ads needs a job-ad count)`);
+    const want = topic.demandBasis === 'ads' ? adScore : {disc: 3, unmeasured: 2, none: 1}[topic.demandBasis];
+    if (want == null) errors.push(`${topic.id}: demandBasis must be ads, disc, unmeasured or none (ads needs a job-ad count)`);
     else if (want !== topic.demand) errors.push(`${topic.id}: demand ${topic.demand} does not follow the rule (${topic.demandBasis} gives ${want})`);
-    if (adScore !== null && adScore > topic.demand) errors.push(`${topic.id}: the job ads give a higher demand (${adScore})`);
+    if (adScore !== null && topic.demandBasis !== 'ads') errors.push(`${topic.id}: it has a job-ad count, so demandBasis must be ads`);
+    if (!['law','docs','none'].includes(topic.legal)) errors.push(`${topic.id}: legal must be law, docs or none`);
   }
   for (const k of ['next','nextSenior','nextCheck']) if (!!topic[k] !== !!topic[k + 'It']) errors.push(`${topic.id}: ${k} and ${k}It are needed together (English and Italian)`);
   if (Object.keys(topic.nextBy || {}).join() !== Object.keys(topic.nextByIt || {}).join()) errors.push(`${topic.id}: nextBy and nextByIt need the same roles`);

@@ -20,10 +20,11 @@ The plan is calculated in the visitor's browser: role, level, goal and saved ite
 
 ## Scoring
 
-Score = 2 × Role value + 2 × Italy demand + Settled − Time + Level (+ data points for data-focused plans)
+Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Level (+ data points for data-focused plans)
 
 - Role value (1–5): how much the topic matters for the target role (author's judgment, one weight per role). For the data goal: two thirds BIM data manager, one third current role.
-- Italy demand (1–5): one written rule, checked by `scripts/validate-radar.js` through the field `demandBasis`. 5: public-works law requires or names it, or half or more of the sampled ads. 4: a quarter to half of the ads, or law or official documents ask for this kind of work. 3: 10–25% of the ads, one official document or adopted standard, or two ads for a single-discipline skill. 2: fewer ads or only foreign or industry evidence. 1: none.
+- Job demand (1–5): only Italian job ads count, checked by `scripts/validate-radar.js` through the field `demandBasis`. 5: half or more of the sampled ads. 4: a quarter to half. 3: 10–25%, or two ads for a single-discipline skill (`disc`). 2: fewer ads, or not counted in the sample (`unmeasured`). 1: no ads or no evidence.
+- Legal weight (`legal`): `law` +2 when Italian public-works law requires or names it, `docs` +1 for official documents or adopted standards, `none` 0.
 - Settled: Standard or Established +3, Emerging +2, Experimental 0.
 - Time: Low 0, Medium −1, High −2.
 - Level: points by category and level (`LEVEL_ADJ`, `LEVEL_ADJ_ID` in `app.js`).
