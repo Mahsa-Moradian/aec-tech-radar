@@ -542,26 +542,33 @@ main .band{padding-top:16px}
 #v-start{padding-top:0}
 .herob{position:relative;isolation:isolate;padding:clamp(24px,4vw,56px) 0}
 .herob::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#0b1f2a}
-#v-start .herob .startgrid{margin-top:0;align-items:center}
+/* wide screens: the plan card starts at the top of the title and ends at the bottom of the form */
+#v-start .herob .startgrid{margin-top:0;align-items:stretch}
+.hleft{display:flex;flex-direction:column}
+.hleft .pick{flex:1;align-content:space-between}
+@media(min-width:821px){#v-start .hleft h1{margin-top:-.19em}.herob .pick{padding:20px;gap:16px 12px}.herob .pick select{min-height:50px}
+#v-start .startgrid:has(.swords[open]){align-items:start}}
 .herob h1{color:#fff}
 .herob .lead{color:#fff}
 .herob .pick{margin-top:24px;border-color:transparent}
 #v-start .meintro img{box-shadow:none}
 #v-start .pick .go{margin:4px 0 0}
-.herob .glance{align-self:center;background:var(--panel);padding:22px 24px}
-.route{list-style:none;margin:16px 0 0;padding:0}
-.route>li{position:relative;padding:0 0 18px 32px}
+.herob .glance{align-self:auto;background:var(--panel);padding:20px 24px 14px}
+.route{list-style:none;margin:14px 0 0;padding:0}
+.route>li{position:relative;padding:0 0 13px 32px}
 .route>li::before{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
 .route>li::after{content:"";position:absolute;left:8.5px;top:11px;bottom:-11px;width:3px;background:var(--accent)}
 .route>li:last-child{padding-bottom:0}.route>li:last-child::after{display:none}
 .route>.you::before{z-index:1;background:var(--panel);border:3px solid var(--accent)}
 .route .rw{font:600 15px/1.45 "Space Grotesk",Inter,sans-serif;color:var(--accent)}
 .route .you .rw{color:var(--ink)}
+.route ul li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.route .cn{font-size:14px;color:var(--soft)}
 .route ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
 .route a{color:var(--ink);font-weight:600;text-decoration:none}
 .route a:hover,.route a:focus-visible{color:var(--accent);text-decoration:underline}
-.rsum{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-.herob .swords{margin-top:8px}
+.rsum{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#v-start .herob .swords{margin:6px 0 0}
 #v-start .trust{margin-top:22px}
 #newsletter{padding-block:0 clamp(28px,4vw,48px)}
 .nlbar{background:var(--a2);border-radius:14px;padding:clamp(18px,3vw,28px)}
@@ -624,7 +631,7 @@ main .band{padding-top:16px}
   <div class="wrap">
     <div class="herob">
     <div class="startgrid">
-      <div>
+      <div class="hleft">
     <h1>Choose your next step in BIM</h1>
     <p class="lead">Choose your role, level and goal. You get a free 9-month learning plan for working with BIM in Italy.</p>
         <form class="pick" id="pick" onsubmit="return false">
@@ -941,7 +948,7 @@ main .band{padding-top:16px}
   <p class="sr" id="pmLive" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-24d"></script>
+<script src="app.js?v=2026-12-24e"></script>
 <script src="game.js?v=2026-12-24c"></script>
 </body>
 </html>

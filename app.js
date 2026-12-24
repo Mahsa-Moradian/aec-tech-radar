@@ -714,14 +714,20 @@ function render(){
   const on = orderNote(list, roadmap(list, st), st);
   $('#ovPriority').innerHTML = (on ? `<b>${tr('Why this order:','Perché questo ordine:')}</b> ${esc(on)}<br>` : '') + tr(`<b>Start this month:</b> ${pt}. This is phase 1 of your <a href="#plan/roadmap">9-month roadmap</a>, with matching <a href="#plan/courses">courses</a>.`, `<b>Inizia questo mese:</b> ${pt}. È la fase 1 della tua <a href="#plan/roadmap">roadmap di 9 mesi</a>, con i <a href="#plan/courses">corsi</a> collegati.`);
   { const ph0s = roadmap(list, st); const ids = new Set(ph0s.flatMap(p => [p.m, p.s]).filter(Boolean).map(t => t.id));
-    const pc = COURSES().filter(c => c.topics.some(id => ids.has(id))); const pf = pc.filter(c => c.cost === 'Free').length;
+    const pc = COURSES().filter(c => c.topics.some(id => ids.has(id)));
     const nTools = toolsFor(disc).length;
     $('#startProfile').textContent = tl === rl ? '' : tr(`This plan prepares you for the ${tl} role.`, `Questo piano ti prepara al ruolo ${tl}.`);
+    // courses on the first page: counted per skill, without the ones that have ended; free only when the price says so
+    const po = pc.filter(c => !ended(c)), isFree = c => costKind(c) === 'free';
+    const nCourses = cs => { const n = cs.length, f = cs.filter(isFree).length; return n ? `${tr(n === 1 ? '1 course' : n + ' courses', n === 1 ? '1 corso' : n + ' corsi')}${f ? tr(`, ${f} free`, `, ${f} ${f === 1 ? 'gratuito' : 'gratuiti'}`) : ''}` : tr('no checked course yet','nessun corso verificato'); };
+    // where to begin: the first free course of phase 1, otherwise the first suggested one
+    const c1 = [ph0s[0].m, ph0s[0].s].filter(Boolean).flatMap(t => coursesFor(t.id, st)), c0 = c1.find(isFree) || c1[0];
+    const c0Label = c0 && {free:tr('Start with this free course:','Inizia con questo corso gratuito:'), paid:tr('First suggested course (paid):','Primo corso consigliato (a pagamento):'), unknown:tr('First suggested course (cost not verified):','Primo corso consigliato (costo non verificato):')}[costKind(c0)];
     const pickText = id => esc($(id).selectedOptions[0].textContent);
     $('#startPreview').innerHTML =
-      `<li class="you"><span class="rw">${tr('You today','Tu oggi')}</span><div class="small muted">${pickText('#role')} · ${pickText('#level')}</div></li>` +
-      ph0s.map((p, i) => { const s = [p.m, p.s].filter(Boolean); return s.length ? `<li><span class="rw">${tr('Months','Mesi')} ${i*3 + 1}–${i*3 + 3}</span><ul>${s.map(t => `<li><a href="#skill/${esc(t.id)}">${esc(t.topic)}</a></li>`).join('')}</ul></li>` : ''; }).join('');
-    $('#startSum').innerHTML = `<b>${tr(`${ids.size} skills`, `${ids.size} competenze`)}</b> · <b><a href="#plan/courses">${tr(`${pc.length} courses`, `${pc.length} corsi`)}</a></b>${tr(`, ${pf} free`, `, ${pf} ${pf === 1 ? 'gratuito' : 'gratuiti'}`)}`;
+      `<li class="you"><span class="rw">${tr('You today','Tu oggi')}</span><span class="small muted"> · ${pickText('#role')} · ${pickText('#level')}</span></li>` +
+      ph0s.map((p, i) => { const s = [p.m, p.s].filter(Boolean); return s.length ? `<li><span class="rw">${tr('Months','Mesi')} ${i*3 + 1}–${i*3 + 3}</span><ul>${s.map(t => `<li><a href="#skill/${esc(t.id)}">${esc(t.topic)}</a><span class="cn">${nCourses(po.filter(c => c.topics.includes(t.id)))}</span></li>`).join('')}</ul></li>` : ''; }).join('');
+    $('#startSum').innerHTML = `<b><a href="#plan/courses">${tr(`${po.length} courses`, `${po.length} corsi`)}</a></b> ${tr('for these skills.','per queste competenze.')}` + (c0 ? ` ${c0Label} <b><a href="#plan/courses" data-course="${cidx(c0)}">${esc(c0.name)}</a></b> (${esc(splitName(c0.provider)[0])})` : '');
     const words = ph0s.flatMap(p => [p.m, p.s]).filter(Boolean); const u = list.find(t => t.id === 'uni11337'); if (u && !words.includes(u)) words.push(u);
     $('#startWords').innerHTML = `<summary>${tr('What do these skills mean?','Cosa significano queste competenze?')}</summary><ul>${words.map(t => `<li><b>${esc(t.topic)}</b>: ${esc(defOf(t))}.</li>`).join('')}</ul>`;
     const va = $('#v-plan .sub a[data-s=videos]'); if (va) va.innerHTML = `<span class="lg">${esc(tr('Optional videos','Video facoltativi'))}</span><span class="sm">${esc(tr('Videos','Video'))}</span>`;
