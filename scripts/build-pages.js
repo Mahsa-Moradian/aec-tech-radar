@@ -12,6 +12,7 @@ const {italianHome} = require('./italian-home.js');
 const root = path.resolve(__dirname, '..');
 const BASE = 'https://biviobim.com/';
 const data = JSON.parse(fs.readFileSync(path.join(root, 'radar.json'), 'utf8'));
+const JOBS = JSON.parse(fs.readFileSync(path.join(root, 'jobs.json'), 'utf8'));   // made by scripts/build-jobs.py
 const IT = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'pages-it.json'), 'utf8'));
 const CHECK = process.argv.includes('--check');
 const problems = [];
@@ -64,7 +65,8 @@ const PAGES = [
    h1:{en:'CDE (ACDat) management in Italy: what to learn and for which roles', it:'ACDat (CDE): cosa studiare e per quali ruoli BIM'}},
   {key:'art43', type:'topic', id:'art43', en:'bim-mandatory-italy', it:'it/obbligo-bim', short:{en:'BIM obligation in Italy', it:'Obbligo BIM'},
    h1:{en:'BIM obligation in Italian public works (art. 43): what to know', it:'Obbligo BIM negli appalti pubblici (art. 43): cosa sapere'}},
-  {key:'coord', type:'role', role:'coord', en:'bim-coordinator-italy', it:'it/bim-coordinator', short:{en:'BIM coordinator in Italy', it:'BIM coordinator in Italia'}}
+  {key:'coord', type:'role', role:'coord', en:'bim-coordinator-italy', it:'it/bim-coordinator', short:{en:'BIM coordinator in Italy', it:'BIM coordinator in Italia'}},
+  {key:'jobs', type:'jobs', en:'bim-jobs-italy', it:'it/lavoro-bim', short:{en:'What Italian BIM employers ask for', it:'Cosa chiedono gli annunci BIM'}}
 ];
 const pageFor = id => PAGES.find(p => p.type === 'topic' && p.id === id);
 
@@ -118,6 +120,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .v{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--on)}
 .v.now{background:var(--now)}.v.later{background:var(--later)}.v.watch{background:var(--watch)}.v.ignore{background:var(--ignore);color:var(--ink)}
 ul.facts,ul.courses,ul.src,ul.skills{padding-left:20px;margin:6px 0}ul.courses li,ul.src li,ul.skills li{margin:6px 0}
+ul.bars{list-style:none;margin:8px 0;padding:0;display:grid;gap:12px}ul.bars .r{display:flex;justify-content:space-between;gap:12px;font-size:15px}ul.bars .r b{white-space:nowrap}
+.bar{display:block;height:10px;margin-top:4px;background:var(--a2);border-radius:0 4px 4px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.note{border-left:4px solid var(--accent)}summary{cursor:pointer;font-weight:600}
 ul.courses .m{display:block;font-size:14px;color:var(--soft)}
 .cta{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;margin:6px 0}
 .guides{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
@@ -239,6 +244,36 @@ function rolePage(page, lang){
   return shell({lang, page, title, desc, h1, lead, body, modified: changed(page[lang], key)});
 }
 
+// What employers ask for: counts from jobs.json. Always with the number of adverts and the dates; never called a trend or a statistic.
+function jobsPage(page, lang){
+  const l = L(lang), J = JOBS, n = J.n;
+  const shown = J.skills.filter(s => s.of >= 0.75 * n), hidden = J.skills.filter(s => !shown.includes(s));   // a skill checked in few adverts would mislead
+  const top = shown.slice(0, 2);
+  const regionName = r => l.it ? (J.regions.find(x => x.en === r) || {it: r}).it : r;
+  const row = (label, k, of) => `<li><span class="r"><span>${esc(label)}</span><b>${k} ${l.tr('of','su')} ${of}</b></span><span class="bar" aria-hidden="true"><i style="width:${of ? (100 * k / of).toFixed(1) : 0}%"></i></span></li>`;
+  const list = a => `<ul class="bars">${a.map(x => row(x[lang], x.n, n)).join('')}</ul>`;
+  const Y = J.years, stated = n - Y.none;
+  const span = J.firstRead === J.lastRead ? l.tr(`on ${l.date(J.lastRead)}`, `il ${l.date(J.lastRead)}`) : l.tr(`between ${l.date(J.firstRead)} and ${l.date(J.lastRead)}`, `tra il ${l.date(J.firstRead)} e il ${l.date(J.lastRead)}`);
+  const h1 = l.tr('What Italian BIM employers ask for', 'Cosa chiedono gli annunci di lavoro BIM in Italia');
+  const title = h1 + ' | Bivio BIM';
+  const desc = l.tr(`Software, standards and documents named in ${n} BIM job adverts in Italy, with the counting rules. A small sample, updated ${l.date(J.updated)}.`,
+    `Software, norme e documenti citati in ${n} annunci di lavoro BIM in Italia, con regole di conteggio pubbliche. Un piccolo campione, aggiornato il ${l.date(J.updated)}.`);
+  const lead = esc(l.tr(`What ${n} public BIM job adverts in Italy name, read ${span}. The most frequent: ${top.map(s => `${s.en} (${s.n} of ${s.of})`).join(', ')}.`,
+    `Che cosa citano ${n} annunci pubblici di lavoro BIM in Italia, letti ${span}. I più frequenti: ${top.map(s => `${s.it} (${s.n} su ${s.of})`).join(', ')}.`));
+  const bars = g => `<ul class="bars">${shown.filter(s => s.group === g).map(s => row(s[lang], s.n, s.of)).join('')}</ul>`;
+  const li = J.ads.map(a => `<li>${a.url ? `<a href="${esc(safeUrl(a.url))}" rel="noopener nofollow">${esc(a.role)}</a>` : esc(a.role)}<span class="m">${esc(a.company || l.tr('Employer not named','Azienda non indicata'))} · ${esc(a.regions.map(regionName).join(', '))}</span></li>`).join('');
+  const body = `
+<div class="card note"><h2>${l.tr('Read this first','Da leggere prima')}</h2><p>${l.tr(`This is a small sample of adverts found with a search engine on public pages, not market statistics.${n < 25 ? ' With fewer than 25 adverts, small differences mean nothing.' : ''} LinkedIn and Indeed are not included. Differences between two updates are not a trend.`,
+    `È un piccolo campione di annunci trovati con un motore di ricerca su pagine pubbliche, non una statistica di mercato.${n < 25 ? ' Con meno di 25 annunci, le piccole differenze non significano nulla.' : ''} LinkedIn e Indeed non sono inclusi. Le differenze tra due aggiornamenti non sono una tendenza.`)}</p></div>
+<div class="card"><h2>${l.tr('Software','Software')}</h2><p class="small muted">${l.tr(`Adverts that name each one, out of those checked for it.`,`Annunci che citano ciascun software, su quelli controllati per quella voce.`)}</p>${bars('software')}</div>
+<div class="card"><h2>${l.tr('Standards, documents and data environment','Norme, documenti e ambiente dati')}</h2><p class="small muted">${l.tr(`Adverts that name each one, out of those checked for it.`,`Annunci che citano ciascuna voce, su quelli controllati per quella voce.`)}</p>${bars('method')}</div>
+<div class="card"><h2>${l.tr('Experience asked','Esperienza richiesta')}</h2><p>${l.tr(`${stated} of ${n} adverts state a minimum: ${Y['1-2']} ask for 1–2 years, ${Y['3-4']} for 3–4 years and ${Y['5+']} for 5 or more. The other ${Y.none} give no number, which does not mean that they accept beginners.`,`${stated} annunci su ${n} indicano un minimo: ${Y['1-2']} chiedono 1–2 anni, ${Y['3-4']} chiedono 3–4 anni e ${Y['5+']} ne chiedono 5 o più. Gli altri ${Y.none} non danno un numero, ma questo non significa che accettino chi è alle prime armi.`)}</p></div>
+<div class="card"><h2>${l.tr('What is in the sample','Che cosa contiene il campione')}</h2><h3>${l.tr('Discipline','Disciplina')}</h3>${list(J.disciplines)}<h3>${l.tr('Level, from the job title','Livello, dal titolo dell’annuncio')}</h3>${list(J.seniority)}<h3>${l.tr('Region','Regione')}</h3><p class="small muted">${l.tr('An advert with several cities counts in each region.','Un annuncio con più città conta in ogni regione.')}</p>${list(J.regions.filter(x => x.n > 1))}${J.regions.some(x => x.n === 1) ? `<p class="small">${l.tr('One advert each: ','Un annuncio ciascuna: ')}${esc(J.regions.filter(x => x.n === 1).map(x => x[lang]).join(', '))}.</p>` : ''}</div>
+<div class="card"><h2>${l.tr('How the count works','Come funziona il conteggio')}</h2><ul class="facts"><li>${l.tr('An AI assistant finds and reads the adverts and fills in the table, so a reading mistake is possible. If you see one, tell me with the feedback form.','Un assistente AI trova e legge gli annunci e compila la tabella, quindi un errore di lettura è possibile. Se ne vedi uno, segnalamelo con il modulo di feedback.')}</li><li>${l.tr(`Each advert was open, or looked open, when it was read. ${J.left.unconfirmed} more could not be confirmed as open and are left out, with ${J.left.closed} that had closed.`,`Ogni annuncio era aperto, o sembrava aperto, quando è stato letto. Altri ${J.left.unconfirmed} non sono stati confermati come aperti e sono esclusi, insieme a ${J.left.closed} già chiusi.`)}</li><li>${l.tr(`Only adverts read in the last ${J.windowDays} days count, and none published more than a year ago (left out: ${J.left.stale}). Some pages show no date, so a few may still be old.`,`Contano solo gli annunci letti negli ultimi ${J.windowDays} giorni e nessuno pubblicato da più di un anno (esclusi: ${J.left.stale}). Alcune pagine non mostrano una data, quindi qualcuno potrebbe essere vecchio.`)}</li><li>${l.tr('A skill counts once per advert when the text names it, as a requirement or as a plus. If an advert does not name it, that does not mean the job never needs it.','Una competenza conta una volta per annuncio quando il testo la cita, come requisito o come titolo preferenziale. Se un annuncio non la cita, non significa che quel lavoro non la richieda.')}</li>${hidden.length ? `<li>${l.tr(`Left out until more adverts are checked for it: ${hidden.map(s => s.en).join(', ')}.`,`Escluse finché non saranno controllate in più annunci: ${hidden.map(s => s.it).join(', ')}.`)}</li>` : ''}<li>${l.tr('The same role at the same employer counts once.','Lo stesso ruolo nella stessa azienda conta una volta.')}</li><li>${l.tr('These counts do not change the scores in the radar, which use a separate sample of LinkedIn adverts.','Questi conteggi non modificano i punteggi del radar, che usano un campione separato di annunci LinkedIn.')}</li></ul></div>
+<div class="card"><details><summary>${l.tr(`The ${n} adverts counted`,`I ${n} annunci contati`)}</summary><p class="small muted">${l.tr(`${J.employers} named employers${J.unnamed ? `; ${J.unnamed} advert${J.unnamed > 1 ? 's' : ''} without the employer’s name` : ''}. An advert may have closed since it was read. A link here is not a recommendation.`,`${J.employers} aziende indicate${J.unnamed ? `; ${J.unnamed} ${J.unnamed > 1 ? 'annunci' : 'annuncio'} senza il nome dell’azienda` : ''}. Un annuncio può essere stato chiuso dopo la lettura. Un link qui non è una raccomandazione. I titoli sono in inglese, come nel registro.`)}</p><ul class="courses">${li}</ul></details></div>`;
+  return shell({lang, page, title, desc, h1, lead, body, modified: J.updated});
+}
+
 // ---- consistency with app.js (Italian topic names) ----
 const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const m = /const TOPIC_IT = (\{[^\n]*?\});/.exec(appJs);
@@ -247,7 +282,7 @@ else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(IT.topicNames)) pro
 
 // ---- build ----
 const out = {};
-for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = p.type === 'topic' ? topicPage(p, lang) : rolePage(p, lang);
+for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = ({topic: topicPage, role: rolePage, jobs: jobsPage})[p.type](p, lang);
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const homeAlt = {en: BASE, it: BASE + 'it/'};
 for (const [l, u] of [...Object.entries(homeAlt), ['x-default', BASE]]) if (!indexHtml.includes(`<link rel="alternate" hreflang="${l}" href="${u}">`)) problems.push(`index.html: the hreflang link for "${l}" must be ${u}`);
@@ -255,7 +290,7 @@ if (!indexHtml.includes(`<link rel="canonical" href="${BASE}">`)) problems.push(
 try {
   out['it/index.html'] = italianHome({html: indexHtml, appJs, base: BASE, texts: IT.home});
 } catch(e) { problems.push('Italian home page: ' + e.message); }
-const urls = [BASE, BASE + 'it/'].map(loc => ({loc, mod: data.lastReview, alt: homeAlt})).concat(PAGES.flatMap(p => ['en','it'].map(lang => ({loc: BASE + p[lang] + '/', mod: newDates[p[lang]].date, alt: {en: BASE + p.en + '/', it: BASE + p.it + '/'}}))));
+const urls = [BASE, BASE + 'it/'].map(loc => ({loc, mod: data.lastReview, alt: homeAlt})).concat(PAGES.flatMap(p => ['en','it'].map(lang => ({loc: BASE + p[lang] + '/', mod: p.type === 'jobs' ? JOBS.updated : newDates[p[lang]].date, alt: {en: BASE + p.en + '/', it: BASE + p.it + '/'}}))));
 out['scripts/pages-dates.json'] = JSON.stringify(newDates, null, 1) + '\n';
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
