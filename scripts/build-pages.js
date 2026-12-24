@@ -158,7 +158,7 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
 <link rel="icon" href="${up}icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
-<link href="${up}fonts/fonts.css?v=2026-12-22" rel="stylesheet">
+<link href="${up}fonts/fonts.css?v=2026-12-24a" rel="stylesheet">
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
