@@ -23,7 +23,7 @@ The newsletter sign-up is a button to a page hosted by Brevo, one per language (
 
 ## My road
 
-A started road is kept in the visitor’s browser (`aecRoad` in localStorage): profile, six skills, steps from 0 to 3 per skill. It never changes by itself: when a review changes the plan for that profile, the visitor sees what changed and chooses to update or keep it. The private link (`#plan/road?r=…&s=…`) holds the same data and nothing about the person; it is after the `#`, so it is not sent to the server. If a topic id in `radar.json` is renamed or removed, that skill leaves existing roads.
+A started road is kept in the visitor’s browser (`aecRoad` in localStorage): profile, six skills, steps from 0 to 3 per skill. It never changes by itself: when a review changes the plan for that profile, the visitor sees what changed and chooses to update or keep it. The link (`#plan/road?r=…&s=…`) holds the same data and the saved list, and nothing about the person; it is after the `#`, so it is not sent to the server. If a topic id in `radar.json` is renamed or removed, that skill leaves existing roads.
 
 ## Scoring
 
