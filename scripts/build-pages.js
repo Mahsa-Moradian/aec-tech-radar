@@ -10,7 +10,7 @@ const crypto = require('node:crypto');
 const {italianHome} = require('./italian-home.js');
 
 const root = path.resolve(__dirname, '..');
-const BASE = 'https://mahsa-moradian.github.io/bivio-bim/';
+const BASE = 'https://biviobim.com/';
 const data = JSON.parse(fs.readFileSync(path.join(root, 'radar.json'), 'utf8'));
 const IT = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'pages-it.json'), 'utf8'));
 const CHECK = process.argv.includes('--check');
