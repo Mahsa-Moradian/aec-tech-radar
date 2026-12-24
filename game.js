@@ -20,7 +20,7 @@
   ];
   const FOOD = ['☕', '🍕', '🍩', '🥐', '🍦', '🎂', '🍌', '🚀'], TOTAL = LEVELS.length * PER;
   const lvName = i => T(LEVELS[i].en, LEVELS[i].it);
-  const MINT = '#8fe3b0', MINT2 = '#5cc98a', NAVY = '#0b1f2a', GOLD = '#F2B705', INK = '#1b0616';
+  const SKY = '#8fbdf8', SKY2 = '#4f8fe0', BOARD = '#06141c', ICE = '#e1f0f7', INK = '#06141c';   // the site's blues; the food is the only warm colour
   let PH = isPhone();
 
   let snake = null, dir = {x:1, y:0}, nextDir = dir, queue = [], food = null, blocks = [];
@@ -66,7 +66,7 @@
   }
   // the head: a brick with pixel eyes (normal, happy or dizzy) and a pixel hat
   function head(g, x, y, d, mood, hat, now){
-    brick(g, x, y, MINT, false);
+    brick(g, x, y, SKY, false);
     const px = -d.y, py = d.x;   // perpendicular to the direction
     [-1, 1].forEach(k => {
       const cx = x + 8 + d.x*2 + px*4*k, cy = y + 8 + d.y*2 + py*4*k, ex = Math.round(cx - 2), ey = Math.round(cy - 2);
@@ -82,19 +82,49 @@
     if (mood === 'dizzy') g.drawImage(sprite('💫', 10), x + 10, Math.max(0, y - 8));
   }
   function stripedBlock(g, x, y){
-    g.fillStyle = GOLD; g.fillRect(x + 1, y + 1, 14, 14);
-    g.fillStyle = 'rgba(27,6,22,.75)';
+    g.fillStyle = ICE; g.fillRect(x + 1, y + 1, 14, 14);
+    g.fillStyle = '#2b5a72';
     for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) if ((i + j) % 6 < 2) g.fillRect(x + 1 + i, y + 1 + j, 1, 1);
-    g.fillStyle = '#ffe27a'; g.fillRect(x + 1, y + 1, 14, 2);
-    g.fillStyle = '#7a4a00'; g.fillRect(x + 1, y + 13, 14, 2);
+    g.fillStyle = '#ffffff'; g.fillRect(x + 1, y + 1, 14, 2);
+    g.fillStyle = '#5f8ca0'; g.fillRect(x + 1, y + 13, 14, 2);
   }
-  // small pictures: the card and intro (snake looks at a pizza) and the winner (snake with a crown)
+  // small pictures: the card and intro (the scene above) and the winner (snake with a crown)
+  // the card scene: a town at night, a staircase of bricks and the snake climbing to its pizza
+  const PIZZA = ['.cccccccccc.','cddddddddddc','.yyrryyyyyy.','.yyrryyrryy.','..yyyyyrry..','..yyyyyyyy..','...yrryyy...','...yrryyy...','....yyyy....','....yyyy....','.....yy.....','.....y......'];
+  const PCOL = {c: '#f0b264', d: '#c97a35', y: '#ffd76a', r: '#e2503f'};
+  function scene(g){
+    const box = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+    [[0,18,11],[13,10,10],[25,20,9],[36,6,12],[50,2,9]].forEach(([x, y, w], n) => {
+      box('#12303f', x, y, w, 38 - y);
+      for (let j = y + 3; j < 34; j += 4) for (let i = x + 2; i < x + w - 2; i += 3) box((i*7 + j*3 + n) % 5 ? '#1d4a5f' : '#5f8ca0', i, j, 1, 2);
+    });
+    [[5,6],[29,4],[66,5],[62,12],[84,2]].forEach(([x, y]) => box('#c9dbe4', x, y, 1, 1));
+    for (let k = 0; k < 4; k++){
+      const x = 30 + 14*k, y = 32 - 6*k, w = k === 3 ? 16 : 14;
+      box('#2f6f94', x, y, w, 38 - y); box('#8fc1dc', x, y, w, 1);
+      for (let j = y + 3, o = 0; j < 38; j += 3, o++){ box('#1f5270', x, j, w, 1); for (let i = x + (o % 2 ? 3 : 6); i < x + w; i += 7) box('#1f5270', i, j + 1, 1, 2); }
+    }
+    box('#5f8ca0', 0, 38, 88, 2);
+    const bit = (x, y, c) => { box(c, x, y, 8, 8); box(shade(c, .5), x, y, 8, 1); box(shade(c, -.4), x, y + 7, 8, 1); };
+    [[3,30,SKY2],[12,30,SKY],[21,30,SKY2],[33,24,SKY]].forEach(([x, y, c]) => { bit(x, y, c); box(shade(c, -.3), x + 2, y + 3, 4, 3); box(shade(c, .35), x + 2, y + 2, 4, 2); });
+    bit(46, 18, SKY); [48, 51].forEach(x => { box('#fff', x, 20, 2, 3); box(INK, x + 1, 21, 1, 1); }); box(INK, 50, 24, 3, 1);
+    PIZZA.forEach((r, j) => [...r].forEach((c, i) => { if (PCOL[c]) box(PCOL[c], 74 + i, 2 + j, 1, 1); }));
+  }
+  // the title in real pixels; the text stays in the page for screen readers
+  const GLYPH = {P:'11110100011000111110100001000010000',R:'11110100011000111110101001001010001',O:'01110100011000110001100011000101110',M:'10001110111010110101100011000110001',T:'11111001000010000100001000010000100',E:'11111100001000011110100001000011111',D:'11110100011000110001100011000111110',S:'01111100001000001110000010000111110','!':'01100011000110001100011000000001100'};
+  function pixelTitle(el, text){
+    const c = document.createElement('canvas'), s = document.createElement('span'), t = [...text.toUpperCase()];
+    c.className = 'pxt'; c.width = t.length*6 - 1; c.height = 7; c.setAttribute('aria-hidden', 'true'); s.className = 'sr'; s.textContent = text;
+    const g = c.getContext('2d');
+    t.forEach((ch, n) => { const b = GLYPH[ch]; if (b) [...b].forEach((v, i) => { if (v === '1'){ g.fillStyle = i < 20 ? '#ffffff' : SKY; g.fillRect(n*6 + i % 5, Math.floor(i/5), 1, 1); } }); });
+    el.replaceChildren(s, c);
+  }
   function drawArt(c){
     const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
-    const win = c.dataset.art === 'win', y = 8;
-    for (let i = 0; i < 3; i++) brick(g, i*P, y, i % 2 ? MINT2 : MINT, true);
-    head(g, 3*P, y, {x:1, y:0}, win ? 'happy' : '', win ? '👑' : '', 0);
-    if (!win) g.drawImage(sprite('🍕', 16), 5*P, y);
+    if (c.dataset.art === 'card') return scene(g);
+    const y = 8;
+    for (let i = 0; i < 3; i++) brick(g, i*P, y, i % 2 ? SKY2 : SKY, true);
+    head(g, 3*P, y, {x:1, y:0}, 'happy', '👑', 0);
   }
 
   // squares per second: phone 4 to 5.8, desktop 5.3 to 7; it depends only on how many things were eaten
@@ -237,22 +267,22 @@
     now = now || performance.now();
     if (cv.width !== N*P) cv.width = cv.height = N*P;
     const g = ctx; g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
-    g.fillStyle = NAVY; g.fillRect(0, 0, N*P, N*P);
+    g.fillStyle = BOARD; g.fillRect(0, 0, N*P, N*P);
     g.fillStyle = 'rgba(225,240,247,.06)';
     for (let i = 1; i < N; i++){ g.fillRect(i*P, 0, 1, N*P); g.fillRect(0, i*P, N*P, 1); }
     if (!snake) return;
     blocks.forEach(b => stripedBlock(g, b.x*P, b.y*P));
-    if (food && !ended){ g.fillStyle = 'rgba(242,183,5,.18)'; g.fillRect(food.x*P, food.y*P, P, P); g.drawImage(outlined(food.e), food.x*P + 8 - 11, food.y*P + 8 - 11); }
-    for (let i = snake.length - 1; i >= 1; i--) brick(g, snake[i].x*P, snake[i].y*P, i % 2 ? MINT2 : MINT, true);
+    if (food && !ended){ g.fillStyle = 'rgba(127,178,245,.2)'; g.fillRect(food.x*P, food.y*P, P, P); g.drawImage(outlined(food.e), food.x*P + 8 - 11, food.y*P + 8 - 11); }
+    for (let i = snake.length - 1; i >= 1; i--) brick(g, snake[i].x*P, snake[i].y*P, i % 2 ? SKY2 : SKY, true);
     const mood = ended && !won ? 'dizzy' : now - happyT < 450 ? 'happy' : '';
     head(g, snake[0].x*P, snake[0].y*P, dir, mood, won ? '👑' : LEVELS[level].hat, now);
     parts = parts.filter(p => p.life > 0);
-    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 0.04; g.fillStyle = GOLD; g.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); });
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 0.04; g.fillStyle = ICE; g.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); });
     if (mood === 'dizzy' && !reduce){ const a = Math.max(0, 0.3 - (now - deadT)/1200); if (a > 0){ g.fillStyle = `rgba(224,57,62,${a})`; g.fillRect(0, 0, N*P, N*P); } }
   }
   function confetti(){
     const box = $g('.pmboard');
-    for (let i = 0; i < 50; i++){ const d = document.createElement('i'); d.className = 'cf'; d.style.left = Math.random()*100 + '%'; d.style.background = [GOLD, '#ff8fb6', MINT, '#ffe27a', '#fff'][i%5]; d.style.animationDelay = (Math.random()*0.6) + 's'; d.style.animationDuration = (1.4 + Math.random()*0.9) + 's'; box.appendChild(d); }
+    for (let i = 0; i < 50; i++){ const d = document.createElement('i'); d.className = 'cf'; d.style.left = Math.random()*100 + '%'; d.style.background = [SKY, '#f7a23b', SKY2, ICE, '#fff'][i%5]; d.style.animationDelay = (Math.random()*0.6) + 's'; d.style.animationDuration = (1.4 + Math.random()*0.9) + 's'; box.appendChild(d); }
     setTimeout(clearConfetti, 3200);
   }
   function clearConfetti(){ dlg.querySelectorAll('.cf').forEach(e => e.remove()); }
@@ -295,11 +325,10 @@
   // texts (English in the HTML; Italian set here, also when the language changes)
   function texts(){
     const set = (s, v) => { const el = document.querySelector(s); if (el) el.textContent = v; };
-    set('#pmCardT', T('Promoted!', 'Promosso!'));
+    ['#pmCardT', '#pmTitle'].forEach(s => { const el = document.querySelector(s); if (el) pixelTitle(el, T('Promoted!', 'Promosso!')); });
     set('#pmCardP', T('Need a break? Eat pizza. Get promoted.', 'Serve una pausa? Mangia pizza. Fatti promuovere.'));
     set('#pmCardB', T('Play', 'Gioca'));
     const card = document.querySelector('.promocard'); if (card) card.setAttribute('aria-label', T('Optional game', 'Gioco facoltativo'));
-    set('#pmTitle', T('Promoted!', 'Promosso!'));
     set('#pmLead', T('Eat, grow, get promoted!', 'Mangia, cresci, fatti promuovere!'));
     set('#pmStart', T('Start', 'Inizia'));
     set('#pmRoad', T('See my real roadmap', 'Guarda la mia roadmap reale'));
