@@ -18,6 +18,8 @@ Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator
 
 The plan is calculated in the visitor's browser: role, level, goal and saved items stay there. Visits are counted with GoatCounter, which records the page or tab opened (and a few actions, such as changing the language), not the visitor's choices. The feedback form is a Google Form.
 
+The newsletter sign-up is a button to a page hosted by Brevo, one per language (`NEWSLETTER` in `app.js`), so the site itself loads nothing from Brevo. While a link is empty, the section and its privacy text stay hidden in that language.
+
 ## Scoring
 
 Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Level (+ data points for data-focused plans)

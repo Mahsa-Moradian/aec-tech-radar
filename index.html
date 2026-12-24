@@ -172,6 +172,10 @@ footer{font-size:14px}
 .story .me{float:left;width:140px;height:140px;border-radius:50%;box-shadow:0 0 0 1px var(--line);margin:10px 20px 6px 0}
 .story::after{content:"";display:block;clear:both}
 @media(max-width:420px){.story .me{float:none;display:block;margin:12px 0 4px}}
+.nlbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.nlbar>div{flex:1 1 320px;max-width:70ch}
+.nlbar p{margin:6px 0 0}
+#newsletter[hidden],#nlPrivacy[hidden]{display:none}
 .usefulbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .usefulbar p{margin:0}
 #usefulBtns{display:flex;gap:8px}
@@ -851,6 +855,7 @@ main .band{padding-top:16px}
           <p><b>Visits</b> are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, which states that it uses no cookies and does not track visitors with unique identifiers. It records which page or tab is opened, not your choices.</p>
           <p><b>Fonts</b> (Inter and Space Grotesk) are served from this site, so opening a page sends no request to Google or other font services.</p>
           <p><b>Your role, level and goal, the skills you mark as known, and the skills and courses you save</b>, are kept only in your own browser, so the site remembers them next time. They are not sent anywhere. A link or email you make from “Saved” contains only the names of the saved items.</p>
+          <p id="nlPrivacy" hidden><b>Newsletter.</b> If you subscribe, Mahsa Moradian (data controller, <a href="mailto:newsletter@biviobim.com">newsletter@biviobim.com</a>) uses your email address only to send you the newsletter, on the basis of your consent (GDPR art. 6(1)(a)). You are added only after you click the link in a confirmation email. The address, and the date and proof of your consent, are held by <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo</a>, the service that sends the emails; they are not sold or used for anything else. Brevo counts opens and clicks as totals; I do not track what you, personally, open or click. You can withdraw your consent at any time with the link in every email; your address is then kept only so that you are not emailed again, until you ask me to delete it. You can ask to see, correct, delete or receive your data by writing to the address above, and you can complain to the <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
           <p><b>Feedback</b> goes through a Google Form. Answers are stored by Google and read only by the author. Your email is optional.</p>
           <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Contact and feedback</a></p>
         </div>
@@ -859,6 +864,15 @@ main .band{padding-top:16px}
   </div>
 </section>
 </main>
+
+<section class="band" id="newsletter" aria-label="Newsletter" hidden>
+  <div class="wrap nlbar">
+    <div id="nlText"><h2>Get the Bivio BIM newsletter</h2>
+      <p>What changed in BIM for Italy: rules, tools and what job ads ask for. Free, in English or Italian. I write only when there is something new, never more than once every two weeks. You can unsubscribe in every email.</p>
+      <p class="small muted">Your address is used only for this newsletter. <a href="#about/privacy">Privacy</a></p></div>
+    <a class="btn" id="nlBtn" href="#about/privacy" target="_blank" rel="noopener">Subscribe</a>
+  </div>
+</section>
 
 <section class="band alt" id="useful" aria-label="Feedback">
   <div class="wrap usefulbar">
@@ -895,7 +909,7 @@ main .band{padding-top:16px}
   <p class="sr" id="pmLive" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-24b"></script>
+<script src="app.js?v=2026-12-24c"></script>
 <script src="game.js?v=2026-12-22z5"></script>
 </body>
 </html>
