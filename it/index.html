@@ -529,9 +529,6 @@ main .band{padding-top:16px}
 #v-start .startgrid{margin-top:22px;align-items:stretch}
 #v-start .go{margin:16px 0 0}#v-start .go .btn{display:flex;justify-content:center}
 .glance{background:var(--a2);border-radius:14px;padding:18px 20px;align-self:start}
-.glist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
-.glist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
-.glist .ic{width:22px;height:22px;color:var(--accent);margin-top:2px}
 #v-start .swords{margin:14px 0 0;font-size:14px}
 .trust{margin:26px 0 0}
 .hiw{margin:6px 0 0}.hiw summary{cursor:pointer;font-weight:600;color:var(--accent);padding:8px 0;font-size:14px;width:fit-content}
@@ -540,6 +537,35 @@ main .band{padding-top:16px}
 .extras .promocard,.extras .meintro{margin:0;max-width:none}
 @media(max-width:820px){.extras{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#v-start .startgrid{margin-top:16px}#v-start h1{max-width:none}}
+/* first screen: dark band in the logo colour, and the plan drawn as a route, 24 Dec 2026 */
+#v-start{padding-top:0}
+.herob{position:relative;isolation:isolate;padding:clamp(24px,4vw,56px) 0}
+.herob::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#0b1f2a}
+#v-start .herob .startgrid{margin-top:0;align-items:center}
+.herob h1{color:#fff}
+.herob .lead{color:#c9dbe4}
+.herob .pick{margin-top:24px;border-color:transparent}
+#v-start .pick .go{margin:4px 0 0}
+.herob .glance{align-self:center;background:var(--panel);padding:22px 24px}
+.route{list-style:none;margin:16px 0 0;padding:0}
+.route>li{position:relative;padding:0 0 18px 32px}
+.route>li::before{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.route>li::after{content:"";position:absolute;left:8.5px;top:11px;bottom:-11px;width:3px;background:var(--accent)}
+.route>li:last-child{padding-bottom:0}.route>li:last-child::after{display:none}
+.route>.you::before{z-index:1;background:var(--panel);border:3px solid var(--accent)}
+.route .rw{font:600 15px/1.45 "Space Grotesk",Inter,sans-serif;color:var(--accent)}
+.route .you .rw{color:var(--ink)}
+.route ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+.route a{color:var(--ink);font-weight:600;text-decoration:none}
+.route a:hover,.route a:focus-visible{color:var(--accent);text-decoration:underline}
+.rsum{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.herob .swords{margin-top:8px}
+#v-start .trust{margin-top:22px}
+#v-start .promocard{filter:none}
+#newsletter{padding-block:0 clamp(28px,4vw,48px)}
+.nlbar{background:var(--a2);border-radius:14px;padding:clamp(18px,3vw,28px)}
+#useful{padding-block:24px}
+@media(max-width:640px){.herob{padding:20px 0 24px}.herob .pick{margin-top:16px}.herob .glance{padding:18px 16px;width:100%}}
 </style>
 </head>
 <body>
@@ -595,10 +621,11 @@ main .band{padding-top:16px}
 <!-- START HERE -->
 <section class="view band" id="v-start">
   <div class="wrap">
-    <h1>Scegli il tuo prossimo passo nel BIM</h1>
-    <p class="lead">Scegli ruolo, livello e obiettivo. Ottieni un piano di studio gratuito di 9 mesi per lavorare con il BIM in Italia.</p>
+    <div class="herob">
     <div class="startgrid">
       <div>
+    <h1>Scegli il tuo prossimo passo nel BIM</h1>
+    <p class="lead">Scegli ruolo, livello e obiettivo. Ottieni un piano di studio gratuito di 9 mesi per lavorare con il BIM in Italia.</p>
         <form class="pick" id="pick" onsubmit="return false">
           <label><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span id="l-role">Il tuo ruolo</span></span>
             <select id="role">
@@ -632,25 +659,27 @@ main .band{padding-top:16px}
           </label>
           <p class="full small muted" id="sysNote" style="margin:0" hidden></p>
           <p class="full small muted" id="dmNote" style="margin:0" hidden></p>
+          <p class="go full"><a class="btn" href="#plan">Vedi il mio piano</a></p>
         </form>
-        <p class="go"><a class="btn" href="#plan">Vedi il mio piano</a></p>
       </div>
       <div class="glance">
         <h2>Il tuo piano in breve</h2>
         <p class="muted sprof" id="startProfile"></p>
-        <ul class="glist" id="startPreview"></ul>
+        <ol class="route" id="startPreview"></ol>
+        <p class="rsum" id="startSum"></p>
         <details class="swords" id="startWords"></details>
       </div>
+    </div>
     </div>
     <p class="small muted trust">Di Mahsa Moradian · ultima revisione <span id="lastReview"></span>. I punteggi sono valutazioni basate su fonti, non fatti.</p>
     <details class="hiw"><summary>Come funziona</summary><ul><li><b>Nome:</b> un <i>bivio</i> è il punto in cui una strada si divide in due.</li><li><b>Punteggi:</b> ogni competenza è valutata con lo stesso metodo. <a href="#ref/method">Vedi il metodo</a></li><li><b>Fonti:</b> ogni dato rimanda alla sua fonte. Ciò che non è stato possibile verificare è indicato come “non verificato”.</li><li><b>Solo Italia:</b> norme, certificazioni e domanda di lavoro sono analizzate solo per l’Italia.</li><li><b>Aggiornamenti:</b> il sito è rivisto ogni due settimane. <a href="#new/week">Vedi l’ultima revisione</a></li><li><b>Le tue scelte:</b> restano salvate solo in questo browser.</li><li><b>Lingua:</b> le descrizioni dei corsi e i nomi delle fonti possono essere in inglese.</li></ul></details>
     <div class="extras">
+    <div class="meintro"><img src="../mahsa-moradian.jpg" width="56" height="56" alt="Ritratto di Mahsa Moradian"><div><h2>Creato da Mahsa Moradian</h2><p>La guida che avrei voluto avere quando ho iniziato. <a href="#about">Leggi la mia storia</a></p></div></div>
     <div class="promocard" role="group" aria-label="Optional game">
       <canvas class="pmart" width="96" height="24" data-art="card" aria-hidden="true"></canvas>
       <div><h2 id="pmCardT">Promoted!</h2><p id="pmCardP">Need a break? Eat pizza. Get promoted.</p></div>
       <button type="button" class="pmplay" id="pmCardB" data-open-promo>Play</button>
     </div>
-    <div class="meintro"><img src="../mahsa-moradian.jpg" width="56" height="56" alt="Ritratto di Mahsa Moradian"><div><h2>Creato da Mahsa Moradian</h2><p>La guida che avrei voluto avere quando ho iniziato. <a href="#about">Leggi la mia storia</a></p></div></div>
     </div>
   </div>
 </section>
