@@ -1,4 +1,10 @@
 {
+ "home": {
+  "title": "Bivio BIM: cosa imparare adesso nel BIM in Italia",
+  "desc": "Guida gratuita per professionisti BIM in Italia: scegli ruolo, livello e obiettivo per vedere quali competenze BIM imparare, in che ordine e con quali corsi. Con fonti, revisione ogni due settimane.",
+  "ogDesc": "Guida gratuita per professionisti BIM in Italia: quali competenze imparare, in che ordine e quali corsi sono adatti al tuo ruolo e obiettivo.",
+  "ogAlt": "Bivio BIM: cosa imparare adesso nel BIM, per l’Italia"
+ },
  "_note": "Text for the static guide pages. 'intro' is a short 'what it is' paragraph in English and Italian for each topic guide. 'topics' translates the English status and next step in radar.json; 'srcHash' is the SHA-256 (first 12 hex) of the English status + newline + next, and if the English text changes, build-pages.js stops until the translation is updated.",
  "intro": {
   "iso19650": {

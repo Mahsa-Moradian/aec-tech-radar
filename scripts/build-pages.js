@@ -1,11 +1,13 @@
 'use strict';
-// Builds the static guide pages (English and Italian) and sitemap.xml from radar.json.
+// Builds the static guide pages (English and Italian), the Italian home page and sitemap.xml from radar.json,
+// index.html and app.js.
 // These pages exist so search engines can index single topics: the main site is one page with # views.
 //   node scripts/build-pages.js          write the pages
 //   node scripts/build-pages.js --check  fail if the committed pages are out of date (used in CI)
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const {italianHome} = require('./italian-home.js');
 
 const root = path.resolve(__dirname, '..');
 const BASE = 'https://mahsa-moradian.github.io/bivio-bim/';
@@ -126,7 +128,7 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
   const url = BASE + page[lang] + '/';
   const other = lang === 'it' ? 'en' : 'it';
   const otherUrl = BASE + page[other] + '/';
-  const home = lang === 'it' ? '../../?lang=it' : '../';
+  const home = '../'; // the home page in the same language: / or /it/
   const up = lang === 'it' ? '../../' : '../';
   const guides = PAGES.filter(p => p !== page).map(p => `<a href="${up}${p[lang]}/">${esc(p.short[lang])}</a>`).join('');
   const ld = {"@context":"https://schema.org","@type":"Article",headline:h1,description:desc,inLanguage:lang,dateModified:modified,url,
@@ -169,7 +171,7 @@ ${body}
 <div class="card"><h2>${l.tr('Get a plan for your role','Ottieni un piano per il tuo ruolo')}</h2><p>${l.tr('Choose your role, level and goal on Bivio BIM to get a scored list of skills, a 9-month roadmap and courses. Free, no sign-up.','Scegli ruolo, livello e obiettivo su Bivio BIM per avere un elenco di competenze con giudizio, una roadmap di 9 mesi e i corsi. Gratuito, senza registrazione.')}</p><p><a class="cta" href="${home}">${l.tr('Make my learning plan','Crea il mio piano di studio')}</a></p></div>
 <div class="card"><h2>${l.tr('Other guides','Altre guide')}</h2><div class="guides">${guides}</div></div>
 </main>
-<footer><div class="wrap">Bivio BIM · ${l.tr('by','di')} Mahsa Moradian · ${l.tr('last review','ultima revisione')} ${esc(l.date(data.lastReview))} · <a href="${lang === 'it' ? '../../?lang=it#about' : '../#about'}">${l.tr('about','chi sono')}</a> · <a href="${lang === 'it' ? '../../?lang=it#about/privacy' : '../#about/privacy'}">privacy</a><br>${l.tr('Verdicts are the author’s judgment using a published method; facts link to their sources, and anything that could not be checked says “not verified”.','I giudizi sono valutazioni dell’autrice secondo un metodo pubblicato; i fatti rimandano alle fonti, e ciò che non è stato possibile verificare è indicato come “non verificato”.')} <a href="${lang === 'it' ? '../../?lang=it#ref/method' : '../#ref/method'}">${l.tr('How verdicts are decided','Come si decidono i giudizi')}</a></div></footer>
+<footer><div class="wrap">Bivio BIM · ${l.tr('by','di')} Mahsa Moradian · ${l.tr('last review','ultima revisione')} ${esc(l.date(data.lastReview))} · <a href="../#about">${l.tr('about','chi sono')}</a> · <a href="../#about/privacy">privacy</a><br>${l.tr('Verdicts are the author’s judgment using a published method; facts link to their sources, and anything that could not be checked says “not verified”.','I giudizi sono valutazioni dell’autrice secondo un metodo pubblicato; i fatti rimandano alle fonti, e ciò che non è stato possibile verificare è indicato come “non verificato”.')} <a href="../#ref/method">${l.tr('How verdicts are decided','Come si decidono i giudizi')}</a></div></footer>
 </body>
 </html>
 `;
@@ -246,7 +248,14 @@ else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(IT.topicNames)) pro
 // ---- build ----
 const out = {};
 for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = p.type === 'topic' ? topicPage(p, lang) : rolePage(p, lang);
-const urls = [{loc: BASE, mod: data.lastReview}].concat(PAGES.flatMap(p => ['en','it'].map(lang => ({loc: BASE + p[lang] + '/', mod: newDates[p[lang]].date, alt: {en: BASE + p.en + '/', it: BASE + p.it + '/'}}))));
+const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const homeAlt = {en: BASE, it: BASE + 'it/'};
+for (const [l, u] of [...Object.entries(homeAlt), ['x-default', BASE]]) if (!indexHtml.includes(`<link rel="alternate" hreflang="${l}" href="${u}">`)) problems.push(`index.html: the hreflang link for "${l}" must be ${u}`);
+if (!indexHtml.includes(`<link rel="canonical" href="${BASE}">`)) problems.push('index.html: the canonical link must be ' + BASE);
+try {
+  out['it/index.html'] = italianHome({html: indexHtml, appJs, base: BASE, texts: IT.home});
+} catch(e) { problems.push('Italian home page: ' + e.message); }
+const urls = [BASE, BASE + 'it/'].map(loc => ({loc, mod: data.lastReview, alt: homeAlt})).concat(PAGES.flatMap(p => ['en','it'].map(lang => ({loc: BASE + p[lang] + '/', mod: newDates[p[lang]].date, alt: {en: BASE + p.en + '/', it: BASE + p.it + '/'}}))));
 out['scripts/pages-dates.json'] = JSON.stringify(newDates, null, 1) + '\n';
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -264,4 +273,4 @@ for (const [f, html] of Object.entries(out)){
 }
 if (CHECK && stale.length){ console.error('Guide pages are out of date. Run: node scripts/build-pages.js\n- ' + stale.join('\n- ')); process.exit(1); }
 const nPages = Object.keys(out).filter(f => f.endsWith('index.html')).length;
-console.log(CHECK ? `Guide pages up to date (${nPages} pages, plus sitemap.xml and pages-dates.json).` : `Wrote ${nPages} guide pages, sitemap.xml and pages-dates.json.`);
+console.log(CHECK ? `Guide pages and Italian home page up to date (${nPages} pages, plus sitemap.xml and pages-dates.json).` : `Wrote ${nPages} pages (guides and Italian home page), sitemap.xml and pages-dates.json.`);
