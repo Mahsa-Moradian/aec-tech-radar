@@ -20,7 +20,7 @@
   ];
   const FOOD = ['☕', '🍕', '🍩', '🥐', '🍦', '🎂', '🍌', '🚀'], TOTAL = LEVELS.length * PER;
   const lvName = i => T(LEVELS[i].en, LEVELS[i].it);
-  const SKY = '#8fbdf8', SKY2 = '#4f8fe0', BOARD = '#06141c', ICE = '#e1f0f7', INK = '#06141c';   // the site's blues; the food is the only warm colour
+  const SKY = '#7fb2f5', BLUE = '#1a56a8', BOARD = '#17303f', ICE = '#ffffff', INK = '#0b1f2a';   // the site's own colours; the food is the only warm colour
   let PH = isPhone();
 
   let snake = null, dir = {x:1, y:0}, nextDir = dir, queue = [], food = null, blocks = [];
@@ -47,7 +47,7 @@
   function outlined(e){
     const k = 'o' + e; if (spriteCache[k]) return spriteCache[k];
     const s = sprite(e, 20), w = document.createElement('canvas'); w.width = w.height = 20;
-    const wg = w.getContext('2d'); wg.drawImage(s, 0, 0); wg.globalCompositeOperation = 'source-in'; wg.fillStyle = '#e1f0f7'; wg.fillRect(0, 0, 20, 20);
+    const wg = w.getContext('2d'); wg.drawImage(s, 0, 0); wg.globalCompositeOperation = 'source-in'; wg.fillStyle = ICE; wg.fillRect(0, 0, 20, 20);
     const c = document.createElement('canvas'); c.width = c.height = 22; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
     [[0,1],[2,1],[1,0],[1,2]].forEach(([a,b]) => g.drawImage(w, a, b)); g.drawImage(s, 1, 1);
     return (spriteCache[k] = c);
@@ -83,10 +83,10 @@
   }
   function stripedBlock(g, x, y){
     g.fillStyle = ICE; g.fillRect(x + 1, y + 1, 14, 14);
-    g.fillStyle = '#2b5a72';
+    g.fillStyle = BLUE;
     for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) if ((i + j) % 6 < 2) g.fillRect(x + 1 + i, y + 1 + j, 1, 1);
     g.fillStyle = '#ffffff'; g.fillRect(x + 1, y + 1, 14, 2);
-    g.fillStyle = '#5f8ca0'; g.fillRect(x + 1, y + 13, 14, 2);
+    g.fillStyle = SKY; g.fillRect(x + 1, y + 13, 14, 2);
   }
   // small pictures: the card and intro (the scene above) and the winner (snake with a crown)
   // the card scene: a town at night, a staircase of bricks and the snake climbing to its pizza
@@ -95,18 +95,18 @@
   function scene(g){
     const box = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
     [[0,18,11],[13,10,10],[25,20,9],[36,6,12],[50,2,9]].forEach(([x, y, w], n) => {
-      box('#12303f', x, y, w, 38 - y);
-      for (let j = y + 3; j < 34; j += 4) for (let i = x + 2; i < x + w - 2; i += 3) box((i*7 + j*3 + n) % 5 ? '#1d4a5f' : '#5f8ca0', i, j, 1, 2);
+      box(BOARD, x, y, w, 38 - y);
+      for (let j = y + 3; j < 34; j += 4) for (let i = x + 2; i < x + w - 2; i += 3) box((i*7 + j*3 + n) % 5 ? INK : SKY, i, j, 1, 2);
     });
-    [[5,6],[29,4],[66,5],[62,12],[84,2]].forEach(([x, y]) => box('#c9dbe4', x, y, 1, 1));
+    [[5,6],[29,4],[66,5],[62,12],[84,2]].forEach(([x, y]) => box(ICE, x, y, 1, 1));
     for (let k = 0; k < 4; k++){
       const x = 30 + 14*k, y = 32 - 6*k, w = k === 3 ? 16 : 14;
-      box('#2f6f94', x, y, w, 38 - y); box('#8fc1dc', x, y, w, 1);
-      for (let j = y + 3, o = 0; j < 38; j += 3, o++){ box('#1f5270', x, j, w, 1); for (let i = x + (o % 2 ? 3 : 6); i < x + w; i += 7) box('#1f5270', i, j + 1, 1, 2); }
+      box(BLUE, x, y, w, 38 - y); box(SKY, x, y, w, 1);
+      for (let j = y + 3, o = 0; j < 38; j += 3, o++){ box(INK, x, j, w, 1); for (let i = x + (o % 2 ? 3 : 6); i < x + w; i += 7) box(INK, i, j + 1, 1, 2); }
     }
-    box('#5f8ca0', 0, 38, 88, 2);
+    box(SKY, 0, 38, 88, 2);
     const bit = (x, y, c) => { box(c, x, y, 8, 8); box(shade(c, .5), x, y, 8, 1); box(shade(c, -.4), x, y + 7, 8, 1); };
-    [[3,30,SKY2],[12,30,SKY],[21,30,SKY2],[33,24,SKY]].forEach(([x, y, c]) => { bit(x, y, c); box(shade(c, -.3), x + 2, y + 3, 4, 3); box(shade(c, .35), x + 2, y + 2, 4, 2); });
+    [[3,30,SKY],[12,30,SKY],[21,30,SKY],[33,24,SKY]].forEach(([x, y, c]) => { bit(x, y, c); box(shade(c, -.3), x + 2, y + 3, 4, 3); box(shade(c, .35), x + 2, y + 2, 4, 2); });
     bit(46, 18, SKY); [48, 51].forEach(x => { box('#fff', x, 20, 2, 3); box(INK, x + 1, 21, 1, 1); }); box(INK, 50, 24, 3, 1);
     PIZZA.forEach((r, j) => [...r].forEach((c, i) => { if (PCOL[c]) box(PCOL[c], 74 + i, 2 + j, 1, 1); }));
   }
@@ -123,7 +123,7 @@
     const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
     if (c.dataset.art === 'card') return scene(g);
     const y = 8;
-    for (let i = 0; i < 3; i++) brick(g, i*P, y, i % 2 ? SKY2 : SKY, true);
+    for (let i = 0; i < 3; i++) brick(g, i*P, y, SKY, true);
     head(g, 3*P, y, {x:1, y:0}, 'happy', '👑', 0);
   }
 
@@ -273,7 +273,7 @@
     if (!snake) return;
     blocks.forEach(b => stripedBlock(g, b.x*P, b.y*P));
     if (food && !ended){ g.fillStyle = 'rgba(127,178,245,.2)'; g.fillRect(food.x*P, food.y*P, P, P); g.drawImage(outlined(food.e), food.x*P + 8 - 11, food.y*P + 8 - 11); }
-    for (let i = snake.length - 1; i >= 1; i--) brick(g, snake[i].x*P, snake[i].y*P, i % 2 ? SKY2 : SKY, true);
+    for (let i = snake.length - 1; i >= 1; i--) brick(g, snake[i].x*P, snake[i].y*P, SKY, true);
     const mood = ended && !won ? 'dizzy' : now - happyT < 450 ? 'happy' : '';
     head(g, snake[0].x*P, snake[0].y*P, dir, mood, won ? '👑' : LEVELS[level].hat, now);
     parts = parts.filter(p => p.life > 0);
@@ -282,7 +282,7 @@
   }
   function confetti(){
     const box = $g('.pmboard');
-    for (let i = 0; i < 50; i++){ const d = document.createElement('i'); d.className = 'cf'; d.style.left = Math.random()*100 + '%'; d.style.background = [SKY, '#f7a23b', SKY2, ICE, '#fff'][i%5]; d.style.animationDelay = (Math.random()*0.6) + 's'; d.style.animationDuration = (1.4 + Math.random()*0.9) + 's'; box.appendChild(d); }
+    for (let i = 0; i < 50; i++){ const d = document.createElement('i'); d.className = 'cf'; d.style.left = Math.random()*100 + '%'; d.style.background = [SKY, '#f7a23b', ICE][i%3]; d.style.animationDelay = (Math.random()*0.6) + 's'; d.style.animationDuration = (1.4 + Math.random()*0.9) + 's'; box.appendChild(d); }
     setTimeout(clearConfetti, 3200);
   }
   function clearConfetti(){ dlg.querySelectorAll('.cf').forEach(e => e.remove()); }
