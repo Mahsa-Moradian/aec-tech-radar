@@ -717,12 +717,11 @@ function render(){
     const pc = COURSES().filter(c => c.topics.some(id => ids.has(id))); const pf = pc.filter(c => c.cost === 'Free').length;
     const nTools = toolsFor(disc).length;
     $('#startProfile').textContent = tl === rl ? '' : tr(`This plan prepares you for the ${tl} role.`, `Questo piano ti prepara al ruolo ${tl}.`);
-    const first = [ph0s[0].m, ph0s[0].s].filter(Boolean);
-    const row = (icn, html) => `<li>${ic(icn)}<span>${html}</span></li>`;
+    const pickText = id => esc($(id).selectedOptions[0].textContent);
     $('#startPreview').innerHTML =
-      row('now', `<b>${tr('Start with:','Inizia con:')}</b> ${first.map(t => esc(t.topic)).join(tr(', then ', ', poi '))}`) +
-      row('map', `<b>${tr(`${ids.size} skills`, `${ids.size} competenze`)}</b> ${tr('in 9 months, one after the other','in 9 mesi, una dopo l’altra')}`) +
-      row('course', `<b><a href="#plan/courses">${tr(`${pc.length} courses`, `${pc.length} corsi`)}</a></b> ${tr(`for these skills, ${pf} free`, `per queste competenze, ${pf} ${pf === 1 ? 'gratuito' : 'gratuiti'}`)}`);
+      `<li class="you"><span class="rw">${tr('You today','Tu oggi')}</span><div class="small muted">${pickText('#role')} · ${pickText('#level')}</div></li>` +
+      ph0s.map((p, i) => { const s = [p.m, p.s].filter(Boolean); return s.length ? `<li><span class="rw">${tr('Months','Mesi')} ${i*3 + 1}–${i*3 + 3}</span><ul>${s.map(t => `<li><a href="#skill/${esc(t.id)}">${esc(t.topic)}</a></li>`).join('')}</ul></li>` : ''; }).join('');
+    $('#startSum').innerHTML = `<b>${tr(`${ids.size} skills`, `${ids.size} competenze`)}</b> · <b><a href="#plan/courses">${tr(`${pc.length} courses`, `${pc.length} corsi`)}</a></b>${tr(`, ${pf} free`, `, ${pf} ${pf === 1 ? 'gratuito' : 'gratuiti'}`)}`;
     const words = ph0s.flatMap(p => [p.m, p.s]).filter(Boolean); const u = list.find(t => t.id === 'uni11337'); if (u && !words.includes(u)) words.push(u);
     $('#startWords').innerHTML = `<summary>${tr('What do these skills mean?','Cosa significano queste competenze?')}</summary><ul>${words.map(t => `<li><b>${esc(t.topic)}</b>: ${esc(defOf(t))}.</li>`).join('')}</ul>`;
     const va = $('#v-plan .sub a[data-s=videos]'); if (va) va.innerHTML = `<span class="lg">${esc(tr('Optional videos','Video facoltativi'))}</span><span class="sm">${esc(tr('Videos','Video'))}</span>`;
@@ -1202,5 +1201,5 @@ document.querySelector('.lang').addEventListener('click', e => { const b = e.tar
 fetch(ROOT + 'radar.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   DATA = d; $('#lastReview').textContent = reviewDates();
   nameTopics(); restore(); render(); renderWeek(); renderCourses(); renderItaly(); renderSaved();
-}).catch(() => { $('#ovText').textContent = tr('The data could not be loaded. Please reload the page.', 'Non è stato possibile caricare i dati. Ricarica la pagina.'); });
+}).catch(() => { $('#ovText').textContent = $('#startSum').textContent = tr('The data could not be loaded. Please reload the page.', 'Non è stato possibile caricare i dati. Ricarica la pagina.'); });
 }
