@@ -1,0 +1,786 @@
+{
+ "updated": "2026-12-24",
+ "windowDays": 90,
+ "n": 53,
+ "firstRead": "2026-12-24",
+ "lastRead": "2026-12-24",
+ "employers": 33,
+ "unnamed": 5,
+ "left": {
+  "unconfirmed": 11,
+  "old": 0,
+  "stale": 1,
+  "closed": 6
+ },
+ "skills": [
+  {
+   "id": "revit",
+   "en": "Revit",
+   "it": "Revit",
+   "group": "software",
+   "n": 47,
+   "of": 53
+  },
+  {
+   "id": "navisworks",
+   "en": "Navisworks",
+   "it": "Navisworks",
+   "group": "software",
+   "n": 23,
+   "of": 53
+  },
+  {
+   "id": "autocad",
+   "en": "AutoCAD",
+   "it": "AutoCAD",
+   "group": "software",
+   "n": 19,
+   "of": 53
+  },
+  {
+   "id": "cde",
+   "en": "Common data environment (CDE)",
+   "it": "Ambiente di condivisione dati (ACDat)",
+   "group": "method",
+   "n": 17,
+   "of": 53
+  },
+  {
+   "id": "dynamo",
+   "en": "Dynamo",
+   "it": "Dynamo",
+   "group": "software",
+   "n": 16,
+   "of": 53
+  },
+  {
+   "id": "certificate",
+   "en": "BIM certificate",
+   "it": "Certificazione BIM",
+   "group": "method",
+   "n": 14,
+   "of": 51
+  },
+  {
+   "id": "acc",
+   "en": "Autodesk Construction Cloud / BIM 360",
+   "it": "Autodesk Construction Cloud / BIM 360",
+   "group": "software",
+   "n": 12,
+   "of": 53
+  },
+  {
+   "id": "uni11337",
+   "en": "UNI 11337",
+   "it": "UNI 11337",
+   "group": "method",
+   "n": 12,
+   "of": 53
+  },
+  {
+   "id": "infodocs",
+   "en": "Information documents (EIR, BEP, oGI, pGI)",
+   "it": "Documenti informativi (capitolato informativo, BEP, oGI, pGI)",
+   "group": "method",
+   "n": 10,
+   "of": 53
+  },
+  {
+   "id": "solibri",
+   "en": "Solibri",
+   "it": "Solibri",
+   "group": "software",
+   "n": 10,
+   "of": 53
+  },
+  {
+   "id": "civil3d",
+   "en": "Civil 3D",
+   "it": "Civil 3D",
+   "group": "software",
+   "n": 8,
+   "of": 53
+  },
+  {
+   "id": "iso19650",
+   "en": "ISO 19650",
+   "it": "ISO 19650",
+   "group": "method",
+   "n": 8,
+   "of": 53
+  },
+  {
+   "id": "tekla",
+   "en": "Tekla",
+   "it": "Tekla",
+   "group": "software",
+   "n": 6,
+   "of": 53
+  },
+  {
+   "id": "python",
+   "en": "Python",
+   "it": "Python",
+   "group": "software",
+   "n": 5,
+   "of": 53
+  }
+ ],
+ "disciplines": [
+  {
+   "en": "Architecture",
+   "it": "Architettura",
+   "n": 18
+  },
+  {
+   "en": "Multidisciplinary",
+   "it": "Multidisciplinare",
+   "n": 8
+  },
+  {
+   "en": "MEP",
+   "it": "Impianti (MEP)",
+   "n": 7
+  },
+  {
+   "en": "Other / not stated",
+   "it": "Altro o non indicata",
+   "n": 6
+  },
+  {
+   "en": "Structures",
+   "it": "Strutture",
+   "n": 6
+  },
+  {
+   "en": "Infrastructure",
+   "it": "Infrastrutture",
+   "n": 4
+  },
+  {
+   "en": "Construction",
+   "it": "Costruzione e cantiere",
+   "n": 2
+  },
+  {
+   "en": "Information management",
+   "it": "Gestione informativa",
+   "n": 2
+  }
+ ],
+ "seniority": [
+  {
+   "en": "Specialist / modeller",
+   "it": "Specialist o modellatore",
+   "n": 35
+  },
+  {
+   "en": "Coordinator",
+   "it": "Coordinator",
+   "n": 12
+  },
+  {
+   "en": "Manager / lead",
+   "it": "Manager o responsabile",
+   "n": 4
+  },
+  {
+   "en": "Consultant",
+   "it": "Consulente",
+   "n": 1
+  },
+  {
+   "en": "Internship",
+   "it": "Tirocinio",
+   "n": 1
+  }
+ ],
+ "regions": [
+  {
+   "en": "Lombardy",
+   "it": "Lombardia",
+   "n": 24
+  },
+  {
+   "en": "Lazio",
+   "it": "Lazio",
+   "n": 15
+  },
+  {
+   "en": "Piedmont",
+   "it": "Piemonte",
+   "n": 6
+  },
+  {
+   "en": "Not stated",
+   "it": "Non indicata",
+   "n": 5
+  },
+  {
+   "en": "Veneto",
+   "it": "Veneto",
+   "n": 5
+  },
+  {
+   "en": "Emilia-Romagna",
+   "it": "Emilia-Romagna",
+   "n": 4
+  },
+  {
+   "en": "Liguria",
+   "it": "Liguria",
+   "n": 4
+  },
+  {
+   "en": "Apulia",
+   "it": "Puglia",
+   "n": 2
+  },
+  {
+   "en": "Trentino-Alto Adige",
+   "it": "Trentino-Alto Adige",
+   "n": 2
+  },
+  {
+   "en": "Tuscany",
+   "it": "Toscana",
+   "n": 2
+  },
+  {
+   "en": "Abruzzo",
+   "it": "Abruzzo",
+   "n": 1
+  },
+  {
+   "en": "All Italy / remote",
+   "it": "Tutta Italia o da remoto",
+   "n": 1
+  },
+  {
+   "en": "Campania",
+   "it": "Campania",
+   "n": 1
+  },
+  {
+   "en": "Sicily",
+   "it": "Sicilia",
+   "n": 1
+  }
+ ],
+ "years": {
+  "1-2": 16,
+  "3-4": 14,
+  "5+": 2,
+  "none": 21
+ },
+ "ads": [
+  {
+   "company": "14P",
+   "role": "BIM Specialist",
+   "regions": [
+    "Not stated"
+   ],
+   "url": "https://www.14p.it/carriere/"
+  },
+  {
+   "company": "ACPV Architects",
+   "role": "BIM Coordinator",
+   "regions": [
+    "Not stated"
+   ],
+   "url": "https://acpvarchitects.com/join-acpv/"
+  },
+  {
+   "company": "ACPV Architects",
+   "role": "BIM Technician",
+   "regions": [
+    "Not stated"
+   ],
+   "url": "https://acpvarchitects.com/join-acpv/"
+  },
+  {
+   "company": "Archea Associati",
+   "role": "BIM Coordinator",
+   "regions": [
+    "Lombardy",
+    "Tuscany",
+    "Lazio",
+    "Liguria"
+   ],
+   "url": "https://www.archea.it/bim-coordinator/"
+  },
+  {
+   "company": "Archea Associati",
+   "role": "BIM Specialist",
+   "regions": [
+    "Lombardy",
+    "Tuscany",
+    "Lazio",
+    "Liguria"
+   ],
+   "url": "https://archea.it/en/bim-specialist"
+  },
+  {
+   "company": "Archistart Studio",
+   "role": "Young BIM designer",
+   "regions": [
+    "Apulia"
+   ],
+   "url": "https://www.archistartstudio.it/careers/"
+  },
+  {
+   "company": "Arcomproject",
+   "role": "BIM Coordinator, architect",
+   "regions": [
+    "Lazio"
+   ],
+   "url": "https://www.arcomproject.com/job/"
+  },
+  {
+   "company": "Arcomproject",
+   "role": "BIM Specialist, architect",
+   "regions": [
+    "Lazio"
+   ],
+   "url": "https://www.arcomproject.com/job/"
+  },
+  {
+   "company": "ARCUP",
+   "role": "BIM Engineer / Architect / Specialist",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://www.arcup.it/en/lavora-con-noi"
+  },
+  {
+   "company": "Arup",
+   "role": "Infrastructure BIM Modeller",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://jobs.arup.com/jobs/infrastructure-bim-modeller-37987"
+  },
+  {
+   "company": "B&B Progetti",
+   "role": "Engineer or Architect with BIM experience (BIM Specialist)",
+   "regions": [
+    "Lombardy",
+    "Piedmont",
+    "Abruzzo"
+   ],
+   "url": "https://www.bbprogettimilano.it/carriere/carriere-architetto-ingegnere-bim-milano-torino-pescara/"
+  },
+  {
+   "company": "Barreca & La Varra",
+   "role": "BIM Architect",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://barrecaelavarra.it/lavora-con-noi/"
+  },
+  {
+   "company": "Barreca & La Varra",
+   "role": "Junior BIM Architect",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://barrecaelavarra.it/lavora-con-noi/"
+  },
+  {
+   "company": "Bimep",
+   "role": "BIM Specialist MEP",
+   "regions": [
+    "Not stated"
+   ],
+   "url": "https://www.bimep.it/lavora-con-noi-3/"
+  },
+  {
+   "company": "BIMON",
+   "role": "BIM Coordinator MEP",
+   "regions": [
+    "Lazio",
+    "Lombardy"
+   ],
+   "url": "https://bimon.it/en/careers/bim-coordinator-mep"
+  },
+  {
+   "company": "BIMON",
+   "role": "BIM Expert",
+   "regions": [
+    "Lazio",
+    "Lombardy"
+   ],
+   "url": "https://bimon.it/en/careers/bim-expert"
+  },
+  {
+   "company": "BIMON",
+   "role": "BIM Specialist MEP",
+   "regions": [
+    "Lazio",
+    "Lombardy"
+   ],
+   "url": "https://bimon.it/en/careers/bim-specialist-mep"
+  },
+  {
+   "company": "BTP Infrastrutture",
+   "role": "BIM Manager",
+   "regions": [
+    "Lazio"
+   ],
+   "url": "https://www.btpinfrastrutture.com/careers/careers-cat/bim-manager"
+  },
+  {
+   "company": "Calderara Ingegneria",
+   "role": "BIM Revit Designer / Drafter, junior",
+   "regions": [
+    "Trentino-Alto Adige"
+   ],
+   "url": null
+  },
+  {
+   "company": "Deerns",
+   "role": "BIM Coordinator MEP",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://jobs.deerns.com/o/bim-coordinator"
+  },
+  {
+   "company": "ENG Group",
+   "role": "BIM Modeler",
+   "regions": [
+    "Trentino-Alto Adige"
+   ],
+   "url": "https://www.enggroup.it/posizione-aperta/bim-modeler/"
+  },
+  {
+   "company": "Expertise",
+   "role": "BIM Specialist / Drafter",
+   "regions": [
+    "Liguria"
+   ],
+   "url": "https://www.expertise.it/joinUs/annuncio.php?sez=72&id=1924&langJoinUs=en"
+  },
+  {
+   "company": "EY",
+   "role": "Senior Consultant, BIM, Digital Twin and Infrastructure",
+   "regions": [
+    "Lombardy",
+    "Lazio"
+   ],
+   "url": "https://careers.ey.com/ey/job/Milano-Senior-Consultant-BIM%2C-Digital-Twin-ed-Infrastructure-Roma-Milano-20123/1458124733/"
+  },
+  {
+   "company": "Generale Costruzioni Ferroviarie (GCF)",
+   "role": "BIM Manager, railway construction",
+   "regions": [
+    "Lazio"
+   ],
+   "url": "https://www.generalecostruzioniferroviarie.com/en/work-with-us/447-bim-manager-railway-construction-company"
+  },
+  {
+   "company": "ICIS",
+   "role": "BIM Specialist, architecture",
+   "regions": [
+    "Piedmont"
+   ],
+   "url": "https://www.icis.it/lavora-con-noi/"
+  },
+  {
+   "company": "ICIS",
+   "role": "BIM Specialist, structures",
+   "regions": [
+    "Piedmont"
+   ],
+   "url": "https://www.icis.it/lavora-con-noi/"
+  },
+  {
+   "company": "Incico",
+   "role": "BIM Coordinator",
+   "regions": [
+    "Emilia-Romagna",
+    "Lazio"
+   ],
+   "url": "https://www.incico.com/careers/"
+  },
+  {
+   "company": "Incico",
+   "role": "BIM Specialist, structures",
+   "regions": [
+    "Emilia-Romagna",
+    "Lazio"
+   ],
+   "url": "https://www.incico.com/careers/"
+  },
+  {
+   "company": "Italy Re",
+   "role": "BIM Coordinator",
+   "regions": [
+    "Lombardy",
+    "Piedmont"
+   ],
+   "url": "https://www.italy-re.it/en/lavora-con-noi/"
+  },
+  {
+   "company": "Italy Re",
+   "role": "BIM Specialist, architecture and/or MEP",
+   "regions": [
+    "Piedmont",
+    "Lombardy",
+    "Apulia",
+    "Lazio"
+   ],
+   "url": "https://www.italy-re.it/en/lavora-con-noi/"
+  },
+  {
+   "company": "Kanadevia Inova",
+   "role": "BIM Coordinator",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://jobs.smartrecruiters.com/KanadeviaInova/744000161471219-bim-coordinator"
+  },
+  {
+   "company": "Matteo Thun",
+   "role": "BIM Internship",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://careers.matteothun.com/"
+  },
+  {
+   "company": "Matteo Thun",
+   "role": "BIM Specialist",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://careers.matteothun.com/"
+  },
+  {
+   "company": "Nuova PSC",
+   "role": "BIM Specialist / BIM Coordinator",
+   "regions": [
+    "Liguria"
+   ],
+   "url": "https://www.nuovapsc.it/bim-specialist-sede-genova/"
+  },
+  {
+   "company": "OIT",
+   "role": "BIM Specialist",
+   "regions": [
+    "Veneto"
+   ],
+   "url": "https://www.oit-eng.it/lavora-con-noi/"
+  },
+  {
+   "company": "One Works",
+   "role": "BIM Coordinator",
+   "regions": [
+    "Veneto",
+    "Lombardy"
+   ],
+   "url": "https://oneworks.recruitee.com/o/bim-coordinator-2"
+  },
+  {
+   "company": "One Works",
+   "role": "BIM Specialist Structure",
+   "regions": [
+    "Veneto"
+   ],
+   "url": "https://oneworks.recruitee.com/o/bim-specialist-structure"
+  },
+  {
+   "company": "Politecnica",
+   "role": "BIM Coordinator, architecture",
+   "regions": [
+    "Emilia-Romagna"
+   ],
+   "url": "https://www.politecnica.it/en/work-with-us/bim-coordinator-settore-architettura/"
+  },
+  {
+   "company": "Politecnica",
+   "role": "BIM Modeler, structures",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://www.politecnica.it/en/work-with-us/modellatore-bim-strutture/"
+  },
+  {
+   "company": "Prospettiva",
+   "role": "BIM MEP Specialist",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://www.prospettiva.eu/en/lavora-con-noi/"
+  },
+  {
+   "company": "Sinelec",
+   "role": "BIM Specialist, electrical systems",
+   "regions": [
+    "Veneto"
+   ],
+   "url": "https://careers.sinelec.it/en/posizioni/bim-specialist-electrical-systems/"
+  },
+  {
+   "company": "Sinelec",
+   "role": "BIM Specialist, mechanical systems",
+   "regions": [
+    "Veneto"
+   ],
+   "url": null
+  },
+  {
+   "company": "STRESS",
+   "role": "BIM Specialist",
+   "regions": [
+    "Campania"
+   ],
+   "url": "https://www.stress-scarl.com/it/lavora-con-noi.html"
+  },
+  {
+   "company": "Studio PRD",
+   "role": "BIM Specialist / Coordinator, multidisciplinary",
+   "regions": [
+    "Not stated"
+   ],
+   "url": "https://www.studioprd.com/careers"
+  },
+  {
+   "company": "Tekne",
+   "role": "BIM Coordinator",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://www.teknespa.it/career-work-with-us"
+  },
+  {
+   "company": "Tekne",
+   "role": "BIM Lead, architecture and building",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://www.teknespa.it/career-work-with-us"
+  },
+  {
+   "company": "Tekne",
+   "role": "Structural Engineer, BIM Specialist",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://www.teknespa.it/career-work-with-us"
+  },
+  {
+   "company": "Volo Engineering",
+   "role": "BIM Coordinator, architect or engineer",
+   "regions": [
+    "Sicily"
+   ],
+   "url": "https://www.voloengineering.com/lavora-con-noi/"
+  },
+  {
+   "company": null,
+   "role": "BIM Engineer",
+   "regions": [
+    "Lazio",
+    "Piedmont"
+   ],
+   "url": null
+  },
+  {
+   "company": null,
+   "role": "BIM Manager",
+   "regions": [
+    "Emilia-Romagna"
+   ],
+   "url": null
+  },
+  {
+   "company": null,
+   "role": "BIM Specialist, architect",
+   "regions": [
+    "All Italy / remote"
+   ],
+   "url": null
+  },
+  {
+   "company": null,
+   "role": "BIM Specialist, architecture",
+   "regions": [
+    "Lazio"
+   ],
+   "url": null
+  },
+  {
+   "company": null,
+   "role": "Surveyor / BIM Technician, Scan-to-BIM",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": null
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-24",
+   "n": 53,
+   "counts": {
+    "revit": [
+     47,
+     53
+    ],
+    "navisworks": [
+     23,
+     53
+    ],
+    "autocad": [
+     19,
+     53
+    ],
+    "cde": [
+     17,
+     53
+    ],
+    "dynamo": [
+     16,
+     53
+    ],
+    "certificate": [
+     14,
+     51
+    ],
+    "acc": [
+     12,
+     53
+    ],
+    "uni11337": [
+     12,
+     53
+    ],
+    "infodocs": [
+     10,
+     53
+    ],
+    "solibri": [
+     10,
+     53
+    ],
+    "civil3d": [
+     8,
+     53
+    ],
+    "iso19650": [
+     8,
+     53
+    ],
+    "tekla": [
+     6,
+     53
+    ],
+    "python": [
+     5,
+     53
+    ]
+   }
+  }
+ ]
+}
