@@ -54,7 +54,11 @@
    "nextCheck": "Compare the changes proposed in ISO/DIS 19650-1 with your own procedures. It is still a draft: do not change your templates yet.",
    "nextCheckIt": "Confronta le modifiche proposte nella ISO/DIS 19650-1 con le tue procedure. È ancora una bozza: non modificare per ora i tuoi modelli di documento.",
    "nextSenior": "Compare one of your projects with the ISO 19650-2 process, step by step, and write down what is missing; then check what the 2026 draft (DIS) would change.",
-   "nextSeniorIt": "Confronta un tuo progetto con il processo della ISO 19650-2, passo per passo, e annota cosa manca; poi verifica cosa cambierebbe con la bozza del 2026 (DIS)."
+   "nextSeniorIt": "Confronta un tuo progetto con il processo della ISO 19650-2, passo per passo, e annota cosa manca; poi verifica cosa cambierebbe con la bozza del 2026 (DIS).",
+   "it": {
+    "src": "4eb8af3a9204",
+    "status": "Pubblicate le parti 1-2 (2018), 3 (2020), 4 (2022), 5 (2020) e 6 (2025). È in corso la revisione delle parti 1-3: il DIS della parte 1 è stato votato dal 10 marzo al 3 giugno 2026; ISO indica ISO/DIS 19650-1 allo stadio 40.93 (18 agosto 2026), decisione per una nuova votazione del DIS. Non verificato: quando saranno pubblicate le parti 1-3 riviste; ISO non indica una data."
+   }
   },
   {
    "id": "cde",
@@ -103,7 +107,11 @@
    "nextSeniorIt": "Verifica l’ACDat della tua azienda su un progetto in corso rispetto alla ISO 19650-2: stati dei contenitori, metadati, codifica e permessi. Elenca le 5 lacune principali e chi deve risolverle.",
    "needs": [
     "iso19650"
-   ]
+   ],
+   "it": {
+    "src": "f0982858c636",
+    "status": "Il D.Lgs. 36/2023 (art. 43, Allegato I.9) richiede alle stazioni appaltanti che usano il BIM di disporre di un ACDat (CDE). La UNI 11337-7 definisce il ruolo di CDE Manager, certificabile secondo la UNI/PdR 78:2020."
+   }
   },
   {
    "id": "uni11337",
@@ -168,7 +176,11 @@
    "nextCheckIt": "Confronta due parti del 2026 con le procedure della tua azienda: UNI 11337-8 (sistemi di gestione, sostituisce la UNI/PdR 74:2019) e UNI 11337-11 (e-Permit).",
    "helps": [
     "iso19650"
-   ]
+   ],
+   "it": {
+    "src": "f395ca6a9a13",
+    "status": "La UNI 11337-7 definisce 4 ruoli: BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. La UNI 11337-8:2026 (sistemi di gestione BIM delle organizzazioni) è stata pubblicata il 9 aprile 2026 e sostituisce la UNI/PdR 74:2019; termine di transizione Accredia: 8 gennaio 2027. La UNI 11337-11:2026 (e-Permit) è stata pubblicata l’8 settembre 2026."
+   }
   },
   {
    "id": "art43",
@@ -222,7 +234,11 @@
    "demandBasis": "unmeasured",
    "legal": "law",
    "nextCheck": "Check that your tender and project templates use the thresholds in force since 1 January 2025 and the 2026 MIT guidelines.",
-   "nextCheckIt": "Verifica che i tuoi modelli per gare e progetti usino le soglie in vigore dal 1° gennaio 2025 e le linee guida MIT del 2026."
+   "nextCheckIt": "Verifica che i tuoi modelli per gare e progetti usino le soglie in vigore dal 1° gennaio 2025 e le linee guida MIT del 2026.",
+   "it": {
+    "src": "a2b5e9893bcd",
+    "status": "Dal 1° gennaio 2025 il BIM è obbligatorio per le nuove opere e per gli interventi su costruzioni esistenti con costo stimato dei lavori superiore a 2 milioni di euro (soglia fissata dal D.Lgs. 209/2024). Per gli edifici tutelati (art. 10, c. 1, D.Lgs. 42/2004) la soglia è invece quella europea dei lavori dell’art. 14, c. 1, lett. a): 5.404.000 euro dal 1° gennaio 2026. Non vale per la manutenzione ordinaria e straordinaria, salvo che l’opera sia stata realizzata con il BIM. Le linee guida del MIT sull’art. 43 sono state pubblicate nel 2026. 9° rapporto OICE (diffuso il 13 aprile 2026): 638 gare BIM nel 2025 per 1.496 milioni di euro; il 27% delle gare per servizi di ingegneria e architettura (13,2% nel 2024); il 35% includeva un capitolato informativo."
+   }
   },
   {
    "id": "ifc43",
@@ -265,7 +281,11 @@
    "demandBasis": "ads",
    "legal": "docs",
    "nextSenior": "Define your company's IFC export settings and property mapping, then test them on models of two disciplines in a free viewer.",
-   "nextSeniorIt": "Definisci le impostazioni di export IFC e la mappatura delle proprietà della tua azienda, poi provale su modelli di due discipline in un visualizzatore gratuito."
+   "nextSeniorIt": "Definisci le impostazioni di export IFC e la mappatura delle proprietà della tua azienda, poi provale su modelli di due discipline in un visualizzatore gratuito.",
+   "it": {
+    "src": "31af48502b7f",
+    "status": "Pubblicata dall’ISO a marzo 2024 come ISO 16739-1:2024. Le aggiunte principali riguardano le infrastrutture (strade, ferrovie, tracciati); poche modifiche per gli edifici."
+   }
   },
   {
    "id": "python",
@@ -302,7 +322,11 @@
     "dm": 5
    },
    "demandBasis": "ads",
-   "legal": "none"
+   "legal": "none",
+   "it": {
+    "src": "48f8ea243607",
+    "status": "Python (spesso con SQL e Power BI) è un requisito nei ruoli BIM sui dati all’estero, per esempio negli annunci per BIM data engineer che chiedono analisi dei dati con Python. Domanda in Italia: 4 annunci BIM italiani su 25 nel campione LinkedIn (22 dic 2026) chiedevano Python. È un piccolo campione, non una statistica di mercato."
+   }
   },
   {
    "id": "qaqc",
@@ -348,7 +372,11 @@
    "demandBasis": "unmeasured",
    "legal": "docs",
    "nextSenior": "Check the data quality of 3 recent models, agree the parameter and naming rules with the teams, then automate the 3 checks that catch the most errors.",
-   "nextSeniorIt": "Controlla la qualità dei dati di 3 modelli recenti, concorda con i team le regole per parametri e codifica, poi automatizza i 3 controlli che trovano più errori."
+   "nextSeniorIt": "Controlla la qualità dei dati di 3 modelli recenti, concorda con i team le regole per parametri e codifica, poi automatizza i 3 controlli che trovano più errori.",
+   "it": {
+    "src": "c3ffe39aeddd",
+    "status": "Governance dei modelli e QA/QC compaiono negli annunci per BIM manager senior; gli strumenti offrono funzioni di validazione (Speckle Model Validation in beta, maggio 2026; strumenti di controllo IDS)."
+   }
   },
   {
    "id": "powerbi",
@@ -385,7 +413,11 @@
    "legal": "none",
    "helps": [
     "qaqc"
-   ]
+   ],
+   "it": {
+    "src": "09c461966b8b",
+    "status": "Power BI è citato in annunci per BIM manager e BIM data analyst (per esempio AECOM BIM & Data Analytics Manager; Randstad, BIM manager, come requisito preferenziale)."
+   }
   },
   {
    "id": "sql",
@@ -419,7 +451,11 @@
    },
    "limitedEvidence": true,
    "demandBasis": "ads",
-   "legal": "none"
+   "legal": "none",
+   "it": {
+    "src": "f75812ea77a4",
+    "status": "SQL è richiesto all’estero nei ruoli da BIM data engineer e nelle piattaforme dati. Domanda in Italia: 0 annunci BIM italiani su 25 nel campione LinkedIn (22 dic 2026) chiedevano SQL; non è stata trovata nessuna fonte italiana che mostri domanda. È nei piani per gli obiettivi sui dati perché l’autrice lo ritiene utile per il ruolo di BIM data manager (punti extra per le competenze sui dati), non perché lo chiedano gli annunci italiani."
+   }
   },
   {
    "id": "ids",
@@ -458,7 +494,11 @@
    "legal": "none",
    "needs": [
     "ifc43"
-   ]
+   ],
+   "it": {
+    "src": "a18f7eed0f0e",
+    "status": "Approvato come standard buildingSMART (v1.0) a giugno 2024: requisiti leggibili dal software e verificati sull’IFC. Esistono strumenti di validazione (per esempio IfcTester). Non verificato: se le gare italiane chiedano IDS; non ne è stata trovata nessuna, ma le gare non sono state cercate in modo sistematico."
+   }
   },
   {
    "id": "pyrevit",
@@ -502,7 +542,11 @@
    ],
    "helps": [
     "dynamo"
-   ]
+   ],
+   "it": {
+    "src": "444599fa5224",
+    "status": "Lo scripting con Revit API / Dynamo / Python è citato in annunci per BIM manager; pyRevit è usato anche come ponte per gli agenti AI in Revit."
+   }
   },
   {
    "id": "assetinfo",
@@ -541,7 +585,11 @@
    "legal": "docs",
    "needs": [
     "iso19650"
-   ]
+   ],
+   "it": {
+    "src": "e77e6135c0ba",
+    "status": "La ISO 19650-3:2020 riguarda la fase di esercizio; nella revisione la Parte 3 diventa una linea guida per applicare la nuova Parte 2. Gli annunci di lavoro citano AIR, EIR e consegna digitale."
+   }
   },
   {
    "id": "dynamo",
@@ -579,7 +627,11 @@
    "nextSeniorIt": "Scegli un’attività che tutto il team ripete, automatizzala in Dynamo e scrivi una guida di una pagina perché altri possano usarla.",
    "needs": [
     "revit"
-   ]
+   ],
+   "it": {
+    "src": "7790a8ea2b82",
+    "status": "Ancora citato in annunci per BIM manager e BIM data analyst, per lo più come requisito preferenziale."
+   }
   },
   {
    "id": "iso7817",
@@ -620,7 +672,11 @@
    "legal": "docs",
    "helps": [
     "iso19650"
-   ]
+   ],
+   "it": {
+    "src": "c656246c5490",
+    "status": "Pubblicata a giugno 2024: come specificare geometria, informazioni e documentazione necessarie per ogni scopo e fase. È richiamata dalla revisione della ISO 19650."
+   }
   },
   {
    "id": "bsdd",
@@ -662,7 +718,11 @@
    "legal": "none",
    "helps": [
     "ifc43"
-   ]
+   ],
+   "it": {
+    "src": "8bd7b267873d",
+    "status": "Un servizio online (non una norma) che ospita dizionari di dati, compreso uno per IFC 4.3; può essere richiamato da IFC e IDS."
+   }
   },
   {
    "id": "bcf",
@@ -702,7 +762,11 @@
    "legal": "none",
    "helps": [
     "clash"
-   ]
+   ],
+   "it": {
+    "src": "20caab541c2b",
+    "status": "Standard buildingSMART per scambiare segnalazioni tra strumenti. La versione attuale non è stata controllata in questa revisione."
+   }
   },
   {
    "id": "ifcopenshell",
@@ -743,7 +807,11 @@
    "needs": [
     "ifc43",
     "python"
-   ]
+   ],
+   "it": {
+    "src": "6c160e3ef316",
+    "status": "Bonsai 0.8.5 pubblicato ad aprile 2026; IfcOpenShell ha aggiunto strumenti da riga di comando e per l’AI (ifcquery, ifcedit, ifcopenshell-mcp). Raro negli annunci italiani."
+   }
   },
   {
    "id": "mcp",
@@ -784,7 +852,11 @@
    "helps": [
     "revit",
     "python"
-   ]
+   ],
+   "it": {
+    "src": "1ebe108b5707",
+    "status": "Il server MCP ufficiale di Autodesk per Revit è un’anteprima tecnica, supportata solo su Revit 2027.2, con server Read, Write ed Experimental (Write ed Experimental possono modificare il modello). Diversi server MCP della community funzionano tramite pyRevit."
+   }
   },
   {
    "id": "aecdm",
@@ -823,7 +895,11 @@
    "legal": "none",
    "needs": [
     "python"
-   ]
+   ],
+   "it": {
+    "src": "e8ac7171ae61",
+    "status": "API GraphQL che fornisce dati Revit dettagliati dai progetti cloud Autodesk; accesso in lettura disponibile, estendibilità in parte in beta; dati di Plant 3D aggiunti in beta pubblica ad aprile 2026."
+   }
   },
   {
    "id": "speckle",
@@ -860,7 +936,11 @@
    "legal": "none",
    "helps": [
     "python"
-   ]
+   ],
+   "it": {
+    "src": "cd66ce081ee4",
+    "status": "Piattaforma dati AEC open source; nel 2026 ha aggiunto Model Validation in beta (maggio) e un assistente AI sui dati dei modelli pubblicati (agosto)."
+   }
   },
   {
    "id": "twins",
@@ -901,7 +981,11 @@
    "helps": [
     "assetinfo",
     "ifc43"
-   ]
+   ],
+   "it": {
+    "src": "dc5082d3bd65",
+    "status": "Spesso citati nei contenuti di settore; nessuna norma unica e nessun dato verificato sulla domanda in Italia."
+   }
   },
   {
    "id": "ifc5",
@@ -943,7 +1027,11 @@
    "legal": "none",
    "needs": [
     "ifc43"
-   ]
+   ],
+   "it": {
+    "src": "da8aacb97d43",
+    "status": "Versione alfa in sviluppo presso buildingSMART (modulare, basata su JSON); gli esempi servono solo per formazione e prove."
+   }
   },
   {
    "id": "cam",
@@ -993,6 +1081,10 @@
    },
    "nextByIt": {
     "mod": "Chiedi al tuo coordinatore quali proprietà CAM richiede il pGI del progetto per la tua disciplina, poi aggiungile a un tipo di materiale o prodotto e mostrale in un abaco."
+   },
+   "it": {
+    "src": "0124cb3ba64a",
+    "status": "Il DM 24 novembre 2025 (GU n. 281, 3 dic 2025) sostituisce il DM 23 giugno 2022 modificato dal DM 5 agosto 2024. Obbligatorio negli appalti pubblici di progettazione e lavori ai sensi dell’art. 57 del D.Lgs. 36/2023 dall’inizio di febbraio 2026 (la maggior parte delle fonti indica il 2 feb 2026; un’altra il 1° feb). Il criterio 2.1.3, “Progettazione in BIM”, si applica ai progetti di cui all’art. 43, c. 1 o 2: il progettista aggiudicatario inserisce nei dati BIM le informazioni ambientali legate alle specifiche del capitolo 2, le propone nell’offerta di gestione informativa (oGI) e, dopo l’approvazione del committente, nel piano di gestione informativa (pGI). Il criterio è stato letto in una copia del decreto pubblicata da ANIT; non verificato sulla Gazzetta Ufficiale."
    }
   },
   {
@@ -1036,7 +1128,11 @@
    "legal": "docs",
    "helps": [
     "revit"
-   ]
+   ],
+   "it": {
+    "src": "ffc9f1b62ddf",
+    "status": "I committenti pubblici italiani chiedono modelli as-built di edifici esistenti: il capitolato informativo del Ministero della Difesa (nov 2023) elenca software di elaborazione delle nuvole di punti per modellare lo stato di fatto, e il documento BIM del CNR (maggio 2025) definisce lo Scan to BIM con laser scanner o fotogrammetria. ReCap Pro 2027 (30 lug 2026) ha aggiunto la classificazione delle mesh con esportazione IFC 4; Solibri 26.6 (30 giu 2026) ha aggiunto la validazione delle nuvole di punti (.las, .laz, .e57)."
+   }
   },
   {
    "id": "solibri",
@@ -1080,7 +1176,11 @@
    "helps": [
     "ifc43",
     "qaqc"
-   ]
+   ],
+   "it": {
+    "src": "d8bdf8641be3",
+    "status": "Documenti pubblici italiani chiedono model e code checking (capitolato del Ministero della Difesa, 2023) e citano Solibri con Navisworks per il controllo delle interferenze (CNR, maggio 2025). Solibri 26.6 (30 giu 2026) ha migliorato il controllo delle regole IDS e aggiunto un assistente AI in beta per Premium. Ad aprile 2026 Solibri è passato ai livelli Starter/Essential/Advanced/Premium; Solibri Office, Site e Anywhere sono diventati prodotti legacy."
+   }
   },
   {
    "id": "accadmin",
@@ -1121,7 +1221,11 @@
    "nextSeniorIt": "Prepara un modello di progetto ACC standard per la tua azienda (cartelle, permessi, codifica, flusso di revisione) e provalo su un progetto.",
    "needs": [
     "cde"
-   ]
+   ],
+   "it": {
+    "src": "35eb42d5389f",
+    "status": "A marzo 2026 Autodesk Construction Cloud ha preso il marchio Forma: Autodesk Docs è diventato Forma Data Management e BIM Collaborate Pro è diventato Forma Design Collaboration. I nuovi hub hanno ruoli predefiniti (Administrator, Power Collaborator, Collaborator). Il documento BIM del CNR (maggio 2025) cita BIM 360 e ACC come esempi di piattaforme CDE, anche se l’ACDat del CNR è di ACCA. Non verificato: quanti progetti italiani usano ACC/Forma; non è stata trovata nessuna fonte con questo dato."
+   }
   },
   {
    "id": "cobie",
@@ -1161,7 +1265,11 @@
    "helps": [
     "assetinfo",
     "ifc43"
-   ]
+   ],
+   "it": {
+    "src": "6e708366f050",
+    "status": "COBie è un formato statunitense (NBIMS-US, versione 2.2 sul sito NIBS) per consegnare i dati di manutenzione a fine lavori. In Italia è stato trovato un solo esempio: il documento BIM del CNR (maggio 2025) elenca COBie tra i formati di consegna. Non verificato: se altri committenti italiani chiedano COBie (è stato trovato solo il documento del CNR); la UNI 11337 e i capitolati italiani usano strutture proprie per la consegna."
+   }
   },
   {
    "id": "revit",
@@ -1202,7 +1310,11 @@
     "dm": 2
    },
    "demandBasis": "ads",
-   "legal": "none"
+   "legal": "none",
+   "it": {
+    "src": "0fb5e0abbabb",
+    "status": "Revit 2027 è uscito ad aprile 2026; sono seguiti gli aggiornamenti da 2027.1 a 2027.4, l’ultimo dei quali (nov 2026) ha aggiunto l’automazione tramite richieste scritte con Autodesk Assistant e Dynamo. In un campione di 25 annunci BIM italiani su LinkedIn (22 dic 2026), 20 chiedevano Revit; Jooble elencava 181 offerte di lavoro italiane per Revit (pagina di ott 2026). Entrambi sono campioni, non statistiche di mercato."
+   }
   },
   {
    "id": "clash",
@@ -1245,7 +1357,11 @@
    "demandBasis": "ads",
    "legal": "none",
    "nextSenior": "Write the clash strategy for one project: which tests, tolerances and priorities, and who solves what by when. Then follow the number of open clashes week by week.",
-   "nextSeniorIt": "Scrivi la strategia di clash detection di un progetto: quali controlli, tolleranze e priorità, e chi risolve cosa ed entro quando. Poi segui ogni settimana il numero di interferenze aperte."
+   "nextSeniorIt": "Scrivi la strategia di clash detection di un progetto: quali controlli, tolleranze e priorità, e chi risolve cosa ed entro quando. Poi segui ogni settimana il numero di interferenze aperte.",
+   "it": {
+    "src": "3730a687c970",
+    "status": "Navisworks 2027 ha ridisegnato Clash Detective: cartelle di test, una Clash Test Matrix per creare molti test insieme e rinomina in blocco dei risultati (il post del forum non indica la data di uscita). Nel campione di 25 annunci BIM italiani su LinkedIn (22 dic 2026), 11 chiedevano Navisworks e 10 la clash detection; Jooble elencava 22 offerte di lavoro italiane per Navisworks. Il controllo basato su regole in Solibri è una competenza separata in questo radar."
+   }
   },
   {
    "id": "revitmep",
@@ -1294,7 +1410,11 @@
    "legal": "none",
    "needs": [
     "revit"
-   ]
+   ],
+   "it": {
+    "src": "2929d9178212",
+    "status": "Revit 2027 copre impianti meccanici, idraulici ed elettrici, connettori, vani e controlli come il System Inspector (guida Autodesk). Due annunci italiani per BIM Specialist MEP controllati il 23 dic 2026 chiedono la modellazione MEP in Revit; uno chiede anche l’editor di famiglie. Quanto spesso gli annunci MEP la chiedano non è stato misurato: il campione LinkedIn non la conta separatamente."
+   }
   },
   {
    "id": "mepparams",
@@ -1342,7 +1462,11 @@
    "legal": "none",
    "needs": [
     "revitmep"
-   ]
+   ],
+   "it": {
+    "src": "e212c82c3f2b",
+    "status": "BibLus elenca proprietà richieste dal progetto, classificazioni e abachi tra i compiti di un modellatore BIM MEP (aggiornato il 26 nov 2026). Due annunci di lavoro MEP italiani sono stati aperti il 23 dic 2026: Politecna Europa chiede abachi delle quantità dal modello Revit, e Polistudio chiede l’editor di famiglie e preferisce chi sa estrarre quantità di base. Nessuno dei due cita esplicitamente i parametri. Non misurata nel campione LinkedIn."
+   }
   },
   {
    "id": "mepopenings",
@@ -1391,7 +1515,11 @@
    ],
    "helps": [
     "clash"
-   ]
+   ],
+   "it": {
+    "src": "7634faab26f7",
+    "status": "Prassi italiana abituale: il progettista MEP richiede i fori in muri e solai, e lo strutturista li approva o li respinge (Ingenio). BibLus elenca forometrie e manicotti tra le informazioni fornite da un modellatore BIM MEP. IFC 4.3 ha un gruppo di proprietà dedicato (Pset_ProvisionForVoid). Non è stato trovato nessun annuncio italiano che citi questa competenza."
+   }
   },
   {
    "id": "infoplans",
@@ -1443,7 +1571,11 @@
    "helps": [
     "art43",
     "uni11337"
-   ]
+   ],
+   "it": {
+    "src": "b1c75006fbb0",
+    "status": "D.Lgs. 36/2023, Allegato I.9, art. 1, c. 8–10: per i lavori pubblici in BIM il committente scrive il capitolato informativo; i concorrenti rispondono con l’oGI (offerta di gestione informativa) quando la gara è aggiudicata con l’offerta economicamente più vantaggiosa; l’aggiudicatario scrive il pGI (piano di gestione informativa) dopo la firma del contratto e prima dell’inizio dei lavori, e il committente lo approva. Non misurata nel campione LinkedIn come competenza separata."
+   }
   },
   {
    "id": "bimorg",
@@ -1490,7 +1622,11 @@
    "helps": [
     "iso19650",
     "uni11337"
-   ]
+   ],
+   "it": {
+    "src": "141fb8012145",
+    "status": "D.Lgs. 36/2023, Allegato I.9, art. 1, c. 2: prima di usare il BIM le stazioni appaltanti devono avere un piano di formazione, un piano per hardware e software e un atto di organizzazione con ruoli, responsabilità e standard. L’obbligo riguarda le stazioni appaltanti, non le aziende private. Per le aziende il riferimento è la UNI 11337-8:2026 (sistema di gestione dei processi digitali): qualsiasi organizzazione può chiedere la certificazione e nessuna fonte controllata la rende obbligatoria."
+   }
   }
  ],
  "changes": [
@@ -1503,7 +1639,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "1f04088de9cb",
+    "topic": "Domanda di lavoro e peso normativo",
+    "text": "“Domanda in Italia” mescolava due cose: ciò che le norme citano e ciò che chiedono gli annunci di lavoro. Ora sono separate. La domanda di lavoro (da 1 a 5) viene solo dagli annunci italiani e conta doppio. Il peso normativo aggiunge 2 punti quando le norme italiane sui lavori pubblici richiedono o citano una competenza, e 1 punto per documenti ufficiali o norme adottate. Una competenza non contata negli annunci ha una domanda di lavoro bassa (2) finché non è misurata.",
+    "effect": "Punteggi, giudizi e la maggior parte dei piani"
+   }
   },
   {
    "date": "2026-12-24",
@@ -1514,7 +1656,13 @@
    "source": [
     "MIT: guidelines published",
     "https://www.mit.gov.it/comunicazione/news/pubblicate-le-linee-guida-per-la-gestione-informativa-digitale-per-le-stazioni-0"
-   ]
+   ],
+   "it": {
+    "src": "222fa58333f9",
+    "topic": "Linee guida MIT sulla gestione informativa digitale",
+    "text": "“Italia adesso” datava le linee guida a ottobre 2026, che era la data di un articolo di blog. Il Ministero le ha pubblicate il 23 febbraio 2026. La data è corretta, e la pagina e il testo del Ministero sostituiscono il blog come fonti.",
+    "effect": "Punteggi invariati"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1525,7 +1673,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "6d322d413518",
+    "topic": "Quando conosci una competenza",
+    "text": "Ogni competenza ha ora una breve prova pratica (“La conosci quando sai…”). Prima che una competenza esca dal piano con “La conosco già”, il sito mostra la prova. La pagina del metodo spiega i tre passi e la roadmap mostra le ore di studio dell’intero piano.",
+    "effect": "Punteggi invariati"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1536,7 +1690,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "c0aa6073575b",
+    "topic": "Impianti MEP",
+    "text": "I modellatori MEP scelgono l’impianto principale: HVAC, idrico-sanitario e scarichi, elettrico o antincendio. Cambiano l’esercizio in Revit, il risultato e la prova; i punteggi no, perché la domanda per ogni impianto non è stata misurata. I piani MEP hanno ora una competenza MEP quando c’è un posto libero, ma la clash detection mantiene il suo. HVAC comprende impianti ad aria e ad acqua. Aggiunti due corsi MEP controllati. Sopra il livello junior, Revit non propone più un corso per principianti.",
+    "effect": "Nuova competenza MEP in alcuni piani MEP"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1547,7 +1707,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "7a82021158c0",
+    "topic": "Cosa imparare prima",
+    "text": "Le competenze hanno ora dei prerequisiti (“da imparare prima”) e competenze utili. Quando un piano metteva una competenza prima di quella su cui si basa, quella di base ora passa davanti (mai prima di una competenza “Da imparare ora” se non lo è anche lei); i punteggi e le sei competenze non cambiano. Riepilogo, radar ed elenco delle competenze usano ora lo stesso ordine della roadmap. La pagina “Come si decidono i giudizi” mostra anche quanto sono stabili i piani quando cambiano i pesi, e ogni motivo è indicato come fonte ufficiale, annunci di lavoro, stima o valutazione dell’autrice.",
+    "effect": "Ordine di alcune roadmap"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1558,7 +1724,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "496f7f93a299",
+    "topic": "BIM data manager, junior e intermedio",
+    "text": "IFC 4.3 era “Da imparare ora” anche se la roadmap non lo conteneva, mentre Python era nella roadmap come “Più avanti”. Ora Python è “Da imparare ora” e IFC 4.3 è “Più avanti”. Un controllo automatico confronta i giudizi con la roadmap in ogni piano. L’obiettivo “dati BIM” non è più proposto ai BIM data manager, perché dava lo stesso piano del ruolo attuale.",
+    "effect": "Giudizi"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1569,7 +1741,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "5540f9abb4a4",
+    "topic": "Parole semplici, primi passi e parità di punteggio",
+    "text": "Ogni competenza ha una definizione di una riga. Il piano dice perché la competenza con il punteggio più alto non è sempre la prima da studiare. I senior hanno primi passi adatti al loro livello per otto competenze. Le competenze che differiscono solo per l’ordine alfabetico sono ora descritte come di pari priorità.",
+    "effect": "Testi; punteggi invariati"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1580,7 +1758,13 @@
    "source": [
     "D.Lgs. 36/2023, Annex I.9",
     "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
-   ]
+   ],
+   "it": {
+    "src": "00a5d0c26404",
+    "topic": "Competenze di gestione del BIM",
+    "text": "Nuova categoria “Gestione BIM” con due competenze per specialist, coordinator, BIM manager, CDE manager e data manager: requisiti e piani informativi (capitolato informativo, oGI, pGI), e organizzazione BIM e standard aziendali. Aggiunti quattro corsi controllati per piani informativi, art. 43, CAM e Solibri.",
+    "effect": "Nuove competenze nei piani di questi ruoli"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1591,7 +1775,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "cabcdcb970c7",
+    "topic": "Ruoli senior e coordinator",
+    "text": "Coordinator, BIM manager e CDE manager senior non hanno più ISO 19650, UNI 11337 e art. 43 tra le competenze da imparare (tranne che per l’obiettivo UNI 11337): appaiono come “Controlla le novità”. I coordinator che vogliono rafforzarsi nel ruolo hanno la clash detection nella fase 1. BIM manager e BIM data manager non vedono più l’obiettivo “Passare al ruolo successivo”, perché dava lo stesso piano del ruolo attuale.",
+    "effect": "Giudizi e roadmap"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1602,7 +1792,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "06e617767eff",
+    "topic": "“Da imparare ora” e piani MEP",
+    "text": "Nei piani per gli obiettivi sui dati, una terza norma o legge non occupa più un posto “Da imparare ora”: lo prende la competenza successiva. In 8 profili questo aggiunge una quinta competenza “Da imparare ora”. Per i modellatori MEP che vogliono rafforzarsi nel ruolo, la roadmap ha ora sempre almeno una competenza MEP (cambia il piano di livello intermedio). Le competenze “Da imparare ora” vengono prima anche nell’elenco delle competenze.",
+    "effect": "Una competenza “Da imparare ora” in più in 8 profili"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1613,7 +1809,13 @@
    "source": [
     "Normattiva: art. 43",
     "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~art43"
-   ]
+   ],
+   "it": {
+    "src": "1d8d88b21555",
+    "topic": "Art. 43, UNI 11337, parametri MEP, SQL",
+    "text": "Il testo dell’art. 43 e le sue soglie sono stati controllati su Normattiva. L’allegato che cita la UNI 11337 è ora collegato nella scheda UNI 11337, ed è stato sostituito un link a quell’allegato che apriva la pagina sbagliata. I parametri MEP si basano ora su due annunci di lavoro che sono stati aperti. La scheda SQL dice che il suo posto nei piani sui dati è una valutazione dell’autrice.",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1624,7 +1826,13 @@
    "source": [
     "DM 24 Nov 2025: decree text and Annex 1 (copy published by ANIT), criterion 2.1.3",
     "https://www.anit.it/wp-content/uploads/2025/12/CAM-Edilizia-ANIT-testo-del-decreto-e-allegato-1.pdf"
-   ]
+   ],
+   "it": {
+    "src": "7eca11a2d48b",
+    "topic": "CAM edilizia",
+    "text": "La scheda diceva che le sintesi del decreto controllate non citano il BIM. Era incompleto: il criterio 2.1.3 del decreto riguarda la progettazione in BIM e si applica ai progetti di cui all’art. 43. L’obbligo è del progettista aggiudicatario, quindi il valore per i modellatori di architettura e MEP è ora “marginale”, come per l’art. 43.",
+    "effect": "Modellatore architettura −4 punti, modellatore MEP −2"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1635,7 +1843,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "cf423aa7fdad",
+    "topic": "Domanda in Italia: una regola per tutte le competenze",
+    "text": "La domanda segue ora una regola scritta basata su norme italiane, documenti ufficiali e quota degli annunci di lavoro. ACC/Forma passa da 3 a 4 (7 annunci su 25). Python passa da 4 a 3 (4 su 25). Power BI, SQL, IDS, BCF e pyRevit passano da 3 a 2 (0 o 1 annuncio su 25 e nessun documento ufficiale italiano trovato). A parità di punteggio, il valore più alto per il ruolo viene ora prima dell’ordine alfabetico. Tolta un’eccezione che non cambiava nessun piano (BIM data manager senior: IFC 4.3 al posto di Dynamo).",
+    "effect": "ACC +2 punti; le altre sei −2"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1643,7 +1857,13 @@
    "kind": "New topic",
    "text": "Added for MEP modelers only: Revit MEP systems and connectors; MEP parameters, families and schedules; openings coordination with structure. Two courses added.",
    "effect": "New skills in MEP modeler plans",
-   "source": null
+   "source": null,
+   "it": {
+    "src": "70694cda1bb8",
+    "topic": "Tre competenze MEP",
+    "text": "Aggiunte solo per i modellatori MEP: sistemi e connettori in Revit MEP; parametri, famiglie e abachi MEP; coordinamento delle forometrie con le strutture. Aggiunti due corsi.",
+    "effect": "Nuove competenze nei piani dei modellatori MEP"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1654,7 +1874,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "900f0e02643b",
+    "topic": "Metodo di Bivio BIM",
+    "text": "Le competenze con lo stesso punteggio e giudizio sono ora mostrate come un gruppo con pari priorità, ed è spiegato l’ordine usato per scegliere da dove iniziare. L’ultimo criterio di spareggio usa ora il nome inglese della competenza in entrambe le lingue, così il sito in italiano dà gli stessi piani di quello in inglese (prima, 4 profili su 96 erano diversi).",
+    "effect": "I piani italiani di 4 profili ora coincidono con quelli inglesi"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1665,7 +1891,13 @@
    "source": [
     "European Commission: C(2025) 7085",
     "https://data.consilium.europa.eu/doc/document/ST-14409-2025-INIT/it/pdf"
-   ]
+   ],
+   "it": {
+    "src": "94fc35e4cbd9",
+    "topic": "Obbligo BIM nei lavori pubblici italiani (art. 43)",
+    "text": "La scheda riportava solo la soglia di 2 milioni di euro. Aggiunto che l’obbligo riguarda anche gli interventi su costruzioni esistenti, e che per gli edifici tutelati vale la soglia europea dei lavori dell’art. 14, c. 1, lett. a): 5.404.000 euro dal 1° gen 2026. Il testo dell’art. 43 è stato controllato su codiceappalti.it; non verificato su Normattiva.",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1676,7 +1908,13 @@
    "source": [
     "D.Lgs. 36/2023, Annex I.9",
     "https://serviziocontrattipubblici.it/media/hnxnnlxj/allegato-i9.pdf"
-   ]
+   ],
+   "it": {
+    "src": "fb6b91220510",
+    "topic": "ISO 19650, QA/QC",
+    "text": "Aggiunte le fonti ufficiali italiane alla base della loro domanda: D.Lgs. 36/2023, Allegato I.9 (Normattiva) per entrambe, e UNI 11337-5:2017 (livelli di verifica e coordinamento) per QA/QC.",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1684,7 +1922,13 @@
    "kind": "Sources",
    "text": "Demand lowered from 4 to 3: no Italian source and 1 of 25 Italian job ads. The Italian job-ad sample now counts as one source for every skill that appears in it.",
    "effect": "pyRevit score −2",
-   "source": null
+   "source": null,
+   "it": {
+    "src": "689588fe16f1",
+    "topic": "pyRevit / Revit API",
+    "text": "Domanda abbassata da 4 a 3: nessuna fonte italiana e 1 annuncio italiano su 25. Il campione di annunci italiani conta ora come una fonte per ogni competenza che vi compare.",
+    "effect": "pyRevit −2 punti"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1692,7 +1936,13 @@
    "kind": "Method change",
    "text": "Time to working level checked against 4–6 hours of study a week next to a full-time job: Python, pyRevit, IfcOpenShell and MCP are now \"3 months or more\"; Dynamo is now \"about 1–3 months\". A skill that needs 3 months or more is marked as taking longer than its phase; a \"Learn now\" skill is never optional.",
    "effect": "Scores of these skills −1",
-   "source": null
+   "source": null,
+   "it": {
+    "src": "36b56ae6aac3",
+    "topic": "Python, pyRevit, IfcOpenShell, agenti AI e MCP, Dynamo",
+    "text": "Tempo per un livello operativo ricontrollato su 4–6 ore di studio a settimana accanto a un lavoro a tempo pieno: Python, pyRevit, IfcOpenShell e MCP sono ora “3 mesi o più”; Dynamo è ora “circa 1–3 mesi”. Una competenza che richiede 3 mesi o più è indicata come più lunga della sua fase; una competenza “Da imparare ora” non è mai facoltativa.",
+    "effect": "Punteggi di queste competenze −1"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1700,7 +1950,13 @@
    "kind": "Sources",
    "text": "Removed three foreign job ads (AECOM USA, Randstad UK, BIM Track). The Itransition ad is kept only as a foreign job ad, not as evidence for Italy. Power BI demand lowered from 4 to 3: only foreign evidence and 1 of 25 Italian job ads. Skills with fewer than two sources are marked \"limited evidence\".",
    "effect": "Power BI score −2",
-   "source": null
+   "source": null,
+   "it": {
+    "src": "cd6f2e785502",
+    "topic": "Power BI, SQL, Dynamo, Python",
+    "text": "Tolti tre annunci di lavoro esteri (AECOM USA, Randstad UK, BIM Track). L’annuncio Itransition resta solo come annuncio estero, non come evidenza per l’Italia. Domanda di Power BI abbassata da 4 a 3: solo evidenze estere e 1 annuncio italiano su 25. Le competenze con meno di due fonti sono indicate con “evidenze limitate”.",
+    "effect": "Power BI −2 punti"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1708,7 +1964,13 @@
    "kind": "New courses",
    "text": "Added two Italian courses that prepare for buildingSMART qualification: Blumatica \"Fondamenti BIM\" (Foundation exam) and ACCA \"IFC openBIM expert\" (individual qualification exam).",
    "effect": "No score change",
-   "source": null
+   "source": null,
+   "it": {
+    "src": "f6e8d3b4766c",
+    "topic": "Corsi",
+    "text": "Aggiunti due corsi italiani che preparano alla qualificazione buildingSMART: Blumatica “Fondamenti BIM” (esame Foundation) e ACCA “IFC openBIM expert” (esame di qualificazione individuale).",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1719,7 +1981,13 @@
    "source": [
     "LinkedIn Jobs search “BIM”, Italy (sample of 25 ads, 22 Dec 2026)",
     "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119"
-   ]
+   ],
+   "it": {
+    "src": "3ae93f98cc55",
+    "topic": "Piani per l’obiettivo dati e per il ruolo BIM data manager",
+    "text": "Per l’obiettivo dati, e per il ruolo BIM data manager con ogni obiettivo tranne UNI 11337, le cinque competenze sui dati (QA/QC, Power BI, SQL, Python, Dynamo) hanno +3; al massimo 2 norme o leggi sono “Da imparare ora” o nella roadmap; ogni piano ha almeno 3 competenze sui dati e inizia la fase 1 con una di esse. Il percorso dati dei modellatori è ora Dynamo → Python → SQL. Le competenze “Da imparare ora” vengono sempre prima delle altre nella roadmap. Eccezioni: i modellatori junior iniziano con Revit + Dynamo, poi Python, SQL e QA/QC; un BIM data manager senior ha IFC 4.3 al posto di Dynamo. Per l’obiettivo UNI 11337, la fase 1 è ora UNI 11337 + ISO 19650 e le altre competenze seguono i punteggi; le competenze che aprono la fase 1 per regola contano come “Da imparare ora”.",
+    "effect": "Giudizi e roadmap"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1730,7 +1998,13 @@
    "source": [
     "Dynamo Primer",
     "https://primer2.dynamobim.org/"
-   ]
+   ],
+   "it": {
+    "src": "001e75c061a3",
+    "topic": "Fonti e corsi",
+    "text": "Aggiunta una seconda fonte a 11 competenze che ne avevano solo una; Speckle è indicato con “evidenze limitate”. Le fonti su Power BI sono del 2022 e non ne è stata trovata una più recente, quindi la scheda lo dice. Aggiunti 6 corsi controllati (scan-to-BIM, CAM edilizia in italiano, Solibri, BCF, COBie, ISO 19650-3) e 2 guide (Navisworks Quick Start Guide, tutorial sulla AEC Data Model API); il link al Dynamo Primer porta ora all’edizione attuale. Ogni voce ha ora un tipo: corso, guida o certificazione, e solo i corsi sono contati. Per 6 competenze non è stato trovato un buon corso, e la scheda lo dice. Le note “non verificato” dicono ora con precisione che cosa non è verificato.",
+    "effect": "Fonti e corsi"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1741,7 +2015,13 @@
    "source": [
     "LinkedIn Jobs search “BIM”, Italy (sample of 25 ads, 22 Dec 2026)",
     "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119"
-   ]
+   ],
+   "it": {
+    "src": "02d5c1f8293c",
+    "topic": "Come si calcolano i giudizi e la roadmap",
+    "text": "Il tuo livello cambia ora il punteggio (junior: strumenti; intermedio: norme e coordinamento; senior: gestione, dati e automazione). La clash detection mantiene il suo valore per coordinator e specialist intermedi e senior (richiesta in 10 annunci italiani su 25 nel campione LinkedIn). I modellatori intermedi e senior vedono Revit avanzato invece di Revit di base. L’obiettivo dati segue ora un percorso dati che parte dal tuo ruolo attuale. Ogni fase della roadmap ha ora un proprio risultato e una breve nota sul perché viene adesso.",
+    "effect": "Giudizi e roadmap"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1752,7 +2032,13 @@
    "source": [
     "Autodesk Learning: Learn Revit in 90 minutes",
     "https://www.autodesk.com/learn/ondemand/course/learn-revit-in-90-minutes"
-   ]
+   ],
+   "it": {
+    "src": "64d70e8e63a6",
+    "topic": "Corsi per Revit, clash detection e amministrazione Forma / ACC",
+    "text": "Aggiunti 5 corsi da pagine ufficiali Autodesk e LinkedIn Learning. Il costo è indicato come non verificato quando la pagina non lo riporta.",
+    "effect": "Corsi"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1763,7 +2049,13 @@
    "source": [
     "Jooble: Revit job offers in Italy",
     "https://it.jooble.org/lavoro-revit"
-   ]
+   ],
+   "it": {
+    "src": "835acf3c7b03",
+    "topic": "Modellazione in Revit per la tua disciplina (famiglie, viste, tavole, worksharing)",
+    "text": "Aggiunta: Revit era richiesto in 20 annunci BIM italiani su 25 nel campione LinkedIn, ma mancava dal radar.",
+    "effect": "Nuovo argomento"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1774,7 +2066,13 @@
    "source": [
     "Jooble: Navisworks job offers in Italy",
     "https://it.jooble.org/lavoro-navisworks"
-   ]
+   ],
+   "it": {
+    "src": "adbe135f80cd",
+    "topic": "Clash detection e coordinamento dei modelli (Navisworks)",
+    "text": "Aggiunta: Navisworks (11 su 25) e clash detection (10 su 25) nel campione LinkedIn.",
+    "effect": "Nuovo argomento"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1785,7 +2083,13 @@
    "source": [
     "BSI Group on YouTube",
     "https://www.youtube.com/watch?v=Gw2dOtJAoew"
-   ]
+   ],
+   "it": {
+    "src": "0e69d827fbc6",
+    "topic": "Video di lancio della BS EN ISO 19650-3:2020",
+    "text": "Il video di lancio del 2020 della Parte 3 era il primo dell’elenco per la ISO 19650; ora compare solo per le informazioni sugli asset e i digital twin.",
+    "effect": "Elenco dei video"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1796,7 +2100,13 @@
    "source": [
     "ANCE: new CAM decree, rules from 2026",
     "https://ance.it/2025/12/cam-edilizia-pubblicato-il-nuovo-decreto-tutte-le-novita-operative-dal-2026/"
-   ]
+   ],
+   "it": {
+    "src": "56e7ee4e7727",
+    "topic": "CAM edilizia (criteri ambientali minimi, DM 24 nov 2025)",
+    "text": "Aggiunto con le fonti.",
+    "effect": "Nuovo argomento"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1807,7 +2117,13 @@
    "source": [
     "Difesa: capitolato informativo",
     "https://www.difesa.it/assets/allegati/34395/09_capitolato_informativo_firmato.pdf"
-   ]
+   ],
+   "it": {
+    "src": "7cbe16d83814",
+    "topic": "Nuvole di punti e scan-to-BIM",
+    "text": "Aggiunto con le fonti.",
+    "effect": "Nuovo argomento"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1818,7 +2134,13 @@
    "source": [
     "Solibri 26.6 release notes",
     "https://www.solibri.com/articles/solibri-release-notes-june-2026"
-   ]
+   ],
+   "it": {
+    "src": "12da71e4fa16",
+    "topic": "Model checking basato su regole (Solibri)",
+    "text": "Aggiunto con le fonti.",
+    "effect": "Nuovo argomento"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1829,7 +2151,13 @@
    "source": [
     "Autodesk: Forma March 2026 construction releases",
     "https://www.autodesk.com/blogs/construction/?p=21137"
-   ]
+   ],
+   "it": {
+    "src": "41f71f52a6ca",
+    "topic": "Amministrazione di hub e progetti Autodesk Forma / ACC",
+    "text": "Aggiunto con le fonti.",
+    "effect": "Nuovo argomento"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1840,7 +2168,13 @@
    "source": [
     "NIBS: COBie 2.2",
     "https://nibs.org/nbims/v3/cobie/2-2/"
-   ]
+   ],
+   "it": {
+    "src": "e29f52c6a6ff",
+    "topic": "COBie (dati di consegna per il facility management)",
+    "text": "Aggiunto con le fonti.",
+    "effect": "Nuovo argomento"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1851,7 +2185,13 @@
    "source": [
     "Bivio BIM method",
     "https://mahsa-moradian.github.io/bivio-bim/#ref/method"
-   ]
+   ],
+   "it": {
+    "src": "fc2b27b4a6b4",
+    "topic": "Tutti gli argomenti",
+    "text": "Il ruolo di modellatore BIM è ora diviso in Architettura, Strutture e Impianti (MEP), ciascuno con i propri pesi.",
+    "effect": "I punteggi dei modellatori ora cambiano per disciplina"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1862,7 +2202,13 @@
    "source": [
     "LavoriPubblici",
     "https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838"
-   ]
+   ],
+   "it": {
+    "src": "d4a7ac0298e5",
+    "topic": "Obbligo BIM nei lavori pubblici italiani (art. 43)",
+    "text": "Aggiunti i dati del 9° rapporto OICE: 638 gare BIM nel 2025, 1.496 milioni di euro; 27% delle gare per servizi di ingegneria e architettura; 35% con un capitolato informativo.",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-14",
@@ -1873,7 +2219,13 @@
    "source": [
     "revit.news",
     "https://www.revit.news/2026/12/revit-mcp-server-read-write-experimental/"
-   ]
+   ],
+   "it": {
+    "src": "9dd8cb28f50c",
+    "topic": "Agenti AI e MCP in Revit",
+    "text": "Il server MCP di Autodesk per Revit ha ora server Read, Write ed Experimental (Write ed Experimental aggiunti con Revit 2027.2), ancora in anteprima tecnica.",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-14",
@@ -1884,7 +2236,13 @@
    "source": [
     "ANCE",
     "https://ance.it/2026/09/digitalizzazione-dei-procedimenti-autorizzativi-pubblicata-la-uni-11337-112026/"
-   ]
+   ],
+   "it": {
+    "src": "8e870b04ac48",
+    "topic": "Serie UNI 11337",
+    "text": "Aggiunte la UNI 11337-8:2026 (sostituisce la UNI/PdR 74:2019; transizione Accredia entro l’8 gen 2027) e la UNI 11337-11:2026 (e-Permit).",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-14",
@@ -1895,7 +2253,13 @@
    "source": [
     "ISO",
     "https://www.iso.org/standard/89703.html"
-   ]
+   ],
+   "it": {
+    "src": "bddfa6c0147b",
+    "topic": "Serie ISO 19650",
+    "text": "La ISO/DIS 19650-1 è allo stadio 40.93 (18 ago 2026): decisione per un nuovo voto sul DIS. Data finale non verificata.",
+    "effect": "Nessuna variazione di punteggio"
+   }
   },
   {
    "date": "2026-12-10",
@@ -1903,7 +2267,13 @@
    "kind": "Baseline",
    "text": "Radar created: 22 topics researched and scored.",
    "effect": "Baseline",
-   "source": null
+   "source": null,
+   "it": {
+    "src": "26640226dd51",
+    "topic": "Tutti",
+    "text": "Radar creato: 22 argomenti studiati e valutati.",
+    "effect": "Versione iniziale"
+   }
   }
  ],
  "courses": [
@@ -2899,7 +3269,14 @@
      "kind": "feature",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "099c3b18c020",
+    "status": "Anteprima (Tech Preview)",
+    "cost": "Incluso in Revit",
+    "what": "Modifica abachi (filtri, raggruppamento, ordinamento), sostituzioni grafiche e viste scrivendo una richiesta. Le modifiche sono registrate nel journal, contrassegnate con 'AI' in Annulla, e si possono interrompere.",
+    "instead": "Passare una a una le finestre di abachi e visibilità."
+   }
   },
   {
    "name": "Revit Public MCP Server and DynamoMCP",
@@ -2921,7 +3298,14 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "it": {
+    "src": "82a818e1f77e",
+    "status": "Anteprima (Tech Preview)",
+    "cost": "Incluso in Revit",
+    "what": "Collega client AI come Claude Desktop o Cursor a Revit per interrogare il modello, creare report e modificarlo; DynamoMCP crea e corregge grafi Dynamo a partire da richieste scritte.",
+    "instead": "Scrivere a mano ogni interrogazione o grafo Dynamo."
+   }
   },
   {
    "name": "DiRootsOne (free tier)",
@@ -2943,7 +3327,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": "v2.11.0"
+   "dateNote": "v2.11.0",
+   "it": {
+    "src": "7efd2eb405a6",
+    "name": "DiRootsOne (versione gratuita)",
+    "status": "Disponibile (v2.11.0)",
+    "cost": "Gratuito (Premium €100/utente/anno)",
+    "what": "Strumenti gratuiti per operazioni in serie: ParaManager (parametri con Excel), SheetGen (molte tavole insieme), ViewManager, OneFilter, ReOrdering (rinumerazione), FamilyReviser. Revit 2018–2027.",
+    "instead": "Creare tavole, modificare parametri e rinumerare un elemento alla volta.",
+    "dateNote": "v2.11.0"
+   }
   },
   {
    "name": "Isolate Annotations",
@@ -2965,7 +3358,14 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "it": {
+    "src": "2862022e0c0e",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Porta etichette e annotazioni in primo piano e mette il modello in mezzitoni, così modifichi solo le categorie di annotazione che scegli.",
+    "instead": "Selezionare per errore muri o tubi mentre si spostano le etichette."
+   }
   },
   {
    "name": "Tag by Example and view title snapping",
@@ -2987,7 +3387,15 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "it": {
+    "src": "6792a22b221e",
+    "name": "Tag by Example e allineamento dei titoli delle viste",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Crea nuove etichette a partire da un’etichetta di esempio selezionata; i titoli delle viste si agganciano ai bordi di vista, ritaglio e cartiglio per impaginare le tavole più in fretta.",
+    "instead": "Reimpostare le opzioni delle etichette e allineare i titoli a occhio."
+   }
   },
   {
    "name": "Forma Carbon Insights",
@@ -3021,7 +3429,14 @@
      "kind": "overview",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "468ee041cf54",
+    "status": "Disponibile (cloud)",
+    "cost": "Incluso in Revit",
+    "what": "Carbonio incorporato e operativo dentro il modello Revit; a fine 2026 la copertura è stata estesa a facciate continue, finestre, canali, tubi, passerelle portacavi e altro.",
+    "instead": "Esportare le quantità in un foglio di calcolo o in uno strumento separato per le verifiche del carbonio."
+   }
   },
   {
    "name": "Forma analyses in Revit: daylight, wind, microclimate",
@@ -3046,7 +3461,15 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "it": {
+    "src": "1cb1b875dba7",
+    "name": "Analisi Forma in Revit: luce naturale, vento, microclima",
+    "status": "Anteprima (Tech Preview)",
+    "cost": "Incluso in Revit",
+    "what": "Mostra nella vista di Revit, come mappe di calore, il potenziale di luce naturale sulle facciate, il microclima (comfort esterno UTCI) e i risultati del vento. Richiede uno scenario Forma collegato.",
+    "instead": "Eseguire gli studi ambientali in uno strumento separato e confrontare le immagini."
+   }
   },
   {
    "name": "MEP Sizing Calculator",
@@ -3070,7 +3493,14 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "it": {
+    "src": "967b6957a9ca",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Dimensiona canali (2027.1) e tubi (2027.2) per perdita di carico, velocità o entrambe, con cursori di tolleranza e una tabella dei risultati, poi applica la dimensione scelta.",
+    "instead": "Dimensionare con tabelle esterne o fogli di calcolo e inserire le misure a mano."
+   }
   },
   {
    "name": "In-canvas connector controls",
@@ -3090,7 +3520,15 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": null
+   "dateNote": null,
+   "it": {
+    "src": "fce8fc66a78c",
+    "name": "Controlli dei connettori direttamente nella vista",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Mostra dimensione, tipo e numero dei connettori direttamente nella vista.",
+    "instead": "Aprire le proprietà dell’elemento dopo ogni inserimento per controllare i connettori."
+   }
   },
   {
    "name": "MagiCAD for Revit",
@@ -3114,7 +3552,15 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": "2027 webinar published 15 Jun 2026"
+   "dateNote": "2027 webinar published 15 Jun 2026",
+   "it": {
+    "src": "2a80ab353396",
+    "status": "2026 disponibile; 2027 annunciata",
+    "cost": "_",
+    "what": "Software di progettazione impiantistica integrato in Revit, AutoCAD e BricsCAD. A giugno 2026 è stato pubblicato un webinar su 'MagiCAD 2027 for Revit'; l’elenco delle funzioni è dietro un modulo, quindi i dettagli della versione 2027 non sono verificati.",
+    "instead": "Modellare e calcolare gli impianti solo con i contenuti generici di Revit.",
+    "dateNote": "webinar sulla versione 2027 pubblicato il 15 giu 2026"
+   }
   },
   {
    "name": "Analytical model that follows the physical model",
@@ -3147,7 +3593,15 @@
      "kind": "overview",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "411afb08cdb3",
+    "name": "Modello analitico che segue il modello fisico",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Il modello analitico si aggiorna con le modifiche fisiche e mantiene collegamenti, carichi e vincoli; la 2027.1 aggiunge elementi analitici creati lungo le griglie e un nuovo pannello dei risultati.",
+    "instead": "Ricostruire o riparare a mano il modello analitico prima di ogni analisi."
+   }
   },
   {
    "name": "Rebar adaptation and 3D rebar placement",
@@ -3180,7 +3634,15 @@
      "kind": "overview",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "9ea71bfad324",
+    "name": "Adattamento delle armature e posa in 3D",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "L’armatura segue le modifiche dell’elemento ospite (distribuzione, sovrapposizioni, passo); le forme standard dei ferri si possono posare direttamente nelle viste 3D.",
+    "instead": "Riposizionare i ferri dopo ogni modifica del calcestruzzo e lavorare solo in sezione."
+   }
   },
   {
    "name": "Tekla Structures ↔ Revit exchange with CXL",
@@ -3200,7 +3662,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": "Tekla Structures 2026 (release date not verified)"
+   "dateNote": "Tekla Structures 2026 (release date not verified)",
+   "it": {
+    "src": "318bac49382d",
+    "name": "Scambio Tekla Structures ↔ Revit con CXL",
+    "status": "Anteprima",
+    "cost": "_",
+    "what": "Nuovi comandi del menu File importano ed esportano modelli Revit tramite .cxl, trasferendo geometria, dimensioni dei profili e classi dei materiali.",
+    "instead": "Scambiare i modelli in acciaio tramite IFC e correggere le proprietà perse.",
+    "dateNote": "Tekla Structures 2026 (data di uscita non verificata)"
+   }
   },
   {
    "name": "IDEA StatiCa Checkbot",
@@ -3224,7 +3695,15 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": "Release date not verified; Revit 2026–2027 supported"
+   "dateNote": "Release date not verified; Revit 2026–2027 supported",
+   "it": {
+    "src": "04e975e315c9",
+    "status": "Disponibile",
+    "cost": "Gratuito",
+    "what": "Strumento gratuito che importa collegamenti ed elementi da modelli CAD/FEA, li raggruppa, progetta molti collegamenti insieme e mostra in 3D l’esito delle verifiche normative. Il collegamento con Revit per l’acciaio supporta Revit 2026 e 2027.",
+    "instead": "Reinserire a mano ogni collegamento in acciaio in un programma di calcolo.",
+    "dateNote": "Data di uscita non verificata; supporta Revit 2026–2027"
+   }
   },
   {
    "name": "Civil 3D 2027: Horizontal Regression Analysis",
@@ -3253,7 +3732,15 @@
      "kind": "feature",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "027cf20a0ab0",
+    "name": "Civil 3D 2027: analisi di regressione orizzontale",
+    "status": "Disponibile",
+    "cost": "Incluso in Civil 3D",
+    "what": "Modifica i tracciati nel disegno con un’anteprima in tempo reale collegata ai diagrammi di curvatura; rilevamento facoltativo con machine learning per dati di rilievo complessi. Un’anteprima (Tech Preview) di Daylight Feature Line crea le linee di intersezione con il terreno dai criteri di sterro e riporto.",
+    "instead": "Adattare i tracciati ai dati di rilievo per tentativi."
+   }
   },
   {
    "name": "Civil 3D 2027.1: drainage analysis, Assistant, connected references",
@@ -3289,7 +3776,15 @@
      "kind": "feature",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "168fa66c7fac",
+    "name": "Civil 3D 2027.1: analisi del drenaggio, Assistant, riferimenti collegati",
+    "status": "Disponibile (Assistant in anteprima)",
+    "cost": "Incluso in Civil 3D",
+    "what": "Analisi del drenaggio con portate note e controllo del livello a valle; Autodesk Assistant interroga drenaggio, profili e sezioni con richieste scritte; i riferimenti dei collegamenti ai dati si risolvono tramite Forma invece che con percorsi locali.",
+    "instead": "Correggere i percorsi interrotti dei collegamenti ai dati ed esportare i dati di drenaggio in altri strumenti."
+   }
   },
   {
    "name": "Forma site data in Revit: geolocation, roads, parcels",
@@ -3324,7 +3819,15 @@
      "kind": "feature",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "38e9cdf48dbe",
+    "name": "Dati Forma del sito in Revit: geolocalizzazione, strade, particelle",
+    "status": "Anteprima (Tech Preview)",
+    "cost": "Incluso in Revit",
+    "what": "Imposta la posizione del sito da un indirizzo o da un punto sulla mappa; carica strade Forma che seguono il terreno; converte in elementi Revit solo il terreno, gli edifici o le particelle selezionati.",
+    "instead": "Posizionare a mano i punti di rilievo e ricalcare il contesto da immagini o CAD."
+   }
   },
   {
    "name": "Toposolids (replace toposurfaces)",
@@ -3345,7 +3848,16 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": "Introduced in Revit 2024"
+   "dateNote": "Introduced in Revit 2024",
+   "it": {
+    "src": "a5579b3d0d03",
+    "name": "Toposolidi (sostituiscono le superfici topografiche)",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Terreno modellato con elementi solidi, creati da CAD, punti CSV o schizzi; si comportano come pavimenti, accettano materiali e motivi e possono essere tagliati da altre geometrie.",
+    "instead": "Il vecchio elemento Superficie topografica.",
+    "dateNote": "Introdotti in Revit 2024"
+   }
   },
   {
    "name": "Planting F/X for Revit",
@@ -3374,7 +3886,15 @@
      "kind": "feature",
      "checked": "2026-12-21"
     }
-   ]
+   ],
+   "it": {
+    "src": "1c70ce31738d",
+    "status": "Disponibile",
+    "cost": "A pagamento (abbonamento annuale; prezzo non indicato)",
+    "what": "Posiziona e riempie le aree verdi, etichetta le piante, controlla quelle senza etichetta e genera gli abachi del verde; oltre 1.000 famiglie e un database di oltre 55.000 piante.",
+    "instead": "Posizionare, etichettare e contare le piante a mano.",
+    "dateNote": "Data di uscita non verificata"
+   }
   },
   {
    "name": "Naviate Environment",
@@ -3395,7 +3915,15 @@
     ]
    ],
    "checked": "2026-12-21",
-   "dateNote": "Release date not verified"
+   "dateNote": "Release date not verified",
+   "it": {
+    "src": "4f21b5060239",
+    "status": "Disponibile",
+    "cost": "_",
+    "what": "Strumenti per paesaggio e sito in Revit: importazione da Civil 3D/LandXML, da nuvola di punti a toposolido, solai adagiati sul terreno, modifica della topografia, gestione di famiglie di piante e aree.",
+    "instead": "Ricostruire a mano il terreno e gli elementi del sito dai file di rilievo.",
+    "dateNote": "Data di uscita non verificata"
+   }
   }
  ],
  "videos": [
@@ -3736,7 +4264,14 @@
       "edilizia.com, 18 Dec 2026",
       "https://www.edilizia.com/appalti/appalti-europei-regolamento-soa-bim-progettazione/"
      ]
-    ]
+    ],
+    "it": {
+     "src": "9c0d8d99ace8",
+     "status": "Proposta, non in vigore",
+     "title": "Proposta di regolamento UE sugli appalti: BIM solo da 25 milioni di euro",
+     "text": "L’articolo 65 della proposta di regolamento della Commissione europea sugli appalti pubblici (COM(2026) 590) renderebbe obbligatorio il BIM durante l’esecuzione dei lavori pubblici di almeno 25 milioni di euro, con eccezioni. Le norme italiane richiedono già il BIM sopra i 2 milioni di euro, per le nuove opere e per gli interventi su costruzioni esistenti (per gli edifici tutelati vale la soglia europea). L’OICE chiede che la soglia UE sia un minimo, così l’Italia può mantenere la sua, più bassa.",
+     "why": "Se la proposta diventasse un regolamento così com’è scritta, potrebbe entrare in conflitto con le soglie italiane. Oggi non cambia nulla."
+    }
    },
    {
     "kind": "rule",
@@ -3754,7 +4289,14 @@
       "Edilportale, 14 Dec 2026",
       "https://www.edilportale.com/news/2026/12/lavori-pubblici/appalti-ue-parere-contrario-della-camera-al-regolamento_112447_11.html"
      ]
-    ]
+    ],
+    "it": {
+     "src": "4860577cdeb3",
+     "status": "Parere parlamentare",
+     "title": "Una commissione della Camera contraria al regolamento UE",
+     "text": "Il 10 dicembre 2026 la Commissione Politiche dell’Unione europea della Camera ha approvato un parere motivato contrario alla proposta di regolamento UE sugli appalti e ha chiesto una direttiva al suo posto, per tutelare le regole del Codice Appalti, comprese le soglie BIM, i CAM e la qualificazione SOA.",
+     "why": "Indica che l’Italia vuole mantenere le proprie regole sul BIM. L’esito finale non è noto."
+    }
    },
    {
     "kind": "rule",
@@ -3772,7 +4314,14 @@
       "TuttoGare, 15 Dec 2026",
       "https://app.tuttogare.it/it/gare-bim-sentenza-e-competenze-per-le-stazioni-appaltanti/"
      ]
-    ]
+    ],
+    "it": {
+     "src": "b042bdb44946",
+     "status": "Sentenza",
+     "title": "Consiglio di Stato: niente offerta di gestione informativa (oGI) senza l’atto di organizzazione della stazione appaltante",
+     "text": "Il Consiglio di Stato, Sez. V, n. 6834/2026 (7 set 2026) ha confermato che una stazione appaltante non poteva richiedere un’offerta di gestione informativa (oGI) in una gara in cui il BIM era facoltativo e il suo atto di organizzazione era stato adottato solo dopo il bando.",
+     "why": "Per chi scrive o controlla documenti di gara BIM: contano l’atto di organizzazione della stazione appaltante e il legame con i criteri di aggiudicazione."
+    }
    },
    {
     "kind": "rule",
@@ -3795,7 +4344,14 @@
       "MIT: text of the guidelines (PDF)",
       "https://www.mit.gov.it/nfsmitgov/files/media/notizia/2026-02/2%20-%20Allegato%201_LG_23.02.2026.pdf"
      ]
-    ]
+    ],
+    "it": {
+     "src": "57b1aa6ae3fd",
+     "status": "Linee guida · meno recente",
+     "title": "Linee guida MIT sulla gestione informativa digitale per le stazioni appaltanti",
+     "text": "Il Ministero delle Infrastrutture ha pubblicato le «Linee Guida per la gestione informativa digitale per le stazioni appaltanti e gli enti concedenti». Descrivono tre ruoli (paragrafi 2.4.1–2.4.3): il gestore dei processi digitali (BIM Manager), il gestore dell’ambiente di condivisione dei dati, ACDat (CDE Manager), e il coordinatore dei flussi informativi (BIM Coordinator).",
+     "why": "I committenti pubblici dovrebbero organizzarsi intorno a questi ruoli: le competenze su ACDat e gestione informativa diventano più visibili nelle gare."
+    }
    },
    {
     "kind": "job",
@@ -3819,7 +4375,15 @@
       "LinkedIn Jobs, search of 22 Dec 2026",
       "https://www.linkedin.com/jobs/search/?keywords=BIM&geoId=103350119"
      ]
-    ]
+    ],
+    "it": {
+     "src": "d30163f0e162",
+     "status": "Campione, non statistica",
+     "title": "Cosa chiedono 25 annunci di lavoro BIM italiani su LinkedIn",
+     "text": "Su 25 annunci (ricerca “BIM”, Italia): Revit 20, Navisworks 11, AutoCAD 11, clash detection 10, Dynamo 7, Autodesk Construction Cloud / BIM 360 7, UNI 11337 5, Solibri 4, CDE 4, Python 4, nuvole di punti 4, una certificazione di ruolo BIM 4, ISO 19650 3, IFC/openBIM 3, specifiche informative (BEP, EIR, capitolato) 3, Power BI 1, SQL 0, IDS 0. L’inglese era richiesto in 16. Negli 8 annunci che mostravano uno stipendio annuo, gli intervalli andavano da 24.000 a 50.000 euro.",
+     "why": "Le aziende italiane chiedono ancora soprattutto strumenti di modellazione e coordinamento; competenze sui dati come Python, Power BI e SQL sono rare negli annunci BIM generici. Contano per i ruoli dedicati ai dati, che questa ricerca non riguardava.",
+     "note": "LinkedIn ordina e personalizza i risultati, e alcuni annunci erano stati pubblicati settimane prima. Non è stato controllato se gli stipendi fossero indicati dall’azienda o stimati da LinkedIn."
+    }
    },
    {
     "kind": "job",
@@ -3839,7 +4403,14 @@
       "Indeed Italia search, copy of 18 Dec 2026",
       "https://it.indeed.com/q-bim-manager-l-lombardia-offerte-lavoro.html"
      ]
-    ]
+    ],
+    "it": {
+     "src": "107ca95fe5d5",
+     "status": "Campione, non statistica",
+     "title": "Annunci per «BIM manager» in Lombardia su Indeed: 41 risultati",
+     "text": "Indeed riportava 41 risultati; 16 erano leggibili (15 a Milano, 1 a Dalmine). Tra le aziende: Mercury Engineering, Webuild, Stantec, Tekne, Matteo Thun & Partners e BIP. Competenze citate nei testi leggibili: ISO 19650 (2 annunci), UNI 11337 (1), digital twin (2 titoli), automazione e rilievo digitale (1). La maggior parte dei testi brevi non citava software.",
+     "why": "Norme e digital twin compaiono accanto alla modellazione. Le date di pubblicazione non erano indicate, quindi alcuni annunci potrebbero essere meno recenti."
+    }
    },
    {
     "kind": "job",
@@ -3859,7 +4430,14 @@
       "Indeed Italia search, copy of 30 Sep 2026",
       "https://it.indeed.com/q-bim-coordinator-l-roma,-lazio-offerte-lavoro.html"
      ]
-    ]
+    ],
+    "it": {
+     "src": "974a916d03b9",
+     "status": "Campione, non statistica · meno recente",
+     "title": "Annunci per «BIM coordinator» a Roma su Indeed: 10 risultati",
+     "text": "Indeed riportava 10 risultati; 7 erano leggibili. Un annuncio per BIM Coordinator (NET Engineering) citava Revit, Navisworks o Solibri, BIM Track, l’estensione COBie di Autodesk, lo scambio IFC, specifiche informative (capitolato informativo, BEP, pGI) e una certificazione da BIM Coordinator.",
+     "why": "Un esempio di cosa chiede un ruolo da coordinator a Roma: model checking, COBie e certificazione accanto a Revit."
+    }
    },
    {
     "kind": "event",
@@ -3875,7 +4453,14 @@
       "Ediltecnico, 21 Oct 2026",
       "https://ediltecnico.it/saie-bari-convegno-rigenerazione-urbana/"
      ]
-    ]
+    ],
+    "it": {
+     "src": "a14016c2d54c",
+     "status": "Fiera",
+     "title": "SAIE 2027, Bari (Fiera del Levante)",
+     "text": "La fiera delle costruzioni SAIE è a Bari dal 21 al 23 ottobre 2027, poi torna a Bologna nel 2028. Il programma del 2026 comprendeva interventi sul BIM.",
+     "why": "La più grande fiera italiana delle costruzioni; utile per incontrare aziende che cercano profili BIM e produttori di software."
+    }
    },
    {
     "kind": "event",
@@ -3893,7 +4478,14 @@
       "Regione Lombardia, 2027 international fair calendar",
       "https://www.regione.lombardia.it/content/dam/rl/Dec%209712%20All.%20A%20-%20Calendario%20manifestazioni%20fieristiche%20Internazionali%20in%20Lombardia%20per%20l%27anno%202027.pdf"
      ]
-    ]
+    ],
+    "it": {
+     "src": "360afc40f82b",
+     "status": "Fiera",
+     "title": "MADE expo 2027 e Smart Building Expo, Rho (Milano)",
+     "text": "MADE expo (architettura, design, costruzioni) si svolge dal 17 al 20 novembre 2027 a Rho; Smart Building Expo dal 17 al 19 novembre 2027 nella stessa sede.",
+     "why": "Vicino a Milano; Smart Building Expo è interessante per digital twin e dati degli edifici."
+    }
    }
   ]
  },
@@ -3922,6 +4514,11 @@
    "revit": 20,
    "clash": 10
   },
-  "note": "First 25 ads LinkedIn listed for a signed-in user; LinkedIn ranks results itself, so this is a sample, not market statistics. IFC counts any mention of IFC or openBIM; Navisworks was asked for in 11 ads and clash detection in 10 (overlap not counted)."
+  "note": "First 25 ads LinkedIn listed for a signed-in user; LinkedIn ranks results itself, so this is a sample, not market statistics. IFC counts any mention of IFC or openBIM; Navisworks was asked for in 11 ads and clash detection in 10 (overlap not counted).",
+  "it": {
+   "src": "a44ef0974405",
+   "source": "LinkedIn Jobs, ricerca “BIM”, località Italia",
+   "note": "I primi 25 annunci elencati da LinkedIn per un utente registrato; LinkedIn ordina i risultati, quindi è un campione, non una statistica di mercato. IFC conta ogni citazione di IFC o openBIM; Navisworks era richiesto in 11 annunci e la clash detection in 10 (la sovrapposizione non è stata contata)."
+  }
  }
 }
