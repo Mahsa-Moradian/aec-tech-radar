@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-24",
  "windowDays": 90,
- "n": 49,
+ "n": 53,
  "firstRead": "2026-12-24",
  "lastRead": "2026-12-24",
- "employers": 30,
+ "employers": 33,
  "unnamed": 5,
  "left": {
-  "unconfirmed": 10,
+  "unconfirmed": 11,
   "old": 0,
   "stale": 1,
   "closed": 6
@@ -18,8 +18,8 @@
    "en": "Revit",
    "it": "Revit",
    "group": "software",
-   "n": 43,
-   "of": 49
+   "n": 47,
+   "of": 53
   },
   {
    "id": "navisworks",
@@ -27,23 +27,15 @@
    "it": "Navisworks",
    "group": "software",
    "n": 23,
-   "of": 49
-  },
-  {
-   "id": "certificate",
-   "en": "BIM certificate",
-   "it": "Certificazione BIM",
-   "group": "method",
-   "n": 14,
-   "of": 30
+   "of": 53
   },
   {
    "id": "autocad",
    "en": "AutoCAD",
    "it": "AutoCAD",
    "group": "software",
-   "n": 16,
-   "of": 45
+   "n": 19,
+   "of": 53
   },
   {
    "id": "cde",
@@ -51,7 +43,7 @@
    "it": "Ambiente di condivisione dati (ACDat)",
    "group": "method",
    "n": 17,
-   "of": 49
+   "of": 53
   },
   {
    "id": "dynamo",
@@ -59,7 +51,15 @@
    "it": "Dynamo",
    "group": "software",
    "n": 16,
-   "of": 49
+   "of": 53
+  },
+  {
+   "id": "certificate",
+   "en": "BIM certificate",
+   "it": "Certificazione BIM",
+   "group": "method",
+   "n": 14,
+   "of": 51
   },
   {
    "id": "acc",
@@ -67,7 +67,7 @@
    "it": "Autodesk Construction Cloud / BIM 360",
    "group": "software",
    "n": 12,
-   "of": 49
+   "of": 53
   },
   {
    "id": "uni11337",
@@ -75,7 +75,7 @@
    "it": "UNI 11337",
    "group": "method",
    "n": 12,
-   "of": 49
+   "of": 53
   },
   {
    "id": "infodocs",
@@ -83,7 +83,7 @@
    "it": "Documenti informativi (capitolato informativo, BEP, oGI, pGI)",
    "group": "method",
    "n": 10,
-   "of": 49
+   "of": 53
   },
   {
    "id": "solibri",
@@ -91,7 +91,15 @@
    "it": "Solibri",
    "group": "software",
    "n": 10,
-   "of": 49
+   "of": 53
+  },
+  {
+   "id": "civil3d",
+   "en": "Civil 3D",
+   "it": "Civil 3D",
+   "group": "software",
+   "n": 8,
+   "of": 53
   },
   {
    "id": "iso19650",
@@ -99,15 +107,7 @@
    "it": "ISO 19650",
    "group": "method",
    "n": 8,
-   "of": 49
-  },
-  {
-   "id": "civil3d",
-   "en": "Civil 3D",
-   "it": "Civil 3D",
-   "group": "software",
-   "n": 6,
-   "of": 45
+   "of": 53
   },
   {
    "id": "tekla",
@@ -115,7 +115,7 @@
    "it": "Tekla",
    "group": "software",
    "n": 6,
-   "of": 46
+   "of": 53
   },
   {
    "id": "python",
@@ -123,14 +123,14 @@
    "it": "Python",
    "group": "software",
    "n": 5,
-   "of": 49
+   "of": 53
   }
  ],
  "disciplines": [
   {
    "en": "Architecture",
    "it": "Architettura",
-   "n": 15
+   "n": 18
   },
   {
    "en": "Multidisciplinary",
@@ -143,14 +143,14 @@
    "n": 7
   },
   {
-   "en": "Structures",
-   "it": "Strutture",
+   "en": "Other / not stated",
+   "it": "Altro o non indicata",
    "n": 6
   },
   {
-   "en": "Other / not stated",
-   "it": "Altro o non indicata",
-   "n": 5
+   "en": "Structures",
+   "it": "Strutture",
+   "n": 6
   },
   {
    "en": "Infrastructure",
@@ -172,7 +172,7 @@
   {
    "en": "Specialist / modeller",
    "it": "Specialist o modellatore",
-   "n": 31
+   "n": 35
   },
   {
    "en": "Coordinator",
@@ -199,7 +199,7 @@
   {
    "en": "Lombardy",
    "it": "Lombardia",
-   "n": 22
+   "n": 24
   },
   {
    "en": "Lazio",
@@ -232,6 +232,16 @@
    "n": 4
   },
   {
+   "en": "Apulia",
+   "it": "Puglia",
+   "n": 2
+  },
+  {
+   "en": "Trentino-Alto Adige",
+   "it": "Trentino-Alto Adige",
+   "n": 2
+  },
+  {
    "en": "Tuscany",
    "it": "Toscana",
    "n": 2
@@ -247,11 +257,6 @@
    "n": 1
   },
   {
-   "en": "Apulia",
-   "it": "Puglia",
-   "n": 1
-  },
-  {
    "en": "Campania",
    "it": "Campania",
    "n": 1
@@ -260,18 +265,13 @@
    "en": "Sicily",
    "it": "Sicilia",
    "n": 1
-  },
-  {
-   "en": "Trentino-Alto Adige",
-   "it": "Trentino-Alto Adige",
-   "n": 1
   }
  ],
  "years": {
-  "1-2": 14,
-  "3-4": 13,
+  "1-2": 16,
+  "3-4": 14,
   "5+": 2,
-  "none": 20
+  "none": 21
  },
  "ads": [
   {
@@ -321,6 +321,14 @@
    "url": "https://archea.it/en/bim-specialist"
   },
   {
+   "company": "Archistart Studio",
+   "role": "Young BIM designer",
+   "regions": [
+    "Apulia"
+   ],
+   "url": "https://www.archistartstudio.it/careers/"
+  },
+  {
    "company": "Arcomproject",
    "role": "BIM Coordinator, architect",
    "regions": [
@@ -361,6 +369,22 @@
     "Abruzzo"
    ],
    "url": "https://www.bbprogettimilano.it/carriere/carriere-architetto-ingegnere-bim-milano-torino-pescara/"
+  },
+  {
+   "company": "Barreca & La Varra",
+   "role": "BIM Architect",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://barrecaelavarra.it/lavora-con-noi/"
+  },
+  {
+   "company": "Barreca & La Varra",
+   "role": "Junior BIM Architect",
+   "regions": [
+    "Lombardy"
+   ],
+   "url": "https://barrecaelavarra.it/lavora-con-noi/"
   },
   {
    "company": "Bimep",
@@ -404,6 +428,14 @@
     "Lazio"
    ],
    "url": "https://www.btpinfrastrutture.com/careers/careers-cat/bim-manager"
+  },
+  {
+   "company": "Calderara Ingegneria",
+   "role": "BIM Revit Designer / Drafter, junior",
+   "regions": [
+    "Trentino-Alto Adige"
+   ],
+   "url": null
   },
   {
    "company": "Deerns",
@@ -690,63 +722,63 @@
  "history": [
   {
    "date": "2026-12-24",
-   "n": 49,
+   "n": 53,
    "counts": {
     "revit": [
-     43,
-     49
+     47,
+     53
     ],
     "navisworks": [
      23,
-     49
-    ],
-    "certificate": [
-     14,
-     30
+     53
     ],
     "autocad": [
-     16,
-     45
+     19,
+     53
     ],
     "cde": [
      17,
-     49
+     53
     ],
     "dynamo": [
      16,
-     49
+     53
+    ],
+    "certificate": [
+     14,
+     51
     ],
     "acc": [
      12,
-     49
+     53
     ],
     "uni11337": [
      12,
-     49
+     53
     ],
     "infodocs": [
      10,
-     49
+     53
     ],
     "solibri": [
      10,
-     49
+     53
+    ],
+    "civil3d": [
+     8,
+     53
     ],
     "iso19650": [
      8,
-     49
-    ],
-    "civil3d": [
-     6,
-     45
+     53
     ],
     "tekla": [
      6,
-     46
+     53
     ],
     "python": [
      5,
-     49
+     53
     ]
    }
   }

@@ -144,12 +144,16 @@ def main():
 
     listed = []
     for r, _ in counted:
-        named = not re.match(r'not named', text(r['Company']), re.I)
-        url = text(r['Link'])
-        # when the employer is hidden, the link would show the recruiter's name: leave both out
-        listed.append({'company': text(r['Company']) if named else None, 'role': text(r['Role']), 'regions': [x.strip() for x in text(r['Region']).split(';')],
-                       'url': url if named and url.startswith('https://') else None})
+        company = re.sub(r'\s*\((?:via |by )?recruiter\b[^)]*\)', '', text(r['Company']), flags=re.I)
+        named = not re.match(r'not named', company, re.I)
+        # an advert placed by a recruiter: its link would show the recruiter's name, so leave the link out
+        url = '' if 'recruiter' in text(r['Company']).lower() else text(r['Link'])
+        listed.append({'company': company if named else None, 'role': text(r['Role']), 'regions': [x.strip() for x in text(r['Region']).split(';')],
+                       'url': url if url.startswith('https://') else None})
     listed.sort(key=lambda x: (x['company'] is None, (x['company'] or '').lower(), x['role']))
+
+    if any('recruiter' in f"{x['company']} {x['role']}".lower() for x in listed):
+        sys.exit('A recruiter would be named on the page. Check the Company and Role columns.')
 
     out = Path(a.out)
     before = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {}
