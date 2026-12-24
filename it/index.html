@@ -346,35 +346,38 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .sitem .sbtns{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 @media(max-width:520px){.sitem{grid-template-columns:minmax(0,1fr)}.sitem .sbtns{flex-direction:row;align-items:center;flex-wrap:wrap}}
 .simport{background:var(--a2);border-radius:14px;padding:12px 14px;margin:8px 0 16px;display:grid;gap:8px}
-.promocard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;color:#fff;border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1030' d='M2 1h3v1H2zM1 2h5v3H1zM2 5h3v1H2z'/%3E%3Cpath fill='%23F2B705' d='M2 0h3v1H2zM2 6h3v1H2zM0 2h1v3H0zM6 2h1v3H6zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z'/%3E%3C/svg%3E") 3 fill/12px/0 stretch;filter:drop-shadow(0 0 10px rgba(242,183,5,.45));padding:6px 8px;margin:32px 0 8px}
+.promocard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;color:#fff;border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%230b1f2a' d='M2 1h3v1H2zM1 2h5v3H1zM2 5h3v1H2z'/%3E%3Cpath fill='%237fb2f5' d='M2 0h3v1H2zM2 6h3v1H2zM0 2h1v3H0zM6 2h1v3H6zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z'/%3E%3C/svg%3E") 3 fill/12px/0 stretch;padding:6px 8px;margin:32px 0 8px}
 .promocard h2,.pmhead h2,.pmlv b,.pmlead,#pm-end h3,.pmmsg,.pmplay,.pmbtn,.pmx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .promocard h2{margin:0 0 6px;font-size:22px;color:#fff}
-.promocard p{margin:0;color:#f6dbe8}
-.pmplay,.pmbtn{font-size:15px;letter-spacing:0;cursor:pointer;border-radius:0;padding:10px 18px;min-height:44px;border:0;background:#F2B705;color:#1b0616;box-shadow:inset 0 -5px 0 rgba(0,0,0,.35);transition:none}
-.pmplay:hover,.pmbtn:hover{background:#ffd23f}
+.promocard p{margin:0;color:#c9dbe4}
+.pmplay,.pmbtn{font-size:15px;letter-spacing:0;cursor:pointer;border-radius:0;padding:10px 18px;min-height:44px;border:0;background:#7fb2f5;color:#06141c;box-shadow:inset 0 -5px 0 rgba(0,0,0,.35);transition:none}
+.pmplay:hover,.pmbtn:hover{background:#a9cdfa}
 .pmplay:active,.pmbtn:active,.pmx:active,.pmpad button:active,.pmpad button.down{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
-.pmbtn.ghost{background:#5c1d49;color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.45),inset 0 0 0 2px #f6dbe8}
-.pmbtn.ghost:active{box-shadow:inset 0 -2px 0 rgba(0,0,0,.45),inset 0 0 0 2px #f6dbe8}
+.pmbtn.ghost{background:#17394b;color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.45),inset 0 0 0 2px #c9dbe4}
+.pmbtn.ghost:active{box-shadow:inset 0 -2px 0 rgba(0,0,0,.45),inset 0 0 0 2px #c9dbe4}
 .pmplay:focus-visible,.pmbtn:focus-visible,.pmx:focus-visible,.pmpad button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pmart{display:block;image-rendering:pixelated;image-rendering:crisp-edges;width:144px;height:36px;margin:0 auto}
-@media(max-width:560px){.promocard{grid-template-columns:minmax(0,1fr);gap:10px}.promocard .pmart{margin:0}.promocard .pmplay{justify-self:start}}
-#pmDlg{width:min(500px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1030' d='M2 1h3v1H2zM1 2h5v3H1zM2 5h3v1H2z'/%3E%3Cpath fill='%23F2B705' d='M2 0h3v1H2zM2 6h3v1H2zM0 2h1v3H0zM6 2h1v3H6zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z'/%3E%3C/svg%3E") 3 fill/12px/0 stretch;background:transparent;filter:drop-shadow(0 0 12px rgba(242,183,5,.5));padding:2px 0 4px;color:#fff;overscroll-behavior:contain}
+.pmart.scene{width:264px;height:120px}
+.pxt{display:block;height:21px;width:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.promocard .pmplay{margin-top:12px}
+@media(max-width:560px),(min-width:821px) and (max-width:1120px){.promocard{grid-template-columns:minmax(0,1fr);gap:14px}.promocard .pmart{margin:0}}
+#pmDlg{width:min(500px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%230b1f2a' d='M2 1h3v1H2zM1 2h5v3H1zM2 5h3v1H2z'/%3E%3Cpath fill='%237fb2f5' d='M2 0h3v1H2zM2 6h3v1H2zM0 2h1v3H0zM6 2h1v3H6zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z'/%3E%3C/svg%3E") 3 fill/12px/0 stretch;background:transparent;filter:drop-shadow(0 0 12px rgba(127,178,245,.35));padding:2px 0 4px;color:#fff;overscroll-behavior:contain}
 #pmDlg::backdrop{background:rgba(0,0,0,.85)}
 #pmDlg #pmLive{position:absolute;margin:0}
 .pmhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pmhead h2{margin:0;font-size:22px;color:#fff}
-.pmx{width:44px;height:44px;flex:none;border-radius:0;border:0;background:#fff;color:#3a1030;font-size:24px;line-height:1;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.3)}
+.pmx{width:44px;height:44px;flex:none;border-radius:0;border:0;background:#fff;color:#0b1f2a;font-size:24px;line-height:1;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.3)}
 #pm-intro{text-align:center;padding:8px 0 10px}
-#pm-intro .pmart{width:192px;height:48px;margin:14px auto 6px}
+#pm-intro .pmart{margin:14px auto 6px}
 .pmlead{font-size:20px;margin:10px 0 6px}
-.pmhint{color:#f6dbe8;font-size:14px;margin:0 0 16px}
+.pmhint{color:#c9dbe4;font-size:14px;margin:0 0 16px}
 .pmhud{display:flex;align-items:center;gap:6px 10px;margin:6px 0;min-height:44px}
 .pmlv{display:grid;gap:6px;justify-items:start;min-width:0}
 .pmlv b{font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .pmlv img,.pmdots img{width:20px;height:20px;image-rendering:pixelated}
 .pmdots{display:inline-flex;align-items:center;gap:4px}
-.pmdots i{width:10px;height:10px;border:2px solid #F2B705}
-.pmdots i.on{background:#F2B705}
+.pmdots i{width:10px;height:10px;border:2px solid #7fb2f5}
+.pmdots i.on{background:#7fb2f5}
 .pmdots img{opacity:.4;filter:grayscale(1)}
 .pmdots img.on{opacity:1;filter:none}
 #pmPause{margin-left:auto;padding:8px 12px;flex:none}
@@ -383,9 +386,9 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .pmboard{position:relative;overflow:hidden;width:min(100%,max(200px,calc(100dvh - 300px)));margin:0 auto}
 #pmDlg[data-mode=end] .pmboard{width:min(100%,max(150px,calc(100dvh - 350px)))}
 #pmCv{display:block;width:100%;aspect-ratio:1;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
-#pmCv:focus-visible{outline:3px solid #F2B705;outline-offset:-3px}
-.pmmsg{position:absolute;left:50%;top:38%;translate:-50% -50%;width:max-content;max-width:92%;background:#F2B705;color:#1b0616;padding:8px 12px;text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3);font-size:15px;line-height:1.35;pointer-events:none}
-.pmmsg.big{background:none;box-shadow:none;color:#fff;font-size:64px;text-shadow:4px 4px 0 #1b0616}
+#pmCv:focus-visible{outline:3px solid #7fb2f5;outline-offset:-3px}
+.pmmsg{position:absolute;left:50%;top:38%;translate:-50% -50%;width:max-content;max-width:92%;background:#7fb2f5;color:#06141c;padding:8px 12px;text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3);font-size:15px;line-height:1.35;pointer-events:none}
+.pmmsg.big{background:none;box-shadow:none;color:#fff;font-size:64px;text-shadow:4px 4px 0 #06141c}
 .pmmsg span{display:block;font-weight:600}
 #pmCtl{display:flex;justify-content:center;margin-top:8px}
 @media (hover:hover) and (pointer:fine){#pmCtl{display:none}}
@@ -395,16 +398,16 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .pmpad [data-d=ArrowUp]{grid-column:2}.pmpad [data-d=ArrowLeft]{grid-column:1;grid-row:2}.pmpad [data-d=ArrowDown]{grid-column:2;grid-row:2}.pmpad [data-d=ArrowRight]{grid-column:3;grid-row:2}
 #pm-end{text-align:center}
 #pm-end h3{margin:10px 0 4px;font-size:18px;color:#fff;line-height:1.3}
-#pm-end p{margin:4px 0;color:#f6dbe8}
+#pm-end p{margin:4px 0;color:#c9dbe4}
 #pm-end .pmbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
 #pmDlg.dead .pmboard{animation:shake .35s steps(4)}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .trophy{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;background:rgba(11,31,42,.92);overflow:hidden}
 .trophy[hidden]{display:none}
-.trophy .rays{position:absolute;left:50%;top:42%;width:170%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(255,226,122,.45) 0 10deg,transparent 10deg 30deg);mask:radial-gradient(circle,#000 16%,transparent 60%);-webkit-mask:radial-gradient(circle,#000 16%,transparent 60%);animation:spin 16s steps(48) infinite}
+.trophy .rays{position:absolute;left:50%;top:42%;width:170%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(127,178,245,.4) 0 10deg,transparent 10deg 30deg);mask:radial-gradient(circle,#000 16%,transparent 60%);-webkit-mask:radial-gradient(circle,#000 16%,transparent 60%);animation:spin 16s steps(48) infinite}
 .tbig{position:relative;width:46%;aspect-ratio:1;image-rendering:pixelated;image-rendering:crisp-edges;animation:rise .8s steps(6) both,glow 1.6s steps(4) .8s infinite}
 .trophy .pmart{position:relative;width:144px;height:36px;margin:0;animation:fadeup .5s steps(4) .8s both}
-.sp{position:absolute;width:8px;height:8px;background:#fff8d8;animation:tw 1.2s steps(3) infinite;opacity:0}
+.sp{position:absolute;width:8px;height:8px;background:#e1f0f7;animation:tw 1.2s steps(3) infinite;opacity:0}
 .sp.s1{left:18%;top:18%;animation-delay:.9s}.sp.s2{right:18%;top:14%;animation-delay:1.2s;width:12px;height:12px}.sp.s3{left:22%;top:58%;animation-delay:1.5s}.sp.s4{right:20%;top:55%;animation-delay:1.05s;width:6px;height:6px}
 @keyframes rise{from{transform:translateY(60%) scale(.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes glow{50%{filter:drop-shadow(0 0 10px rgba(255,214,90,.95))}}
@@ -561,7 +564,6 @@ main .band{padding-top:16px}
 .rsum{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .herob .swords{margin-top:8px}
 #v-start .trust{margin-top:22px}
-#v-start .promocard{filter:none}
 #newsletter{padding-block:0 clamp(28px,4vw,48px)}
 .nlbar{background:var(--a2);border-radius:14px;padding:clamp(18px,3vw,28px)}
 #useful{padding-block:24px}
@@ -676,9 +678,9 @@ main .band{padding-top:16px}
     <div class="extras">
     <div class="meintro"><img src="../mahsa-moradian.jpg" width="56" height="56" alt="Ritratto di Mahsa Moradian"><div><h2>Creato da Mahsa Moradian</h2><p>La guida che avrei voluto avere quando ho iniziato. <a href="#about">Leggi la mia storia</a></p></div></div>
     <div class="promocard" role="group" aria-label="Optional game">
-      <canvas class="pmart" width="96" height="24" data-art="card" aria-hidden="true"></canvas>
-      <div><h2 id="pmCardT">Promoted!</h2><p id="pmCardP">Need a break? Eat pizza. Get promoted.</p></div>
-      <button type="button" class="pmplay" id="pmCardB" data-open-promo>Play</button>
+      <canvas class="pmart scene" width="88" height="40" data-art="card" aria-hidden="true"></canvas>
+      <div><h2 id="pmCardT">Promoted!</h2><p id="pmCardP">Need a break? Eat pizza. Get promoted.</p>
+      <button type="button" class="pmplay" id="pmCardB" data-open-promo>Play</button></div>
     </div>
     </div>
   </div>
@@ -854,7 +856,7 @@ main .band{padding-top:16px}
 <dialog id="pmDlg" aria-labelledby="pmTitle">
   <div class="pmhead"><h2 id="pmTitle">Promoted!</h2><button type="button" class="pmx" id="pmClose" aria-label="Close the game">×</button></div>
   <div id="pm-intro">
-    <canvas class="pmart" width="96" height="24" data-art="card" aria-hidden="true"></canvas>
+    <canvas class="pmart scene" width="88" height="40" data-art="card" aria-hidden="true"></canvas>
     <p class="pmlead" id="pmLead">Eat, grow, get promoted!</p>
     <p class="pmhint" id="pmHint"></p>
     <button type="button" class="pmbtn" id="pmStart">Start</button>
@@ -874,7 +876,7 @@ main .band{padding-top:16px}
   <p class="sr" id="pmLive" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-24c"></script>
-<script src="../game.js?v=2026-12-22z5"></script>
+<script src="../app.js?v=2026-12-24d"></script>
+<script src="../game.js?v=2026-12-24a"></script>
 </body>
 </html>
