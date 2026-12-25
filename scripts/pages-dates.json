@@ -40,27 +40,27 @@
   "date": "2026-12-23"
  },
  "bim-coordinator-italy": {
-  "hash": "d08074ffca3ff5a7",
-  "date": "2026-12-23"
+  "hash": "ec144332c91cf687",
+  "date": "2026-12-25"
  },
  "it/bim-coordinator": {
-  "hash": "4c2a633f540bd718",
-  "date": "2026-12-23"
+  "hash": "db8aa24448d97f45",
+  "date": "2026-12-25"
  },
  "bim-consultant-italy": {
-  "hash": "e4a0eb990b717de4",
-  "date": "2026-12-23"
+  "hash": "014e16245b72ae6f",
+  "date": "2026-12-25"
  },
  "it/consulente-bim": {
-  "hash": "f4122c0b8e8cd535",
-  "date": "2026-12-23"
+  "hash": "b0701f9e5999ecd5",
+  "date": "2026-12-25"
  },
  "which-bim-certificate": {
-  "hash": "6a597372503eb187",
-  "date": "2026-12-23"
+  "hash": "b13035e80c38911d",
+  "date": "2026-12-25"
  },
  "it/quale-certificazione-bim": {
-  "hash": "5f2c490a9b9b45bd",
-  "date": "2026-12-23"
+  "hash": "53a1cc93fc784197",
+  "date": "2026-12-25"
  }
 }

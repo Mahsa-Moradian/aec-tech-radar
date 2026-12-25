@@ -180,8 +180,8 @@
    },
    "demandBasis": "ads",
    "legal": "law",
-   "nextCheck": "Check two 2026 parts against your company's procedures: UNI 11337-8 (management systems, replaces UNI/PdR 74:2019) and UNI 11337-11 (e-Permit).",
-   "nextCheckIt": "Confronta due parti del 2026 con le procedure della tua azienda: UNI 11337-8 (sistemi di gestione, sostituisce la UNI/PdR 74:2019) e UNI 11337-11 (e-Permit).",
+   "nextCheck": "Check two 2026 parts against your company's procedures: UNI 11337-8 (management systems, replaces UNI/PdR 74:2019) and UNI 11337-11 (e-Permit). If you work on public tenders, read the draft UNI 11337-14: it is open for comments until 15 February 2027.",
+   "nextCheckIt": "Confronta due parti del 2026 con le procedure della tua azienda: UNI 11337-8 (sistemi di gestione, sostituisce la UNI/PdR 74:2019) e UNI 11337-11 (e-Permit). Se lavori sulle gare pubbliche, leggi la bozza della UNI 11337-14: è in inchiesta pubblica fino al 15 febbraio 2027.",
    "helps": [
     "iso19650"
    ],
@@ -1730,6 +1730,37 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-25",
+   "topic": "Plans for coordinators and for juniors who want the UNI certificate",
+   "kind": "Correction",
+   "text": "Mid-level coordinators, and mid-level specialists who want to become one, now learn information documents (capitolato informativo, oGI, pGI) instead of IFC: 5 of the 12 coordinator adverts in our sample name these documents, 2 name IFC. Junior modelers and specialists with the UNI 11337 goal now start with Revit, not with a paid exam course. Seniors start model quality with an Autodesk Model Checker module instead of a beginner course. BIM manager plans say how few adverts are for managers.",
+   "effect": "6 plans and some first courses, no scores",
+   "roles": [
+    "mod-arc",
+    "mod-str",
+    "mod-mep",
+    "spec",
+    "coord"
+   ],
+   "topics": [
+    "infoplans",
+    "uni11337",
+    "qaqc",
+    "revit",
+    "ifc43"
+   ],
+   "source": [
+    "Bivio BIM method",
+    "https://biviobim.com/#ref/method"
+   ],
+   "it": {
+    "src": "84a85d169668",
+    "topic": "Piani per i coordinator e per i junior che vogliono la certificazione UNI",
+    "text": "I coordinator di livello intermedio, e gli specialist di livello intermedio che vogliono diventarlo, ora studiano i documenti informativi (capitolato informativo, oGI, pGI) al posto dell’IFC: 5 dei 12 annunci per coordinator del nostro campione citano questi documenti, 2 citano l’IFC. Modellatori e specialist junior con l’obiettivo UNI 11337 ora partono da Revit, non da un corso d’esame a pagamento. Chi è senior inizia la qualità dei modelli da un modulo di Autodesk su Model Checker invece che da un corso per principianti. I piani per BIM manager dicono quanto pochi sono gli annunci per manager.",
+    "effect": "6 piani e alcuni primi corsi, nessun punteggio"
+   }
+  },
   {
    "date": "2026-12-25",
    "topic": "A free first Revit course for juniors",
@@ -3929,7 +3960,8 @@
    "ratingCount": null,
    "kind": "course",
    "softwareCo": "vendor",
-   "length": "4 h"
+   "length": "4 h",
+   "level": "Basics (for beginners)"
   },
   {
    "topics": [
@@ -3963,7 +3995,10 @@
    "kind": "course",
    "softwareCo": "vendor",
    "notFirst": true,
-   "length": "30 min"
+   "length": "30 min",
+   "startForSenior": [
+    "qaqc"
+   ]
   },
   {
    "topics": [
@@ -5033,8 +5068,34 @@
   }
  },
  "italyNow": {
-  "checked": "2026-12-22",
+  "checked": "2026-12-25",
   "items": [
+   {
+    "kind": "rule",
+    "date": "2026-12-17",
+    "status": "Draft, open for comments",
+    "title": "UNI 11337-14: a draft on BIM in public contracts",
+    "text": "UNI opened the final public inquiry on UNI 11337-14 (project UNI1613292), from 17 December 2026 to 15 February 2027. It explains how to apply the standards on digital information management in public construction contracts. It is written for contracting authorities and can be used in full or in part.",
+    "why": "If you write or answer a capitolato informativo, this draft shows what clients may ask next. It is not a standard yet and can still change.",
+    "topics": [
+     "uni11337",
+     "infoplans",
+     "art43"
+    ],
+    "sources": [
+     [
+      "BibLus: UNI 11337-14 in final public inquiry",
+      "https://biblus.acca.it/uni-11337-14-gestione-informativa-digitale-appalti-pubblici/"
+     ]
+    ],
+    "it": {
+     "src": "981842370a87",
+     "status": "Bozza, in inchiesta pubblica",
+     "title": "UNI 11337-14: una bozza sul BIM negli appalti pubblici",
+     "text": "UNI ha aperto l’inchiesta pubblica finale sulla UNI 11337-14 (progetto UNI1613292), dal 17 dicembre 2026 al 15 febbraio 2027. Spiega come applicare le norme sulla gestione informativa digitale nei contratti pubblici di lavori. È scritta per le stazioni appaltanti e si può usare per intero o in parte.",
+     "why": "Se scrivi un capitolato informativo o rispondi a uno, questa bozza mostra che cosa potrebbero chiedere i committenti. Non è ancora una norma e può cambiare."
+    }
+   },
    {
     "kind": "rule",
     "date": "2026-11-28",
