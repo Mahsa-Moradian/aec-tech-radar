@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "windowDays": 90,
  "n": 53,
  "firstRead": "2026-12-24",
@@ -28,6 +28,22 @@
    "group": "software",
    "n": 23,
    "of": 53
+  },
+  {
+   "id": "clash",
+   "en": "Clash detection",
+   "it": "Clash detection (interferenze)",
+   "group": "method",
+   "n": 20,
+   "of": 52
+  },
+  {
+   "id": "qaqc",
+   "en": "Model checking and quality control",
+   "it": "Verifica e controllo qualità dei modelli",
+   "group": "method",
+   "n": 19,
+   "of": 52
   },
   {
    "id": "autocad",
@@ -62,6 +78,14 @@
    "of": 51
   },
   {
+   "id": "bimorg",
+   "en": "Writing or updating company BIM standards",
+   "it": "Definire o aggiornare gli standard BIM aziendali",
+   "group": "method",
+   "n": 14,
+   "of": 52
+  },
+  {
    "id": "acc",
    "en": "Autodesk Construction Cloud / BIM 360",
    "it": "Autodesk Construction Cloud / BIM 360",
@@ -94,6 +118,14 @@
    "of": 53
   },
   {
+   "id": "ifc",
+   "en": "IFC or openBIM",
+   "it": "IFC o openBIM",
+   "group": "method",
+   "n": 9,
+   "of": 52
+  },
+  {
    "id": "civil3d",
    "en": "Civil 3D",
    "it": "Civil 3D",
@@ -118,12 +150,100 @@
    "of": 53
   },
   {
+   "id": "loin",
+   "en": "Level of detail or information need (LOD, LOIN)",
+   "it": "Livello di dettaglio o di fabbisogno informativo (LOD, LOIN)",
+   "group": "method",
+   "n": 5,
+   "of": 52
+  },
+  {
    "id": "python",
    "en": "Python",
    "it": "Python",
    "group": "software",
    "n": 5,
    "of": 53
+  },
+  {
+   "id": "scan2bim",
+   "en": "Point clouds and laser scanning",
+   "it": "Nuvole di punti e laser scanner",
+   "group": "method",
+   "n": 4,
+   "of": 52
+  },
+  {
+   "id": "pyrevit",
+   "en": "C# or the Revit API",
+   "it": "C# o API di Revit",
+   "group": "software",
+   "n": 3,
+   "of": 52
+  },
+  {
+   "id": "cobie",
+   "en": "COBie",
+   "it": "COBie",
+   "group": "method",
+   "n": 2,
+   "of": 52
+  },
+  {
+   "id": "powerbi",
+   "en": "Power BI",
+   "it": "Power BI",
+   "group": "software",
+   "n": 2,
+   "of": 52
+  },
+  {
+   "id": "law",
+   "en": "Public-works law (D.Lgs. 36/2023)",
+   "it": "Codice dei contratti pubblici (D.Lgs. 36/2023)",
+   "group": "method",
+   "n": 2,
+   "of": 52
+  },
+  {
+   "id": "bcf",
+   "en": "BCF",
+   "it": "BCF",
+   "group": "method",
+   "n": 1,
+   "of": 52
+  },
+  {
+   "id": "twins",
+   "en": "Digital twin",
+   "it": "Digital twin",
+   "group": "method",
+   "n": 1,
+   "of": 52
+  },
+  {
+   "id": "cam",
+   "en": "CAM (environmental criteria)",
+   "it": "CAM (criteri ambientali minimi)",
+   "group": "method",
+   "n": 0,
+   "of": 52
+  },
+  {
+   "id": "ids",
+   "en": "IDS",
+   "it": "IDS",
+   "group": "method",
+   "n": 0,
+   "of": 52
+  },
+  {
+   "id": "sql",
+   "en": "SQL",
+   "it": "SQL",
+   "group": "software",
+   "n": 0,
+   "of": 52
   }
  ],
  "disciplines": [
@@ -779,6 +899,128 @@
     "python": [
      5,
      53
+    ]
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "n": 53,
+   "counts": {
+    "revit": [
+     47,
+     53
+    ],
+    "navisworks": [
+     23,
+     53
+    ],
+    "clash": [
+     20,
+     52
+    ],
+    "qaqc": [
+     19,
+     52
+    ],
+    "autocad": [
+     19,
+     53
+    ],
+    "cde": [
+     17,
+     53
+    ],
+    "dynamo": [
+     16,
+     53
+    ],
+    "certificate": [
+     14,
+     51
+    ],
+    "bimorg": [
+     14,
+     52
+    ],
+    "acc": [
+     12,
+     53
+    ],
+    "uni11337": [
+     12,
+     53
+    ],
+    "infodocs": [
+     10,
+     53
+    ],
+    "solibri": [
+     10,
+     53
+    ],
+    "ifc": [
+     9,
+     52
+    ],
+    "civil3d": [
+     8,
+     53
+    ],
+    "iso19650": [
+     8,
+     53
+    ],
+    "tekla": [
+     6,
+     53
+    ],
+    "loin": [
+     5,
+     52
+    ],
+    "python": [
+     5,
+     53
+    ],
+    "scan2bim": [
+     4,
+     52
+    ],
+    "pyrevit": [
+     3,
+     52
+    ],
+    "cobie": [
+     2,
+     52
+    ],
+    "powerbi": [
+     2,
+     52
+    ],
+    "law": [
+     2,
+     52
+    ],
+    "bcf": [
+     1,
+     52
+    ],
+    "twins": [
+     1,
+     52
+    ],
+    "cam": [
+     0,
+     52
+    ],
+    "ids": [
+     0,
+     52
+    ],
+    "sql": [
+     0,
+     52
     ]
    }
   }

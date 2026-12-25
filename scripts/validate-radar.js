@@ -42,7 +42,7 @@ for (const topic of data.topics || []){
     errors.push(`${topic.id}: demand must be an integer from 1 to 5`);
   }
   { // job demand follows one written rule (see the method page): the count in the job-ad sample decides, when there is one
-    const J = data.jobSample, n = J && J.counts ? J.counts[topic.id] : undefined, share = n === undefined ? null : n / J.n;
+    const J = data.jobSample, n = J && J.counts ? J.counts[topic.id] : undefined, share = n === undefined ? null : n / ((J.of || {})[topic.id] || J.n);
     const adScore = share === null ? null : share >= 0.5 ? 5 : share >= 0.25 ? 4 : share >= 0.1 ? 3 : n >= 1 ? 2 : 1;
     const want = topic.demandBasis === 'ads' ? adScore : {disc: 3, unmeasured: 2, none: 1}[topic.demandBasis];
     if (want == null) errors.push(`${topic.id}: demandBasis must be ads, disc, unmeasured or none (ads needs a job-ad count)`);
@@ -190,6 +190,13 @@ if (data.jobSample) checkIt(data.jobSample, ['source','note'], ['source','note']
 if (data.jobSample){
   const J = data.jobSample;
   if (!isDate(J.date || '') || !/^https:\/\//.test(J.url || '') || !(J.n > 0)) errors.push('jobSample: needs a date, an https url and n > 0');
+  // the scores use a dated copy of the counts on the job-advert page: it must match that update in jobs.json
+  const jobs = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'jobs.json'), 'utf8')), snap = jobs.history.find(h => h.date === J.date);
+  if (!snap) errors.push(`jobSample: jobs.json has no update of ${J.date}`);
+  else for (const id of Object.keys(J.counts || {})){
+    const c = snap.counts[(J.jobIds || {})[id]];
+    if (!c || c[0] !== J.counts[id] || c[1] !== ((J.of || {})[id] || J.n)) errors.push(`jobSample ${id}: does not match jobs.json of ${J.date}`);
+  }
   for (const [id, n] of Object.entries(J.counts || {})){ if (!ids.has(id)) errors.push(`jobSample: unknown topic ${id}`); if (!(Number.isInteger(n) && n >= 0 && n <= J.n)) errors.push(`jobSample ${id}: count must be 0..n`); }
 }
 

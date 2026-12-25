@@ -95,7 +95,7 @@ The full method, with every rule for goals and levels, is on the site under Refe
 1. `python3 scripts/build-jobs.py REGISTER.xlsx --date YYYY-MM-DD` (needs `openpyxl`). It stops on a value it does not understand: correct the register, do not guess.
 2. `node scripts/build-pages.js`, then `npm run check`.
 
-This sample is separate from `jobSample` in `radar.json` and never changes the scores. Always show the number of adverts and the dates, and do not call a difference between two updates a trend.
+The scores use a dated copy of these counts: `jobSample` in `radar.json` (`date`, `n`, `counts`, `of` for skills not checked in every advert, `jobIds` for the names in `jobs.json`). A new `jobs.json` does not change the scores. To move the scores to a new count, copy it into `jobSample`, correct `demand` where the check asks for it, compare all plans before and after, and get approval first. Always show the number of adverts and the dates, and do not call a difference between two updates a trend.
 
 Rules: never invent news, dates, versions or figures; write "not verified" when a fact cannot be checked. Facts and judgments stay separate.
 
