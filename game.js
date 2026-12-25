@@ -305,7 +305,9 @@
   const playing = () => dlg.open && dlg.dataset.mode === 'play';
   document.addEventListener('touchstart', e => { if (!playing() || e.target.closest && e.target.closest('button')) { tx = null; return; } const t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, {passive: true});
   document.addEventListener('touchmove', e => {
-    if (!playing()) return; e.preventDefault();
+    if (!playing()) return;
+    if (e.touches.length > 1 && window.visualViewport && visualViewport.scale > 1.01){ tx = null; return; }   // already zoomed in: let two fingers zoom out again
+    e.preventDefault();
     if (tx === null) return; const t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
     turn(Math.abs(dx) > Math.abs(dy) ? {x: Math.sign(dx), y: 0} : {x: 0, y: Math.sign(dy)}); tx = t.clientX; ty = t.clientY;
@@ -313,6 +315,7 @@
   document.addEventListener('touchend', () => { tx = null; });
   const pad = $g('#pmPad');
   pad.addEventListener('pointerdown', e => { const b = e.target.closest('button[data-d]'); if (b){ e.preventDefault(); b.classList.add('down'); turn(DIRS[b.dataset.d]); } });
+  pad.addEventListener('touchend', e => { if (e.cancelable) e.preventDefault(); }, {passive: false});   // two quick taps on the arrows never zoom the page
   ['pointerup','pointercancel','pointerleave'].forEach(t => pad.addEventListener(t, () => pad.querySelectorAll('.down').forEach(b => b.classList.remove('down'))));
   pad.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b && e.detail === 0) turn(DIRS[b.dataset.d]); });
   $g('#pmPause').addEventListener('click', togglePause);

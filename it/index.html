@@ -388,13 +388,15 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 #pmDlg[data-mode=intro] .pmhud,#pmDlg[data-mode=intro] .pmboard{display:none}
 .pmboard{position:relative;overflow:hidden;width:min(100%,max(200px,calc(100dvh - 300px)));margin:0 auto}
 #pmDlg[data-mode=end] .pmboard{width:min(100%,max(150px,calc(100dvh - 350px)))}
-#pmCv{display:block;width:100%;aspect-ratio:1;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
+#pmDlg,#pmDlg *{touch-action:manipulation}   /* no double-tap zoom in the game */
+#pmCv{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;image-rendering:crisp-edges}
 #pmCv:focus-visible{outline:3px solid #7fb2f5;outline-offset:-3px}
 .pmmsg{position:absolute;left:50%;top:38%;translate:-50% -50%;width:max-content;max-width:92%;background:#7fb2f5;color:#0b1f2a;padding:8px 12px;text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3);font-size:15px;line-height:1.35;pointer-events:none}
 .pmmsg.big{background:none;box-shadow:none;color:#fff;font-size:64px;text-shadow:4px 4px 0 #0b1f2a}
 .pmmsg span{display:block;font-weight:600}
 #pmCtl{display:flex;justify-content:center;margin-top:8px}
 @media (hover:hover) and (pointer:fine){#pmCtl{display:none}}
+.pmhud,.pmpad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pmpad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,64px);gap:6px}
 .pmpad button{font-size:28px;line-height:1;border-radius:0;border:0;color:#fff;background:#17303f;cursor:pointer;box-shadow:inset 0 0 0 2px #fff,inset 0 -7px 0 rgba(0,0,0,.45);padding:0 0 4px}
 .pmpad button:active,.pmpad button.down{box-shadow:inset 0 0 0 2px #fff,inset 0 -3px 0 rgba(0,0,0,.45)}
@@ -985,6 +987,6 @@ main .band{padding-top:16px}
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
 <script src="../app.js?v=2026-12-26a"></script>
-<script src="../game.js?v=2026-12-24c"></script>
+<script src="../game.js?v=2026-12-25a"></script>
 </body>
 </html>
