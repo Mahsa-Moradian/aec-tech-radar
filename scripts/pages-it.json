@@ -94,6 +94,8 @@
   "revitmep": "Sistemi e connettori MEP in Revit (canali, tubazioni, elettrico)",
   "mepparams": "Parametri, famiglie e abachi MEP",
   "mepopenings": "Coordinamento delle forometrie tra impianti e strutture",
+  "autocad": "Tavole AutoCAD e scambio DWG con Revit",
+  "tekla": "Tekla Structures (modelli in acciaio e calcestruzzo)",
   "infoplans": "Requisiti e piani informativi (capitolato informativo, oGI, pGI)",
   "bimorg": "Organizzazione BIM e standard aziendali"
  }
