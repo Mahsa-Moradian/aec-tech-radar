@@ -306,7 +306,7 @@
   document.addEventListener('touchstart', e => { if (!playing() || e.target.closest && e.target.closest('button')) { tx = null; return; } const t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, {passive: true});
   document.addEventListener('touchmove', e => {
     if (!playing()) return;
-    if (e.touches.length > 1 && window.visualViewport && visualViewport.scale > 1.01){ tx = null; return; }   // already zoomed in: let two fingers zoom out again
+    if (e.touches.length > 1 && zoomed()){ tx = null; return; }   // already zoomed in: let two fingers zoom out again
     e.preventDefault();
     if (tx === null) return; const t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
@@ -315,7 +315,17 @@
   document.addEventListener('touchend', () => { tx = null; });
   const pad = $g('#pmPad');
   pad.addEventListener('pointerdown', e => { const b = e.target.closest('button[data-d]'); if (b){ e.preventDefault(); b.classList.add('down'); turn(DIRS[b.dataset.d]); } });
-  pad.addEventListener('touchend', e => { if (e.cancelable) e.preventDefault(); }, {passive: false});   // two quick taps on the arrows never zoom the page
+  const zoomed = () => !!window.visualViewport && visualViewport.scale > 1.01;
+  // no zoom while playing. iPhones do not follow one single rule, so there are several:
+  // 1. the start and end of a tap are cancelled everywhere except on Pause and Close, which need their click
+  ['touchstart','touchend'].forEach(t => dlg.addEventListener(t, e => { if (playing() && e.cancelable && !(t === 'touchstart' && zoomed()) && !(e.target.closest && e.target.closest('#pmPause,#pmClose'))) e.preventDefault(); }, {passive: false}));
+  // 2. iOS pinch and double-tap events (two thumbs on the arrows look like a pinch); a page that is already zoomed in may still zoom out
+  document.addEventListener('gesturestart', e => { if (playing() && !zoomed()) e.preventDefault(); }, {passive: false});
+  dlg.addEventListener('dblclick', e => e.preventDefault());
+  // 3. iPhone and iPad only (GestureEvent): no page zoom while the game window is open, which also brings a zoomed page back to
+  //    its normal size. Not in Chrome, which would keep the limit after the game
+  const vp = 'GestureEvent' in window && document.querySelector('meta[name=viewport]'), vpText = vp ? vp.content : '';
+  const lockZoom = on => { if (vp) vp.content = on ? vpText + ',maximum-scale=1,user-scalable=no' : vpText; };
   ['pointerup','pointercancel','pointerleave'].forEach(t => pad.addEventListener(t, () => pad.querySelectorAll('.down').forEach(b => b.classList.remove('down'))));
   pad.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b && e.detail === 0) turn(DIRS[b.dataset.d]); });
   $g('#pmPause').addEventListener('click', togglePause);
@@ -326,7 +336,7 @@
   $g('#pmClose').addEventListener('click', () => dlg.close());
   window.addEventListener('hashchange', () => { if (dlg.open) dlg.close(); });
   window.addEventListener('pagehide', () => { if (dlg.open) dlg.close(); });
-  dlg.addEventListener('close', () => { running = false; ended = true; clearTimeout(cdTimer); cancelAnimationFrame(raf); $g('#pmTrophy').hidden = true; clearConfetti(); message(''); });
+  dlg.addEventListener('close', () => { lockZoom(false); running = false; ended = true; clearTimeout(cdTimer); cancelAnimationFrame(raf); $g('#pmTrophy').hidden = true; clearConfetti(); message(''); });
   dlg.addEventListener('click', e => { if (e.target === dlg && dlg.dataset.mode !== 'play') dlg.close(); });   // a swipe outside the window never closes the game
 
   // texts (English in the HTML; Italian set here, also when the language changes)
@@ -351,6 +361,7 @@
   new MutationObserver(texts).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   document.querySelectorAll('[data-open-promo]').forEach(b => b.addEventListener('click', () => {
     setDevice(); texts(); snake = null; ended = false; won = false; level = 0; show('intro'); $g('#pmTrophy').hidden = true; message('');
+    lockZoom(true);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     draw(); setTimeout(() => $g('#pmStart').focus(), 30);
   }));
