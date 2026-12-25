@@ -1736,6 +1736,22 @@
  "changes": [
   {
    "date": "2026-12-25",
+   "topic": "A free first Revit MEP course",
+   "kind": "Correction",
+   "text": "MEP modelers now start Revit MEP from Autodesk's free course \"Introduction to BIM for MEP design\", about 8 hours with practice files, instead of a paid Udemy course. The paid courses stay in the list for when you need more depth.",
+   "effect": "One first course, no scores",
+   "topics": [
+    "revitmep"
+   ],
+   "it": {
+    "src": "91b6293077f5",
+    "topic": "Un primo corso Revit MEP gratuito",
+    "text": "I modellatori MEP ora iniziano Revit MEP dal corso gratuito di Autodesk \"Introduction to BIM for MEP design\", circa 8 ore con file per esercitarsi, invece che da un corso Udemy a pagamento. I corsi a pagamento restano nella lista per quando serve approfondire.",
+    "effect": "Un primo corso, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "Plans for MEP modelers",
    "kind": "Correction",
    "text": "Junior and mid-level MEP modelers now learn the skills of their own discipline first: Revit MEP, MEP parameters and schedules, and openings with the structure come before the general BIM skills, also for the goal \"Move to the next role\". Juniors who already model in Revit in another discipline can say so in the form, and Revit leaves their plan.",
@@ -3521,6 +3537,24 @@
    "ratingCount": null,
    "softwareCo": "vendor",
    "kind": "course"
+  },
+  {
+   "topics": [
+    "revitmep"
+   ],
+   "name": "Introduction to BIM for MEP design",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-mep-design",
+   "cost": "Free",
+   "lang": "EN",
+   "level": "Associate",
+   "length": "about 8 h",
+   "notes": "Mechanical, electrical and plumbing models in Revit, basic MEP views and schedules, and coordination with the other disciplines. The plumbing part has domestic water, sanitary drainage and vent systems. Practice files in metric and imperial units, exercises and a final project. Autodesk's learning page says its skill-builder courses are free; the course page itself does not state the cost or the Revit version. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "softwareCo": "vendor"
   },
   {
    "topics": [
