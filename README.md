@@ -32,6 +32,12 @@ Until the visitor chooses a profile, presses “See my plan” or starts a road,
 
 The course to start with (`bestCourse` in `app.js`) is the first free one in the course order, otherwise the first of the list. Set `"notFirst": true` on a course in `radar.json` that needs another skill first, such as Python: it stays in the list, but it is not the first choice when there is another course.
 
+## What changed since the last visit
+
+A returning visitor sees on My road, and in one line on the first page, the news added since the visit before: entries of `changes`, items of `italyNow`, tools and a new job-advert count. `aecVisit` in localStorage keeps the time of the last load and short codes of the news that was on the site then; nothing is sent. Loads within 8 hours are one visit. First come the skills of the road or plan, then other skills worth learning in the role, then news for the role.
+
+Every new entry in `changes` needs `topics`: the ids of the skills it affects, or an empty list. If it changes whole plans, add `roles` (`"all"` or a list such as `["coord","mgr"]`). An entry with no skills and no roles appears only in What’s new.
+
 ## Scoring
 
 Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Level (+ data points for data-focused plans)

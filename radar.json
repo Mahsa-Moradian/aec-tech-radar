@@ -1645,6 +1645,12 @@
   {
    "date": "2026-12-25",
    "topic": "Certification, IFC, Revit MCP and information documents",
+   "topics": [
+    "uni11337",
+    "ifc43",
+    "mcp",
+    "infoplans"
+   ],
    "kind": "Correction",
    "text": "Certification: added the UNI 11337-7 draft with six roles, the work experience needed for each role and an 8-hour exam preparation course. IFC: the skill is now called “IFC and openBIM exchange”, because the job ads mention IFC, not a version. Revit MCP: the server is a separate add-on reported only for Revit 2027.2, so it is now apart from DynamoMCP. Information documents (capitolato, oGI, pGI): job demand is 3 instead of 2, because 3 of the 25 sampled ads ask for them.",
    "effect": "Texts, courses and some plans",
@@ -1662,6 +1668,12 @@
   {
    "date": "2026-12-25",
    "topic": "Courses from other countries, in English",
+   "topics": [
+    "revit",
+    "dynamo",
+    "clash",
+    "iso7817"
+   ],
    "kind": "New courses",
    "text": "The course search now covers providers in all countries, for courses in Italian or English. Added 3 courses in English for Revit, Dynamo and Navisworks clash detection, one of them free, and the first 2 free guides for level of information need (ISO 7817-1).",
    "effect": "Courses",
@@ -1679,6 +1691,12 @@
   {
    "date": "2026-12-25",
    "topic": "Courses for Revit, Dynamo, Navisworks and BIM organisation",
+   "topics": [
+    "revit",
+    "dynamo",
+    "clash",
+    "bimorg"
+   ],
    "kind": "New courses",
    "text": "Added 9 courses and guides, 7 of them from Italian pages: the first courses in Italian for Revit, Dynamo and Navisworks, and the first ones for BIM organisation. The Politecnico di Milano master is marked as ended, because applications closed on 12 October 2026. No suitable course was found for level of information need (ISO 7817-1).",
    "effect": "Courses",
