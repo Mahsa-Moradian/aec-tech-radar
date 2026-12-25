@@ -647,6 +647,8 @@ main .band{padding-top:16px}
 .since li{border-top:1px solid var(--line)}.since details{padding:10px 0}.since summary{cursor:pointer;font-weight:600}.since summary:hover{color:var(--accent)}
 .since .sm2{display:block;font-size:14px;font-weight:400;color:var(--soft);padding-left:18px}.since li p{margin:6px 0 0;padding-left:18px;font-size:14px;max-width:80ch}
 .since>p{margin:10px 0 0}.snone{margin:-8px 0 16px}
+.std li>p{padding-left:0;margin:10px 0}
+#topList details.why,#topList details.why[open]{border:0;padding:0;margin:0 0 10px;background:none}#topList details.why summary{display:list-item;list-style:disclosure-closed inside;padding:0;min-height:0}#topList details.why[open] summary{list-style-type:disclosure-open}#topList details.why p{padding:0}
 .snew{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:light-dark(#e9f0fa,#0b1f2a)}
 .certreq{margin:0;padding:10px 12px;border-left:4px solid var(--accent,#1a56a8);background:var(--a2);font-size:14px}
 </style>
@@ -732,6 +734,7 @@ main .band{padding-top:16px}
           </label>
           <label class="full"><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-goal"/></svg><span id="l-goal">Your goal</span></span>
             <select id="goal">
+              <option value="start">Start working in BIM</option>
               <option value="grow" selected>Get stronger in my current role</option>
               <option value="next">Move to the next role</option>
               <option value="cert">Get a UNI 11337 role certification</option>
@@ -812,6 +815,7 @@ main .band{padding-top:16px}
     <div class="panel" data-sub="road">
       <div id="roadNote"></div>
       <div id="sinceBox"></div>
+      <div id="stdBox"></div>
       <p class="small" id="roadMsg" role="status" aria-live="polite"></p>
       <div class="grid2 roadgrid">
         <div>
@@ -1047,7 +1051,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-25z9"></script>
+<script src="app.js?v=2026-12-25z10"></script>
 <script src="game.js?v=2026-12-24c"></script>
 </body>
 </html>
