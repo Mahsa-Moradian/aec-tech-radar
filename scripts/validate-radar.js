@@ -110,6 +110,7 @@ for (const course of data.courses || []){
   if (course.softwareCo !== undefined && !['vendor','reseller'].includes(course.softwareCo)) errors.push(`course ${n}: softwareCo must be vendor or reseller`);
   if (course.for && !['junior','senior'].includes(course.for)) errors.push(`course ${n}: "for" must be junior or senior (mid level counts as senior)`);
   if (course.softwareCo && course.kind === 'certification') errors.push(`course ${n}: the software-company note is only for courses and guides`);
+  if (course.notFirst !== undefined && course.notFirst !== true) errors.push(`course ${n}: notFirst can only be true`);
   if (course.juniorStart && !course.topics.every(id => ['iso19650','ifc43'].includes(id))) errors.push(`course ${n}: juniorStart only for ISO 19650 and IFC`);
   if (course.preview && (!/^https:\/\//.test(course.preview.url || '') || !isDate(course.preview.checked || ''))) errors.push(`course ${n}: preview needs an https url and a checked date`);
 }

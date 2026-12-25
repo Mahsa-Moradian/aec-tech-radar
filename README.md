@@ -12,7 +12,8 @@ Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator
 
 - the radar of all topics, scored for the target role;
 - an overview with the five top topics, grouped when they have equal priority;
-- a 9-month roadmap with two skills per phase, mostly in score order;
+- a 9-month roadmap with two skills per phase, mostly in score order (with the radar and the videos under “More detail” in My plan);
+- one course to start with for each skill of the plan, with the others behind a button;
 - every topic with its verified status, next step and sources;
 - “My road”: the plan as a road with three steps to tick per skill (learn, practise, test yourself), progress and the next step;
 - the latest review's changes and the full change history.
@@ -27,6 +28,10 @@ A started road is kept in the visitor’s browser (`aecRoad` in localStorage): p
 
 A finished skill (three ticks) gives a CV line, a piece of work to show and a question to practise: `RESULT` in `app.js` (plus `CV_SENIOR` and `CV_REVIT`), English and Italian, one entry for every topic. A CV line may claim only what the steps ask for. The questions are written for this site; never present them as questions that employers asked. The line about job adverts uses `jobs.json` (`JOB_ID` in `app.js`).
 
+Until the visitor chooses a profile, presses “See my plan” or starts a road, the plan is labelled as an example (`isExample` in `app.js`). A started road shows one newsletter offer until the visitor answers it (`aecNews` in localStorage); the click is counted as `newsletter-road-en` or `newsletter-road-it`.
+
+The course to start with (`bestCourse` in `app.js`) is the first free one in the course order, otherwise the first of the list. Set `"notFirst": true` on a course in `radar.json` that needs another skill first, such as Python: it stays in the list, but it is not the first choice when there is another course.
+
 ## Scoring
 
 Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Level (+ data points for data-focused plans)
@@ -40,7 +45,7 @@ Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Le
 - Data points: data focus +3 for five data skills; data path +4, +3, +2 for its three steps (data goal).
 - “Check what changed” (`Check`): ISO 19650, UNI 11337 and art. 43 for senior coordinators, BIM managers and CDE managers, except for the UNI 11337 goal. They stay out of the roadmap.
 - Coordinators, goal “current role”: clash detection is in phase 1. BIM manager and BIM data manager: the goal “next role” is not offered; BIM data manager: the goal “BIM data” is not offered either. BIM data manager, junior and mid: Python is “Learn now”.
-- One-line definitions: `DEF` in `app.js` (English and Italian), one for every topic. First steps for seniors: `nextSenior` in `radar.json`.
+- One-line definitions: `DEF` in `app.js` (English and Italian), one for every topic, and the same in a few words in `DEF_SHORT` (62 characters at most), shown under the skill’s name. First steps for seniors: `nextSenior` in `radar.json`.
 - `scripts/check-plans.js` (part of `npm run check`) builds every plan and stops if a “Learn now” skill is missing from its roadmap or comes before one it needs.
 - Prerequisites: `needs` (moves in front in the roadmap) and `helps` (text only) in `radar.json`; the author's judgement.
 - `KNOW` in `app.js`: one practical test per skill (English and Italian), shown on the cards and before “I already know this”; `MEP_SYS`: the exercises for each MEP system. Both are the author's judgement.
