@@ -1,18 +1,18 @@
 {
  "iso-19650": {
-  "hash": "74eaa66e52ad094b",
+  "hash": "11d96547cc1c240e",
   "date": "2026-12-23"
  },
  "it/iso-19650": {
-  "hash": "c1b98db991e0df60",
+  "hash": "8c92f44ebde39de2",
   "date": "2026-12-23"
  },
  "uni-11337": {
-  "hash": "4cdcc76a00d0b9f5",
+  "hash": "476443576241736e",
   "date": "2026-12-23"
  },
  "it/uni-11337": {
-  "hash": "c1a3480ead7a2598",
+  "hash": "3a1cdbfbbff07d6a",
   "date": "2026-12-23"
  },
  "cde-acdat": {
@@ -32,11 +32,11 @@
   "date": "2026-12-23"
  },
  "bim-coordinator-italy": {
-  "hash": "c1c79d63f51c4a9e",
+  "hash": "f4a7f4836884f08f",
   "date": "2026-12-23"
  },
  "it/bim-coordinator": {
-  "hash": "94d9ac905b3b2f94",
+  "hash": "9941f785609dfb87",
   "date": "2026-12-23"
  }
 }

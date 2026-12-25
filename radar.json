@@ -1631,6 +1631,23 @@
  ],
  "changes": [
   {
+   "date": "2026-12-25",
+   "topic": "Courses for Revit, Dynamo, Navisworks and BIM organisation",
+   "kind": "New courses",
+   "text": "Added 9 courses and guides, 7 of them from Italian pages: the first courses in Italian for Revit, Dynamo and Navisworks, and the first ones for BIM organisation. The Politecnico di Milano master is marked as ended, because applications closed on 12 October 2026. No suitable course was found for level of information need (ISO 7817-1).",
+   "effect": "Courses",
+   "source": [
+    "IQUA: UNI 11337-8:2026 course",
+    "https://iqua.it/formazione/formazione-bim/uni-11337-8-sgpd"
+   ],
+   "it": {
+    "src": "4f452dcbff0d",
+    "topic": "Corsi per Revit, Dynamo, Navisworks e organizzazione BIM",
+    "text": "Aggiunti 9 corsi e guide, 7 da pagine italiane: i primi corsi in italiano per Revit, Dynamo e Navisworks e i primi per l’organizzazione BIM. Il master del Politecnico di Milano è indicato come terminato, perché le iscrizioni si sono chiuse il 12 ottobre 2026. Nessun corso adatto trovato per il livello di fabbisogno informativo (ISO 7817-1).",
+    "effect": "Corsi"
+   }
+  },
+  {
    "date": "2026-12-24",
    "topic": "Job demand and legal weight",
    "kind": "Method change",
@@ -2437,11 +2454,12 @@
    "cost": "_",
    "lang": "Not stated",
    "notes": "12 months, Milan. 2026–27 applications closed 12 Oct 2026; watch for the next edition. Duration: 12 months (Oct 2026 – Oct 2027 edition). Fee: not verified, it is in the official call (bando).",
-   "checked": "2026-12-21",
+   "checked": "2026-12-25",
    "rating": null,
    "ratingCount": null,
    "long": true,
-   "kind": "course"
+   "kind": "course",
+   "until": "2026-10-12"
   },
   {
    "topics": [
@@ -3233,6 +3251,151 @@
    "cost": "Paid (price not shown on the page checked)",
    "lang": "EN",
    "notes": "3 h 26 m recorded course on model checking with Solibri, last updated Feb 2025."
+  },
+  {
+   "topics": [
+    "revit"
+   ],
+   "name": "Corso online base di Progettazione BIM con Autodesk Revit",
+   "provider": "UniD Professional",
+   "url": "https://www.unidprofessional.com/corso-online-progettazione-bim-autodesk-revit-base/",
+   "cost": "€310 list price (VAT not stated on the page)",
+   "lang": "IT",
+   "notes": "19 h on demand, access for 6 months, with guided exercises and a final exam. Architectural basics: levels and grids, walls, floors, roofs, stairs, families, schedules, views and sheets. 19 CFP listed. Revit version not stated; software not included. An offer of €239 until 31 Dec was shown on the date checked. The page is in Italian; it does not state the course language separately.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "for": "junior",
+   "length": "19 h"
+  },
+  {
+   "topics": [
+    "revit"
+   ],
+   "name": "Revit 2027 pacchetto completo (basic + advanced)",
+   "provider": "LavoriPubblici.it (Grafill)",
+   "url": "https://www.lavoripubblici.it/formazione/376-revit-pacchetto-completo",
+   "cost": "€640 + VAT list price",
+   "lang": "IT",
+   "notes": "46 h of on-demand video in 20 lessons; 6 months of access for each of the two levels. Basic: project set-up, building elements, families, schedules and sheets. Advanced: phases, complex roofs, structure, terrain and parametric families. The page does not mention worksharing. Software not included. An offer of €320 + VAT was shown on the date checked, without an end date. The page is in Italian; it does not state the course language separately.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "46 h"
+  },
+  {
+   "topics": [
+    "dynamo"
+   ],
+   "name": "The Dynamo Primer (Italian version)",
+   "provider": "Dynamo (open source, started by Autodesk)",
+   "url": "https://primer2.dynamobim.org/it",
+   "cost": "Free",
+   "lang": "IT",
+   "notes": "The Dynamo guide in Italian: open source (Apache 2.0), for Dynamo 2.13 and newer, with a chapter on Dynamo for Revit. Self-paced. Level and length not stated.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide"
+  },
+  {
+   "topics": [
+    "dynamo"
+   ],
+   "name": "Corso Revit Dynamo Online 24 Ore",
+   "provider": "BIMstart",
+   "url": "https://bimstart.it/prodotto/corso-revit-dynamo/",
+   "cost": "€450 + VAT",
+   "lang": "IT",
+   "notes": "24 h on demand in 6 modules, with exercises. Parametric geometry, Revit data, Excel link and Dynamo Player. For people who already use Revit well; Revit needed. Dynamo version not stated.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "24 h"
+  },
+  {
+   "topics": [
+    "clash"
+   ],
+   "name": "Autodesk Navisworks 2027 - From Zero to BIM Coordination",
+   "provider": "Udemy (Ghasem Ariyani)",
+   "url": "https://www.udemy.com/course/autodesk-navisworks-2025-from-zero-to-bim-coordination/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "20 h, updated Aug 2026, with an exercise file in each section. Clash Detective: rules, results and reports.",
+   "checked": "2026-12-23",
+   "rating": 4.5,
+   "ratingCount": 237,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "clash"
+   ],
+   "name": "Navisworks: corso on demand",
+   "provider": "Professional A-Sapiens",
+   "url": "https://www.professionalasapiens.it/prodotto/autodesk-navisworks/",
+   "cost": "€100 (VAT not stated on the page)",
+   "lang": "IT",
+   "notes": "About 4 h of on-demand video, access for 6 months, version 2026. Model review, clash detection, 4D with TimeLiner and quantities. The page says \"Italian / English\" without saying which is the audio. It is not clear whether the official Autodesk exam is included: ask before buying.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "4 h"
+  },
+  {
+   "topics": [
+    "bimorg"
+   ],
+   "name": "UNI 11337-8:2026 – Sistema di Gestione dei Processi Digitalizzati",
+   "provider": "IQUA NQA Italia",
+   "url": "https://iqua.it/formazione/formazione-bim/uni-11337-8-sgpd",
+   "cost": "€290 + VAT",
+   "lang": "IT",
+   "notes": "8 h live online: 26 and 27 February 2027, 9:00–13:00. The company management system for digital processes: scope, leadership, operations, ACDat, evaluation and improvement. Counts as the 8 h yearly update for BIM Manager certification, says the page. The page is in Italian; it does not state the course language separately.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "until": "2027-02-26",
+   "length": "8 h"
+  },
+  {
+   "topics": [
+    "bimorg"
+   ],
+   "name": "BIM Manager (e-learning)",
+   "provider": "Blumatica",
+   "url": "https://www.blumatica.it/corso-elearning/2167/corso-formativo-bim-manager/",
+   "cost": "€377 + VAT",
+   "lang": "IT",
+   "notes": "18 h of video lessons, access for 6 months. Company BIM: internal standards, quality control and change management, with UNI 11337, ISO 19650 and D.Lgs. 36/2023. The page is in Italian; it does not state the course language separately.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "softwareCo": "vendor",
+   "length": "18 h"
+  },
+  {
+   "topics": [
+    "bimorg"
+   ],
+   "name": "BIM Planning for Organizations",
+   "provider": "Penn State University",
+   "url": "https://bim.psu.edu/courses",
+   "cost": "$295",
+   "lang": "Not stated",
+   "notes": "12 h, self-paced, with a digital badge. How to plan BIM adoption in an organisation, from strategy to action plan. A US course: it does not follow Italian rules. Course language not stated; the page is in English.",
+   "checked": "2026-12-19",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "12 h"
   }
  ],
  "tools": [
