@@ -1753,6 +1753,30 @@
   },
   {
    "date": "2026-12-25",
+   "topic": "Python in the senior BIM data manager plan",
+   "kind": "Correction",
+   "text": "The plan for senior BIM data managers now has Python instead of SQL. The two had the same score, but 5 of 53 Italian BIM job ads name Python and none of the 52 checked for SQL names it. SQL stays in the skills list.",
+   "effect": "One plan",
+   "roles": [
+    "dm"
+   ],
+   "topics": [
+    "python",
+    "sql"
+   ],
+   "source": [
+    "Bivio BIM: what Italian BIM employers ask for",
+    "https://biviobim.com/bim-jobs-italy/"
+   ],
+   "it": {
+    "src": "fb837c379f8c",
+    "topic": "Python nel piano del BIM data manager senior",
+    "text": "Il piano per i BIM data manager senior ora ha Python al posto di SQL. Avevano lo stesso punteggio, ma 5 annunci BIM italiani su 53 citano Python e nessuno dei 52 controllati per SQL lo cita. SQL resta nell’elenco delle competenze.",
+    "effect": "Un piano"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "Job demand scores: a larger sample, and AutoCAD and Tekla",
    "kind": "Method change",
    "text": "Job demand now comes from 53 public Italian BIM job ads, listed on this site, instead of 25 LinkedIn ads. Up: CDE management, model quality and BIM organisation (4), BCF and digital twins (2). Down: ACC administration (3), Python and point clouds (2), CAM (1). Two new skills: AutoCAD, named in 19 of the 53 ads, and Tekla Structures, shown only to structural modelers. In the data plans for BIM and CDE managers, Python now comes before SQL. It is still a small sample, so one or two ads can change a rating.",
