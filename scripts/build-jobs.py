@@ -12,6 +12,8 @@ Counting rules (they are printed on the page, so change them in both places):
 - adverts whose own publication date is more than a year before --date are left out, even if the page is still there;
 - a skill counts when the cell says Required, Plus or Named. Empty or "None" means that the advert does not name it.
   "Not checked" takes the advert out of that skill's total, so each skill has its own "of N". Any other value stops the script;
+- languages use the same values in the columns English and Italian. Italian counts only when the text names it, not when only the application form asks.
+  "Advert written in" is English or Italian;
 - recruiters' names are never written to jobs.json.
 """
 import argparse, datetime as dt, json, re, sys
@@ -55,6 +57,7 @@ SKILLS = {
     'CAM criteria': ('cam', 'CAM (environmental criteria)', 'CAM (criteri ambientali minimi)', 'method'),
 }
 NEEDED = ['Company', 'Role', 'Place', 'Published', 'Status', 'Link', 'Added', 'Discipline group', 'Region', 'Seniority', 'Minimum years']
+LANGUAGE_COLUMNS = ('English', 'Italian', 'Advert written in')
 DISCIPLINES = {'Architecture': 'Architettura', 'Structures': 'Strutture', 'MEP': 'Impianti (MEP)', 'Infrastructure': 'Infrastrutture', 'Construction': 'Costruzione e cantiere',
                'Information management': 'Gestione informativa', 'Multidisciplinary': 'Multidisciplinare', 'Other / not stated': 'Altro o non indicata'}
 SENIORITY = {'Manager / lead': 'Manager o responsabile', 'Coordinator': 'Coordinator', 'Specialist / modeller': 'Specialist o modellatore', 'Consultant': 'Consulente', 'Internship': 'Tirocinio'}
@@ -83,6 +86,21 @@ def too_old(published, today):
     t = published.date().isoformat() if isinstance(published, dt.datetime) else text(published)
     m = re.match(r'(\d{4})-(\d{2})(?:-(\d{2}))?', t)
     return bool(m) and (today - dt.date(int(m[1]), int(m[2]), int(m[3] or 1))).days > MAX_AGE
+
+
+def count_languages(counted, head):
+    """Adverts that name English, and adverts written in English that require English and never mention Italian."""
+    if any(c not in head for c in LANGUAGE_COLUMNS):
+        return None
+    checked = []
+    for r, _ in counted:
+        en, it, written = (text(r[c]).lower() for c in LANGUAGE_COLUMNS)
+        if any(v not in NAMED | NOT_NAMED | {NOT_CHECKED} for v in (en, it)) or written not in ('english', 'italian', NOT_CHECKED):
+            sys.exit(f'Languages: values not understood: {en}, {it}, {written} ({text(r["Company"])}, {text(r["Role"])})')
+        if NOT_CHECKED not in (en, it, written):
+            checked.append((en, it, written))
+    return {'of': len(checked), 'english': sum(en in NAMED for en, _, _ in checked),
+            'englishNoItalian': sum(written == 'english' and en == 'required' and it in NOT_NAMED for en, it, written in checked)}
 
 
 def tally(counted, col, labels, split=False):
@@ -180,13 +198,13 @@ def main():
         'employers': len({x['company'].lower() for x in listed if x['company']}), 'unnamed': sum(1 for x in listed if not x['company']),
         'left': {'unconfirmed': unconfirmed, 'old': old, 'stale': stale, 'closed': len(rows(wb['Closed ads'])[1]) if 'Closed ads' in wb.sheetnames else 0},
         'skills': skills, 'disciplines': tally(counted, 'Discipline group', DISCIPLINES), 'seniority': tally(counted, 'Seniority', SENIORITY),
-        'regions': tally(counted, 'Region', REGIONS, split=True), 'years': years, 'ads': listed, 'history': sorted(history, key=lambda h: h['date']),
+        'regions': tally(counted, 'Region', REGIONS, split=True), 'years': years, 'languages': count_languages(counted, head), 'ads': listed, 'history': sorted(history, key=lambda h: h['date']),
     }
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{out.name}: {n} adverts counted, {unconfirmed} not confirmed as open, {stale} published over a year ago, {old} read more than {WINDOW} days ago.')
     for s in skills:
         print(f"  {s['en']}: {s['n']} of {s['of']}")
-    print('Columns not used:', ', '.join(h for h in head if h and h not in SKILLS and h not in NEEDED))
+    print('Columns not used:', ', '.join(h for h in head if h and h not in SKILLS and h not in NEEDED and h not in LANGUAGE_COLUMNS))
 
 
 if __name__ == '__main__':

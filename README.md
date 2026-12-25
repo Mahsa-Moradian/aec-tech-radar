@@ -99,7 +99,7 @@ The full method, with every rule for goals and levels, is on the site under Refe
 
 ### Job-advert page (every second Monday)
 
-1. `python3 scripts/build-jobs.py REGISTER.xlsx --date YYYY-MM-DD` (needs `openpyxl`). It stops on a value it does not understand: correct the register, do not guess.
+1. `python3 scripts/build-jobs.py REGISTER.xlsx --date YYYY-MM-DD` (needs `openpyxl`). It stops on a value it does not understand: correct the register, do not guess. The columns `English`, `Italian` and `Advert written in` give the sentence on languages; without them, or when fewer than 75% of the adverts were checked, the page leaves it out.
 2. `node scripts/build-pages.js`, then `npm run check`.
 
 The scores use a dated copy of these counts: `jobSample` in `radar.json` (`date`, `n`, `counts`, `of` for skills not checked in every advert, `jobIds` for the names in `jobs.json`). A new `jobs.json` does not change the scores. To move the scores to a new count, copy it into `jobSample`, correct `demand` where the check asks for it, compare all plans before and after, and get approval first. Always show the number of adverts and the dates, and do not call a difference between two updates a trend.
