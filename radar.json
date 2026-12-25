@@ -1632,6 +1632,23 @@
  "changes": [
   {
    "date": "2026-12-25",
+   "topic": "Courses from other countries, in English",
+   "kind": "New courses",
+   "text": "The course search now covers providers in all countries, for courses in Italian or English. Added 3 courses in English for Revit, Dynamo and Navisworks clash detection, one of them free, and the first 2 free guides for level of information need (ISO 7817-1).",
+   "effect": "Courses",
+   "source": [
+    "EDWartens UK: BIM coordination course",
+    "https://edwartens.co.uk/free/bim-coordination-iso-19650-clash-detection"
+   ],
+   "it": {
+    "src": "8bf031b3c495",
+    "topic": "Corsi da altri Paesi, in inglese",
+    "text": "La ricerca dei corsi ora comprende enti di tutti i Paesi, per corsi in italiano o in inglese. Aggiunti 3 corsi in inglese per Revit, Dynamo e clash detection con Navisworks, di cui uno gratuito, e le prime 2 guide gratuite per il livello di fabbisogno informativo (ISO 7817-1).",
+    "effect": "Corsi"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "Courses for Revit, Dynamo, Navisworks and BIM organisation",
    "kind": "New courses",
    "text": "Added 9 courses and guides, 7 of them from Italian pages: the first courses in Italian for Revit, Dynamo and Navisworks, and the first ones for BIM organisation. The Politecnico di Milano master is marked as ended, because applications closed on 12 October 2026. No suitable course was found for level of information need (ISO 7817-1).",
@@ -3396,6 +3413,84 @@
    "ratingCount": null,
    "kind": "course",
    "length": "12 h"
+  },
+  {
+   "topics": [
+    "revit"
+   ],
+   "name": "BIM Fundamentals for Engineers",
+   "provider": "Coursera (L&T EduTech)",
+   "url": "https://www.coursera.org/learn/bim-fundamentals-for-engineers",
+   "cost": "Paid: Coursera Plus ($199/year) or a paid certificate; free access not confirmed",
+   "lang": "EN",
+   "notes": "About 10 h, of which about 6 h of Revit video: introduction, architecture, structure and MEP. Intermediate level. Needs Revit 2020 or later.",
+   "checked": "2026-12-25",
+   "rating": 4.6,
+   "ratingCount": 137,
+   "kind": "course",
+   "length": "10 h"
+  },
+  {
+   "topics": [
+    "dynamo"
+   ],
+   "name": "BIM Dynamo for Revit – Time-Saving & Automation Workflows",
+   "provider": "Udemy (Amir Karami)",
+   "url": "https://www.udemy.com/course/bim-dynamo-for-revit-2026-time-saving-automation-workflows/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "9 h 44 m, updated Nov 2026. Dynamo basics and Revit automation, with an exercise file and practice on a real model.",
+   "checked": "2026-12-14",
+   "rating": 4.6,
+   "ratingCount": 86,
+   "kind": "course"
+  },
+  {
+   "topics": [
+    "clash"
+   ],
+   "name": "BIM Coordination with ISO 19650: Clash Detection and IFC",
+   "provider": "EDWartens UK",
+   "url": "https://edwartens.co.uk/free/bim-coordination-iso-19650-clash-detection",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "About 7 h, self-paced, 14 modules, updated Oct 2026. Federated models, clash tests and tolerances, clash matrix, BCF issues and reports, in Navisworks or the free Bonsai. Optional certificate: £19 including VAT; it is the provider’s own. The Navisworks videos are by other authors.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "7 h"
+  },
+  {
+   "topics": [
+    "iso7817"
+   ],
+   "name": "Level of Information Need (LOIN) explained, with an example",
+   "provider": "Plannerly",
+   "url": "https://plannerly.com/level-of-information-need-loin-bim/",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Free article, updated Oct 2026. Explains geometry, information and documentation per purpose and milestone, with a worked example (a fire door at two milestones) and a comparison with LOD. Cites EN ISO 7817-1.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide",
+   "softwareCo": "vendor"
+  },
+  {
+   "topics": [
+    "iso7817"
+   ],
+   "name": "Guidance Part D: Developing information requirements (Edition 2)",
+   "provider": "UK BIM Framework",
+   "url": "https://www.ukbimframework.org/wp-content/uploads/2021/02/Guidance-Part-D_Developing-information-requirements_Edition-2.pdf",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "PDF guide, February 2021. Section 2 explains the level of information need and Annex A has worked examples of information requirements. It cites BS EN 17412-1, the standard that ISO 7817-1 replaced, and UK practice, not Italian rules.",
+   "checked": "2026-12-24",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide"
   }
  ],
  "tools": [
