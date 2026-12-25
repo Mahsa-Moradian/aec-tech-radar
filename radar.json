@@ -1736,6 +1736,31 @@
  "changes": [
   {
    "date": "2026-12-25",
+   "topic": "Plans for MEP modelers",
+   "kind": "Correction",
+   "text": "Junior and mid-level MEP modelers now learn the skills of their own discipline first: Revit MEP, MEP parameters and schedules, and openings with the structure come before the general BIM skills, also for the goal \"Move to the next role\". Juniors who already model in Revit in another discipline can say so in the form, and Revit leaves their plan.",
+   "effect": "MEP plans, no scores",
+   "roles": [
+    "mod-mep"
+   ],
+   "topics": [
+    "revitmep",
+    "mepparams",
+    "mepopenings"
+   ],
+   "source": [
+    "Bivio BIM method",
+    "https://biviobim.com/#ref/method"
+   ],
+   "it": {
+    "src": "5c88fd4485c4",
+    "topic": "Piani per i modellatori MEP",
+    "text": "I modellatori MEP junior e di livello intermedio ora studiano prima le competenze della loro disciplina: Revit MEP, parametri e abachi MEP e forometrie con le strutture vengono prima delle competenze BIM generali, anche con l’obiettivo \"Passare al ruolo successivo\". I junior che modellano già in Revit in un’altra disciplina possono indicarlo nel modulo, e Revit esce dal loro piano.",
+    "effect": "Piani MEP, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "Plans for coordinators and for juniors who want the UNI certificate",
    "kind": "Correction",
    "text": "Mid-level coordinators, and mid-level specialists who want to become one, now learn information documents (capitolato informativo, oGI, pGI) instead of IFC: 5 of the 12 coordinator adverts in our sample name these documents, 2 name IFC. Junior modelers and specialists with the UNI 11337 goal now start with Revit, not with a paid exam course. Seniors start model quality with an Autodesk Model Checker module instead of a beginner course. BIM manager plans say how few adverts are for managers.",

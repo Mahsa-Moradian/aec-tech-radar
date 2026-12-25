@@ -16,6 +16,7 @@ for (const {k, list, ids, needs, first} of plans){
   if (level === 'mid' && ((role === 'coord' && goal === 'grow') || (role === 'spec' && goal === 'next')) && !ids.includes('infoplans')) errors.push(`${k}: information documents are missing`);
   if (level === 'junior' && goal === 'cert' && (role === 'spec' || role.startsWith('mod-')) && ids[0] !== 'revit') errors.push(`${k}: Revit must come before the exam`);
   if (role === 'spec' && level === 'mid' && goal === 'grow' && !ids.includes('revit')) errors.push(`${k}: Revit is missing`);
+  if (role === 'mod-mep' && level !== 'senior' && (goal === 'grow' || goal === 'next') && !(ids.slice(0, 4).includes('mepparams') && (level === 'mid' || ids[1] === 'revitmep'))) errors.push(`${k}: the MEP skills must come first`);
   if (level === 'senior') for (const id of ids) if (first[id] && (first[id].juniorStart || /^(Entry|Basics|Level 1)/.test(first[id].level || ''))) errors.push(`${k}: ${id} starts from an entry-level course`);
   const now = list.filter(t => t.v === 'Learn now');
   if (ids.length !== 6 || new Set(ids).size !== 6) errors.push(`${k}: the roadmap needs 6 different skills`);
