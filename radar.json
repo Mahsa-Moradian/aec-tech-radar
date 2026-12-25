@@ -1732,6 +1732,27 @@
  "changes": [
   {
    "date": "2026-12-25",
+   "topic": "New guide: the BIM consultant",
+   "kind": "Update",
+   "topics": [
+    "infoplans",
+    "bimorg"
+   ],
+   "text": "BIM is not only modelling. A new guide explains what a BIM consultant does, the documents they write, how small companies are guided and which plans on this site lead there. There is no consultant plan, because only 1 of the 53 adverts has that title.",
+   "effect": "New page",
+   "source": [
+    "Bivio BIM: BIM consultant in Italy",
+    "https://biviobim.com/bim-consultant-italy/"
+   ],
+   "it": {
+    "src": "5f4431dd737a",
+    "topic": "Nuova guida: il consulente BIM",
+    "text": "Il BIM non è solo modellare. Una nuova guida spiega che cosa fa un consulente BIM, quali documenti scrive, come accompagna le piccole aziende e quali piani di questo sito portano in quella direzione. Non c’è un piano da consulente, perché solo 1 dei 53 annunci ha quel titolo.",
+    "effect": "Nuova pagina"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "Job demand scores: a larger sample, and AutoCAD and Tekla",
    "kind": "Method change",
    "text": "Job demand now comes from 53 public Italian BIM job ads, listed on this site, instead of 25 LinkedIn ads. Up: CDE management, model quality and BIM organisation (4), BCF and digital twins (2). Down: ACC administration (3), Python and point clouds (2), CAM (1). Two new skills: AutoCAD, named in 19 of the 53 ads, and Tekla Structures, shown only to structural modelers. In the data plans for BIM and CDE managers, Python now comes before SQL. It is still a small sample, so one or two ads can change a rating.",
