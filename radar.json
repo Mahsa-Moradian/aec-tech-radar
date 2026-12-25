@@ -121,7 +121,7 @@
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
-   "status": "UNI 11337-7 defines 4 roles: BIM Specialist, BIM Coordinator, BIM Manager, CDE Manager, certified under UNI/PdR 78:2020. UNI 11337-8:2026 (BIM management systems of organisations) published 9 Apr 2026, replacing UNI/PdR 74:2019; Accredia transition deadline 8 Jan 2027. UNI 11337-11:2026 (e-Permit) published 8 Sep 2026.",
+   "status": "UNI 11337-7 defines 4 roles: BIM Specialist, BIM Coordinator, BIM Manager, CDE Manager, certified under UNI/PdR 78:2020. Part 7 is being revised: a draft (UNI1613830) was open for public comments until 28 Nov 2026. It lists 6 roles, adding BIMGIS Specialist and BIM Tendering Specialist, and asks for more experience for some roles. It is not in force and can still change; the 2018 text still applies. UNI 11337-8:2026 (BIM management systems of organisations) published 9 Apr 2026, replacing UNI/PdR 74:2019; Accredia transition deadline 8 Jan 2027. UNI 11337-11:2026 (e-Permit) published 8 Sep 2026.",
    "next": "Check the requirements for BIM Coordinator or CDE Manager certification at an accredited body.",
    "nextIt": "Verifica i requisiti per la certificazione di BIM Coordinator o CDE Manager presso un organismo accreditato.",
    "sources": [
@@ -140,10 +140,18 @@
     [
      "ANCE: UNI 11337-11:2026 published",
      "https://ance.it/2026/09/digitalizzazione-dei-procedimenti-autorizzativi-pubblicata-la-uni-11337-112026/"
+    ],
+    [
+     "Edilportale, 17 Nov 2026: draft UNI 11337-7 in public inquiry",
+     "https://www.edilportale.com/news/2026/11/bim-news/uni-11337-7-le-nuove-figure-bim-in-inchiesta-pubblica_112765_75.html"
+    ],
+    [
+     "IBIMI: what is not decided yet for people already certified",
+     "https://www.ibimi.it/transitorio-normativo-uni-11337-7/"
     ]
    ],
-   "sourceDate": "2026-09-08",
-   "reviewed": "2026-12-14",
+   "sourceDate": "2026-11-17",
+   "reviewed": "2026-12-25",
    "w": {
     "arc": 3,
     "str": 3,
@@ -178,8 +186,8 @@
     "iso19650"
    ],
    "it": {
-    "src": "f395ca6a9a13",
-    "status": "La UNI 11337-7 definisce 4 ruoli: BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. La UNI 11337-8:2026 (sistemi di gestione BIM delle organizzazioni) è stata pubblicata il 9 aprile 2026 e sostituisce la UNI/PdR 74:2019; termine di transizione Accredia: 8 gennaio 2027. La UNI 11337-11:2026 (e-Permit) è stata pubblicata l’8 settembre 2026."
+    "src": "1b210a238ae5",
+    "status": "La UNI 11337-7 definisce 4 ruoli: BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. La parte 7 è in revisione: una bozza (UNI1613830) è stata in inchiesta pubblica fino al 28 novembre 2026. Prevede 6 ruoli, con BIMGIS Specialist e BIM Tendering Specialist in più, e chiede più esperienza per alcuni ruoli. Non è in vigore e può ancora cambiare; vale ancora il testo del 2018. La UNI 11337-8:2026 (sistemi di gestione BIM delle organizzazioni) è stata pubblicata il 9 aprile 2026 e sostituisce la UNI/PdR 74:2019; termine di transizione Accredia: 8 gennaio 2027. La UNI 11337-11:2026 (e-Permit) è stata pubblicata l’8 settembre 2026."
    }
   },
   {
@@ -242,13 +250,13 @@
   },
   {
    "id": "ifc43",
-   "topic": "IFC 4.3 (ISO 16739-1:2024)",
+   "topic": "IFC and openBIM exchange",
    "cat": "openBIM",
    "demand": 3,
    "maturity": "Standard",
    "effort": "Medium",
    "evidence": "Strong",
-   "status": "Published by ISO in March 2024 as ISO 16739-1:2024. Main additions are for infrastructure (roads, rail, alignment); small changes for buildings.",
+   "status": "IFC is the open format for exchanging BIM models. The current ISO version is IFC 4.3, published in March 2024 as ISO 16739-1:2024; its main additions are for infrastructure (roads, rail, alignment), with small changes for buildings. In the sample of 25 Italian BIM job ads, 3 mentioned IFC or openBIM; the version was not counted.",
    "next": "Learn the entity / property set / classification structure; inspect an IFC export of your own model.",
    "nextIt": "Impara la struttura di entità, property set e classificazioni; esamina un export IFC di un tuo modello.",
    "sources": [
@@ -267,7 +275,7 @@
     ]
    ],
    "sourceDate": "2024-03",
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-25",
    "w": {
     "arc": 3,
     "str": 4,
@@ -283,8 +291,8 @@
    "nextSenior": "Define your company's IFC export settings and property mapping, then test them on models of two disciplines in a free viewer.",
    "nextSeniorIt": "Definisci le impostazioni di export IFC e la mappatura delle proprietà della tua azienda, poi provale su modelli di due discipline in un visualizzatore gratuito.",
    "it": {
-    "src": "31af48502b7f",
-    "status": "Pubblicata dall’ISO a marzo 2024 come ISO 16739-1:2024. Le aggiunte principali riguardano le infrastrutture (strade, ferrovie, tracciati); poche modifiche per gli edifici."
+    "src": "34262053e8f3",
+    "status": "L’IFC è il formato aperto per scambiare modelli BIM. La versione ISO attuale è IFC 4.3, pubblicata a marzo 2024 come ISO 16739-1:2024; le aggiunte principali riguardano le infrastrutture (strade, ferrovie, tracciati), con poche modifiche per gli edifici. Nel campione di 25 annunci BIM italiani, 3 citavano IFC o openBIM; la versione non è stata contata."
    }
   },
   {
@@ -821,7 +829,7 @@
    "maturity": "Emerging",
    "effort": "High",
    "evidence": "Medium",
-   "status": "Autodesk's official Revit MCP server is a technical preview, supported only on Revit 2027.2, with Read, Write and Experimental servers (Write/Experimental can modify the model). Several community MCP servers run through pyRevit.",
+   "status": "Autodesk's official Revit MCP server is a technical preview and a separate add-on, not built into Revit. The Autodesk help page, as reported by revit.news in December 2026, lists Revit 2027.2 as the only supported version. It has Read, Write and Experimental servers (Write and Experimental can modify the model). DynamoMCP is a different tool: it is built into Dynamo from Revit 2027.3. Several community MCP servers run through pyRevit.",
    "next": "Test read-only queries on a copy of a model; note what is reliable.",
    "nextIt": "Prova query in sola lettura su una copia di un modello; annota cosa è affidabile.",
    "sources": [
@@ -832,10 +840,14 @@
     [
      "revit.news: read, write, experimental",
      "https://www.revit.news/2026/12/revit-mcp-server-read-write-experimental/"
+    ],
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
     ]
    ],
    "sourceDate": "2026-12-01",
-   "reviewed": "2026-12-14",
+   "reviewed": "2026-12-25",
    "w": {
     "arc": 2,
     "str": 2,
@@ -854,8 +866,8 @@
     "python"
    ],
    "it": {
-    "src": "1ebe108b5707",
-    "status": "Il server MCP ufficiale di Autodesk per Revit è un’anteprima tecnica, supportata solo su Revit 2027.2, con server Read, Write ed Experimental (Write ed Experimental possono modificare il modello). Diversi server MCP della community funzionano tramite pyRevit."
+    "src": "7d8b295655cb",
+    "status": "Il server MCP ufficiale di Autodesk per Revit è un’anteprima tecnica e un componente aggiuntivo separato, non integrato in Revit. La pagina di aiuto Autodesk, come riportato da revit.news a dicembre 2026, indica Revit 2027.2 come unica versione supportata. Comprende i server Read, Write ed Experimental (Write ed Experimental possono modificare il modello). DynamoMCP è uno strumento diverso: è integrato in Dynamo a partire da Revit 2027.3. Diversi server MCP della community funzionano tramite pyRevit."
    }
   },
   {
@@ -1525,11 +1537,11 @@
    "id": "infoplans",
    "topic": "Information requirements and plans (capitolato informativo, oGI, pGI)",
    "cat": "BIM management",
-   "demand": 2,
+   "demand": 3,
    "maturity": "Established",
    "effort": "Medium",
    "evidence": "Strong",
-   "status": "D.Lgs. 36/2023, Annex I.9, art. 1, c. 8–10: for public works in BIM the client writes the capitolato informativo; bidders answer with the oGI (information management offer) when the tender is awarded on the most economically advantageous offer; the winner writes the pGI (information management plan) after signing the contract and before the work starts, and the client approves it. Not measured in the LinkedIn sample as a separate skill.",
+   "status": "D.Lgs. 36/2023, Annex I.9, art. 1, c. 8–10: for public works in BIM the client writes the capitolato informativo; bidders answer with the oGI (information management offer) when the tender is awarded on the most economically advantageous offer; the winner writes the pGI (information management plan) after signing the contract and before the work starts, and the client approves it. In the sample of 25 Italian BIM job ads on LinkedIn (22 Dec 2026), 3 asked for information specifications (BEP, EIR or capitolato).",
    "next": "Take a real public capitolato informativo and write a 2-page oGI outline that answers it.",
    "nextIt": "Prendi un capitolato informativo pubblico reale e scrivi una bozza di oGI di 2 pagine che gli risponda.",
    "sources": [
@@ -1543,7 +1555,7 @@
     ]
    ],
    "sourceDate": "2024-12-31",
-   "reviewed": "2026-12-23",
+   "reviewed": "2026-12-25",
    "w": {
     "arc": 1,
     "str": 1,
@@ -1561,7 +1573,7 @@
     "cde",
     "dm"
    ],
-   "demandBasis": "unmeasured",
+   "demandBasis": "ads",
    "legal": "law",
    "nextSenior": "Take a real public capitolato informativo, write a 2-page oGI outline that answers it, then turn it into a reusable template for your company's tenders.",
    "nextSeniorIt": "Prendi un capitolato informativo pubblico reale, scrivi una bozza di oGI di 2 pagine che gli risponda, poi trasformala in un modello riutilizzabile per le gare della tua azienda.",
@@ -1573,8 +1585,8 @@
     "uni11337"
    ],
    "it": {
-    "src": "b1c75006fbb0",
-    "status": "D.Lgs. 36/2023, Allegato I.9, art. 1, c. 8–10: per i lavori pubblici in BIM il committente scrive il capitolato informativo; i concorrenti rispondono con l’oGI (offerta di gestione informativa) quando la gara è aggiudicata con l’offerta economicamente più vantaggiosa; l’aggiudicatario scrive il pGI (piano di gestione informativa) dopo la firma del contratto e prima dell’inizio dei lavori, e il committente lo approva. Non misurata nel campione LinkedIn come competenza separata."
+    "src": "3de8d10e15a5",
+    "status": "D.Lgs. 36/2023, Allegato I.9, art. 1, c. 8–10: per i lavori pubblici in BIM il committente scrive il capitolato informativo; i concorrenti rispondono con l’oGI (offerta di gestione informativa) quando la gara è aggiudicata con l’offerta economicamente più vantaggiosa; l’aggiudicatario scrive il pGI (piano di gestione informativa) dopo la firma del contratto e prima dell’inizio dei lavori, e il committente lo approva. Nel campione di 25 annunci BIM italiani su LinkedIn (22 dic 2026), 3 chiedevano specifiche informative (BEP, EIR o capitolato)."
    }
   },
   {
@@ -1630,6 +1642,23 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-25",
+   "topic": "Certification, IFC, Revit MCP and information documents",
+   "kind": "Correction",
+   "text": "Certification: added the UNI 11337-7 draft with six roles, the work experience needed for each role and an 8-hour exam preparation course. IFC: the skill is now called “IFC and openBIM exchange”, because the job ads mention IFC, not a version. Revit MCP: the server is a separate add-on reported only for Revit 2027.2, so it is now apart from DynamoMCP. Information documents (capitolato, oGI, pGI): job demand is 3 instead of 2, because 3 of the 25 sampled ads ask for them.",
+   "effect": "Texts, courses and some plans",
+   "source": [
+    "Edilportale, 17 Nov 2026: draft UNI 11337-7 in public inquiry",
+    "https://www.edilportale.com/news/2026/11/bim-news/uni-11337-7-le-nuove-figure-bim-in-inchiesta-pubblica_112765_75.html"
+   ],
+   "it": {
+    "src": "5c63ccd1095f",
+    "topic": "Certificazione, IFC, Revit MCP e documenti informativi",
+    "text": "Certificazione: aggiunti la bozza della UNI 11337-7 con sei ruoli, l’esperienza di lavoro richiesta per ogni ruolo e un corso di 8 ore di preparazione all’esame. IFC: la competenza ora si chiama “IFC e scambio openBIM”, perché gli annunci citano l’IFC, non una versione. Revit MCP: il server è un componente aggiuntivo separato, riportato solo per Revit 2027.2, quindi ora è distinto da DynamoMCP. Documenti informativi (capitolato, oGI, pGI): la domanda di lavoro è 3 invece di 2, perché li chiedono 3 dei 25 annunci del campione.",
+    "effect": "Testi, corsi e alcuni piani"
+   }
+  },
   {
    "date": "2026-12-25",
    "topic": "Courses from other countries, in English",
@@ -2445,6 +2474,22 @@
   },
   {
    "topics": [
+    "uni11337"
+   ],
+   "name": "Corso di preparazione agli esami BIM",
+   "provider": "IQUA NQA Italia",
+   "url": "https://iqua.it/formazione/formazione-bim/preparazione-esami-bim",
+   "cost": "€180 + VAT",
+   "lang": "IT",
+   "notes": "8 h live online in two mornings or afternoons: 21 and 22 January 2027 (9:00–13:00) or 23 and 24 March 2027 (14:00–18:00). For the four UNI 11337-7 roles: how the exam works, theory review and a mock exam. For people who already know BIM. The exam is separate and not included. The provider is also a certification body; the page says that the course does not guarantee passing.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "until": "2027-03-24"
+  },
+  {
+   "topics": [
     "uni11337",
     "cde"
    ],
@@ -2743,14 +2788,14 @@
    "url": "https://www.nqa.com/getmedia/9758cd0b-fcbb-49ac-b500-bb25cd7d578b/RP01_REGOL-TECNICO-certificazione-persone-BIM-rev-15.pdf",
    "cost": "Free",
    "lang": "IT",
-   "checked": "2026-12-22",
+   "checked": "2026-12-25",
    "topics": [
     "uni11337"
    ],
    "rating": null,
    "ratingCount": null,
    "kind": "certification",
-   "notes": "One certification body's rules (19 Jul 2024): written test (30 questions, 60 min), 2-hour case study, oral up to 30 min. BIM Specialist needs 6 months of technical work and 3 months of BIM work; BIM Coordinator 3 years and 1 year. Use it to prepare; other bodies' rules can differ."
+   "notes": "One certification body's rules (19 Jul 2024): written test (30 questions, 60 min), 2-hour case study, oral up to 30 min. BIM Specialist needs 6 months of technical work and 3 months of BIM work; BIM Coordinator and CDE Manager 3 years and 1 year; BIM Manager 5 years and 1 year. Use it to prepare; other bodies' rules can differ."
   },
   {
    "name": "UNI 11337-7 certification: BIM Specialist, Coordinator, Manager, CDE Manager",
@@ -3537,8 +3582,8 @@
    }
   },
   {
-   "name": "Revit Public MCP Server and DynamoMCP",
-   "vendor": "Autodesk (Revit 2027.3)",
+   "name": "Revit Public MCP Server",
+   "vendor": "Autodesk (Revit 2027.2)",
    "disc": [
     "arc",
     "str",
@@ -3546,23 +3591,60 @@
    ],
    "date": "2026-11-10",
    "status": "Tech preview",
-   "cost": "Included in Revit",
-   "what": "Connects AI clients such as Claude Desktop or Cursor to Revit to query, report and modify the model; DynamoMCP builds and debugs Dynamo graphs from prompts.",
-   "instead": "Writing every query or Dynamo graph by hand.",
+   "cost": "Separate add-on for Revit 2027; price not stated",
+   "what": "Connects AI clients such as Claude Desktop or Cursor to Revit to query and report on the model; the Write and Experimental servers can also change it. Revit 2027.2 is the only supported version reported in December 2026.",
+   "instead": "Writing every model query by hand.",
+   "sources": [
+    [
+     "Autodesk: Revit Public MCP Server",
+     "https://www.autodesk.com/blogs/aec/2026/06/17/revit-public-mcp-server/"
+    ],
+    [
+     "revit.news: supported version and the three servers",
+     "https://www.revit.news/2026/12/revit-mcp-server-read-write-experimental/"
+    ],
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "73c883228d0b",
+    "status": "Anteprima (Tech Preview)",
+    "cost": "Componente aggiuntivo separato per Revit 2027; prezzo non indicato",
+    "what": "Collega client AI come Claude Desktop o Cursor a Revit per interrogare il modello e creare report; i server Write ed Experimental possono anche modificarlo. Revit 2027.2 è l’unica versione supportata riportata a dicembre 2026.",
+    "instead": "Scrivere a mano ogni interrogazione del modello."
+   }
+  },
+  {
+   "name": "DynamoMCP",
+   "vendor": "Autodesk (Revit 2027.3, Dynamo 4.2.1)",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-11-10",
+   "status": "Tech preview",
+   "cost": "Included in Dynamo for Revit",
+   "what": "Builds and debugs Dynamo graphs from written requests. It is built into Dynamo and also works through Autodesk Assistant.",
+   "instead": "Building every Dynamo graph by hand.",
    "sources": [
     [
      "Autodesk: Revit 2027.3/2027.4",
      "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
     ]
    ],
-   "checked": "2026-12-21",
+   "checked": "2026-12-25",
    "dateNote": null,
    "it": {
-    "src": "82a818e1f77e",
+    "src": "1e493bd5eb9b",
     "status": "Anteprima (Tech Preview)",
-    "cost": "Incluso in Revit",
-    "what": "Collega client AI come Claude Desktop o Cursor a Revit per interrogare il modello, creare report e modificarlo; DynamoMCP crea e corregge grafi Dynamo a partire da richieste scritte.",
-    "instead": "Scrivere a mano ogni interrogazione o grafo Dynamo."
+    "cost": "Incluso in Dynamo per Revit",
+    "what": "Crea e corregge grafi Dynamo a partire da richieste scritte. È integrato in Dynamo e funziona anche con Autodesk Assistant.",
+    "instead": "Costruire a mano ogni grafo Dynamo."
    }
   },
   {
@@ -4509,6 +4591,34 @@
   "items": [
    {
     "kind": "rule",
+    "date": "2026-11-28",
+    "status": "Draft, not in force",
+    "title": "UNI 11337-7 revision: six BIM roles instead of four",
+    "text": "The draft that will replace UNI 11337-7:2018 and UNI/PdR 78:2020 (project UNI1613830) was open for public comments until 28 November 2026. It adds two roles, BIMGIS Specialist and BIM Tendering Specialist. It asks for more experience: BIM Specialist 1 year of work and 1 year in the role; BIM Coordinator 5 and 1; BIM Manager 5 and 2; CDE Manager stays at 3 and 1. Internships would no longer count.",
+    "why": "If you plan to get certified, check with the certification body which rules apply on your exam date. The 2018 standard is still in force, the draft can change, and the rules for people already certified are not decided.",
+    "topics": [
+     "uni11337"
+    ],
+    "sources": [
+     [
+      "Edilportale, 17 Nov 2026: draft UNI 11337-7 in public inquiry",
+      "https://www.edilportale.com/news/2026/11/bim-news/uni-11337-7-le-nuove-figure-bim-in-inchiesta-pubblica_112765_75.html"
+     ],
+     [
+      "IBIMI: what is not decided yet for people already certified",
+      "https://www.ibimi.it/transitorio-normativo-uni-11337-7/"
+     ]
+    ],
+    "it": {
+     "src": "3cc011a0be76",
+     "status": "Bozza, non in vigore",
+     "title": "Revisione della UNI 11337-7: sei ruoli BIM invece di quattro",
+     "text": "La bozza che sostituirà la UNI 11337-7:2018 e la UNI/PdR 78:2020 (progetto UNI1613830) è stata in inchiesta pubblica fino al 28 novembre 2026. Aggiunge due ruoli, BIMGIS Specialist e BIM Tendering Specialist. Chiede più esperienza: BIM Specialist 1 anno di lavoro e 1 anno nel ruolo; BIM Coordinator 5 e 1; BIM Manager 5 e 2; per il CDE Manager restano 3 e 1. I tirocini non sarebbero più validi.",
+     "why": "Se vuoi certificarti, chiedi all’ente di certificazione quali regole valgono alla data del tuo esame. La norma del 2018 è ancora in vigore, la bozza può cambiare e le regole per chi è già certificato non sono decise."
+    }
+   },
+   {
+    "kind": "rule",
     "date": "2026-12-18",
     "status": "Proposal, not in force",
     "title": "EU procurement regulation proposal: BIM only from €25 million",
@@ -4770,7 +4880,8 @@
    "scan2bim": 4,
    "twins": 0,
    "revit": 20,
-   "clash": 10
+   "clash": 10,
+   "infoplans": 3
   },
   "note": "First 25 ads LinkedIn listed for a signed-in user; LinkedIn ranks results itself, so this is a sample, not market statistics. IFC counts any mention of IFC or openBIM; Navisworks was asked for in 11 ads and clash detection in 10 (overlap not counted).",
   "it": {

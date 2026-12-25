@@ -50,9 +50,9 @@
    "next": "Leggi la 19650-1 e la 19650-2 (termini e processo), poi una sintesi delle modifiche del DIS 2026."
   },
   "uni11337": {
-   "srcHash": "922e16a01d92",
+   "srcHash": "d3c4e9e18167",
    "topic": "Serie UNI 11337 e certificazione dei ruoli",
-   "status": "La UNI 11337-7 definisce 4 ruoli: BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. La UNI 11337-8:2026 (sistemi di gestione BIM delle organizzazioni) è stata pubblicata il 9 aprile 2026 e sostituisce la UNI/PdR 74:2019; termine di transizione Accredia: 8 gennaio 2027. La UNI 11337-11:2026 (e-Permit) è stata pubblicata l’8 settembre 2026.",
+   "status": "La UNI 11337-7 definisce 4 ruoli: BIM Specialist, BIM Coordinator, BIM Manager e CDE Manager, certificati secondo la UNI/PdR 78:2020. La parte 7 è in revisione: una bozza (UNI1613830) è stata in inchiesta pubblica fino al 28 novembre 2026. Prevede 6 ruoli, con BIMGIS Specialist e BIM Tendering Specialist in più, e chiede più esperienza per alcuni ruoli. Non è in vigore e può ancora cambiare; vale ancora il testo del 2018. La UNI 11337-8:2026 (sistemi di gestione BIM delle organizzazioni) è stata pubblicata il 9 aprile 2026 e sostituisce la UNI/PdR 74:2019; termine di transizione Accredia: 8 gennaio 2027. La UNI 11337-11:2026 (e-Permit) è stata pubblicata l’8 settembre 2026.",
    "next": "Verifica i requisiti per la certificazione di BIM Coordinator o CDE Manager presso un organismo accreditato."
   },
   "cde": {
@@ -73,6 +73,7 @@
   "clash": "Clash detection e coordinamento dei modelli (Navisworks)",
   "iso19650": "Serie ISO 19650 (gestione informativa)",
   "cde": "Gestione dell’ACDat (CDE)",
+  "ifc43": "IFC e scambio openBIM",
   "uni11337": "Serie UNI 11337 e certificazione dei ruoli",
   "art43": "Obbligo BIM nei lavori pubblici (D.Lgs. 36/2023, art. 43)",
   "python": "Python per i dati BIM",
