@@ -25,6 +25,8 @@ The newsletter sign-up is a button to a page hosted by Brevo, one per language (
 
 A started road is kept in the visitor’s browser (`aecRoad` in localStorage): profile, six skills, steps from 0 to 3 per skill. It never changes by itself: when a review changes the plan for that profile, the visitor sees what changed and chooses to update or keep it. The link (`#plan/road?r=…&s=…`) holds the same data and the saved list, and nothing about the person; it is after the `#`, so it is not sent to the server. If a topic id in `radar.json` is renamed or removed, that skill leaves existing roads.
 
+A finished skill (three ticks) gives a CV line, a piece of work to show and a question to practise: `RESULT` in `app.js` (plus `CV_SENIOR` and `CV_REVIT`), English and Italian, one entry for every topic. A CV line may claim only what the steps ask for. The questions are written for this site; never present them as questions that employers asked. The line about job adverts uses `jobs.json` (`JOB_ID` in `app.js`).
+
 ## Scoring
 
 Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Level (+ data points for data-focused plans)
