@@ -195,7 +195,7 @@ function topicPage(page, lang){
   const name = l.name(t.id);
   const rows = Object.keys(ROLES).map(r => { const v = verdictFor(r, t.id); return `<tr><td>${esc(l.RL(r))}</td><td><span class="v ${VCLS[v]}">${esc(l.VL(v))}</span></td></tr>`; }).join('');
   const js = data.jobSample, jc = js && js.counts && js.counts[t.id];
-  const job = jc != null ? `<li>${l.tr(`Mentioned in ${jc} of ${js.n} Italian BIM job ads on LinkedIn (a sample from ${l.date(js.date)}, not market statistics).`, `Citata in ${jc} su ${js.n} annunci di lavoro BIM in Italia su LinkedIn (un campione del ${l.date(js.date)}, non statistiche di mercato).`)}</li>` : '';
+  const job = jc != null ? `<li>${l.tr(`Named in ${jc} of ${(js.of || {})[t.id] || js.n} public Italian BIM job ads (a sample from ${l.date(js.date)}, not market statistics).`, `Citata in ${jc} su ${(js.of || {})[t.id] || js.n} annunci pubblici di lavoro BIM in Italia (un campione del ${l.date(js.date)}, non statistiche di mercato).`)}</li>` : '';
   const vCoord = verdictFor('coord', t.id), vSpec = verdictFor('spec', t.id);
   const title = page.h1[lang] + ' | Bivio BIM';
   const desc = l.tr(`${name}: current status with sources, the next step to learn it, and a verdict for 8 BIM roles in Italy (BIM coordinator: ${l.VL(vCoord)}). Reviewed ${l.date(t.reviewed)}.`,
