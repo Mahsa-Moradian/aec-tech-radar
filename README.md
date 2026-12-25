@@ -74,7 +74,6 @@ The full method, with every rule for goals and levels, is on the site under Refe
 | `game.js` | The optional game “Promoted!” |
 | `scripts/build-pages.js` | Builds the static guide pages (English and Italian) and `sitemap.xml` from `radar.json` |
 | `scripts/consulting-page.js` | Text and layout of the page about the BIM consultant (`bim-consultant-italy/`, `it/consulente-bim/`), English and Italian. If the law part of the `infoplans` or `bimorg` status in `radar.json` changes, the build stops until its texts are read again (`LAW_CHECKED`) |
-| `scripts/anas-page.js` | Text of the example page about Anas (`bim-example-anas/`, `it/esempio-bim-anas/`), English and Italian, from public documents only. It is linked from the CDE page (`linkedFrom` in `build-pages.js`), not from the first page |
 | `scripts/beginner-page.js` | Text and layout of the page for people who do not know BIM yet (`what-is-bim/`, `it/cos-e-il-bim/`), English and Italian. If the art. 43 status in `radar.json` changes, the build stops until its law texts are read again (`LAW_CHECKED`) |
 | `scripts/italian-home.js` | Builds the Italian home page `it/index.html` from `index.html` and the Italian texts in `app.js` (used by `build-pages.js`) |
 | `scripts/pages-it.json` | Short “what it is” intros (English and Italian) and Italian text for the guide pages |
