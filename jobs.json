@@ -393,6 +393,11 @@
   "5+": 2,
   "none": 21
  },
+ "languages": {
+  "of": 52,
+  "english": 28,
+  "englishNoItalian": 7
+ },
  "ads": [
   {
    "company": "14P",
