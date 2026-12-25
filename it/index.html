@@ -149,7 +149,7 @@ footer{font-size:14px}
 .sub{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:14px 0 22px;scrollbar-width:none}
 .sub a{flex:none;padding:10px 4px;margin-right:14px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
 .sub a:hover{color:var(--ink)}
-.sub a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+.sub a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
 .profile{font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 14px}
 .profile a{font-weight:600}
 .intro{max-width:70ch;margin:0 0 18px}
@@ -488,7 +488,7 @@ html[lang=it]{--pillw:158px}
 @media(max-width:640px){
 .sub{flex-wrap:wrap;overflow-x:visible;gap:6px;border-bottom:0;margin-bottom:16px}
 .sub a{margin-right:0;padding:7px 11px;font-size:14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
-.sub a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
+.sub a[aria-current]{border-color:var(--accent);color:var(--accent)}
 .pick{padding-inline:12px}
 .pick select{padding-inline:6px 0;font-weight:500;letter-spacing:-.02em}
 }
@@ -513,7 +513,7 @@ main .band{padding-top:16px}
 .vhead h2{font-size:24px;margin:0}
 .profile{border:0;border-radius:0;padding:0;background:none;color:var(--soft);line-height:1.4;margin:4px 0 0}
 .sub{margin:10px 0 16px}
-#v-plan .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-plan .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#v-plan .sub2{grid-template-columns:repeat(3,minmax(0,1fr))}
 #v-plan .sub a{text-align:center;padding:6px 4px}
 #v-start .btn{display:flex;justify-content:center}
 }
@@ -623,6 +623,26 @@ main .band{padding-top:16px}
 .nlbar{background:var(--a2);border-radius:14px;padding:clamp(18px,3vw,28px)}
 #useful{padding-block:24px}
 @media(max-width:640px){.herob{padding:20px 0 24px}.herob .pick{margin-top:16px}.herob .glance{padding:18px 16px;width:100%}}
+/* simpler My plan: other views under "More detail", one course per skill, a short meaning under each skill, 25 Dec 2026 */
+#moreNav p{margin:-8px 0 0}.sub2{gap:8px;border-bottom:0;margin:10px 0 18px}
+.sub2 a{margin:0;padding:7px 14px;font-size:14px;border:1px solid var(--line);border-radius:999px}
+.sub2 a[aria-current]{border-color:var(--accent);color:var(--accent)}
+#ovText:empty{display:none}
+.route .ds,.road .rd{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.road details[open] .rd{display:none}
+.route .ds{flex:1 0 100%;line-height:1.35}
+#v-start .route ul{gap:6px}@media(min-width:821px){#v-start .herob .pick select{min-height:56px}}
+.cphase{grid-column:1/-1;margin:14px 0 -4px;font:600 16px/1.4 "Space Grotesk",Inter,sans-serif;color:var(--accent)}
+#courseList.byskill{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.cgroup{display:flex;flex-direction:column;gap:10px;scroll-margin-top:84px}.cgroup.open{grid-column:1/-1}
+.cgroup h3{margin:0}.cgroup h3+p{margin:-6px 0 0}.cgroup .clist{margin:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.cgroup:not(.open) .clist{grid-template-columns:minmax(0,1fr)}
+.cgroup>.savebtn{align-self:flex-start}
+.csame{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
+#homeJobs{margin-top:28px;padding:18px 24px}#homeJobs h2{font-size:22px;margin:0}
+#roadNews .sactions{align-items:center}
+@media(max-width:820px){#courseList.byskill{grid-template-columns:minmax(0,1fr)}#roadNews{order:2;margin:14px 0 0}}
+@media(max-width:640px){#homeJobs{padding:16px;gap:12px}.sub2{margin-top:10px}}
 .certreq{margin:0;padding:10px 12px;border-left:4px solid var(--accent,#1a56a8);background:var(--a2);font-size:14px}
 </style>
 </head>
@@ -726,9 +746,12 @@ main .band{padding-top:16px}
         <p class="muted sprof" id="startProfile"></p>
         <ol class="route" id="startPreview"></ol>
         <p class="rsum" id="startSum"></p>
-        <details class="swords" id="startWords"></details>
       </div>
     </div>
+    </div>
+    <div class="nlbar" id="homeJobs">
+      <div><h2>Cosa chiedono gli annunci di lavoro BIM in Italia</h2><p id="homeJobsP">Software, norme ed esperienza contati negli annunci pubblici, con un aggiornamento ogni due settimane.</p></div>
+      <p id="homeJobsL"><a class="savebtn" href="lavoro-bim/">Vedi i dati degli annunci</a></p>
     </div>
     <p class="small muted trust">Di Mahsa Moradian · ultima revisione <span id="lastReview"></span>. I punteggi sono valutazioni basate su fonti, non fatti.</p>
     <details class="hiw"><summary>Come funziona</summary><ul><li><b>Nome:</b> un <i>bivio</i> è il punto in cui una strada si divide in due.</li><li><b>Punteggi:</b> ogni competenza è valutata con lo stesso metodo. <a href="#ref/method">Vedi il metodo</a></li><li><b>Fonti:</b> ogni dato rimanda alla sua fonte. Ciò che non è stato possibile verificare è indicato come “non verificato”.</li><li><b>Solo Italia:</b> norme, certificazioni e domanda di lavoro sono analizzate solo per l’Italia.</li><li><b>Aggiornamenti:</b> il sito è rivisto ogni due settimane. <a href="#new/week">Vedi l’ultima revisione</a></li><li><b>Salvataggio:</b> le tue scelte, i passi segnati e ciò che salvi con ☆ si salvano da soli, solo in questo browser. <a href="#plan/road">Il mio percorso</a> ti dà un link per continuare altrove.</li><li><b>Lingua:</b> le descrizioni dei corsi e i nomi delle fonti possono essere in inglese.</li></ul></details>
@@ -749,12 +772,18 @@ main .band{padding-top:16px}
     <div class="vhead"><h2>Il mio piano</h2><p class="profile" id="profile1"></p></div>
     <nav class="sub" aria-label="My plan">
       <a href="#plan/road" data-s="road"><span class="lg">Il mio percorso</span><span class="sm">Percorso</span></a>
-      <a href="#plan/radar" data-s="radar"><span class="lg">Radar delle competenze</span><span class="sm">Radar</span></a>
-      <a href="#plan/roadmap" data-s="roadmap"><span class="lg">Roadmap di 9 mesi</span><span class="sm">Roadmap</span></a>
       <a href="#plan/courses" data-s="courses">Corsi</a>
-      <a href="#plan/videos" data-s="videos"><span class="lg">Optional videos</span><span class="sm">Videos</span></a>
       <a href="#plan/saved" data-s="saved">Saved</a>
+      <a href="#plan/radar" data-s="more"><span class="lg">Altri dettagli</span><span class="sm">Altro</span></a>
     </nav>
+    <div id="moreNav" hidden>
+      <p class="small muted" id="moreText">Lo stesso piano, visto in altri modi. Queste pagine non servono per seguire il tuo percorso.</p>
+      <nav class="sub sub2" aria-label="More detail">
+        <a href="#plan/radar" data-s="radar"><span class="lg">Radar delle competenze</span><span class="sm">Radar</span></a>
+        <a href="#plan/roadmap" data-s="roadmap"><span class="lg">Roadmap di 9 mesi</span><span class="sm">Roadmap</span></a>
+        <a href="#plan/videos" data-s="videos"><span class="lg">Optional videos</span><span class="sm">Videos</span></a>
+      </nav>
+    </div>
 
     <div class="panel" data-sub="road">
       <div id="roadNote"></div>
@@ -767,10 +796,10 @@ main .band{padding-top:16px}
           <ol class="route road" id="topList"></ol>
           <p class="small muted" id="tieNote"></p>
           <p class="small scorehow" id="scoreHow"></p>
-          <p class="small sumlinks" style="margin-top:12px"><a href="#plan/roadmap">Vedi la roadmap</a> · <a href="#plan/radar">Vedi tutto sul radar</a></p>
         </div>
         <div>
           <div class="rbox next" id="roadNext"></div>
+          <div class="rbox" id="roadNews" hidden></div>
           <div class="rbox" id="roadJobs" hidden></div>
           <div class="rbox" id="roadKeep" hidden></div>
           <h3 id="ovTitle">What is new for you</h3>
@@ -801,8 +830,8 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="courses" hidden>
-      <p class="muted intro">Corsi per le competenze del radar, nell’ordine della tua roadmap. Costo e lingua sono quelli mostrati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare. “Costo non verificato” significa che la pagina ufficiale non conferma se un corso sia gratuito o a pagamento.</p>
-      <details class="crank"><summary>Come sono ordinati e controllati i corsi</summary><p>In “Per il tuo piano” i corsi seguono la tua roadmap: prima la fase 1. Dentro una fase vengono prima i corsi con una valutazione di una piattaforma indipendente (Udemy, Coursera, LinkedIn Learning), dal voto più alto; poi tutti gli altri: prima enti ufficiali, università e formazione dei produttori, poi il resto. Le valutazioni pubblicate da un fornitore sui propri corsi sono mostrate con l’etichetta “valutazione dal sito del fornitore stesso” e non contano per l’ordine; i corsi gratuiti non salgono perché sono gratuiti. Per il livello junior, nelle liste di ISO 19650 e IFC, il corso gratuito buildingSMART Entry Level è indicato come “Inizio consigliato per junior”, mai sopra i corsi di Revit o Navisworks. I corsi e le guide di aziende di software riportano la nota “Di un’azienda di software. Il corso può mostrare anche il suo prodotto.”; quelli dei rivenditori “Di un rivenditore di software.” I master universitari vanno in fondo, perché durano più di una fase della roadmap. "Guarda l’anteprima" compare solo se la pagina ufficiale mostra un’anteprima gratuita; apre quella pagina e qui non viene incorporato nulla. Le descrizioni dei corsi sono in inglese.</p></details>
+      <p class="muted intro">Costo e lingua sono quelli mostrati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.</p>
+      <details class="crank"><summary>Come sono ordinati e controllati i corsi</summary><p>In “Per il tuo piano” ogni competenza mostra un corso da cui iniziare: il primo corso gratuito nell’ordine descritto qui sotto, oppure il primo corso se nessuno è gratuito. Un corso che richiede già un’altra competenza, come Python, non è mai quello iniziale se ce n’è un altro. Gli altri sono in “Vedi altri corsi”. “Costo non verificato” significa che la pagina ufficiale non conferma se un corso sia gratuito o a pagamento.</p><p>L’ordine: prima i corsi con una valutazione di una piattaforma indipendente (Udemy, Coursera, LinkedIn Learning), dal voto più alto; poi tutti gli altri: prima enti ufficiali, università e formazione dei produttori, poi il resto. Le valutazioni pubblicate da un fornitore sui propri corsi sono mostrate con l’etichetta “valutazione dal sito del fornitore stesso” e non contano per l’ordine; negli elenchi degli altri corsi, quelli gratuiti non salgono perché sono gratuiti. Per il livello junior, nelle liste di ISO 19650 e IFC, il corso gratuito buildingSMART Entry Level è indicato come “Inizio consigliato per junior”, mai sopra i corsi di Revit o Navisworks. I corsi e le guide di aziende di software riportano la nota “Di un’azienda di software. Il corso può mostrare anche il suo prodotto.”; quelli dei rivenditori “Di un rivenditore di software.” I master universitari vanno in fondo, perché durano più di una fase della roadmap. "Guarda l’anteprima" compare solo se la pagina ufficiale mostra un’anteprima gratuita; apre quella pagina e qui non viene incorporato nulla. Le descrizioni dei corsi sono in inglese.</p></details>
       <div class="filters" id="cfilters"></div>
       <p class="small muted" id="cplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
       <div class="clist" id="courseList"></div>
@@ -890,7 +919,7 @@ main .band{padding-top:16px}
     <div class="story"><h3>Perché ho creato questo sito</h3><img class="me" src="../mahsa-moradian.jpg" width="140" height="140" alt="Ritratto di Mahsa Moradian"><p>Ciao! Sono Mahsa Moradian e sto costruendo la mia carriera verso il BIM data management in Italia.</p><p>Quando ho iniziato nel settore AEC avevo la continua paura di restare indietro: nuovi strumenti, plugin e norme ogni settimana, e nessuna risposta chiara a “cosa devo imparare adesso?”. Poi, nel lavoro di tutti i giorni, mi sono chiesta spesso come restare aggiornata e svolgere i miei compiti in modo più professionale.</p><p>Questo sito è la guida che avrei voluto avere: gratuita, con fonti e punteggi chiari, per capire cosa vale il tuo tempo in base al tuo ruolo e al tuo obiettivo. Spero che faccia risparmiare tempo anche a te; il tuo feedback è molto gradito.</p><p style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Lascia un feedback (2 minuti)</a></p></div>
     </div>
     <div class="panel" data-sub="policy" hidden><div class="method"><div><h3>Come sono scelte le fonti</h3><p>Per ogni competenza cerco prima la fonte più autorevole: il testo di legge o la norma (ISO, UNI, buildingSMART), poi gli enti di accreditamento e certificazione, poi i documenti dei committenti pubblici. Le pagine dei produttori servono solo per i dati sui loro prodotti. Annunci e ricerche di lavoro sono usati come piccoli campioni datati della domanda, mai come statistiche di mercato. Gli articoli di notizie servono solo a indicare qualcosa confermato da una fonte primaria. Ogni link nelle schede delle competenze indica il tipo di fonte.</p><h3 style="margin-top:18px">Come sono riviste le raccomandazioni</h3><p>Il sito è rivisto ogni due settimane. Ogni scheda mostra la data della fonte e la data dell’ultimo controllo. Punteggi e pesi per ruolo sono la mia valutazione delle evidenze, secondo il metodo in <a href="#ref/method">Come si decidono i giudizi</a>; non sono fatti oggettivi. La ricerca è svolta con un assistente AI. Controllo i dati sulla fonte indicata ogni volta che posso; ciò che non è stato possibile verificare è indicato come “non verificato”. Gli errori restano possibili: se ne trovi uno, segnalamelo.</p></div><div><h3>Correzioni</h3><p>Se qualcosa è sbagliato o non aggiornato, scrivimi con il <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">modulo di feedback</a>. Controllo la fonte, correggo i dati e registro ogni modifica rilevante a un punteggio, un giudizio o un’indicazione, con data e fonte, in <a href="#new/week">Ultima revisione</a>.</p><h3 style="margin-top:18px">Leggi, norme e certificazioni</h3><p>Questo sito riassume e rimanda alle fonti; non sostituisce i testi ufficiali, gli enti di certificazione accreditati, i formatori o una consulenza professionale. Prima di agire su un tema di legge o di certificazione, controlla la fonte ufficiale aggiornata: regole e requisiti cambiano.</p></div></div></div>
-    <div class="panel" data-sub="privacy" hidden><div class="method"><div><h3>Chi lo realizza</h3><p>Mahsa Moradian, che sta costruendo la sua carriera verso il BIM data management in Italia. È un progetto indipendente e gratuito: nessun produttore lo sponsorizza, e i link a corsi e strumenti sono link normali, non di affiliazione.</p><h3 style="margin-top:18px">Come è fatto</h3><p>La ricerca è svolta con l’aiuto di un assistente AI. I dati sono controllati sulla fonte indicata accanto ogni volta che è possibile; ciò che non è stato possibile verificare è indicato come “non verificato”. Gli errori restano possibili. Punteggi e pesi per ruolo sono valutazioni dell’autrice, secondo il metodo in <a href="#ref/method">Come si decidono i giudizi</a>. Il sito viene rivisto ogni due settimane; la data dell’ultima revisione è nella pagina iniziale.</p></div><div><h3>Privacy</h3><p><b>Le visite</b> sono contate con <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, che dichiara di non usare cookie e di non tracciare i visitatori con identificativi univoci. Registra quale pagina o scheda viene aperta e poche azioni, come cambiare lingua, iniziare un percorso, finire una competenza o copiare una riga per il CV, non le tue scelte.</p><p><b>I caratteri</b> (Inter e Space Grotesk) sono serviti da questo sito: aprire una pagina non invia richieste a Google o ad altri servizi di font.</p><p><b>Ruolo, livello e obiettivo, il tuo percorso e i passi che segni, le competenze segnate come note, e le competenze e i corsi che salvi</b>, restano solo nel tuo browser, così il sito li ricorda la volta successiva. Non vengono inviati da nessuna parte. Un link o un’email creati da “Salvati” contengono solo i nomi degli elementi salvati. Il link del tuo percorso contiene ruolo, livello, obiettivo, competenze, passi segnati e lista dei salvati, non il tuo nome o la tua email; aprirlo non invia questi dati al sito, ma chi riceve il link può vederli.</p><p id="nlPrivacy" hidden><b>Newsletter.</b> Se ti iscrivi, Mahsa Moradian (titolare del trattamento, <a href="mailto:newsletter@biviobim.com">newsletter@biviobim.com</a>) usa il tuo indirizzo email solo per inviarti la newsletter, sulla base del tuo consenso (art. 6, par. 1, lett. a, GDPR). L’iscrizione vale solo dopo il clic sul link nell’email di conferma. L’indirizzo, la data e la prova del consenso sono conservati da <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo</a>, il servizio che invia le email; non sono venduti né usati per altro. Brevo conta aperture e clic come totali; non controllo che cosa apri o clicchi tu personalmente. Puoi revocare il consenso in ogni momento con il link presente in ogni email; l’indirizzo resta poi solo per non scriverti più, finché non ne chiedi la cancellazione. Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati scrivendo all’indirizzo qui sopra e puoi presentare un reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p><p><b>Il feedback</b> passa da un modulo Google. Le risposte sono conservate da Google e lette solo dall’autrice. L’email è facoltativa.</p><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Contatti e feedback</a></p></div></div></div>
+    <div class="panel" data-sub="privacy" hidden><div class="method"><div><h3>Chi lo realizza</h3><p>Mahsa Moradian, che sta costruendo la sua carriera verso il BIM data management in Italia. È un progetto indipendente e gratuito: nessun produttore lo sponsorizza, e i link a corsi e strumenti sono link normali, non di affiliazione.</p><h3 style="margin-top:18px">Come è fatto</h3><p>La ricerca è svolta con l’aiuto di un assistente AI. I dati sono controllati sulla fonte indicata accanto ogni volta che è possibile; ciò che non è stato possibile verificare è indicato come “non verificato”. Gli errori restano possibili. Punteggi e pesi per ruolo sono valutazioni dell’autrice, secondo il metodo in <a href="#ref/method">Come si decidono i giudizi</a>. Il sito viene rivisto ogni due settimane; la data dell’ultima revisione è nella pagina iniziale.</p></div><div><h3>Privacy</h3><p><b>Le visite</b> sono contate con <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, che dichiara di non usare cookie e di non tracciare i visitatori con identificativi univoci. Registra quale pagina o scheda viene aperta e poche azioni, come cambiare lingua, iniziare un percorso, finire una competenza o copiare una riga per il CV, non le tue scelte.</p><p><b>I caratteri</b> (Inter e Space Grotesk) sono serviti da questo sito: aprire una pagina non invia richieste a Google o ad altri servizi di font.</p><p><b>Ruolo, livello e obiettivo, il tuo percorso e i passi che segni, le competenze segnate come note, le competenze e i corsi che salvi, e se hai chiuso l’invito alla newsletter</b>, restano solo nel tuo browser, così il sito li ricorda la volta successiva. Non vengono inviati da nessuna parte. Un link o un’email creati da “Salvati” contengono solo i nomi degli elementi salvati. Il link del tuo percorso contiene ruolo, livello, obiettivo, competenze, passi segnati e lista dei salvati, non il tuo nome o la tua email; aprirlo non invia questi dati al sito, ma chi riceve il link può vederli.</p><p id="nlPrivacy" hidden><b>Newsletter.</b> Se ti iscrivi, Mahsa Moradian (titolare del trattamento, <a href="mailto:newsletter@biviobim.com">newsletter@biviobim.com</a>) usa il tuo indirizzo email solo per inviarti la newsletter, sulla base del tuo consenso (art. 6, par. 1, lett. a, GDPR). L’iscrizione vale solo dopo il clic sul link nell’email di conferma. L’indirizzo, la data e la prova del consenso sono conservati da <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo</a>, il servizio che invia le email; non sono venduti né usati per altro. Brevo conta aperture e clic come totali; non controllo che cosa apri o clicchi tu personalmente. Puoi revocare il consenso in ogni momento con il link presente in ogni email; l’indirizzo resta poi solo per non scriverti più, finché non ne chiedi la cancellazione. Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati scrivendo all’indirizzo qui sopra e puoi presentare un reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p><p><b>Il feedback</b> passa da un modulo Google. Le risposte sono conservate da Google e lette solo dall’autrice. L’email è facoltativa.</p><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Contatti e feedback</a></p></div></div></div>
   </div>
 </section>
 </main>
@@ -940,7 +969,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-25z"></script>
+<script src="../app.js?v=2026-12-25z2"></script>
 <script src="../game.js?v=2026-12-24c"></script>
 </body>
 </html>
