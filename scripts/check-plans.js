@@ -1,9 +1,11 @@
 // Builds every plan with the real code of app.js and checks that the verdicts, the prerequisites and the roadmap agree.
 const {load, data} = require('./plan-harness.js');
-const {plans, DEF, KNOW, MEP_SYS} = load();
+const {plans, DEF, KNOW, RESULT, OUTPUT_SENIOR, CV_SENIOR, MEP_SYS} = load();
 const errors = [];
 for (const t of data.topics) if (!DEF[t.id] || DEF[t.id].length !== 2 || DEF[t.id].some(x => !x)) errors.push(`${t.id}: a one-line definition in English and Italian is needed (DEF in app.js)`);
 for (const t of data.topics) if (!KNOW[t.id] || KNOW[t.id].length !== 2 || KNOW[t.id].some(x => !x)) errors.push(`${t.id}: a practical test in English and Italian is needed (KNOW in app.js)`);
+for (const t of data.topics) if (!RESULT[t.id] || RESULT[t.id].length !== 4 || RESULT[t.id].some(x => !x)) errors.push(`${t.id}: a CV line and a practice question in English and Italian are needed (RESULT in app.js)`);
+for (const id of Object.keys(OUTPUT_SENIOR)) if (!CV_SENIOR[id] || CV_SENIOR[id].length !== 2) errors.push(`${id}: the senior exercise needs its own CV line (CV_SENIOR in app.js)`);
 for (const [k, s] of Object.entries(MEP_SYS)) for (const f of ['l','next','out','test','par','ope']) if (!s[f] || s[f].length !== 2 || s[f].some(x => !x)) errors.push(`MEP system ${k}: ${f} is needed in English and Italian`);
 for (const {k, list, ids, needs} of plans){
   const now = list.filter(t => t.v === 'Learn now');
