@@ -10,6 +10,7 @@ const crypto = require('node:crypto');
 const {italianHome} = require('./italian-home.js');
 const {beginnerPage} = require('./beginner-page.js');
 const {consultingPage} = require('./consulting-page.js');
+const {anasPage} = require('./anas-page.js');
 
 const root = path.resolve(__dirname, '..');
 const BASE = 'https://biviobim.com/';
@@ -70,6 +71,8 @@ const PAGES = [
    h1:{en:'BIM obligation in Italian public works (art. 43): what to know', it:'Obbligo BIM negli appalti pubblici (art. 43): cosa sapere'}},
   {key:'coord', type:'role', role:'coord', en:'bim-coordinator-italy', it:'it/bim-coordinator', short:{en:'BIM coordinator in Italy', it:'BIM coordinator in Italia'}},
   {key:'consulting', type:'consulting', en:'bim-consultant-italy', it:'it/consulente-bim', short:{en:'BIM consultant in Italy', it:'Consulente BIM'}},
+  // linkedFrom: listed under "Other guides" only on these pages, so that the lists stay short
+  {key:'anas', type:'anas', en:'bim-example-anas', it:'it/esempio-bim-anas', linkedFrom:['cde'], short:{en:'Example: how Anas asks for BIM', it:'Esempio: come Anas chiede il BIM'}},
   {key:'jobs', type:'jobs', en:'bim-jobs-italy', it:'it/lavoro-bim', short:{en:'What Italian BIM employers ask for', it:'Cosa chiedono gli annunci BIM'}}
 ];
 const pageFor = id => PAGES.find(p => p.type === 'topic' && p.id === id);
@@ -139,7 +142,7 @@ function shell({lang, page, title, desc, h1, lead, body, modified, planCard = tr
   const otherUrl = BASE + page[other] + '/';
   const home = '../'; // the home page in the same language: / or /it/
   const up = lang === 'it' ? '../../' : '../';
-  const guides = PAGES.filter(p => p !== page).map(p => `<a href="${up}${p[lang]}/">${esc(p.short[lang])}</a>`).join('');
+  const guides = PAGES.filter(p => p !== page && (!p.linkedFrom || p.linkedFrom.includes(page.key))).map(p => `<a href="${up}${p[lang]}/">${esc(p.short[lang])}</a>`).join('');
   const ld = {"@context":"https://schema.org","@type":"Article",headline:h1,description:desc,inLanguage:lang,dateModified:modified,url,
     author:{"@type":"Person",name:"Mahsa Moradian"},publisher:{"@type":"Person",name:"Mahsa Moradian"},isPartOf:{"@type":"WebSite",name:"Bivio BIM",url:BASE}};
   return `<!doctype html>
@@ -213,7 +216,8 @@ function topicPage(page, lang){
   const body = `
 <div class="card"><h2>${l.tr('What it is','Che cos’è')}</h2><p>${esc(intro ? intro[lang] : '')}</p></div>
 <div class="card"><h2>${l.tr('Current status','Stato attuale')}</h2><p>${esc(status)}</p><p class="small muted">${l.tr('Latest source','Fonte più recente')}: ${esc(l.date(t.sourceDate))} · ${l.tr('reviewed','revisione')} ${esc(l.date(t.reviewed))}</p></div>
-<div class="card"><h2>${l.tr('Next step','Prossimo passo')}</h2><p>${esc(next)}</p></div>
+<div class="card"><h2>${l.tr('Next step','Prossimo passo')}</h2><p>${esc(next)}</p></div>${page.key === 'cde' ? `
+<div class="card"><h2>${l.tr('See it in a real case','Guardalo in un caso reale')}</h2><p>${l.tr('How Anas, which manages about 32,000 km of roads, uses a CDE from the tender to the finished work.','Come Anas, che gestisce circa 32.000 km di strade, usa l’ACDat dalla gara all’opera finita.')} <a href="${lang === 'it' ? '../../it/esempio-bim-anas' : '../bim-example-anas'}/">${l.tr('Read the example','Leggi l’esempio')}</a></p></div>` : ''}
 <div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><p class="small muted">${l.tr('For a mid-level professional. For the BIM data manager, data skills (QA/QC, Power BI, SQL, Python, Dynamo) get +3 and at most 2 standards or laws are “Learn now”, as on the site. On the site the verdict also changes with your level and with the skills you already know.','Per un profilo di livello intermedio. Per il BIM data manager le competenze sui dati (QA/QC, Power BI, SQL, Python, Dynamo) hanno +3 e al massimo 2 norme o leggi sono “Da imparare ora”, come sul sito. Sul sito il giudizio cambia anche con il tuo livello e con le competenze che conosci già.')}</p><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="small muted">${l.tr('Why:','Perché:')}</p><ul class="facts small"><li>${l.tr('Job demand in Italy','Domanda di lavoro in Italia')}: ${t.demandBasis === 'unmeasured' ? l.tr('not measured, counted as low','non misurata, contata come bassa') : esc(l.dw(t.demand))} (${t.demand} ${l.tr('of','su')} 5)</li><li>${l.tr('Legal weight','Peso normativo')}: ${{law:l.tr('named in Italian public-works law','citata nelle norme italiane sui lavori pubblici'), docs:l.tr('in official documents','in documenti ufficiali'), none:l.tr('none found','nessuno trovato')}[t.legal]}</li><li>${l.tr('How settled','Quanto è consolidata')}: ${esc(l.mw(t.maturity))}</li><li>${l.tr('Time to working level','Tempo per un livello operativo')}: ${esc(l.ew(t.effort))}</li><li>${l.tr('Evidence','Evidenze')}: ${esc(l.evw(t.evidence))}</li>${job}</ul></div>
 ${(() => { const ce = (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes(t.id)); return ce.length ? `<div class="card"><h2>${l.tr('Certification bodies (not courses)','Enti di certificazione (non corsi)')}</h2><p class="small muted">${l.tr('Official pages about role certification. Check the current requirements there before you apply.','Pagine ufficiali sulla certificazione dei ruoli. Prima di candidarti controlla lì i requisiti aggiornati.')}</p><ul class="src">${ce.map(c => `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a> <span class="small muted">(${esc(c.provider)}${c.accreditor ? l.tr(': accreditation body; it accredits the certification bodies and does not certify people',': ente di accreditamento; accredita gli enti di certificazione e non certifica le persone') : ''})</span></li>`).join('')}</ul></div>` : ''; })()}
@@ -285,6 +289,9 @@ const introPage = (page, lang) => beginnerPage({page, lang, l: L(lang), jobs: JO
 // work in BIM without modelling all day
 const consultPage = (page, lang) => consultingPage({page, lang, l: L(lang), jobs: JOBS, topics: T, problems, shell, changed, esc});
 
+// a large client's method, from public documents
+const examplePage = (page, lang) => anasPage({page, lang, l: L(lang), shell, changed, esc});
+
 // ---- consistency with app.js (Italian topic names) ----
 const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const m = /const TOPIC_IT = (\{[^\n]*?\});/.exec(appJs);
@@ -293,7 +300,7 @@ else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(IT.topicNames)) pro
 
 // ---- build ----
 const out = {};
-for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = ({topic: topicPage, role: rolePage, jobs: jobsPage, beginner: introPage, consulting: consultPage})[p.type](p, lang);
+for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = ({topic: topicPage, role: rolePage, jobs: jobsPage, beginner: introPage, consulting: consultPage, anas: examplePage})[p.type](p, lang);
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const homeAlt = {en: BASE, it: BASE + 'it/'};
 for (const [l, u] of [...Object.entries(homeAlt), ['x-default', BASE]]) if (!indexHtml.includes(`<link rel="alternate" hreflang="${l}" href="${u}">`)) problems.push(`index.html: the hreflang link for "${l}" must be ${u}`);

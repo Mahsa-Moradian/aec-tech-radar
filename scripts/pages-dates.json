@@ -54,5 +54,13 @@
  "it/consulente-bim": {
   "hash": "3c2d3a10b4395c3d",
   "date": "2026-12-23"
+ },
+ "bim-example-anas": {
+  "hash": "ad02d8c9907151d8",
+  "date": "2026-12-23"
+ },
+ "it/esempio-bim-anas": {
+  "hash": "230c4d967e7f71f7",
+  "date": "2026-12-23"
  }
 }
