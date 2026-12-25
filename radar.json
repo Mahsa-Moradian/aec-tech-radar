@@ -1732,6 +1732,35 @@
  "changes": [
   {
    "date": "2026-12-25",
+   "topic": "First courses, and plans for coordinators and specialists",
+   "kind": "Correction",
+   "text": "UNI 11337: the paid exam preparation course is now suggested only for the certification goal, and not to junior coordinators and managers, who probably cannot take that exam yet. Everyone else starts with a free guide by UNI. AutoCAD now starts with a free Autodesk guide instead of a 100-hour course. New first courses also for Advanced Revit, information documents and CDE. Coordinators at mid and senior level now have Solibri in the plan, and mid-level specialists have Advanced Revit.",
+   "effect": "Courses and some plans",
+   "roles": [
+    "spec",
+    "coord"
+   ],
+   "topics": [
+    "uni11337",
+    "autocad",
+    "revit",
+    "infoplans",
+    "cde",
+    "solibri"
+   ],
+   "source": [
+    "Bivio BIM method",
+    "https://biviobim.com/#ref/method"
+   ],
+   "it": {
+    "src": "46f02177ac1f",
+    "topic": "Primi corsi e piani per coordinator e specialist",
+    "text": "UNI 11337: il corso a pagamento di preparazione all’esame è ora consigliato solo per l’obiettivo certificazione, e non a coordinator e manager junior, che probabilmente non possono ancora sostenere quell’esame. Tutti gli altri iniziano da una guida gratuita di UNI. AutoCAD ora inizia da una guida gratuita di Autodesk invece che da un corso di 100 ore. Nuovi primi corsi anche per Revit avanzato, documenti informativi e ACDat (CDE). I coordinator di livello intermedio e senior ora hanno Solibri nel piano, e gli specialist di livello intermedio hanno Revit avanzato.",
+    "effect": "Corsi e alcuni piani"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "New guide: the BIM consultant",
    "kind": "Update",
    "topics": [
@@ -2669,7 +2698,8 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "until": "2027-03-24"
+   "until": "2027-03-24",
+   "examPrep": true
   },
   {
    "topics": [
@@ -2873,7 +2903,10 @@
     "url": "https://www.udemy.com/course/bim-iso-19650-information-management-masterclass-from-zero/",
     "checked": "2026-12-21"
    },
-   "kind": "course"
+   "kind": "course",
+   "startFor": [
+    "cde"
+   ]
   },
   {
    "topics": [
@@ -3044,7 +3077,10 @@
    "rating": 4.6,
    "ratingCount": 40,
    "kind": "course",
-   "for": "senior"
+   "for": "senior",
+   "startFor": [
+    "revit"
+   ]
   },
   {
    "topics": [
@@ -3451,7 +3487,10 @@
    "url": "https://iqua.it/formazione/formazione-bim/gestione-informativa-dei-dati",
    "cost": "€120 + VAT",
    "lang": "IT",
-   "notes": "8 h online, on demand. D.Lgs. 36/2023 and Annex I.9, capitolato informativo, oGI and pGI, ACDat, model validation. For BIM professionals; does not cover modelling."
+   "notes": "8 h online, on demand. D.Lgs. 36/2023 and Annex I.9, capitolato informativo, oGI and pGI, ACDat, model validation. For BIM professionals; does not cover modelling.",
+   "startFor": [
+    "infoplans"
+   ]
   },
   {
    "checked": "2026-12-23",
@@ -3735,7 +3774,10 @@
    "rating": null,
    "ratingCount": null,
    "kind": "guide",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "startFor": [
+    "autocad"
+   ]
   },
   {
    "topics": [
@@ -3868,6 +3910,24 @@
    "softwareCo": "vendor",
    "notFirst": true,
    "length": "30 min"
+  },
+  {
+   "topics": [
+    "uni11337"
+   ],
+   "name": "Guida alla serie UNI 11337 (BIM)",
+   "provider": "UNI (on LavoriPubblici.it)",
+   "url": "https://www.lavoripubblici.it/documenti2024/lvpb1/guida-serie-uni-11337-bim.pdf",
+   "cost": "Free",
+   "lang": "IT",
+   "notes": "Guide of about 32 pages by the UNI subcommittee for BIM, March 2024. Explains Parts 1 to 7, with the four roles of Part 7, and the link with D.Lgs. 36/2023. It is older than D.Lgs. 209/2024, UNI 11337-8:2026 and the draft of the new Part 7.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide",
+   "startFor": [
+    "uni11337"
+   ]
   }
  ],
  "tools": [
