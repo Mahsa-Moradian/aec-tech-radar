@@ -94,6 +94,11 @@ for (const topic of data.topics || []){
 for (const change of data.changes || []){
   if (!/^20\d{2}-\d{2}-\d{2}$/.test(change.date)) errors.push(`change with invalid date: ${change.date}`);
   for (const field of ['topic','kind','text','effect']) if (!change[field]) errors.push(`change missing ${field}`);
+  // who the change is for: returning visitors see only the changes for their skills or their role
+  const n = `change ${change.date} ${change.topic}`, known = new Set(data.topics.map(t => t.id)), roles = ['mod-arc','mod-str','mod-mep','spec','coord','mgr','cde','dm'];
+  if (change.date >= '2026-12-25' && !Array.isArray(change.topics)) errors.push(`${n}: "topics" is needed, a list of the skills it affects (empty if it is not about single skills)`);
+  for (const id of change.topics || []) if (!known.has(id)) errors.push(`${n}: unknown topic ${id}`);
+  if (change.roles !== undefined && change.roles !== 'all' && !(Array.isArray(change.roles) && change.roles.length && change.roles.every(r => roles.includes(r)))) errors.push(`${n}: roles must be "all" or a list of role codes`);
 }
 
 
