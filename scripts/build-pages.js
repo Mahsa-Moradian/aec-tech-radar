@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const {italianHome} = require('./italian-home.js');
+const {beginnerPage} = require('./beginner-page.js');
 
 const root = path.resolve(__dirname, '..');
 const BASE = 'https://biviobim.com/';
@@ -57,6 +58,7 @@ function changed(id, key){
 
 // ---- pages ----
 const PAGES = [
+  {key:'beginner', type:'beginner', en:'what-is-bim', it:'it/cos-e-il-bim', short:{en:'New to BIM?', it:'Cos’è il BIM'}},
   {key:'iso19650', type:'topic', id:'iso19650', en:'iso-19650', it:'it/iso-19650', short:{en:'ISO 19650', it:'ISO 19650'},
    h1:{en:'ISO 19650 in Italy: status, next step and who should learn it', it:'ISO 19650: stato attuale, cosa studiare e per quali ruoli BIM'}},
   {key:'uni11337', type:'topic', id:'uni11337', en:'uni-11337', it:'it/uni-11337', short:{en:'UNI 11337', it:'UNI 11337'},
@@ -128,7 +130,7 @@ ul.courses .m{display:block;font-size:14px;color:var(--soft)}
 .guides{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
 footer{border-top:1px solid var(--line);margin-top:28px}footer .wrap{font-size:14px;color:var(--soft)}`;
 
-function shell({lang, page, title, desc, h1, lead, body, modified}){
+function shell({lang, page, title, desc, h1, lead, body, modified, planCard = true}){
   const l = L(lang);
   const url = BASE + page[lang] + '/';
   const other = lang === 'it' ? 'en' : 'it';
@@ -173,7 +175,7 @@ function shell({lang, page, title, desc, h1, lead, body, modified}){
 <h1>${esc(h1)}</h1>
 <p class="lead">${lead}</p>
 ${body}
-<div class="card"><h2>${l.tr('Get a plan for your role','Ottieni un piano per il tuo ruolo')}</h2><p>${l.tr('Choose your role, level and goal on Bivio BIM to get a scored list of skills, a 9-month roadmap and courses. Free, no sign-up.','Scegli ruolo, livello e obiettivo su Bivio BIM per avere un elenco di competenze con giudizio, una roadmap di 9 mesi e i corsi. Gratuito, senza registrazione.')}</p><p><a class="cta" href="${home}">${l.tr('Make my learning plan','Crea il mio piano di studio')}</a></p></div>
+${planCard ? `<div class="card"><h2>${l.tr('Get a plan for your role','Ottieni un piano per il tuo ruolo')}</h2><p>${l.tr('Choose your role, level and goal on Bivio BIM to get a scored list of skills, a 9-month roadmap and courses. Free, no sign-up.','Scegli ruolo, livello e obiettivo su Bivio BIM per avere un elenco di competenze con giudizio, una roadmap di 9 mesi e i corsi. Gratuito, senza registrazione.')}</p><p><a class="cta" href="${home}">${l.tr('Make my learning plan','Crea il mio piano di studio')}</a></p></div>` : ''}
 <div class="card"><h2>${l.tr('Other guides','Altre guide')}</h2><div class="guides">${guides}</div></div>
 </main>
 <footer><div class="wrap">Bivio BIM · ${l.tr('by','di')} Mahsa Moradian · ${l.tr('last review','ultima revisione')} ${esc(l.date(data.lastReview))} · <a href="../#about">${l.tr('about','chi sono')}</a> · <a href="../#about/privacy">privacy</a><br>${l.tr('Verdicts are the author’s judgment using a published method; facts link to their sources, and anything that could not be checked says “not verified”.','I giudizi sono valutazioni dell’autrice secondo un metodo pubblicato; i fatti rimandano alle fonti, e ciò che non è stato possibile verificare è indicato come “non verificato”.')} <a href="../#ref/method">${l.tr('How verdicts are decided','Come si decidono i giudizi')}</a></div></footer>
@@ -269,10 +271,14 @@ function jobsPage(page, lang){
 <div class="card"><h2>${l.tr('Standards, documents and data environment','Norme, documenti e ambiente dati')}</h2><p class="small muted">${l.tr(`Adverts that name each one, out of those checked for it.`,`Annunci che citano ciascuna voce, su quelli controllati per quella voce.`)}</p>${bars('method')}</div>
 <div class="card"><h2>${l.tr('Experience asked','Esperienza richiesta')}</h2><p>${l.tr(`${stated} of ${n} adverts state a minimum: ${Y['1-2']} ask for 1–2 years, ${Y['3-4']} for 3–4 years and ${Y['5+']} for 5 or more. The other ${Y.none} give no number, which does not mean that they accept beginners.`,`${stated} annunci su ${n} indicano un minimo: ${Y['1-2']} chiedono 1–2 anni, ${Y['3-4']} chiedono 3–4 anni e ${Y['5+']} ne chiedono 5 o più. Gli altri ${Y.none} non danno un numero, ma questo non significa che accettino chi è alle prime armi.`)}</p></div>
 <div class="card"><h2>${l.tr('What is in the sample','Che cosa contiene il campione')}</h2><h3>${l.tr('Discipline','Disciplina')}</h3>${list(J.disciplines)}<h3>${l.tr('Level, from the job title','Livello, dal titolo dell’annuncio')}</h3>${list(J.seniority)}<h3>${l.tr('Region','Regione')}</h3><p class="small muted">${l.tr('An advert with several cities counts in each region.','Un annuncio con più città conta in ogni regione.')}</p>${list(J.regions.filter(x => x.n > 1))}${J.regions.some(x => x.n === 1) ? `<p class="small">${l.tr('One advert each: ','Un annuncio ciascuna: ')}${esc(J.regions.filter(x => x.n === 1).map(x => x[lang]).join(', '))}.</p>` : ''}</div>
-<div class="card"><h2>${l.tr('How the count works','Come funziona il conteggio')}</h2><ul class="facts"><li>${l.tr('An AI assistant finds and reads the adverts and fills in the table, so a reading mistake is possible. If you see one, tell me with the feedback form.','Un assistente AI trova e legge gli annunci e compila la tabella, quindi un errore di lettura è possibile. Se ne vedi uno, segnalamelo con il modulo di feedback.')}</li><li>${l.tr(`Each advert was open, or looked open, when it was read. ${J.left.unconfirmed} more could not be confirmed as open and are left out, with ${J.left.closed} that had closed.`,`Ogni annuncio era aperto, o sembrava aperto, quando è stato letto. Altri ${J.left.unconfirmed} non sono stati confermati come aperti e sono esclusi, insieme a ${J.left.closed} già chiusi.`)}</li><li>${l.tr(`Only adverts read in the last ${J.windowDays} days count, and none published more than a year ago (left out: ${J.left.stale}). Some pages show no date, so a few may still be old.`,`Contano solo gli annunci letti negli ultimi ${J.windowDays} giorni e nessuno pubblicato da più di un anno (esclusi: ${J.left.stale}). Alcune pagine non mostrano una data, quindi qualcuno potrebbe essere vecchio.`)}</li><li>${l.tr('A skill counts once per advert when the text names it, as a requirement or as a plus. If an advert does not name it, that does not mean the job never needs it.','Una competenza conta una volta per annuncio quando il testo la cita, come requisito o come titolo preferenziale. Se un annuncio non la cita, non significa che quel lavoro non la richieda.')}</li>${hidden.length ? `<li>${l.tr(`Left out until more adverts are checked for it: ${hidden.map(s => s.en).join(', ')}.`,`Escluse finché non saranno controllate in più annunci: ${hidden.map(s => s.it).join(', ')}.`)}</li>` : ''}<li>${l.tr('The same role at the same employer counts once.','Lo stesso ruolo nella stessa azienda conta una volta.')}</li><li>${l.tr('These counts do not change the scores in the radar, which use a separate sample of LinkedIn adverts.','Questi conteggi non modificano i punteggi del radar, che usano un campione separato di annunci LinkedIn.')}</li></ul></div>
+<div class="card"><h2>${l.tr('How the count works','Come funziona il conteggio')}</h2><ul class="facts"><li>${l.tr('An AI assistant finds and reads the adverts and fills in the table, so a reading mistake is possible. If you see one, tell me with the feedback form.','Un assistente AI trova e legge gli annunci e compila la tabella, quindi un errore di lettura è possibile. Se ne vedi uno, segnalamelo con il modulo di feedback.')}</li><li>${l.tr(`Each advert was open, or looked open, when it was read. ${J.left.unconfirmed} more could not be confirmed as open and are left out, with ${J.left.closed} that had closed.`,`Ogni annuncio era aperto, o sembrava aperto, quando è stato letto. Altri ${J.left.unconfirmed} non sono stati confermati come aperti e sono esclusi, insieme a ${J.left.closed} già chiusi.`)}</li><li>${l.tr(`Only adverts read in the last ${J.windowDays} days count, and none published more than a year ago (left out: ${J.left.stale}). Some pages show no date, so a few may still be old.`,`Contano solo gli annunci letti negli ultimi ${J.windowDays} giorni e nessuno pubblicato da più di un anno (esclusi: ${J.left.stale}). Alcune pagine non mostrano una data, quindi qualcuno potrebbe essere vecchio.`)}</li><li>${l.tr('A skill counts once per advert when the text names it, as a requirement or as a plus. If an advert does not name it, that does not mean the job never needs it.','Una competenza conta una volta per annuncio quando il testo la cita, come requisito o come titolo preferenziale. Se un annuncio non la cita, non significa che quel lavoro non la richieda.')}</li>${hidden.length ? `<li>${l.tr(`Left out until more adverts are checked for it: ${hidden.map(s => s.en).join(', ')}.`,`Escluse finché non saranno controllate in più annunci: ${hidden.map(s => s.it).join(', ')}.`)}</li>` : ''}<li>${l.tr('The same role at the same employer counts once.','Lo stesso ruolo nella stessa azienda conta una volta.')}</li><li>${l.tr('The job demand scores in the radar use a dated copy of these counts. An update here does not change the scores by itself.','I punteggi della domanda di lavoro nel radar usano una copia datata di questi conteggi. Un aggiornamento qui non cambia da solo i punteggi.')}</li></ul></div>
 <div class="card"><details><summary>${l.tr(`The ${n} adverts counted`,`I ${n} annunci contati`)}</summary><p class="small muted">${l.tr(`${J.employers} named employers${J.unnamed ? `; ${J.unnamed} advert${J.unnamed > 1 ? 's' : ''} without the employer’s name` : ''}. An advert may have closed since it was read. A link here is not a recommendation.`,`${J.employers} aziende indicate${J.unnamed ? `; ${J.unnamed} ${J.unnamed > 1 ? 'annunci' : 'annuncio'} senza il nome dell’azienda` : ''}. Un annuncio può essere stato chiuso dopo la lettura. Un link qui non è una raccomandazione. I titoli sono in inglese, come nel registro.`)}</p><ul class="courses">${li}</ul></details></div>`;
   return shell({lang, page, title, desc, h1, lead, body, modified: J.updated});
 }
+
+// for people who do not know BIM yet
+const lawHash = crypto.createHash('sha256').update(T.art43.status + '\n' + T.art43.next).digest('hex').slice(0, 12);
+const introPage = (page, lang) => beginnerPage({page, lang, l: L(lang), jobs: JOBS, lawHash, problems, shell, changed, esc});
 
 // ---- consistency with app.js (Italian topic names) ----
 const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
@@ -282,7 +288,7 @@ else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(IT.topicNames)) pro
 
 // ---- build ----
 const out = {};
-for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = ({topic: topicPage, role: rolePage, jobs: jobsPage})[p.type](p, lang);
+for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = ({topic: topicPage, role: rolePage, jobs: jobsPage, beginner: introPage})[p.type](p, lang);
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const homeAlt = {en: BASE, it: BASE + 'it/'};
 for (const [l, u] of [...Object.entries(homeAlt), ['x-default', BASE]]) if (!indexHtml.includes(`<link rel="alternate" hreflang="${l}" href="${u}">`)) problems.push(`index.html: the hreflang link for "${l}" must be ${u}`);
