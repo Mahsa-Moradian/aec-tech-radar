@@ -577,7 +577,7 @@ main .band{padding-top:16px}
 .route a:hover,.route a:focus-visible{color:var(--accent);text-decoration:underline}
 .route .todo::before{background:var(--panel);border:3px solid var(--accent);z-index:1}
 /* My road: the plan as a route with steps to tick, 24 Dec 2026 */
-#roadMsg:empty{display:none}
+#roadMsg:empty,#planMsg:empty,#mineKnown:empty{display:none}
 #roadBar progress{appearance:none;display:block;width:100%;height:10px;margin:12px 0 6px;border:0;border-radius:6px;overflow:hidden;background:var(--line)}
 #roadBar progress::-webkit-progress-bar{background:var(--line)}#roadBar progress::-webkit-progress-value{background:var(--accent)}#roadBar progress::-moz-progress-bar{background:var(--accent)}
 #roadBar p{margin:0}
@@ -590,10 +590,18 @@ main .band{padding-top:16px}
 .road .rn{font-weight:600}.road .cn{flex:none;display:inline-flex;align-items:center;gap:5px}.road .cn .ic,.route .cn .ic{color:var(--accent)}
 .road details>p{margin:0 0 4px}
 .road details a{color:var(--accent);text-decoration:underline}
-.rstep{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);margin-top:8px}
-.rstep+.rstep{margin-top:0}
-.rstep input{width:24px;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}
-.rstep label{font-weight:600;cursor:pointer}.rstep p{margin:2px 0 0;font-size:14px}
+/* the to-do list: one tick per skill */
+#v-mine h2:focus{outline:none}.mlinks{margin:-6px 0 18px}
+#todoList .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#todoList h3{margin:0;font-size:18px}
+.todoitem{display:grid!important;grid-template-columns:26px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.todoitem input{width:26px;height:26px;margin:0;accent-color:var(--accent);cursor:pointer}
+.todoitem label{display:block;font-weight:600;cursor:pointer}.todoitem.done label{color:var(--soft)}
+.todoitem>div{display:flex;flex-wrap:wrap;gap:0 20px;align-items:flex-start}.todoitem label{flex:1 1 100%}
+#todoList .todoitem details{border:0;padding:0;margin:0}#todoList .todoitem details[open]{flex:1 1 100%;order:2}
+#todoList .todoitem summary{display:list-item;list-style:disclosure-closed inside;min-height:0;padding:10px 0 4px;font-size:14px;color:var(--accent)}#todoList .todoitem details[open] summary{list-style-type:disclosure-open}
+.todoitem .linkbtn{font-size:14px}.todoitem>div>.linkbtn{padding:10px 0 4px}
+.todohow{margin:4px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px}.todoitem .gives{margin:6px 0 0}
+#mineKnown p{margin:10px 0 0}#mineKnown ul{margin:4px 0 0;padding-left:18px}
 .rbox{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
 .rbox.next{background:var(--a2);border-color:transparent}
 .rbox p{margin:8px 0 0}.rbox .btn{border:0;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}.rbox .sactions{margin:12px 0 0}.rbox>.linkbtn{margin-top:12px}
@@ -613,15 +621,14 @@ main .band{padding-top:16px}
 #toast:empty{padding:0;box-shadow:none}#toast span{display:inline-flex;align-items:center;gap:8px}#toast a{color:inherit;font-weight:600}
 #roadNote .simport{padding:16px 20px}#roadNote p,#roadNote .sactions{margin:0}
 /* what a finished skill gives back, 25 Dec 2026 */
-.jobline,.gsoon{display:flex;gap:8px;align-items:flex-start}.road details .jobline{margin:8px 0 10px}.jobline .ic,.gsoon .ic{color:var(--accent);margin-top:3px}
-.road details .gsoon{margin:0;padding:12px 0;border-top:1px solid var(--line);color:var(--soft)}
+.jobline{display:flex;gap:8px;align-items:flex-start}.road details .jobline{margin:8px 0 10px}.jobline .ic{color:var(--accent);margin-top:3px}
 .gives{background:var(--a2);border-radius:10px;padding:14px 16px;margin:0 0 14px}.gives h4{margin:0 0 8px;font:600 16px "Space Grotesk",Inter,sans-serif}
 .gives dl{margin:0;display:grid;gap:2px;font-size:14px}.gives dt{font-weight:600}.gives dd{margin:0 0 8px}.gives dd:last-child{margin:0}
 .cvl{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
 #roadJobs .sactions{margin-top:14px}#roadJobs .cvmore{margin:8px 0 0}#roadJobs .cvmore ul{color:var(--ink)}
 #knowDlg .btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 /* phones: the next step comes before the long list */
-@media(max-width:820px){.roadgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.roadgrid>div{display:contents}.roadgrid>div>*{order:3}#sumTitle,#sumText,#roadBar{order:1}#roadNext,#roadJobs{order:2;margin:14px 0 0}#roadKeep{margin-top:20px}}
+@media(max-width:820px){.roadgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.roadgrid>div{display:contents}.roadgrid>div>*{order:3}#sumTitle,#sumText,#roadBar{order:1}#roadNext,#planSave{order:2;margin:14px 0 0}#roadKeep{margin-top:20px}}
 .rsum{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 #v-start .herob .swords{margin:6px 0 0}
 #v-start .trust{margin-top:22px}
@@ -647,7 +654,7 @@ main .band{padding-top:16px}
 .csame{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
 .needs{margin-top:28px}.needs h2{font-size:22px;margin:0 0 12px}.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ngrid a{display:block;background:var(--a2);border:1px solid transparent;border-radius:14px;padding:18px 20px;color:var(--ink);text-decoration:none}.ngrid a:hover{border-color:var(--accent)}.ngrid a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ngrid a>b{display:block;font:600 18px/1.25 "Space Grotesk",sans-serif;color:var(--accent)}.ngrid a>b::after{content:" →"}.ngrid span{display:block;margin-top:6px;font-size:15px}@media(max-width:820px){.ngrid{grid-template-columns:minmax(0,1fr);gap:10px}.ngrid a{padding:14px 16px}}@media(max-width:640px){.herob .glance,.ngrid a>span{display:none}.ngrid{gap:8px}.ngrid a{padding:13px 16px}}
 #roadNews .sactions{align-items:center}
-@media(max-width:820px){#courseList.byskill{grid-template-columns:minmax(0,1fr)}#roadNews{order:2;margin:14px 0 0}}
+@media(max-width:820px){#courseList.byskill{grid-template-columns:minmax(0,1fr)}#roadNews{margin:14px 0 0}}
 @media(max-width:640px){.sub2{margin-top:10px}}
 /* what changed for a returning visitor, 25 Dec 2026 */
 .since{border:1px solid var(--accent);border-radius:14px;padding:18px 20px;margin:0 0 22px}.since ul{list-style:none;margin:10px 0 0;padding:0}
@@ -783,7 +790,7 @@ main .band{padding-top:16px}
         <li><b>Sources:</b> facts link to their sources. Anything that could not be checked says “not verified”.</li>
         <li><b>Only Italy:</b> laws, certifications and job demand are researched for Italy only.</li>
         <li><b>Updates:</b> the site is reviewed every two weeks. <a href="#new/week">See the latest review</a></li>
-        <li><b>Saving:</b> your choices, your ticks and what you save with ☆ are saved by themselves, in this browser only. <a href="#plan/road">My road</a> gives you a link to continue elsewhere.</li>
+        <li><b>Saving:</b> your choices, your ticks and what you save with ☆ are saved by themselves, in this browser only. <a href="#mine">My to-do list</a> gives you a link to continue elsewhere.</li>
       </ul>
     </details>
     <div class="extras">
@@ -800,18 +807,42 @@ main .band{padding-top:16px}
   </div>
 </section>
 
+<!-- MY TO-DO LIST: the saved plan, 26 Dec 2026 -->
+<section class="view band" id="v-mine" hidden>
+  <div class="wrap">
+    <div class="vhead"><h2 tabindex="-1">My to-do list</h2><p class="profile" id="mineProfile"></p></div>
+    <p class="small mlinks"><a href="#plan/road">The whole plan</a> · <a href="#plan/courses">Courses</a> · <a href="#plan/saved">Saved</a></p>
+    <div id="roadNote"></div>
+    <div id="mineTop"></div>
+    <p class="small" id="roadMsg" role="status" aria-live="polite"></p>
+    <div class="grid2 roadgrid">
+      <div>
+        <div id="roadBar"></div>
+        <ol class="route road" id="todoList"></ol>
+        <div class="small muted" id="mineKnown"></div>
+      </div>
+      <div>
+        <div class="rbox next" id="roadNext"></div>
+        <div class="rbox" id="roadNews" hidden></div>
+        <div class="rbox" id="roadJobs"></div>
+        <div class="rbox" id="roadKeep"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- MY PLAN -->
 <section class="view band" id="v-plan" hidden>
   <div class="wrap">
     <div class="vhead"><h2>My plan</h2><p class="profile" id="profile1"></p></div>
     <nav class="sub" aria-label="My plan">
-      <a href="#plan/road" data-s="road"><span class="lg">My road</span><span class="sm">Road</span></a>
+      <a href="#plan/road" data-s="road"><span class="lg">9-month plan</span><span class="sm">Plan</span></a>
       <a href="#plan/courses" data-s="courses">Courses</a>
       <a href="#plan/saved" data-s="saved">Saved</a>
       <a href="#plan/radar" data-s="more"><span class="lg">More detail</span><span class="sm">More</span></a>
     </nav>
     <div id="moreNav" hidden>
-      <p class="small muted" id="moreText">The same plan, seen in other ways. You do not need these pages to follow your road.</p>
+      <p class="small muted" id="moreText">The same plan, seen in other ways. You do not need these pages to follow your plan.</p>
       <nav class="sub sub2" aria-label="More detail">
         <a href="#plan/radar" data-s="radar"><span class="lg">Skills radar</span><span class="sm">Radar</span></a>
         <a href="#plan/roadmap" data-s="roadmap"><span class="lg">9-month roadmap</span><span class="sm">Roadmap</span></a>
@@ -820,24 +851,18 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="road">
-      <div id="roadNote"></div>
-      <div id="sinceBox"></div>
-      <div id="stdBox"></div>
-      <p class="small" id="roadMsg" role="status" aria-live="polite"></p>
+      <div id="planTop"><div id="sinceBox"></div><div id="stdBox"></div></div>
+      <p class="small" id="planMsg" role="status" aria-live="polite"></p>
       <div class="grid2 roadgrid">
         <div>
-          <h3 id="sumTitle">Your road</h3>
+          <h3 id="sumTitle">Your plan</h3>
           <p class="muted small" id="sumText"></p>
-          <div id="roadBar"></div>
           <ol class="route road" id="topList"></ol>
           <p class="small muted" id="tieNote"></p>
           <p class="small scorehow" id="scoreHow"></p>
         </div>
         <div>
-          <div class="rbox next" id="roadNext"></div>
-          <div class="rbox" id="roadNews" hidden></div>
-          <div class="rbox" id="roadJobs" hidden></div>
-          <div class="rbox" id="roadKeep" hidden></div>
+          <div class="rbox next" id="planSave"></div>
           <h3 id="ovTitle">What is new for you</h3>
           <p class="muted small" id="ovText"></p>
           <div class="newtools" id="ovTools"></div>
@@ -879,7 +904,7 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="saved" hidden>
-      <p class="muted intro">The courses and skills you want to find again, saved with <b>☆ Save</b>. They stay in this browser and are not sent anywhere. The steps you tick are in <a href="#plan/road">My road</a>.</p>
+      <p class="muted intro">The courses and skills you want to find again, saved with <b>☆ Save</b>. They stay in this browser and are not sent anywhere. The skills to tick are in <a href="#mine">my to-do list</a>.</p>
       <div class="sactions" id="savedActions"></div>
       <p class="small" id="savedMsg" role="status" aria-live="polite"></p>
       <div id="savedImport"></div>
@@ -1000,9 +1025,9 @@ main .band{padding-top:16px}
         </div>
         <div>
           <h3>Privacy</h3>
-          <p><b>Visits</b> are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, which states that it uses no cookies and does not track visitors with unique identifiers. It records which page or tab is opened and a few actions, such as changing the language, starting a road, finishing a skill or copying a CV line, not your choices.</p>
+          <p><b>Visits</b> are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, which states that it uses no cookies and does not track visitors with unique identifiers. It records which page or tab is opened and a few actions, such as changing the language, saving a plan, finishing a skill or copying a CV line, not your choices.</p>
           <p><b>Fonts</b> (Inter and Space Grotesk) are served from this site, so opening a page sends no request to Google or other font services.</p>
-          <p><b>Your role, level and goal, your road and the steps you tick, the skills you mark as known, the skills and courses you save, whether you closed the newsletter offer, the date of your last visit and which news was already on the site then</b>, are kept only in your own browser, so the site remembers them next time. They are not sent anywhere. A link or email you make from “Saved” contains only the names of the saved items. The link of your road contains your role, level, goal, skills, ticked steps and saved list, not your name or email; opening it does not send them to the site, but anyone who has the link can see them.</p>
+          <p><b>Your role, level and goal, the plan you save and your ticks, the skills you mark as known, the skills and courses you save, whether you closed the newsletter offer, the date of your last visit and which news was already on the site then</b>, are kept only in your own browser, so the site remembers them next time. They are not sent anywhere. A link or email you make from “Saved” contains only the names of the saved items. The link of your list contains your role, level, goal, skills, ticks and saved items, not your name or email; opening it does not send them to the site, but anyone who has the link can see them.</p>
           <p id="nlPrivacy" hidden><b>Newsletter.</b> If you subscribe, Mahsa Moradian (data controller, <a href="mailto:newsletter@biviobim.com">newsletter@biviobim.com</a>) uses your email address only to send you the newsletter, on the basis of your consent (GDPR art. 6(1)(a)). You are added only after you click the link in a confirmation email. The address, and the date and proof of your consent, are held by <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo</a>, the service that sends the emails; they are not sold or used for anything else. Brevo counts opens and clicks as totals; I do not track what you, personally, open or click. You can withdraw your consent at any time with the link in every email; your address is then kept only so that you are not emailed again, until you ask me to delete it. You can ask to see, correct, delete or receive your data by writing to the address above, and you can complain to the <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
           <p><b>Feedback</b> goes through a Google Form. Answers are stored by Google and read only by the author. Your email is optional.</p>
           <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Contact and feedback</a></p>
@@ -1058,7 +1083,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-26b"></script>
+<script src="app.js?v=2026-12-26c"></script>
 <script src="game.js?v=2026-12-25b"></script>
 </body>
 </html>

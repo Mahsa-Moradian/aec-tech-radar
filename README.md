@@ -15,30 +15,32 @@ Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator
 - a 9-month roadmap with two skills per phase, mostly in score order (with the radar and the videos under “More detail” in My plan);
 - one course to start with for each skill of the plan, with the others behind a button;
 - every topic with its verified status, next step and sources;
-- “My road”: the plan as a road with three steps to tick per skill (learn, practise, test yourself), progress and the next step;
+- “My to-do list”: the plan a visitor saves, on a page of its own, by period, with one tick per skill and “I already know this”, which updates the list;
 - the latest review's changes and the full change history.
 
-The plan is calculated in the visitor's browser: role, level, goal, road and saved items stay there. Visits are counted with GoatCounter, which records the page or tab opened (and a few actions, such as changing the language or starting a road), not the visitor's choices. The feedback form is a Google Form.
+The plan is calculated in the visitor's browser: role, level, goal, to-do list and saved items stay there. Visits are counted with GoatCounter, which records the page or tab opened (and a few actions, such as changing the language or starting a road), not the visitor's choices. The feedback form is a Google Form.
 
 The newsletter sign-up is a button to a page hosted by Brevo, one per language (`NEWSLETTER` in `app.js`), so the site itself loads nothing from Brevo. While a link is empty, the section and its privacy text stay hidden in that language.
 
-## My road
+## My plan and the to-do list
 
-A started road is kept in the visitor’s browser (`aecRoad` in localStorage): profile, six skills, steps from 0 to 3 per skill. It never changes by itself: when a review changes the plan for that profile, the visitor sees what changed and chooses to update or keep it. The link (`#plan/road?r=…&s=…`) holds the same data and the saved list, and nothing about the person; it is after the `#`, so it is not sent to the server. If a topic id in `radar.json` is renamed or removed, that skill leaves existing roads.
+My plan (`#plan/road`, `renderPlan` in `app.js`) shows the general plan for the chosen profile: three periods, six skills, nothing to tick. “Save my plan” opens the visitor’s own page, the to-do list (`#mine`, `renderMine`): the same skills by period, one tick per skill, and learn, practise and check yourself behind “How to do it”.
 
-A finished skill (three ticks) gives a CV line, a piece of work to show and a question to practise: `RESULT` in `app.js` (plus `CV_SENIOR` and `CV_REVIT`), English and Italian, one entry for every topic. A CV line may claim only what the steps ask for. The questions are written for this site; never present them as questions that employers asked. The line about job adverts uses `jobs.json` (`JOB_ID` in `app.js`).
+The saved plan is kept in the visitor’s browser (`aecRoad` in localStorage): profile, six skills, and 3 for each finished skill (lists from before 26 Dec 2026 can also hold 1 or 2, shown as “started” on the first page). “I already know this” (`setKnown`) is not the same as done: the skill leaves the list, the others move up and the next skill of the plan comes in; “Put it back” undoes it. Apart from that the list never changes by itself: when a review changes the plan for that profile, the visitor sees what changed and chooses to update or keep it. The private link (`#plan/road?r=…&s=…`, unchanged so that old links work) holds the same data and the saved items, and nothing about the person; it is after the `#`, so it is not sent to the server, and it opens the list. If a topic id in `radar.json` is renamed or removed, that skill leaves existing lists.
 
-Until the visitor chooses a profile, presses “See my plan” or starts a road, the plan is labelled as an example (`isExample` in `app.js`). A started road shows one newsletter offer until the visitor answers it (`aecNews` in localStorage); the click is counted as `newsletter-road-en` or `newsletter-road-it`.
+A finished skill gives a CV line, a piece of work to show and a question to practise: `RESULT` in `app.js` (plus `CV_SENIOR` and `CV_REVIT`), English and Italian, one entry for every topic. A CV line may claim only what “How to do it” asks for. The questions are written for this site; never present them as questions that employers asked. The line about job adverts uses `jobs.json` (`JOB_ID` in `app.js`).
+
+Until the visitor chooses a profile, presses “See my plan” or saves a plan, the plan is labelled as an example (`isExample` in `app.js`). A saved plan shows one newsletter offer until the visitor answers it (`aecNews` in localStorage); the click is counted as `newsletter-road-en` or `newsletter-road-it`.
 
 The course to start with (`bestCourse` in `app.js`) is the item with the skill's id in `"startFor"` in `radar.json` (a course, or a free guide), otherwise the first free one in the course order, otherwise the first of the list. A course with `"examPrep": true` is first only for the UNI 11337 goal at mid and senior level; juniors never start with it, and junior coordinators, BIM managers and CDE managers, who cannot take that exam yet, do not see it; without that goal it is not suggested in the plan. Set `"notFirst": true` on a course in `radar.json` that needs another skill first, such as Python: it stays in the list, but it is not the first choice when there is another course.
 
-The first page and My road take the first course from the same place: skill number 1 of the plan and its `bestCourse`. For seniors, entry-level courses (`juniorStart`, or a `level` that begins with Entry, Basics or Level 1) are not first when there is another one, and `"startForSenior"` marks a better start (also a `notFirst` course: seniors usually know the skill it needs). Above a senior’s road, `renderStandards` shows the `nextCheck` texts of ISO 19650, UNI 11337 and art. 43: keep them up to date.
+The first page, My plan and the to-do list take the first course from the same place: skill number 1 of the plan and its `bestCourse`. For seniors, entry-level courses (`juniorStart`, or a `level` that begins with Entry, Basics or Level 1) are not first when there is another one, and `"startForSenior"` marks a better start (also a `notFirst` course: seniors usually know the skill it needs). Above a senior’s plan, `renderStandards` shows the `nextCheck` texts of ISO 19650, UNI 11337 and art. 43: keep them up to date.
 
 The buttons of the beginner and consultant pages link to `#plan/road?p=mod-arc.junior` and open that plan directly. The choice is saved, but never over an earlier one (`presetForm` in `app.js`). The older links `#start?r=…` still fill in the form. The goal “Start working in BIM” is offered to juniors in the modeler and specialist roles; it gives the same plan as “current role”.
 
 ## What changed since the last visit
 
-A returning visitor sees on My road, and in one line on the first page, the news added since the visit before: entries of `changes`, items of `italyNow`, tools and a new job-advert count. `aecVisit` in localStorage keeps the time of the last load and short codes of the news that was on the site then; nothing is sent. Loads within 8 hours are one visit. First come the skills of the road or plan, then other skills worth learning in the role, then news for the role.
+A returning visitor sees on My plan (or on the to-do list, once the plan is saved), and in one line on the first page, the news added since the visit before: entries of `changes`, items of `italyNow`, tools and a new job-advert count. `aecVisit` in localStorage keeps the time of the last load and short codes of the news that was on the site then; nothing is sent. Loads within 8 hours are one visit. First come the skills of the road or plan, then other skills worth learning in the role, then news for the role.
 
 Every new entry in `changes` needs `topics`: the ids of the skills it affects, or an empty list. If it changes whole plans, add `roles` (`"all"` or a list such as `["coord","mgr"]`). An entry with no skills and no roles appears only in What’s new.
 
