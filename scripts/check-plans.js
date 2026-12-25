@@ -8,7 +8,12 @@ for (const t of data.topics) if (!KNOW[t.id] || KNOW[t.id].length !== 2 || KNOW[
 for (const t of data.topics) if (!RESULT[t.id] || RESULT[t.id].length !== 4 || RESULT[t.id].some(x => !x)) errors.push(`${t.id}: a CV line and a practice question in English and Italian are needed (RESULT in app.js)`);
 for (const id of Object.keys(OUTPUT_SENIOR)) if (!CV_SENIOR[id] || CV_SENIOR[id].length !== 2) errors.push(`${id}: the senior exercise needs its own CV line (CV_SENIOR in app.js)`);
 for (const [k, s] of Object.entries(MEP_SYS)) for (const f of ['l','next','out','test','par','ope']) if (!s[f] || s[f].length !== 2 || s[f].some(x => !x)) errors.push(`MEP system ${k}: ${f} is needed in English and Italian`);
-for (const {k, list, ids, needs} of plans){
+for (const {k, list, ids, needs, first} of plans){
+  // the first course must suit the visitor, and the daily work of the role must be in the plan
+  const [role, level, goal] = k.split('/'), f = first.uni11337;
+  if (f && f.examPrep && (goal !== 'cert' || (level === 'junior' && ['coord','mgr','cde'].includes(role)))) errors.push(`${k}: exam preparation is not a first course for this visitor`);
+  if (role === 'coord' && level !== 'junior' && goal === 'grow' && !ids.includes('solibri')) errors.push(`${k}: Solibri is missing`);
+  if (role === 'spec' && level === 'mid' && goal === 'grow' && !ids.includes('revit')) errors.push(`${k}: Revit is missing`);
   const now = list.filter(t => t.v === 'Learn now');
   if (ids.length !== 6 || new Set(ids).size !== 6) errors.push(`${k}: the roadmap needs 6 different skills`);
   if (now.length > 5) errors.push(`${k}: more than 5 "Learn now"`);

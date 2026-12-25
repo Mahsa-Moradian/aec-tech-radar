@@ -30,7 +30,7 @@ A finished skill (three ticks) gives a CV line, a piece of work to show and a qu
 
 Until the visitor chooses a profile, presses “See my plan” or starts a road, the plan is labelled as an example (`isExample` in `app.js`). A started road shows one newsletter offer until the visitor answers it (`aecNews` in localStorage); the click is counted as `newsletter-road-en` or `newsletter-road-it`.
 
-The course to start with (`bestCourse` in `app.js`) is the first free one in the course order, otherwise the first of the list. Set `"notFirst": true` on a course in `radar.json` that needs another skill first, such as Python: it stays in the list, but it is not the first choice when there is another course.
+The course to start with (`bestCourse` in `app.js`) is the item with the skill's id in `"startFor"` in `radar.json` (a course, or a free guide), otherwise the first free one in the course order, otherwise the first of the list. A course with `"examPrep": true` is first only for the UNI 11337 goal, and not for junior coordinators, BIM managers and CDE managers, who cannot take that exam yet; without that goal it is not suggested in the plan. Set `"notFirst": true` on a course in `radar.json` that needs another skill first, such as Python: it stays in the list, but it is not the first choice when there is another course.
 
 The beginner page links to `#start?r=mod-arc.junior`: the form opens filled in with that role and level, and nothing is saved until the visitor confirms or changes it (`presetForm` in `app.js`).
 
@@ -52,7 +52,7 @@ Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Le
 - Level: points by category and level (`LEVEL_ADJ`, `LEVEL_ADJ_ID` in `app.js`).
 - Data points: data focus +3 for five data skills; data path +4, +3, +2 for its three steps (data goal).
 - “Check what changed” (`Check`): ISO 19650, UNI 11337 and art. 43 for senior coordinators, BIM managers and CDE managers, except for the UNI 11337 goal. They stay out of the roadmap.
-- Coordinators, goal “current role”: clash detection is in phase 1. BIM manager and BIM data manager: the goal “next role” is not offered; BIM data manager: the goal “BIM data” is not offered either. BIM data manager, junior and mid: Python is “Learn now”.
+- Coordinators, goal “current role”: clash detection is in phase 1. Mid and senior, target role coordinator (goals “current role” and “next role”): Solibri is in the roadmap. Mid-level specialists, goal “current role”: Revit (Advanced Revit) is in the roadmap. Both take the last place that is not “Learn now”. BIM manager and BIM data manager: the goal “next role” is not offered; BIM data manager: the goal “BIM data” is not offered either. BIM data manager, junior and mid: Python is “Learn now”.
 - One-line definitions: `DEF` in `app.js` (English and Italian), one for every topic, and the same in a few words in `DEF_SHORT` (62 characters at most), shown under the skill’s name. First steps for seniors: `nextSenior` in `radar.json`.
 - `scripts/check-plans.js` (part of `npm run check`) builds every plan and stops if a “Learn now” skill is missing from its roadmap or comes before one it needs.
 - Prerequisites: `needs` (moves in front in the roadmap) and `helps` (text only) in `radar.json`; the author's judgement.
