@@ -62,7 +62,7 @@ Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Le
 - `node scripts/sensitivity.js` shows how the plans change with other weights; its results are quoted on the method page.
 - Verdict: Learn now ≥ 18 (at most 5 skills), Learn later 13–17, Watch 7–12, Ignore ≤ 6.
 - Equal scores: earlier data path step, stronger evidence, shorter time, higher role value, then alphabetical order (English name).
-- `only` in a topic limits it to some roles (today: three MEP skills for MEP modelers, two BIM management skills for the other roles except modelers). For the goal “Get stronger in my current role”, the roadmap has at least one of them.
+- `only` in a topic limits it to some roles (today: three MEP skills for MEP modelers, two BIM management skills for the other roles except modelers). For the goal “Get stronger in my current role”, the roadmap has at least one of them. Junior and mid-level MEP modelers have a fixed set for the goals “current role” and “next role” (`mepPlan` in `app.js`), and juniors can tick that they already model in Revit.
 
 The full method, with every rule for goals and levels, is on the site under Reference → How verdicts are decided.
 
