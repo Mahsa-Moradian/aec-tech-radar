@@ -1732,6 +1732,22 @@
  "changes": [
   {
    "date": "2026-12-25",
+   "topic": "A free first Revit course for juniors",
+   "kind": "Correction",
+   "text": "Juniors now start Revit from Autodesk's free course for beginners, \"Learn Revit in 90 minutes\", instead of a paid Coursera course of intermediate level. The paid courses stay in the list for when you need more depth.",
+   "effect": "One first course, no scores",
+   "topics": [
+    "revit"
+   ],
+   "it": {
+    "src": "03c92ba7b86a",
+    "topic": "Un primo corso Revit gratuito per i junior",
+    "text": "Chi è junior ora inizia Revit dal corso gratuito di Autodesk per principianti, \"Learn Revit in 90 minutes\", invece che da un corso Coursera a pagamento di livello intermedio. I corsi a pagamento restano nella lista per quando serve approfondire.",
+    "effect": "Un primo corso, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "First steps after choosing a role",
    "kind": "Correction",
    "text": "The first page and the plan now name the same first course: the one for skill number 1. Every suggested course says if it is free or paid, or that the cost is not verified. Seniors no longer start IFC and ISO 19650 from an entry-level course: IFC starts from Autodesk's free Revit IFC manual. Their plan opens with what changed in ISO 19650, UNI 11337 and art. 43. Juniors can choose the goal \"Start working in BIM\", with the same plan as before.",
@@ -3089,10 +3105,12 @@
    "name": "Learn Revit in 90 minutes",
    "provider": "Autodesk Learning",
    "url": "https://www.autodesk.com/learn/ondemand/course/learn-revit-in-90-minutes",
-   "cost": "_",
+   "cost": "Free",
    "lang": "EN",
-   "notes": "90 min of step-by-step video, plus practice exercises, a challenge and a final test. Cost and course language are not stated on the page.",
-   "checked": "2026-12-22",
+   "level": "Foundational",
+   "length": "1 h 30 m",
+   "notes": "90 min of step-by-step video for beginners, plus practice exercises, a challenge and a final test. Autodesk's learning page says its skill-builder courses are free; the course page itself does not state the cost, the course language or the Revit version. You may need a free Autodesk account. Revit is not included. It is a first step, not a full course.",
+   "checked": "2026-12-25",
    "rating": null,
    "ratingCount": null,
    "kind": "course",
