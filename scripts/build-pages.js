@@ -9,6 +9,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const {italianHome} = require('./italian-home.js');
 const {beginnerPage} = require('./beginner-page.js');
+const {consultingPage} = require('./consulting-page.js');
 
 const root = path.resolve(__dirname, '..');
 const BASE = 'https://biviobim.com/';
@@ -68,6 +69,7 @@ const PAGES = [
   {key:'art43', type:'topic', id:'art43', en:'bim-mandatory-italy', it:'it/obbligo-bim', short:{en:'BIM obligation in Italy', it:'Obbligo BIM'},
    h1:{en:'BIM obligation in Italian public works (art. 43): what to know', it:'Obbligo BIM negli appalti pubblici (art. 43): cosa sapere'}},
   {key:'coord', type:'role', role:'coord', en:'bim-coordinator-italy', it:'it/bim-coordinator', short:{en:'BIM coordinator in Italy', it:'BIM coordinator in Italia'}},
+  {key:'consulting', type:'consulting', en:'bim-consultant-italy', it:'it/consulente-bim', short:{en:'BIM consultant in Italy', it:'Consulente BIM'}},
   {key:'jobs', type:'jobs', en:'bim-jobs-italy', it:'it/lavoro-bim', short:{en:'What Italian BIM employers ask for', it:'Cosa chiedono gli annunci BIM'}}
 ];
 const pageFor = id => PAGES.find(p => p.type === 'topic' && p.id === id);
@@ -280,6 +282,9 @@ function jobsPage(page, lang){
 const lawHash = crypto.createHash('sha256').update(T.art43.status + '\n' + T.art43.next).digest('hex').slice(0, 12);
 const introPage = (page, lang) => beginnerPage({page, lang, l: L(lang), jobs: JOBS, lawHash, problems, shell, changed, esc});
 
+// work in BIM without modelling all day
+const consultPage = (page, lang) => consultingPage({page, lang, l: L(lang), jobs: JOBS, topics: T, problems, shell, changed, esc});
+
 // ---- consistency with app.js (Italian topic names) ----
 const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const m = /const TOPIC_IT = (\{[^\n]*?\});/.exec(appJs);
@@ -288,7 +293,7 @@ else if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(IT.topicNames)) pro
 
 // ---- build ----
 const out = {};
-for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = ({topic: topicPage, role: rolePage, jobs: jobsPage, beginner: introPage})[p.type](p, lang);
+for (const p of PAGES) for (const lang of ['en','it']) out[p[lang] + '/index.html'] = ({topic: topicPage, role: rolePage, jobs: jobsPage, beginner: introPage, consulting: consultPage})[p.type](p, lang);
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const homeAlt = {en: BASE, it: BASE + 'it/'};
 for (const [l, u] of [...Object.entries(homeAlt), ['x-default', BASE]]) if (!indexHtml.includes(`<link rel="alternate" hreflang="${l}" href="${u}">`)) problems.push(`index.html: the hreflang link for "${l}" must be ${u}`);

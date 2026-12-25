@@ -1,10 +1,10 @@
 {
  "what-is-bim": {
-  "hash": "d79558b6568b139c",
+  "hash": "1dd975ecdd2f7fd7",
   "date": "2026-12-23"
  },
  "it/cos-e-il-bim": {
-  "hash": "6be7c23f9967354e",
+  "hash": "29b870bc2390f1be",
   "date": "2026-12-23"
  },
  "iso-19650": {
@@ -45,6 +45,14 @@
  },
  "it/bim-coordinator": {
   "hash": "4c2a633f540bd718",
+  "date": "2026-12-23"
+ },
+ "bim-consultant-italy": {
+  "hash": "e3d92f5a789b97b4",
+  "date": "2026-12-23"
+ },
+ "it/consulente-bim": {
+  "hash": "3c2d3a10b4395c3d",
   "date": "2026-12-23"
  }
 }
