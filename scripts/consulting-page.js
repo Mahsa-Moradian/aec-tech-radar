@@ -34,7 +34,7 @@ function consultingPage({page, lang, l, jobs, topics, problems, shell, changed, 
   const job = id => { const s = jobs.skills.find(x => x.id === id); if (!s) problems.push(`consulting page: ${id} is not in jobs.json`); return s || {n: 0, of: 0}; };
   const link = (en, it, text) => `<a href="${up}${lang === 'it' ? it : en}/">${text}</a>`;
   const src = (k, text) => `<a href="${esc(S[k][1])}" rel="noopener">${text}</a>`;
-  const plan = (profile, text) => `<a class="cta" href="../#start?r=${profile}">${text}</a>`;
+  const plan = (profile, text) => `<a class="cta" href="../#plan/road?p=${profile}">${text}</a>`;
   const nCons = (jobs.seniority.find(x => x.en === 'Consultant') || {n: 0}).n, D = job('infodocs'), O = job('bimorg');
   const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
 

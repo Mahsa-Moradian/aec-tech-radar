@@ -22,6 +22,7 @@ vm.createContext(ctx);
 const end = code.lastIndexOf('}');
 vm.runInContext(code.slice(0, end) + '\n;globalThis.__t = {set: d => { DATA = d; }, plan: () => { const st = state(), list = scored(st.target); const ph = roadmap(list, st), first = Object.fromEntries(ph.flatMap(p => [p.m, p.s]).filter(Boolean).map(t => [t.id, bestCourse(t.id, st)])); return {st, list, ph, first}; }, NO_GOAL, DEF, DEF_SHORT, KNOW, RESULT, OUTPUT_SENIOR, CV_SENIOR, MEP_SYS, needsOf};\n' + code.slice(end), ctx);
 const T = ctx.__t; T.set(data);
+const planFor = (role, level, goal) => { Object.assign(val, {'#role': role, '#level': level, '#goal': goal}); return T.plan(); };
 const plans = [];
 for (const role of ['mod-arc','mod-str','mod-mep','spec','coord','mgr','cde','dm']) for (const level of ['junior','mid','senior']) for (const goal of ['grow','next','cert','data']){
   if ((T.NO_GOAL[role] || []).includes(goal)) continue;
@@ -29,6 +30,6 @@ for (const role of ['mod-arc','mod-str','mod-mep','spec','coord','mgr','cde','dm
   const {st, list, ph, first} = T.plan();
   plans.push({first, k: `${role}/${level}/${goal}`, list, ids: ph.flatMap(p => [p.m, p.s]).filter(Boolean).map(t => t.id), needs: Object.fromEntries(list.map(t => [t.id, T.needsOf(t, st)]))});
 }
-return {plans, DEF: T.DEF, DEF_SHORT: T.DEF_SHORT, KNOW: T.KNOW, RESULT: T.RESULT, OUTPUT_SENIOR: T.OUTPUT_SENIOR, CV_SENIOR: T.CV_SENIOR, MEP_SYS: T.MEP_SYS};
+return {plans, planFor, DEF: T.DEF, DEF_SHORT: T.DEF_SHORT, KNOW: T.KNOW, RESULT: T.RESULT, OUTPUT_SENIOR: T.OUTPUT_SENIOR, CV_SENIOR: T.CV_SENIOR, MEP_SYS: T.MEP_SYS};
 }
 module.exports = {load, data};

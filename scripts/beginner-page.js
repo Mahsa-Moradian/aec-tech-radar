@@ -33,7 +33,7 @@ function beginnerPage({page, lang, l, jobs, lawHash, problems, shell, changed, e
   const src = (i, text) => `<a href="${esc(SOURCES[i][1])}" rel="noopener">${text}</a>`;
   const R = job('revit'), A = job('autocad'), Y = jobs.years, stated = jobs.n - Y.none;
   const C3 = job('civil3d');
-  const plan = (profile, text) => `<a class="cta" href="../#start?r=${profile}">${text}</a>`;
+  const plan = (profile, text) => `<a class="cta" href="../#plan/road?p=${profile}">${text}</a>`;
   // one card per field; the first page links here with #field=<id>, and the script at the end puts that card first
   const field = (id, name, text, ...plans) => `<div data-field="${id}"><h3>${name}</h3><p>${text}</p><p class="go">${plans.join('')}</p></div>`;
   const fields = [

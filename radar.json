@@ -1732,6 +1732,23 @@
  "changes": [
   {
    "date": "2026-12-25",
+   "topic": "First steps after choosing a role",
+   "kind": "Correction",
+   "text": "The first page and the plan now name the same first course: the one for skill number 1. Every suggested course says if it is free or paid, or that the cost is not verified. Seniors no longer start IFC and ISO 19650 from an entry-level course: IFC starts from Autodesk's free Revit IFC manual. Their plan opens with what changed in ISO 19650, UNI 11337 and art. 43. Juniors can choose the goal \"Start working in BIM\", with the same plan as before.",
+   "effect": "First courses, no scores",
+   "topics": [
+    "ifc43",
+    "iso19650"
+   ],
+   "it": {
+    "src": "471de90507c7",
+    "topic": "I primi passi dopo la scelta del ruolo",
+    "text": "La pagina iniziale e il piano ora indicano lo stesso primo corso: quello della competenza numero 1. Ogni corso consigliato dice se è gratuito o a pagamento, o che il costo non è verificato. Chi è senior non inizia più IFC e ISO 19650 da un corso introduttivo: per l’IFC si parte dal manuale IFC gratuito di Autodesk per Revit. Il suo piano si apre con le novità di ISO 19650, UNI 11337 e art. 43. Chi è junior può scegliere l’obiettivo «Iniziare a lavorare nel BIM», con lo stesso piano di prima.",
+    "effect": "Primi corsi, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-25",
    "topic": "First courses, and plans for coordinators and specialists",
    "kind": "Correction",
    "text": "UNI 11337: the paid exam preparation course is now suggested only for the certification goal, and not to junior coordinators and managers, who probably cannot take that exam yet. Everyone else starts with a free guide by UNI. AutoCAD now starts with a free Autodesk guide instead of a 100-hour course. New first courses also for Advanced Revit, information documents and CDE. Coordinators at mid and senior level now have Solibri in the plan, and mid-level specialists have Advanced Revit.",
@@ -2634,6 +2651,25 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course"
+  },
+  {
+   "topics": [
+    "ifc43"
+   ],
+   "name": "Autodesk Revit IFC Manual",
+   "provider": "Autodesk",
+   "url": "https://autodesk.ifc-manual.com/",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Online manual by Autodesk on exporting and importing IFC in Revit, with export category mapping, linked IFC and user-defined properties. It has pages for Revit 2025 and 2026. It covers Revit only and is reading material, not a course.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide",
+   "softwareCo": "vendor",
+   "startForSenior": [
+    "ifc43"
+   ]
   },
   {
    "topics": [

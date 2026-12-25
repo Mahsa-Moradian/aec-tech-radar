@@ -32,7 +32,9 @@ Until the visitor chooses a profile, presses “See my plan” or starts a road,
 
 The course to start with (`bestCourse` in `app.js`) is the item with the skill's id in `"startFor"` in `radar.json` (a course, or a free guide), otherwise the first free one in the course order, otherwise the first of the list. A course with `"examPrep": true` is first only for the UNI 11337 goal, and not for junior coordinators, BIM managers and CDE managers, who cannot take that exam yet; without that goal it is not suggested in the plan. Set `"notFirst": true` on a course in `radar.json` that needs another skill first, such as Python: it stays in the list, but it is not the first choice when there is another course.
 
-The beginner page links to `#start?r=mod-arc.junior`: the form opens filled in with that role and level, and nothing is saved until the visitor confirms or changes it (`presetForm` in `app.js`).
+The first page and My road take the first course from the same place: skill number 1 of the plan and its `bestCourse`. For seniors, entry-level courses (`juniorStart`, or a `level` that begins with Entry, Basics or Level 1) are not first when there is another one, and `"startForSenior"` marks a better start. Above a senior’s road, `renderStandards` shows the `nextCheck` texts of ISO 19650, UNI 11337 and art. 43: keep them up to date.
+
+The buttons of the beginner and consultant pages link to `#plan/road?p=mod-arc.junior` and open that plan directly. The choice is saved, but never over an earlier one (`presetForm` in `app.js`). The older links `#start?r=…` still fill in the form. The goal “Start working in BIM” is offered to juniors in the modeler and specialist roles; it gives the same plan as “current role”.
 
 ## What changed since the last visit
 
