@@ -11,8 +11,10 @@ for (const [k, s] of Object.entries(MEP_SYS)) for (const f of ['l','next','out',
 for (const {k, list, ids, needs, first} of plans){
   // the first course must suit the visitor, and the daily work of the role must be in the plan
   const [role, level, goal] = k.split('/'), f = first.uni11337;
-  if (f && f.examPrep && (goal !== 'cert' || (level === 'junior' && ['coord','mgr','cde'].includes(role)))) errors.push(`${k}: exam preparation is not a first course for this visitor`);
+  if (f && f.examPrep && (goal !== 'cert' || level === 'junior')) errors.push(`${k}: exam preparation is not a first course for this visitor`);
   if (role === 'coord' && level !== 'junior' && goal === 'grow' && !ids.includes('solibri')) errors.push(`${k}: Solibri is missing`);
+  if (level === 'mid' && ((role === 'coord' && goal === 'grow') || (role === 'spec' && goal === 'next')) && !ids.includes('infoplans')) errors.push(`${k}: information documents are missing`);
+  if (level === 'junior' && goal === 'cert' && (role === 'spec' || role.startsWith('mod-')) && ids[0] !== 'revit') errors.push(`${k}: Revit must come before the exam`);
   if (role === 'spec' && level === 'mid' && goal === 'grow' && !ids.includes('revit')) errors.push(`${k}: Revit is missing`);
   if (level === 'senior') for (const id of ids) if (first[id] && (first[id].juniorStart || /^(Entry|Basics|Level 1)/.test(first[id].level || ''))) errors.push(`${k}: ${id} starts from an entry-level course`);
   const now = list.filter(t => t.v === 'Learn now');
