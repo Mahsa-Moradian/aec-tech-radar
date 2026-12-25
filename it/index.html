@@ -552,7 +552,7 @@ main .band{padding-top:16px}
 #v-start .startgrid:has(.swords[open]){align-items:start}}
 .herob h1{color:#fff}
 .herob .lead{color:#fff}
-.newto{margin:16px 0 0;color:#fff;font-size:15px;max-width:60ch}.flds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.flds a{color:#fff;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid #7fb2f5;border-radius:999px;text-decoration:none}.flds a:hover{background:#17303f}.flds a:focus-visible{outline:3px solid #7fb2f5;outline-offset:2px}
+.newto{margin:16px 0 0;color:#fff;font-size:15px;max-width:60ch}.newto a{color:#fff;font-weight:600;text-underline-offset:3px}
 .herob .pick{margin-top:24px;border-color:transparent}
 #v-start .meintro img{box-shadow:none}
 #v-start .pick .go{margin:4px 0 0}
@@ -640,7 +640,7 @@ main .band{padding-top:16px}
 .cgroup:not(.open) .clist{grid-template-columns:minmax(0,1fr)}
 .cgroup>.savebtn{align-self:flex-start}
 .csame{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
-.needs{margin-top:28px}.needs h2{font-size:22px;margin:0 0 12px}.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ngrid a{display:block;background:var(--a2);border:1px solid transparent;border-radius:14px;padding:18px 20px;color:var(--ink);text-decoration:none}.ngrid a:hover{border-color:var(--accent)}.ngrid a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ngrid a>b{display:block;font:600 18px/1.25 "Space Grotesk",sans-serif;color:var(--accent)}.ngrid a>b::after{content:" →"}.ngrid span{display:block;margin-top:6px;font-size:15px}@media(max-width:820px){.ngrid{grid-template-columns:minmax(0,1fr);gap:10px}.ngrid a{padding:14px 16px}}
+.needs{margin-top:28px}.needs h2{font-size:22px;margin:0 0 12px}.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ngrid a{display:block;background:var(--a2);border:1px solid transparent;border-radius:14px;padding:18px 20px;color:var(--ink);text-decoration:none}.ngrid a:hover{border-color:var(--accent)}.ngrid a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ngrid a>b{display:block;font:600 18px/1.25 "Space Grotesk",sans-serif;color:var(--accent)}.ngrid a>b::after{content:" →"}.ngrid span{display:block;margin-top:6px;font-size:15px}@media(max-width:820px){.ngrid{grid-template-columns:minmax(0,1fr);gap:10px}.ngrid a{padding:14px 16px}}@media(max-width:640px){.herob .glance,.ngrid a>span{display:none}.ngrid{gap:8px}.ngrid a{padding:13px 16px}}
 #roadNews .sactions{align-items:center}
 @media(max-width:820px){#courseList.byskill{grid-template-columns:minmax(0,1fr)}#roadNews{order:2;margin:14px 0 0}}
 @media(max-width:640px){.sub2{margin-top:10px}}
@@ -710,8 +710,8 @@ main .band{padding-top:16px}
     <div class="startgrid">
       <div class="hleft">
     <h1>Troppi corsi BIM? Parti da un piano chiaro</h1>
-    <p class="lead">Per chi costruisce una carriera BIM in Italia, in italiano o in inglese. Scegli ruolo, livello e obiettivo: vedi che cosa imparare, in che ordine e da quale corso partire. Gratis.</p>
-    <p class="newto" id="newTo"><b>Non conosci il BIM?</b> Invece di disegni separati, tutti lavorano con modelli digitali condivisi. Scopri che cosa cambia nel tuo campo: <span class="flds"><a href="cos-e-il-bim/#field=arc">Architettura</a><a href="cos-e-il-bim/#field=str">Civile, strutture</a><a href="cos-e-il-bim/#field=mec">Meccanici, idraulici</a><a href="cos-e-il-bim/#field=ele">Elettrici</a><a href="cos-e-il-bim/#field=geo">Geometra</a><a href="cos-e-il-bim/#field=inf">Infrastrutture</a></span></p>
+    <p class="lead">Scegli ruolo, livello e obiettivo. Vedi che cosa imparare per primo per una carriera BIM in Italia e da quale corso partire. Gratis.</p>
+    <p class="newto" id="newTo"><b>Non conosci il BIM?</b> <a href="cos-e-il-bim/">Scopri che cosa cambia nel tuo campo</a></p>
         <form class="pick" id="pick" onsubmit="return false">
           <label><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span id="l-role">Il tuo ruolo</span></span>
             <select id="role">
@@ -976,7 +976,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-25z7"></script>
+<script src="../app.js?v=2026-12-25z8"></script>
 <script src="../game.js?v=2026-12-24c"></script>
 </body>
 </html>
