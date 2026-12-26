@@ -1878,16 +1878,16 @@
  "changes": [
   {
    "date": "2026-12-26",
-   "topic": "My plan in four parts",
+   "topic": "My plan in five parts",
    "kind": "New",
-   "text": "My plan now has four parts for your role: steps, courses, certificates and tools. The tools are grouped into plugins, functions already in your software and separate programs. The radar, the roadmap, the videos and the saved items are in the same menu.",
+   "text": "My plan now has five parts for your role: steps, courses, certificates, tools and radar. Each part starts with the question it answers. The full roadmap is under Steps, the videos are under Courses, and your saved items open next to the title. The tools are grouped into plugins, functions already in your software and separate programs.",
    "effect": "Layout of My plan, no scores",
    "topics": [],
    "roles": "all",
    "it": {
-    "src": "18abd4c9e84c",
-    "topic": "Il mio piano in quattro parti",
-    "text": "Il mio piano ora ha quattro parti per il tuo ruolo: passi, corsi, certificazioni e strumenti. Gli strumenti sono divisi in plugin, funzioni già nel tuo software e programmi a sé. Radar, roadmap, video ed elementi salvati sono nello stesso menu.",
+    "src": "84727757f3b8",
+    "topic": "Il mio piano in cinque parti",
+    "text": "Il mio piano ora ha cinque parti per il tuo ruolo: passi, corsi, certificazioni, strumenti e radar. Ogni parte comincia con la domanda a cui risponde. La roadmap completa è nei Passi, i video sono nei Corsi e gli elementi salvati si aprono accanto al titolo. Gli strumenti sono divisi in plugin, funzioni già nel tuo software e programmi a sé.",
     "effect": "Struttura del piano, nessun punteggio"
    }
   },
