@@ -524,7 +524,7 @@ main .band{padding-top:16px}
 .vhead h2{font-size:24px;margin:0}
 .profile{border:0;border-radius:0;padding:0;background:none;color:var(--soft);line-height:1.4;margin:4px 0 0}
 .sub{margin:10px 0 16px}
-#v-plan .sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#v-plan .sub2{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-plan .sub{display:grid;grid-template-columns:auto auto auto auto}
 #v-plan .sub a{text-align:center;padding:6px 4px}
 #v-start .btn{display:flex;justify-content:center}
 }
@@ -594,7 +594,7 @@ main .band{padding-top:16px}
 .road summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 0;cursor:pointer;list-style:none}
 .road summary::-webkit-details-marker{display:none}
 .road summary:hover .rn{color:var(--accent)}
-.road .chev{flex:none;width:9px;height:9px;margin:0 3px 4px 0;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}.road details[open]>summary .chev{transform:rotate(225deg);margin-bottom:-4px}
+:is(.road,.ptool) .chev{flex:none;width:9px;height:9px;margin:0 3px 4px 0;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}:is(.road details,.ptool)[open]>summary .chev{transform:rotate(225deg);margin-bottom:-4px}
 .road .rn{font-weight:600}.road .cn{flex:none;display:inline-flex;align-items:center;gap:5px}.road .cn .ic,.route .cn .ic{color:var(--accent)}
 .road details>p{margin:0 0 4px}
 .road details a{color:var(--accent);text-decoration:underline}
@@ -613,12 +613,11 @@ main .band{padding-top:16px}
 .rbox{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
 .rbox.next{background:var(--a2);border-color:transparent}
 .rbox p{margin:8px 0 0}.rbox .btn{border:0;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}.rbox .sactions{margin:12px 0 0}.rbox>.linkbtn{margin-top:12px}
-#ovTitle{margin-top:28px}
 /* saving made visible: three steps, the sign next to the progress, the state of the link and the short message, 24 Dec 2026 */
 .how{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;counter-reset:h}
 .how li{counter-increment:h;position:relative;padding-left:36px;min-height:24px}
 .how li::before{content:counter(h);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font:600 13px "Space Grotesk",sans-serif}
-#v-plan .sub a[data-s=saved] .ic{margin-right:5px}
+#planMore a[data-s=saved] .ic{margin-right:5px}
 .howstar{color:var(--accent);white-space:nowrap}.howstar .ic{margin-right:4px}
 [data-sub=saved] .rbox{max-width:560px}
 .rsaved{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
@@ -636,7 +635,7 @@ main .band{padding-top:16px}
 #roadJobs .sactions{margin-top:14px}#roadJobs .cvmore{margin:8px 0 0}#roadJobs .cvmore ul{color:var(--ink)}
 #knowDlg .btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 /* phones: the next step comes before the long list */
-@media(max-width:820px){.roadgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.roadgrid>div{display:contents}.roadgrid>div>*{order:3}#sumTitle,#sumText,#roadBar{order:1}#roadNext,#planSave{order:2;margin:14px 0 0}#roadKeep{margin-top:20px}}
+@media(max-width:820px){.roadgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.roadgrid>div{display:contents}.roadgrid>div>*{order:3}#sumTitle,#sumText,#roadBar{order:1}#roadNext{order:2;margin:14px 0 0}#planSave{margin:22px 0 0}#roadKeep{margin-top:20px}}
 .rsum{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 #v-start .herob .swords{margin:6px 0 0}
 #v-start .trust{margin-top:22px}
@@ -645,9 +644,11 @@ main .band{padding-top:16px}
 #useful{padding-block:24px}
 @media(max-width:640px){.herob{padding:16px 0 24px}.herob .pick{margin-top:12px;padding-block:12px;gap:10px}.herob .glance{padding:18px 16px;width:100%}}
 /* simpler My plan: other views under "More detail", one course per skill, a short meaning under each skill, 25 Dec 2026 */
-#moreNav p{margin:-8px 0 0}.sub2{gap:8px;border-bottom:0;margin:10px 0 18px}
-.sub2 a{margin:0;padding:7px 14px;font-size:14px;border:1px solid var(--line);border-radius:999px}
-.sub2 a[aria-current]{border-color:var(--accent);color:var(--accent)}
+#planMore{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}#planMore h3{flex:1 0 100%;margin:0 0 2px;font-size:17px}#planMore a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}#planMore a[aria-current]{border-color:var(--accent);background:var(--a2)}
+.starthere{display:block;width:max-content;font:600 12px Inter,sans-serif;color:var(--accent);margin-bottom:2px}
+.cinfo{margin-top:26px}.plist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.plist b{font-weight:600}#certMine .rbox{max-width:720px}#certMine h3{margin:0}
+.tgrp{margin:22px 0 4px}.tgrp h4{margin:0;font:600 18px "Space Grotesk",Inter,sans-serif}.tgrp>p{margin:2px 0 8px}
+.ptool{border-top:1px solid var(--line)}.ptool:last-child{border-bottom:1px solid var(--line)}.ptool>summary{list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;min-height:44px;cursor:pointer}.ptool>summary::-webkit-details-marker{display:none}.ptool .pn{font-weight:600}.ptool .pd{display:block;font-weight:400;font-size:14px;color:var(--soft)}.ptool>summary .tag{flex:none;margin:0}.ptool .badges .tag{white-space:normal}.ptool .tool{border:0;padding:0 0 16px;background:none;box-shadow:none}.ptool .thead h3,.ptool .tico,.ptool .tool>.thead+.badges+p{display:none}.ptool summary>.pn{flex:1}
 #ovText:empty{display:none}
 .route .ds,.road .rd{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .road details[open] .rd{display:none}
@@ -663,7 +664,6 @@ main .band{padding-top:16px}
 .needs{margin-top:28px}.needs h2{font-size:22px;margin:0 0 12px}.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ngrid a{display:block;background:var(--a2);border:1px solid transparent;border-radius:14px;padding:18px 20px;color:var(--ink);text-decoration:none}.ngrid a:hover{border-color:var(--accent)}.ngrid a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ngrid a>b{display:block;font:600 18px/1.25 "Space Grotesk",sans-serif;color:var(--accent)}.ngrid a>b::after{content:" →"}.ngrid span{display:block;margin-top:6px;font-size:15px}@media(max-width:820px){.ngrid{grid-template-columns:minmax(0,1fr);gap:10px}.ngrid a{padding:14px 16px}}@media(max-width:640px){.herob .glance,.ngrid a>span{display:none}.ngrid{gap:8px}.ngrid a{padding:13px 16px}}
 #roadNews .sactions{align-items:center}
 @media(max-width:820px){#courseList.byskill{grid-template-columns:minmax(0,1fr)}#roadNews{margin:14px 0 0}}
-@media(max-width:640px){.sub2{margin-top:10px}}
 /* what changed for a returning visitor, 25 Dec 2026 */
 .since{border:1px solid var(--accent);border-radius:14px;padding:18px 20px;margin:0 0 22px}.since ul{list-style:none;margin:10px 0 0;padding:0}
 .since li{border-top:1px solid var(--line)}.since details{padding:10px 0}.since summary{cursor:pointer;font-weight:600}.since summary:hover{color:var(--accent)}
@@ -820,7 +820,7 @@ main .band{padding-top:16px}
 <section class="view band" id="v-mine" hidden>
   <div class="wrap">
     <div class="vhead"><h2 tabindex="-1">My to-do list</h2><p class="profile" id="mineProfile"></p></div>
-    <p class="small mlinks"><a href="#plan/road">The whole plan</a> · <a href="#plan/courses">Courses</a> · <a href="#plan/saved">Saved</a></p>
+    <p class="small mlinks"><a href="#plan/road">The whole plan</a> · <a href="#plan/courses">Courses</a> · <a href="#plan/cert">Certificates</a> · <a href="#plan/tools">Tools</a> · <a href="#plan/saved">Saved</a></p>
     <div id="roadNote"></div>
     <div id="mineTop"></div>
     <p class="small" id="roadMsg" role="status" aria-live="polite"></p>
@@ -845,19 +845,11 @@ main .band{padding-top:16px}
   <div class="wrap">
     <div class="vhead"><h2>My plan</h2><p class="profile" id="profile1"></p></div>
     <nav class="sub" aria-label="My plan">
-      <a href="#plan/road" data-s="road"><span class="lg">9-month plan</span><span class="sm">Plan</span></a>
+      <a href="#plan/road" data-s="road">Steps</a>
       <a href="#plan/courses" data-s="courses">Courses</a>
-      <a href="#plan/saved" data-s="saved">Saved</a>
-      <a href="#plan/radar" data-s="more"><span class="lg">More detail</span><span class="sm">More</span></a>
+      <a href="#plan/cert" data-s="cert">Certificates</a>
+      <a href="#plan/tools" data-s="tools">Tools</a>
     </nav>
-    <div id="moreNav" hidden>
-      <p class="small muted" id="moreText">The same plan, seen in other ways. You do not need these pages to follow your plan.</p>
-      <nav class="sub sub2" aria-label="More detail">
-        <a href="#plan/radar" data-s="radar"><span class="lg">Skills radar</span><span class="sm">Skills</span></a>
-        <a href="#plan/roadmap" data-s="roadmap"><span class="lg">9-month roadmap</span><span class="sm">Roadmap</span></a>
-        <a href="#plan/videos" data-s="videos"><span class="lg">Optional videos</span><span class="sm">Videos</span></a>
-      </nav>
-    </div>
 
     <div class="panel" data-sub="road">
       <div id="planTop"><div id="sinceBox"></div><div id="stdBox"></div></div>
@@ -872,10 +864,6 @@ main .band{padding-top:16px}
         </div>
         <div>
           <div class="rbox next" id="planSave"></div>
-          <h3 id="ovTitle">What is new for you</h3>
-          <p class="muted small" id="ovText"></p>
-          <div class="newtools" id="ovTools"></div>
-          <p class="small ovlinks" style="margin-top:12px"><a href="#new/tools">See all tools and plugins</a></p>
         </div>
       </div>
     </div>
@@ -903,14 +891,25 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="courses" hidden>
-      <p class="muted intro">Cost and language are from the official page on the date checked. We show prices only for ISO 19650 and UNI 11337; for the other paid courses, see the course page.</p>
-      <details class="crank"><summary>How courses are ranked and checked</summary><p>In “For your plan”, each skill shows one course to start with: the first free course in the order below, or the first course when none is free. A course that needs another skill first, such as Python, is never the one to start with when there is another. The others are under “See other courses”. “Cost not verified” means that the official page did not confirm whether a course is free or paid.</p><p>The order: courses rated on an independent platform (Udemy, Coursera, LinkedIn Learning) come first, higher rating first; then all others: official bodies, universities and vendors’ own learning first, then the rest. Ratings that a provider publishes about its own courses are shown with the label “rating from the provider’s own site” and do not count for the order; in the lists of other courses, free courses are not moved up because they are free. For junior level, in the ISO 19650 and IFC lists, the free buildingSMART Entry Level course is marked “Suggested start for juniors”, never above Revit or Navisworks courses. Courses and guides by software companies carry the note “By a software company. The course may also show its own product.”; those by resellers “By a software reseller.” University masters go last, because they take longer than one roadmap phase. "Watch preview" appears only where the official page shows a free preview; it opens that page, and nothing is embedded here. Course descriptions are in English.</p></details>
       <div class="filters" id="cfilters"></div>
       <p class="small muted" id="cplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
       <div class="clist" id="courseList"></div>
       <div class="certbox" id="guideList"></div>
+      <div class="cinfo">
+      <p class="muted intro small">Cost and language are from the official page on the date checked. We show prices only for ISO 19650 and UNI 11337; for the other paid courses, see the course page.</p>
+      <details class="crank"><summary>How courses are ranked and checked</summary><p>In “For your plan”, each skill shows one course to start with: the first free course in the order below, or the first course when none is free. A course that needs another skill first, such as Python, is never the one to start with when there is another. The others are under “See other courses”. “Cost not verified” means that the official page did not confirm whether a course is free or paid.</p><p>The order: courses rated on an independent platform (Udemy, Coursera, LinkedIn Learning) come first, higher rating first; then all others: official bodies, universities and vendors’ own learning first, then the rest. Ratings that a provider publishes about its own courses are shown with the label “rating from the provider’s own site” and do not count for the order; in the lists of other courses, free courses are not moved up because they are free. For junior level, in the ISO 19650 and IFC lists, the free buildingSMART Entry Level course is marked “Suggested start for juniors”, never above Revit or Navisworks courses. Courses and guides by software companies carry the note “By a software company. The course may also show its own product.”; those by resellers “By a software reseller.” University masters go last, because they take longer than one roadmap phase. "Watch preview" appears only where the official page shows a free preview; it opens that page, and nothing is embedded here. Course descriptions are in English.</p></details>
+      </div>
+    </div>
+
+    <div class="panel" data-sub="cert" hidden>
+      <div id="certMine"></div>
       <div class="certbox" id="certList"></div>
-      <p class="small muted" style="margin-top:16px">Optional: <a href="#plan/videos">free introductory videos</a> on YouTube for some skills.</p>
+    </div>
+
+    <div class="panel" data-sub="tools" hidden>
+      <h3 id="ovTitle">Tools for your work</h3>
+      <div id="planTools"></div>
+      <p class="ovlinks"><a href="#new/tools">All tools, for every discipline</a> · <a href="#new/problems">Problems at work</a></p>
     </div>
 
     <div class="panel" data-sub="saved" hidden>
@@ -929,6 +928,9 @@ main .band{padding-top:16px}
       <div class="clist" id="videoList"></div>
       <section class="ysearch" id="ysearch" aria-label="Search more on YouTube"></section>
     </div>
+    <nav id="planMore" aria-labelledby="planMoreT"><h3 id="planMoreT">More about your plan</h3>
+      <a href="#plan/saved" data-s="saved">Saved</a><a href="#plan/radar" data-s="radar">Skills radar</a><a href="#plan/roadmap" data-s="roadmap">9-month roadmap</a><a href="#plan/videos" data-s="videos">Optional videos</a>
+    </nav>
   </div>
 </section>
 
@@ -1107,7 +1109,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-26s"></script>
+<script src="app.js?v=2026-12-26t"></script>
 <script src="game.js?v=2026-12-25b"></script>
 </body>
 </html>

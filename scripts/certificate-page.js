@@ -4,7 +4,6 @@
 // Years of experience: one certification body's rules (NQA Italia, RP01 rev. 15), the same as CERT_REQ in app.js. The draft of the new UNI 11337-7 is not in force.
 // Fees and languages were read on CHECKED: read them again at each review. The jobs number comes from jobs.json.
 const CHECKED = '2026-12-25';   // the comparison table
-const DETAIL = '2026-12-26';    // the UNI fees and the ISO block
 const S = {
   acc: ['Accredia: certification of BIM professionals', 'https://www.accredia.it/servizio-accreditato/professionisti-bim/'],
   nqa: ['NQA Italia: exam rules for the UNI 11337-7 roles (RP01 rev. 15)', 'https://www.nqa.com/getmedia/9758cd0b-fcbb-49ac-b500-bb25cd7d578b/RP01_REGOL-TECNICO-certificazione-persone-BIM-rev-15.pdf'],
@@ -22,10 +21,11 @@ const CSS = `
 #ans{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin-top:18px}#ans h3{font-size:20px;margin:0 0 6px}#ans p+h3{margin-top:18px}#ans p{margin:6px 0}
 @media(max-width:700px){table.t thead{display:none}table.t,table.t tbody,table.t tr,table.t td{display:block}table.t tr{border-top:1px solid var(--line);padding:10px 0}table.t td{border:0;padding:3px 0}table.t td[data-h]::before{content:attr(data-h) ": ";font-weight:600}}`;
 
-function certificatePage({page, lang, l, jobs, problems, shell, changed, esc}){
+function certificatePage({page, lang, l, jobs, fees, problems, shell, changed, esc}){
   const {tr} = l, up = lang === 'it' ? '../../' : '../';
   const link = (en, it, text) => `<a href="${up}${lang === 'it' ? it : en}/">${text}</a>`;
   const src = (k, text) => `<a href="${esc(S[k][1])}" rel="noopener">${text}</a>`;
+  const DETAIL = fees.checked, eur = n => lang === 'it' ? String(n).replace(/(\d)(\d{3})$/, '$1.$2') + ' €' : '€' + n.toLocaleString('en-US'); // certFees in radar.json
   const J = jobs.skills.find(x => x.id === 'certificate'); if (!J) problems.push('certificate page: certificate is not in jobs.json');
   const h1 = tr('Which BIM certificate is right for you?', 'Quale certificazione BIM fa per te?');
   const lead = tr('UNI, ISO 19650, buildingSMART, Autodesk: they prove different things. Answer three questions and see where to start in Italy.',
@@ -68,7 +68,7 @@ ${row('Autodesk (Revit)', tr('That you use the software well. Valid 3 years','Ch
 <ul class="facts">
 <li><b>${tr('What you get:','Che cosa ottieni:')}</b> ${tr(`a certificate in your name for one BIM role, valid 5 years, from a body accredited by ${src('acc','Accredia')}.`,`una certificazione a tuo nome per un ruolo BIM, valida 5 anni, da un ente accreditato da ${src('acc','Accredia')}.`)}</li>
 <li><b>${tr('Good for:','Utile per:')}</b> ${tr('showing an Italian employer that an outside body has tested you. It is voluntary, and you need work experience first.','mostrare a un’azienda italiana che un ente esterno ti ha esaminato. È volontaria e prima serve esperienza di lavoro.')}</li>
-<li><b>${tr('Cost:','Costo:')}</b> ${tr(`at ${src('gce','GCERTI')}, €450 for BIM Specialist, €650 for Coordinator, €850 for Manager and €1,000 for CDE Manager, then €100–200 a year. VAT is extra (read on ${l.date(DETAIL)}) and other bodies differ: ask for two quotes.`,`da ${src('gce','GCERTI')}, 450 € per BIM Specialist, 650 € per Coordinator, 850 € per Manager e 1.000 € per CDE Manager, poi 100–200 € all’anno. IVA esclusa (tariffe lette il ${l.date(DETAIL)}); altri enti hanno tariffe diverse: chiedi due preventivi.`)}</li>
+<li><b>${tr('Cost:','Costo:')}</b> ${tr(`at ${src('gce','GCERTI')}, ${eur(fees.spec[0])} for BIM Specialist, ${eur(fees.coord[0])} for Coordinator, ${eur(fees.mgr[0])} for Manager and ${eur(fees.cde[0])} for CDE Manager, then €${fees.spec[1]}–${fees.cde[1]} a year. VAT is extra (read on ${l.date(DETAIL)}) and other bodies differ: ask for two quotes.`,`da ${src('gce','GCERTI')}, ${eur(fees.spec[0])} per BIM Specialist, ${eur(fees.coord[0])} per Coordinator, ${eur(fees.mgr[0])} per Manager e ${eur(fees.cde[0])} per CDE Manager, poi ${fees.spec[1]}–${fees.cde[1]} € all’anno. IVA esclusa (tariffe lette il ${l.date(DETAIL)}); altri enti hanno tariffe diverse: chiedi due preventivi.`)}</li>
 <li><b>${tr('Exam:','Esame:')}</b> ${tr(`30 written questions, a case study and an oral (${src('nqa','NQA Italia rules')}).`,`30 domande scritte, un caso di studio e un orale (${src('nqa','regole di NQA Italia')}).`)}</li>
 <li><b>${tr('The rules are changing.','Le regole stanno cambiando.')}</b> ${tr(`A ${src('rev','draft')} asks for more experience. It is not in force: ask which rules apply on your exam date.`,`Una ${src('rev','bozza')} chiede più esperienza. Non è in vigore: chiedi quali regole valgono alla data del tuo esame.`)}</li></ul>
 <p>${link('uni-11337','it/uni-11337',tr('More on UNI 11337','Altro sulla UNI 11337'))}</p></div>
