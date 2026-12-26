@@ -167,12 +167,13 @@ function shell({lang, page, title, desc, h1, lead, body, modified, planCard = tr
 <link rel="icon" href="${up}icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link href="${up}fonts/fonts.css?v=2026-12-24a" rel="stylesheet">
-<style>${CSS}</style>
+<style>${CSS}.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:12px 18px;border-radius:0 0 12px 12px;background:var(--accent);color:var(--on);font-weight:600}.skip:focus{top:0}main:focus{outline:none}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
+<a class="skip" href="#main">${l.tr('Skip to the content','Vai al contenuto')}</a>
 <header class="top"><div class="in"><a class="brand" href="${home}"><img src="${up}icon.svg" alt="" width="28" height="28">Bivio BIM</a>${menu(l, home, page)}<a class="lang" href="${otherUrl}" hreflang="${other}" lang="${other}">${lang === 'it' ? 'English' : 'Italiano'}</a></div></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <p class="backto"><a href="${home}#${placeOf(page).to}">‹ ${esc(placeOf(page).name(l))}</a></p>
 <h1>${esc(h1)}</h1>
 <p class="lead">${lead}</p>

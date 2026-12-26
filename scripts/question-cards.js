@@ -21,7 +21,7 @@ function questionCard({id, lang, l, esc}){
   const {tr} = l, up = lang === 'it' ? '../../' : '../';
   const page = (en, it, text) => `<a href="${up}${lang === 'it' ? it : en}">${text}</a>`;
   const src = (k, text) => `<a href="${esc(S[k])}" rel="noopener">${text}</a>`;
-  const table = (heads, rows) => `<table class="t"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([a, ...r]) => `<tr><td><b>${a}</b></td>${r.map((c, i) => `<td data-h="${heads[i + 1]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const table = (heads, rows) => `<table class="t"><thead><tr>${heads.map(h => h ? `<th>${h}</th>` : '<td></td>').join('')}</tr></thead><tbody>${rows.map(([a, ...r]) => `<tr><td><b>${a}</b></td>${r.map((c, i) => `<td data-h="${heads[i + 1]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const ask = `<p class="small">${tr(`Stuck on something else? <a href="${FORM}" rel="noopener">Send your question</a>.`,`Hai un altro dubbio? <a href="${FORM}" rel="noopener">Manda la tua domanda</a>.`)}</p>`;
 
   if (id === 'cde') return `${CSS}

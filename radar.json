@@ -1878,6 +1878,21 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "Shorter pages on a phone",
+   "kind": "New",
+   "text": "On a phone, the filters of problems and tools are behind one button. Each guide says what it is for, older changes are folded, and keyboard users can skip the menu.",
+   "effect": "Layout, no scores",
+   "topics": [],
+   "roles": "all",
+   "it": {
+    "src": "3ad73ae6b51f",
+    "topic": "Pagine più corte sul telefono",
+    "text": "Sul telefono i filtri di problemi e strumenti sono dietro un solo pulsante. Ogni guida dice a che cosa serve, le modifiche precedenti sono raccolte e chi usa la tastiera può saltare il menu.",
+    "effect": "Struttura, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Course details in Italian, and clearer pages",
    "kind": "New",
    "text": "The details of all 98 courses are now also in Italian. Each step of the plan says how to test yourself. The certificate table shows which ones certify you as a person. Each part of the site has its own title, for screen readers and browser tabs, and the numbers on the radar are easier to read.",
