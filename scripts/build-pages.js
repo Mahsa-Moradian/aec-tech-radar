@@ -262,12 +262,13 @@ function jobsPage(page, lang){
   const G = J.languages && J.languages.of >= 0.75 * n ? J.languages : null;   // no advert says that Italian is not needed: never write "English only"
   const langs = G ? `<p>${l.tr(`${G.english} of ${G.of} adverts name English.${G.englishNoItalian ? ` ${G.englishNoItalian} of them ${G.englishNoItalian === 1 ? 'is' : 'are'} written in English, require${G.englishNoItalian === 1 ? 's' : ''} English and do${G.englishNoItalian === 1 ? 'es' : ''} not mention Italian in the text: ask the employer before you apply.` : ''}`,`${G.english} annunci su ${G.of} citano l’inglese.${G.englishNoItalian ? ` ${G.englishNoItalian} di questi ${G.englishNoItalian === 1 ? 'è scritto' : 'sono scritti'} in inglese, ${G.englishNoItalian === 1 ? 'richiede' : 'richiedono'} l’inglese e non ${G.englishNoItalian === 1 ? 'parla' : 'parlano'} dell’italiano nel testo: chiedi all’azienda prima di candidarti.` : ''}`)}</p>` : '';
   const span = J.firstRead === J.lastRead ? l.tr(`on ${l.date(J.lastRead)}`, `il ${l.date(J.lastRead)}`) : l.tr(`between ${l.date(J.firstRead)} and ${l.date(J.lastRead)}`, `tra il ${l.date(J.firstRead)} e il ${l.date(J.lastRead)}`);
+  const counted = J.updated === J.lastRead ? '' : l.tr(` and counted on ${l.date(J.updated)}`, ` e contati il ${l.date(J.updated)}`); // the plan shows the date of the count
   const h1 = l.tr('What Italian BIM employers ask for', 'Cosa chiedono gli annunci di lavoro BIM in Italia');
   const title = h1 + ' | Bivio BIM';
   const desc = l.tr(`Software, standards and documents named in ${n} BIM job adverts in Italy, with the counting rules. A small sample, updated ${l.date(J.updated)}.`,
     `Software, norme e documenti citati in ${n} annunci di lavoro BIM in Italia, con regole di conteggio pubbliche. Un piccolo campione, aggiornato il ${l.date(J.updated)}.`);
-  const lead = esc(l.tr(`What ${n} public BIM job adverts in Italy name, read ${span}. The most frequent: ${top.map(s => `${s.en} (${s.n} of ${s.of})`).join(', ')}.`,
-    `Che cosa citano ${n} annunci pubblici di lavoro BIM in Italia, letti ${span}. I più frequenti: ${top.map(s => `${s.it} (${s.n} su ${s.of})`).join(', ')}.`));
+  const lead = esc(l.tr(`What ${n} public BIM job adverts in Italy name, read ${span}${counted}. The most frequent: ${top.map(s => `${s.en} (${s.n} of ${s.of})`).join(', ')}.`,
+    `Che cosa citano ${n} annunci pubblici di lavoro BIM in Italia, letti ${span}${counted}. I più frequenti: ${top.map(s => `${s.it} (${s.n} su ${s.of})`).join(', ')}.`));
   const bars = g => `<ul class="bars">${shown.filter(s => s.group === g).map(s => row(s[lang], s.n, s.of)).join('')}</ul>`;
   const li = J.ads.map(a => `<li>${a.url ? `<a href="${esc(safeUrl(a.url))}" rel="noopener nofollow">${esc(a.role)}</a>` : esc(a.role)}<span class="m">${esc(a.company || l.tr('Employer not named','Azienda non indicata'))} · ${esc(a.regions.map(regionName).join(', '))}</span></li>`).join('');
   const body = `

@@ -219,11 +219,17 @@ const checkIt = (o, keys, required, n) => {
 for (const t of data.tools || []) checkIt(t, ['name','status','cost','what','instead','dateNote'].concat(t.basis ? 'basis' : []), ['status','cost','what','instead','basis'], `tool ${t.name}`);
 for (const i of (data.italyNow || {}).items || []) checkIt(i, ['status','title','text','why','note'], ['status','title','text','why','note'], `italyNow ${i.title}`);
 for (const c of data.changes || []) checkIt(c, ['topic','text','effect'], ['topic','text','effect'], `change ${c.date} ${c.topic}`);
+for (const c of data.courses || []) if (c.notes) checkIt(c, ['notes'], ['notes'], `course ${c.name}`);
+for (const v of data.videos || []) if (v.note) checkIt(v, ['note'], ['note'], `video ${v.id}`);
 for (const t of data.topics || []) checkIt(t, ['status'], ['status'], `topic ${t.id}`);
 if (data.jobSample) checkIt(data.jobSample, ['source','note'], ['source','note'], 'jobSample');
 
 if (data.jobSample){
   const J = data.jobSample;
+  // the method text on the page names the date of the count
+  { const d = new Date(J.date + 'T00:00Z'), f = l => d.toLocaleDateString(l, {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}), read = p => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
+    if (!read('index.html').includes(`counted on ${f('en-GB')}`)) errors.push(`jobSample: the method text in index.html must say "counted on ${f('en-GB')}"`);
+    if (!read('app.js').includes(`contati il ${f('it-IT')}`)) errors.push(`jobSample: the method text in app.js must say "contati il ${f('it-IT')}"`); }
   if (!isDate(J.date || '') || !/^https:\/\//.test(J.url || '') || !(J.n > 0)) errors.push('jobSample: needs a date, an https url and n > 0');
   // the scores use a dated copy of the counts on the job-advert page: it must match that update in jobs.json
   const jobs = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'jobs.json'), 'utf8')), snap = jobs.history.find(h => h.date === J.date);
