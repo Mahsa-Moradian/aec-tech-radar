@@ -12,15 +12,16 @@ for (const {k, list, ids, needs, first} of plans){
   // the first course must suit the visitor, and the daily work of the role must be in the plan
   const [role, level, goal] = k.split('/'), f = first.uni11337;
   if (f && f.examPrep && (goal !== 'cert' || level === 'junior')) errors.push(`${k}: exam preparation is not a first course for this visitor`);
-  if (role === 'coord' && level !== 'junior' && goal === 'grow' && !ids.includes('solibri')) errors.push(`${k}: Solibri is missing`);
-  if (level === 'mid' && ((role === 'coord' && goal === 'grow') || (role === 'spec' && goal === 'next')) && !ids.includes('infoplans')) errors.push(`${k}: information documents are missing`);
   if (level === 'junior' && goal === 'cert' && (role === 'spec' || role.startsWith('mod-')) && ids[0] !== 'revit') errors.push(`${k}: Revit must come before the exam`);
-  if (role === 'spec' && level === 'mid' && goal === 'grow' && !ids.includes('revit')) errors.push(`${k}: Revit is missing`);
-  if (role === 'mod-mep' && level !== 'senior' && (goal === 'grow' || goal === 'next') && !(ids.slice(0, 4).includes('mepparams') && (level === 'mid' || ids[1] === 'revitmep'))) errors.push(`${k}: the MEP skills must come first`);
+  // modelers grow in their own discipline first, and drawing in AutoCAD is never a step of a plan
+  const own = {'mod-arc': ['arcfam','arcdocs'], 'mod-str': ['strdocs','tekla'], 'mod-mep': ['revitmep','mepparams']}[role];
+  if (own && level === 'junior' && (goal === 'grow' || goal === 'next') && ids.slice(0, 3).join() !== ['revit', ...own].join()) errors.push(`${k}: the skills of the discipline must come first`);
+  if (ids.includes('autocad')) errors.push(`${k}: AutoCAD is a side skill, not a step of the plan`);
+  for (const id of ids) if (!first[id]) errors.push(`${k}: ${id} has no course or guide to start with`);
   if (level === 'senior') for (const id of ids) if (first[id] && (first[id].juniorStart || /^(Entry|Basics|Level 1)/.test(first[id].level || ''))) errors.push(`${k}: ${id} starts from an entry-level course`);
   const now = list.filter(t => t.v === 'Learn now');
   if (ids.length !== 6 || new Set(ids).size !== 6) errors.push(`${k}: the roadmap needs 6 different skills`);
-  if (now.length > 5) errors.push(`${k}: more than 5 "Learn now"`);
+  if (now.length !== 4) errors.push(`${k}: the first four steps must be "Learn now"`);
   for (const t of now) if (!ids.includes(t.id)) errors.push(`${k}: ${t.id} is "Learn now" but not in the roadmap`);
   for (const t of list) if (t.v === 'Check' && ids.includes(t.id)) errors.push(`${k}: ${t.id} is "Check what changed" but in the roadmap`);
   ids.forEach((id, i) => needs[id].forEach(n => { if (ids.indexOf(n) > i && (now.some(t => t.id === n) || !now.some(t => t.id === id))) errors.push(`${k}: ${id} comes before ${n}, which it needs`); }));
