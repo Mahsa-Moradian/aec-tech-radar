@@ -11,6 +11,7 @@ const {italianHome} = require('./italian-home.js');
 const {beginnerPage} = require('./beginner-page.js');
 const {consultingPage} = require('./consulting-page.js');
 const {certificatePage} = require('./certificate-page.js');
+const {questionCard} = require('./question-cards');
 
 const root = path.resolve(__dirname, '..');
 const BASE = 'https://biviobim.com/';
@@ -196,9 +197,10 @@ function topicPage(page, lang){
     `Valutazione per il mercato BIM italiano: ${name}. Per un BIM specialist il giudizio è “${l.VL(vSpec)}”; per un BIM coordinator è “${l.VL(vCoord)}”.`));
   const intro = IT.intro && IT.intro[page.id];
   if (!intro || !intro.en || !intro.it) problems.push(`missing intro for ${page.id} in scripts/pages-it.json`);
+  const question = questionCard({id: page.id, lang, l, esc});
   const srcs = t.sources.concat(((intro && intro.src) || []).filter(([, u]) => !t.sources.some(([, v]) => v === u)));
   const body = `
-<div class="card"><h2>${l.tr('What it is','Che cos’è')}</h2><p>${esc(intro ? intro[lang] : '')}</p></div>
+<div class="card"><h2>${l.tr('What it is','Che cos’è')}</h2><p>${esc(intro ? intro[lang] : '')}</p></div>${question}
 <div class="card"><h2>${l.tr('Current status','Stato attuale')}</h2><p>${esc(status)}</p><p class="small muted">${l.tr('Latest source','Fonte più recente')}: ${esc(l.date(t.sourceDate))} · ${l.tr('reviewed','revisione')} ${esc(l.date(t.reviewed))}</p></div>
 <div class="card"><h2>${l.tr('Next step','Prossimo passo')}</h2><p>${esc(next)}</p></div>
 <div class="card"><h2>${l.tr('Verdict by role','Giudizio per ruolo')}</h2><p class="small muted">${l.tr('For a mid-level professional. For the BIM data manager, data skills (QA/QC, Power BI, SQL, Python, Dynamo) get +3 and at most 2 standards or laws are “Learn now”, as on the site. On the site the verdict also changes with your level and with the skills you already know.','Per un profilo di livello intermedio. Per il BIM data manager le competenze sui dati (QA/QC, Power BI, SQL, Python, Dynamo) hanno +3 e al massimo 2 norme o leggi sono “Da imparare ora”, come sul sito. Sul sito il giudizio cambia anche con il tuo livello e con le competenze che conosci già.')}</p><table><thead><tr><th>${l.tr('Role','Ruolo')}</th><th>${l.tr('Verdict','Giudizio')}</th></tr></thead><tbody>${rows}</tbody></table>
@@ -206,7 +208,7 @@ function topicPage(page, lang){
 ${(() => { const ce = (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes(t.id)); return ce.length ? `<div class="card"><h2>${l.tr('Certification bodies (not courses)','Enti di certificazione (non corsi)')}</h2><p class="small muted">${l.tr('Official pages about role certification. Check the current requirements there before you apply.','Pagine ufficiali sulla certificazione dei ruoli. Prima di candidarti controlla lì i requisiti aggiornati.')}</p><ul class="src">${ce.map(c => `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a> <span class="small muted">(${esc(c.provider)}${c.accreditor ? l.tr(': accreditation body; it accredits the certification bodies and does not certify people',': ente di accreditamento; accredita gli enti di certificazione e non certifica le persone') : ''})</span></li>`).join('')}</ul></div>` : ''; })()}
 ${(() => { const cl = courseList([t.id], l); return cl ? `<div class="card"><h2>${l.tr('Courses','Corsi')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}${l.it ? ' ' + 'Le pagine dei corsi sono nella loro lingua originale.' : ''}</p>${cl}</div>` : ''; })()}
 <div class="card"><h2>${l.tr('Sources','Fonti')}</h2><ul class="src">${srcs.map(([n,u]) => `<li><a href="${esc(safeUrl(u))}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div>`;
-  const key = JSON.stringify([status, next, intro && intro[lang], rows, t.demand, t.legal, job, srcs, courseList([t.id], l), (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes(t.id)).map(c => c.url)]);
+  const key = JSON.stringify([status, next, intro && intro[lang], rows, t.demand, t.legal, job, srcs, courseList([t.id], l), (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes(t.id)).map(c => c.url)].concat(question || []));
   return shell({lang, page, title, desc, h1, lead, body, modified: changed(page[lang], key)});
 }
 
