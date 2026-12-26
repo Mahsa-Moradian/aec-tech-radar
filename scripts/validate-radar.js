@@ -114,6 +114,7 @@ for (const course of data.courses || []){
   if (course.providerRating != null && course.rating != null) errors.push(`course ${n}: a provider's own rating must not also be stored as rating`);
   if (course.softwareCo !== undefined && !['vendor','reseller'].includes(course.softwareCo)) errors.push(`course ${n}: softwareCo must be vendor or reseller`);
   if (course.for && !['junior','senior'].includes(course.for)) errors.push(`course ${n}: "for" must be junior or senior (mid level counts as senior)`);
+  if (course.only !== undefined && (!Array.isArray(course.only) || !course.only.length || course.only.some(r => !['mod-arc','mod-str','mod-mep','spec','coord','mgr','cde','dm'].includes(r)))) errors.push(`course ${n}: only must list roles`);
   if (course.softwareCo && course.kind === 'certification') errors.push(`course ${n}: the software-company note is only for courses and guides`);
   if (course.notFirst !== undefined && course.notFirst !== true) errors.push(`course ${n}: notFirst can only be true`);
   if (course.examPrep !== undefined && (course.examPrep !== true || course.kind !== 'course')) errors.push(`course ${n}: examPrep can only be true, on a course`);
@@ -131,9 +132,27 @@ for (const tool of data.tools || []){
   const n = tool.name || '(unnamed tool)';
   for (const field of ['name','vendor','status','cost','what','instead','checked']) if (!tool[field]) errors.push(`tool ${n}: missing ${field}`);
   if (!Array.isArray(tool.disc) || !tool.disc.length || tool.disc.some(d => !discs.has(d))) errors.push(`tool ${n}: disc must list arc/str/mep/infra/land`);
+  if (tool.sys !== undefined && (!tool.disc.includes('mep') || !Array.isArray(tool.sys) || !tool.sys.length || tool.sys.some(s => !['hvac','plumb','elec'].includes(s)))) errors.push(`tool ${n}: sys must list hvac/plumb/elec, on an MEP tool`);
+  if (!['free','paid','inc','unknown'].includes(tool.price)) errors.push(`tool ${n}: price must be free, paid, inc (included in the software) or unknown`);
+  if (!tool.basis && !/^Autodesk/.test(tool.vendor)) errors.push(`tool ${n}: basis is needed, what the choice rests on (maker, reviews, updates)`);
+  if (tool.repo !== undefined && !/^https:\/\/(www\.)?github\.com\//.test(tool.repo)) errors.push(`tool ${n}: repo must be a GitHub address`);
   if (tool.date != null && !isDate(tool.date)) errors.push(`tool ${n}: invalid date`);
   for (const vid of tool.videos || []) if (!vid.title || !/^https:\/\//.test(vid.url || '') || !['feature','overview'].includes(vid.kind) || !isDate(vid.checked || '')) errors.push(`tool ${n}: video needs title, https url, kind feature|overview and a checked date`);
   if (!Array.isArray(tool.sources) || !tool.sources.length || tool.sources.some(x => !Array.isArray(x) || !/^https:\/\//.test(x[1] || ''))) errors.push(`tool ${n}: sources must be [label, https:// URL]`);
+}
+
+const toolNames = new Set((data.tools || []).map(t => t.name));
+for (const p of data.problems || []){
+  const n = `problem ${p.id}`, I = p.it || {}, http = u => /^https:\/\//.test(u || '');
+  for (const f of ['id','title','why','checked']) if (!p[f]) errors.push(`${n}: missing ${f}`);
+  for (const f of ['title','why'].concat(p.rule ? 'rule' : [])) if (!I[f]) errors.push(`${n}: Italian ${f} missing`);
+  if (!Array.isArray(p.disc) || p.disc.some(d => !discs.has(d))) errors.push(`${n}: disc must list arc/str/mep/infra/land, or be empty for every discipline`);
+  if (!Array.isArray(p.steps) || !p.steps.length || (I.steps || []).length !== p.steps.length) errors.push(`${n}: steps are needed, the same number in Italian`);
+  if (!Array.isArray(p.help) || !p.help.length || (I.help || []).length !== p.help.length) errors.push(`${n}: help is needed, the same number in Italian`);
+  for (const h of p.help || []) if (!h.text || (h.tool ? !toolNames.has(h.tool) : !(h.name && http(h.url) && ['free','paid','inc','unknown'].includes(h.price)))) errors.push(`${n}: help needs a text and a known tool, or name, https url and price`);
+  if (!Array.isArray(p.sources) || p.sources.some(x => !Array.isArray(x) || !http(x[1])) || (p.rule && !p.sources.length)) errors.push(`${n}: sources must be [label, https:// URL], at least one when there is a rule`);
+  const h = require('node:crypto').createHash('sha256').update(JSON.stringify([p.title, p.why, p.rule || '', p.steps, (p.help || []).map(x => x.text)])).digest('hex').slice(0, 12);
+  if (I.src !== h) errors.push(`${n}: the English text changed; update the Italian text, then set it.src to ${h}`);
 }
 
 const seenVideo = new Set();
@@ -187,7 +206,7 @@ const checkIt = (o, keys, required, n) => {
   if (o.it.src !== h) errors.push(`${n}: the English text changed; update the Italian text, then set it.src to ${h}`);
 };
 // tool names and version notes may stay as they are in Italian, so only the sentences are required
-for (const t of data.tools || []) checkIt(t, ['name','status','cost','what','instead','dateNote'], ['status','cost','what','instead'], `tool ${t.name}`);
+for (const t of data.tools || []) checkIt(t, ['name','status','cost','what','instead','dateNote'].concat(t.basis ? 'basis' : []), ['status','cost','what','instead','basis'], `tool ${t.name}`);
 for (const i of (data.italyNow || {}).items || []) checkIt(i, ['status','title','text','why','note'], ['status','title','text','why','note'], `italyNow ${i.title}`);
 for (const c of data.changes || []) checkIt(c, ['topic','text','effect'], ['topic','text','effect'], `change ${c.date} ${c.topic}`);
 for (const t of data.topics || []) checkIt(t, ['status'], ['status'], `topic ${t.id}`);

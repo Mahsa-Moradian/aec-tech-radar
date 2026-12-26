@@ -96,6 +96,9 @@
   "mepopenings": "Coordinamento delle forometrie tra impianti e strutture",
   "autocad": "Tavole AutoCAD e scambio DWG con Revit",
   "tekla": "Tekla Structures (modelli in acciaio e calcestruzzo)",
+  "arcfam": "Famiglie architettoniche in Revit (porte, finestre, facciate)",
+  "arcdocs": "Tavole e abachi architettonici dal modello",
+  "strdocs": "Armature e tavole strutturali in Revit",
   "infoplans": "Requisiti e piani informativi (capitolato informativo, oGI, pGI)",
   "bimorg": "Organizzazione BIM e standard aziendali"
  }

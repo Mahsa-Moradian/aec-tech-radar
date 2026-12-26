@@ -1731,9 +1731,195 @@
     "src": "1e487a67fe8d",
     "status": "Il software di Trimble per modelli, disegni e report dettagliati di acciaio e calcestruzzo. Lo citano 6 annunci BIM italiani pubblici su 53 nel campione del sito (dic 2026), e 5 dei 6 annunci letti per ruoli strutturali, spesso come titolo preferenziale o in alternativa a Revit. Sei annunci sono pochissimi. La versione 2026 migliora l’esportazione IFC, compreso IFC4.3."
    }
+  },
+  {
+   "id": "arcfam",
+   "topic": "Architectural families in Revit (doors, windows, facades)",
+   "cat": "Modelling & coordination",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "The Milan studio ACPV Architects asks its BIM technician to create and maintain complex parametric Revit families, and requires advanced knowledge of the Family Editor (page read 25 Dec 2026). One advert is only an example. This skill was not counted in the site's job-ad sample; its place in the plan is the author's judgement.",
+   "next": "Make one door family: width and height as parameters, frame and panel materials, and the correct symbol in plan. Then make a window in the same way.",
+   "nextIt": "Crea una famiglia di porta: larghezza e altezza come parametri, materiali di telaio e anta, e il simbolo corretto in pianta. Poi crea una finestra nello stesso modo.",
+   "sources": [
+    [
+     "ACPV Architects: BIM Technician job ad (read 25 Dec 2026)",
+     "https://acpvarchitects.com/join-acpv/",
+     "listings"
+    ],
+    [
+     "Udemy: Revit Families, from beginner to pro (contents)",
+     "https://www.udemy.com/course/revit-families-from-beginner-to-pro/",
+     "training"
+    ]
+   ],
+   "sourceDate": "2026-12-25",
+   "reviewed": "2026-12-25",
+   "w": {
+    "arc": 5,
+    "str": 1,
+    "mep": 1,
+    "spec": 4,
+    "coord": 2,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-arc"
+   ],
+   "demandBasis": "unmeasured",
+   "legal": "none",
+   "needs": [
+    "revit"
+   ],
+   "it": {
+    "src": "867fab0a642e",
+    "status": "Lo studio milanese ACPV Architects chiede al suo BIM Technician di creare e mantenere famiglie parametriche complesse in Revit, con conoscenza avanzata dell’editor di famiglie (pagina letta il 25 dic 2026). Un annuncio è solo un esempio. Questa competenza non è stata contata nel campione di annunci del sito; il suo posto nel piano è una valutazione dell’autrice."
+   }
+  },
+  {
+   "id": "arcdocs",
+   "topic": "Architectural drawings and schedules from the model",
+   "cat": "Modelling & coordination",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "BibLus lists producing plans and elevations from the 3D model among the tasks of a BIM modeler (updated 26 Nov 2026), and Autodesk's course on BIM for architectural design includes construction documentation. This skill was not counted in the site's job-ad sample; its place in the plan is the author's judgement.",
+   "next": "From your own model make three sheets: a dimensioned plan, a section and one detail. Add a door and a window schedule, then change the model and check that every sheet is still right.",
+   "nextIt": "Dal tuo modello crea tre tavole: una pianta quotata, una sezione e un dettaglio. Aggiungi un abaco delle porte e uno delle finestre, poi cambia il modello e controlla che ogni tavola sia ancora corretta.",
+   "sources": [
+    [
+     "BibLus: what a BIM modeler does (updated 26 Nov 2026)",
+     "https://biblus.acca.it/bim-modeler/"
+    ],
+    [
+     "Autodesk Learning: Introduction to BIM for architectural design",
+     "https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-architectural-design",
+     "training"
+    ]
+   ],
+   "sourceDate": "2026-11-26",
+   "reviewed": "2026-12-25",
+   "w": {
+    "arc": 5,
+    "str": 1,
+    "mep": 1,
+    "spec": 4,
+    "coord": 2,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-arc"
+   ],
+   "demandBasis": "unmeasured",
+   "legal": "none",
+   "needs": [
+    "revit"
+   ],
+   "it": {
+    "src": "60ff14461ebd",
+    "status": "BibLus inserisce tra i compiti di un BIM modeler la produzione di piante e prospetti dal modello 3D (aggiornato il 26 nov 2026), e il corso Autodesk sul BIM per la progettazione architettonica comprende la documentazione di costruzione. Questa competenza non è stata contata nel campione di annunci del sito; il suo posto nel piano è una valutazione dell’autrice."
+   }
+  },
+  {
+   "id": "strdocs",
+   "topic": "Reinforcement and structural drawings in Revit",
+   "cat": "Modelling & coordination",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "BibLus describes the structural drawings: formwork plans with beams, columns, slabs and walls, and reinforcement drawings with bar diameters, numbers, lengths and shapes; it says that plans, sections and schedules can come from the model, and that the designer still has to check them (updated 2 Dec 2026). Politecnica asks its structural BIM modeler to produce models and drawings. This skill was not counted in the site's job-ad sample; its place in the plan is the author's judgement.",
+   "next": "Take one column and one beam from an engineer's drawing: model the bars and the cover, then make a formwork plan, a reinforcement sheet and a bar list. You model the design; the engineer decides it.",
+   "nextIt": "Prendi un pilastro e una trave dal disegno di uno strutturista: modella ferri e copriferro, poi crea una carpenteria, una tavola di armatura e una distinta dei ferri. Tu modelli il progetto; lo decide lo strutturista.",
+   "sources": [
+    [
+     "BibLus: structural drawings and how to coordinate them with BIM (updated 2 Dec 2026)",
+     "https://biblus.acca.it/disegni-strutturali-cosa-sono-come-leggerli-e-coordinarli-con-il-bim/"
+    ],
+    [
+     "Politecnica: BIM Modeler, structures (job ad)",
+     "https://www.politecnica.it/en/work-with-us/modellatore-bim-strutture/",
+     "listings"
+    ]
+   ],
+   "sourceDate": "2026-12-02",
+   "reviewed": "2026-12-25",
+   "w": {
+    "arc": 1,
+    "str": 5,
+    "mep": 1,
+    "spec": 4,
+    "coord": 2,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-str"
+   ],
+   "demandBasis": "unmeasured",
+   "legal": "none",
+   "needs": [
+    "revit"
+   ],
+   "it": {
+    "src": "942fb0762ece",
+    "status": "BibLus descrive i disegni strutturali: carpenterie con travi, pilastri, solai e setti, e tavole di armatura con diametro, numero, lunghezza e sagoma dei ferri; spiega che piante, sezioni e abachi possono uscire dal modello e che il progettista deve comunque controllarli (aggiornato il 2 dic 2026). Politecnica chiede al suo BIM Modeler strutturale di produrre modelli ed elaborati. Questa competenza non è stata contata nel campione di annunci del sito; il suo posto nel piano è una valutazione dell’autrice."
+   }
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-25",
+   "topic": "Problems at work, and tools by discipline",
+   "kind": "New",
+   "text": "What’s new now starts from 11 problems people meet while modelling, such as pipe slopes, clashes, clearances and families: why each matters, what to do without buying anything, and what can help. Tools have separate lists for mechanical, plumbing and electrical, a filter for free and paid, and 24 new entries from around the world.",
+   "effect": "New page and tools list, no scores",
+   "topics": [],
+   "roles": [
+    "mod-arc",
+    "mod-str",
+    "mod-mep"
+   ],
+   "it": {
+    "topic": "Problemi sul lavoro e strumenti per disciplina",
+    "text": "Novità ora parte da 11 problemi che si incontrano mentre si modella, come pendenze dei tubi, interferenze, spazi liberi e famiglie: perché contano, cosa fare senza comprare niente e cosa può aiutare. Gli strumenti hanno elenchi separati per meccanico, idrico-sanitario ed elettrico, un filtro per gratuiti e a pagamento e 24 nuove voci da tutto il mondo.",
+    "effect": "Nuova pagina ed elenco degli strumenti, nessun punteggio",
+    "src": "6263a7bbca8b"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "topic": "Plans follow the work of the role",
+   "kind": "Correction",
+   "text": "Every plan now follows one path of learning for its role, level and goal: first the core work of the role, then checking and exchanging it, then the work with others or the next role. Job adverts no longer choose or order the skills. Architectural and structural modelers have their own Revit exercises and three new skills: architectural families, architectural drawings and schedules, and reinforcement and structural drawings. AutoCAD is now a side skill. In the score, value for the role counts three times and job demand once.",
+   "effect": "All plans and scores",
+   "roles": "all",
+   "topics": [
+    "arcfam",
+    "arcdocs",
+    "strdocs",
+    "revit",
+    "autocad"
+   ],
+   "source": [
+    "Bivio BIM method",
+    "https://biviobim.com/#ref/method"
+   ],
+   "it": {
+    "src": "8c55da82bb37",
+    "topic": "I piani seguono il lavoro del ruolo",
+    "text": "Ogni piano ora segue un percorso di studio per il suo ruolo, livello e obiettivo: prima il lavoro di base del ruolo, poi controllarlo e scambiarlo, poi il lavoro con gli altri o il ruolo successivo. Gli annunci di lavoro non scelgono e non ordinano più le competenze. I modellatori di architettura e di strutture hanno esercizi Revit propri e tre nuove competenze: famiglie architettoniche, tavole e abachi architettonici, armature e tavole strutturali. AutoCAD ora è una competenza secondaria. Nel punteggio il valore per il ruolo conta tre volte e la domanda di lavoro una.",
+    "effect": "Tutti i piani e i punteggi"
+   }
+  },
   {
    "date": "2026-12-25",
    "topic": "A free first Revit MEP course",
@@ -3178,6 +3364,157 @@
    "topics": [
     "revit"
    ],
+   "name": "Introduction to BIM for architectural design",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-architectural-design",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Architectural components, project set-up, construction documentation, phases and design options, and work with the other disciplines, in Revit and Autodesk Forma. Practice files in metric and imperial units. If Revit is completely new to you, watch “Learn Revit in 90 minutes” first. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Associate",
+   "length": "about 7 h",
+   "softwareCo": "vendor",
+   "for": "junior",
+   "only": [
+    "mod-arc"
+   ],
+   "startFor": [
+    "revit"
+   ]
+  },
+  {
+   "topics": [
+    "revit",
+    "strdocs"
+   ],
+   "name": "Introduction to BIM for structural design and engineering",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-structural-design-and-engineering",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Starts from an architectural model: foundations, structural steel, floors and slabs, reinforcement, views, sections and schedules, in Revit, with parts in Civil 3D and Autodesk Forma. Practice files in metric and imperial units. If Revit is completely new to you, watch “Learn Revit in 90 minutes” first. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Associate",
+   "length": "about 7 h 30 m",
+   "softwareCo": "vendor",
+   "for": "junior",
+   "only": [
+    "mod-str"
+   ],
+   "startFor": [
+    "revit"
+   ]
+  },
+  {
+   "topics": [
+    "arcdocs"
+   ],
+   "name": "Foundations of Revit",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/foundations-of-revit",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Views, elevations, dimensions, tags, sheets and the fields of a schedule: the basics of a drawing set. It does not cover construction details. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Foundational",
+   "length": "short lessons, 2 to 8 min each",
+   "softwareCo": "vendor",
+   "startFor": [
+    "arcdocs"
+   ]
+  },
+  {
+   "topics": [
+    "strdocs"
+   ],
+   "name": "Add reinforcement to concrete columns",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/module/adding-reinforcement-to-concrete-columns",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Rebar shapes, a rebar cage in a column and the view settings that show it. You need to know basic Revit. The same series has lessons on footings and on reinforcement cover. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Professional",
+   "length": "15 min",
+   "softwareCo": "vendor",
+   "startFor": [
+    "strdocs"
+   ]
+  },
+  {
+   "topics": [
+    "strdocs"
+   ],
+   "name": "Rebar schedules and shop drawings in Revit",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/module/rebar-schedules-and-shop-drawings-in-revit",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Rebar schedules, precast panels and shop drawings. Do it after you have modelled some reinforcement. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Professional",
+   "length": "20 min",
+   "softwareCo": "vendor",
+   "notFirst": true
+  },
+  {
+   "topics": [
+    "arcfam"
+   ],
+   "name": "Revit Families - From Beginner to Pro",
+   "provider": "Udemy (Mark Thompson)",
+   "url": "https://www.udemy.com/course/revit-families-from-beginner-to-pro/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "72 lessons, updated Nov 2024, made with Revit 2024. It includes a door and a window. You need to know basic Revit.",
+   "checked": "2026-12-25",
+   "rating": 4.8,
+   "ratingCount": 1618,
+   "kind": "course",
+   "length": "11 h 13 m",
+   "startFor": [
+    "arcfam"
+   ]
+  },
+  {
+   "topics": [
+    "revit",
+    "strdocs"
+   ],
+   "name": "Revit Structure 2025 from Zero to Hero",
+   "provider": "Udemy (Munir Hamad)",
+   "url": "https://www.udemy.com/course/revit-structure-2025-from-zero-to-hero",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "63 lessons, updated June 2024: concrete and steel buildings, sheets, schedules, steel connections and concrete rebar with a rebar schedule. It asks for some knowledge of structural design.",
+   "checked": "2026-12-25",
+   "rating": 4.5,
+   "ratingCount": 209,
+   "kind": "course",
+   "length": "13 h 7 m",
+   "only": [
+    "mod-str"
+   ]
+  },
+  {
+   "topics": [
+    "revit"
+   ],
    "name": "Learn Revit in 90 minutes",
    "provider": "Autodesk Learning",
    "url": "https://www.autodesk.com/learn/ondemand/course/learn-revit-in-90-minutes",
@@ -3195,7 +3532,8 @@
   },
   {
    "topics": [
-    "revit"
+    "revit",
+    "arcfam"
    ],
    "name": "Build any Revit Family: Content creation for all skill levels",
    "provider": "Udemy (Chris Senior)",
@@ -4123,7 +4461,8 @@
     "cost": "Incluso in Revit",
     "what": "Modifica abachi (filtri, raggruppamento, ordinamento), sostituzioni grafiche e viste scrivendo una richiesta. Le modifiche sono registrate nel journal, contrassegnate con 'AI' in Annulla, e si possono interrompere.",
     "instead": "Passare una a una le finestre di abachi e visibilità."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Revit Public MCP Server",
@@ -4160,7 +4499,8 @@
     "cost": "Componente aggiuntivo separato per Revit 2027; prezzo non indicato",
     "what": "Collega client AI come Claude Desktop o Cursor a Revit per interrogare il modello e creare report; i server Write ed Experimental possono anche modificarlo. Revit 2027.2 è l’unica versione supportata riportata a dicembre 2026.",
     "instead": "Scrivere a mano ogni interrogazione del modello."
-   }
+   },
+   "price": "unknown"
   },
   {
    "name": "DynamoMCP",
@@ -4189,7 +4529,8 @@
     "cost": "Incluso in Dynamo per Revit",
     "what": "Crea e corregge grafi Dynamo a partire da richieste scritte. È integrato in Dynamo e funziona anche con Autodesk Assistant.",
     "instead": "Costruire a mano ogni grafo Dynamo."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "DiRootsOne (free tier)",
@@ -4213,14 +4554,17 @@
    "checked": "2026-12-21",
    "dateNote": "v2.11.0",
    "it": {
-    "src": "7efd2eb405a6",
+    "src": "f93ff9ebbcf5",
     "name": "DiRootsOne (versione gratuita)",
     "status": "Disponibile (v2.11.0)",
     "cost": "Gratuito (Premium €100/utente/anno)",
     "what": "Strumenti gratuiti per operazioni in serie: ParaManager (parametri con Excel), SheetGen (molte tavole insieme), ViewManager, OneFilter, ReOrdering (rinumerazione), FamilyReviser. Revit 2018–2027.",
     "instead": "Creare tavole, modificare parametri e rinumerare un elemento alla volta.",
-    "dateNote": "v2.11.0"
-   }
+    "dateNote": "v2.11.0",
+    "basis": "Prodotto da DiRoots, che pubblica le versioni di Revit supportate e aggiornamenti regolari."
+   },
+   "price": "free",
+   "basis": "Made by DiRoots, which publishes the supported Revit versions and regular updates."
   },
   {
    "name": "Isolate Annotations",
@@ -4249,7 +4593,8 @@
     "cost": "Incluso in Revit",
     "what": "Porta etichette e annotazioni in primo piano e mette il modello in mezzitoni, così modifichi solo le categorie di annotazione che scegli.",
     "instead": "Selezionare per errore muri o tubi mentre si spostano le etichette."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Tag by Example and view title snapping",
@@ -4279,7 +4624,8 @@
     "cost": "Incluso in Revit",
     "what": "Crea nuove etichette a partire da un’etichetta di esempio selezionata; i titoli delle viste si agganciano ai bordi di vista, ritaglio e cartiglio per impaginare le tavole più in fretta.",
     "instead": "Reimpostare le opzioni delle etichette e allineare i titoli a occhio."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Forma Carbon Insights",
@@ -4320,7 +4666,8 @@
     "cost": "Incluso in Revit",
     "what": "Carbonio incorporato e operativo dentro il modello Revit; a fine 2026 la copertura è stata estesa a facciate continue, finestre, canali, tubi, passerelle portacavi e altro.",
     "instead": "Esportare le quantità in un foglio di calcolo o in uno strumento separato per le verifiche del carbonio."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Forma analyses in Revit: daylight, wind, microclimate",
@@ -4353,7 +4700,8 @@
     "cost": "Incluso in Revit",
     "what": "Mostra nella vista di Revit, come mappe di calore, il potenziale di luce naturale sulle facciate, il microclima (comfort esterno UTCI) e i risultati del vento. Richiede uno scenario Forma collegato.",
     "instead": "Eseguire gli studi ambientali in uno strumento separato e confrontare le immagini."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "MEP Sizing Calculator",
@@ -4384,7 +4732,12 @@
     "cost": "Incluso in Revit",
     "what": "Dimensiona canali (2027.1) e tubi (2027.2) per perdita di carico, velocità o entrambe, con cursori di tolleranza e una tabella dei risultati, poi applica la dimensione scelta.",
     "instead": "Dimensionare con tabelle esterne o fogli di calcolo e inserire le misure a mano."
-   }
+   },
+   "sys": [
+    "hvac",
+    "plumb"
+   ],
+   "price": "inc"
   },
   {
    "name": "In-canvas connector controls",
@@ -4412,7 +4765,8 @@
     "cost": "Incluso in Revit",
     "what": "Mostra dimensione, tipo e numero dei connettori direttamente nella vista.",
     "instead": "Aprire le proprietà dell’elemento dopo ogni inserimento per controllare i connettori."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "MagiCAD for Revit",
@@ -4420,31 +4774,42 @@
    "disc": [
     "mep"
    ],
-   "date": "2026-06-15",
-   "status": "2026 released; 2027 announced",
-   "cost": "_",
-   "what": "MEP design software integrated in Revit, AutoCAD and BricsCAD. A 'MagiCAD 2027 for Revit' webinar was published in June 2026; its feature list is behind a form, so 2027 details are not verified.",
+   "date": "2026-06-08",
+   "status": "Released (2027)",
+   "cost": "Paid (price on request)",
+   "what": "Design software for ventilation, heating, plumbing, electrical and sprinkler systems, with calculations and automatic routing. It works inside Revit. We could not read the list of what is new in 2027.",
    "instead": "Modelling and calculating MEP systems with generic Revit content only.",
    "sources": [
     [
-     "DE247: MagiCAD 2026 released",
-     "https://www.digitalengineering247.com/article/magicad-2026-released"
+     "AEC Magazine: building services automation, 8 Dec 2026",
+     "https://aecmag.com/mep/mep-a-go-go-building-services-automation/"
     ],
     [
-     "MagiCAD: 2027 for Revit webinar",
-     "https://www.magicad.com/webinars/magicad-2027-for-revit-highlighted-features/"
+     "DailyCADCAM: MagiCAD 2027 released",
+     "https://dailycadcam.com/?p=500121"
+    ],
+    [
+     "atomatiq: Revit plugins for electrical engineers",
+     "https://www.atomatiq.io/blog/best-revit-electrical-plugins"
+    ],
+    [
+     "DE247: MagiCAD 2026 released",
+     "https://www.digitalengineering247.com/article/magicad-2026-released"
     ]
    ],
-   "checked": "2026-12-21",
-   "dateNote": "2027 webinar published 15 Jun 2026",
+   "checked": "2026-12-25",
+   "dateNote": "2027 version; Revit 2025–2027",
    "it": {
-    "src": "2a80ab353396",
-    "status": "2026 disponibile; 2027 annunciata",
-    "cost": "_",
-    "what": "Software di progettazione impiantistica integrato in Revit, AutoCAD e BricsCAD. A giugno 2026 è stato pubblicato un webinar su 'MagiCAD 2027 for Revit'; l’elenco delle funzioni è dietro un modulo, quindi i dettagli della versione 2027 non sono verificati.",
+    "src": "65908f60557f",
+    "status": "Disponibile (2027)",
+    "cost": "A pagamento (prezzo su richiesta)",
+    "what": "Software per progettare ventilazione, riscaldamento, idrico-sanitario, elettrico e sprinkler, con calcoli e percorsi automatici. Funziona dentro Revit. Non abbiamo potuto leggere l’elenco delle novità della versione 2027.",
     "instead": "Modellare e calcolare gli impianti solo con i contenuti generici di Revit.",
-    "dateNote": "webinar sulla versione 2027 pubblicato il 15 giu 2026"
-   }
+    "dateNote": "versione 2027; Revit 2025–2027",
+    "basis": "Software MEP affermato, in vendita da molti anni e seguito dalla stampa di settore."
+   },
+   "price": "paid",
+   "basis": "Established MEP software, sold for many years and covered by the trade press."
   },
   {
    "name": "Analytical model that follows the physical model",
@@ -4485,7 +4850,8 @@
     "cost": "Incluso in Revit",
     "what": "Il modello analitico si aggiorna con le modifiche fisiche e mantiene collegamenti, carichi e vincoli; la 2027.1 aggiunge elementi analitici creati lungo le griglie e un nuovo pannello dei risultati.",
     "instead": "Ricostruire o riparare a mano il modello analitico prima di ogni analisi."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Rebar adaptation and 3D rebar placement",
@@ -4526,7 +4892,8 @@
     "cost": "Incluso in Revit",
     "what": "L’armatura segue le modifiche dell’elemento ospite (distribuzione, sovrapposizioni, passo); le forme standard dei ferri si possono posare direttamente nelle viste 3D.",
     "instead": "Riposizionare i ferri dopo ogni modifica del calcestruzzo e lavorare solo in sezione."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Tekla Structures ↔ Revit exchange with CXL",
@@ -4548,14 +4915,17 @@
    "checked": "2026-12-21",
    "dateNote": "Tekla Structures 2026 (release date not verified)",
    "it": {
-    "src": "318bac49382d",
+    "src": "d06bf00e1ce1",
     "name": "Scambio Tekla Structures ↔ Revit con CXL",
     "status": "Anteprima",
     "cost": "_",
     "what": "Nuovi comandi del menu File importano ed esportano modelli Revit tramite .cxl, trasferendo geometria, dimensioni dei profili e classi dei materiali.",
     "instead": "Scambiare i modelli in acciaio tramite IFC e correggere le proprietà perse.",
-    "dateNote": "Tekla Structures 2026 (data di uscita non verificata)"
-   }
+    "dateNote": "Tekla Structures 2026 (data di uscita non verificata)",
+    "basis": "Prodotto da Trimble e descritto nella guida ufficiale."
+   },
+   "price": "unknown",
+   "basis": "Made by Trimble and described in its official help."
   },
   {
    "name": "IDEA StatiCa Checkbot",
@@ -4581,13 +4951,16 @@
    "checked": "2026-12-21",
    "dateNote": "Release date not verified; Revit 2026–2027 supported",
    "it": {
-    "src": "04e975e315c9",
+    "src": "b70ade35e93a",
     "status": "Disponibile",
     "cost": "Gratuito",
     "what": "Strumento gratuito che importa collegamenti ed elementi da modelli CAD/FEA, li raggruppa, progetta molti collegamenti insieme e mostra in 3D l’esito delle verifiche normative. Il collegamento con Revit per l’acciaio supporta Revit 2026 e 2027.",
     "instead": "Reinserire a mano ogni collegamento in acciaio in un programma di calcolo.",
-    "dateNote": "Data di uscita non verificata; supporta Revit 2026–2027"
-   }
+    "dateNote": "Data di uscita non verificata; supporta Revit 2026–2027",
+    "basis": "Prodotto da IDEA StatiCa, che pubblica le versioni supportate di ogni programma."
+   },
+   "price": "free",
+   "basis": "Made by IDEA StatiCa, which publishes the supported versions of each program."
   },
   {
    "name": "Civil 3D 2027: Horizontal Regression Analysis",
@@ -4624,7 +4997,8 @@
     "cost": "Incluso in Civil 3D",
     "what": "Modifica i tracciati nel disegno con un’anteprima in tempo reale collegata ai diagrammi di curvatura; rilevamento facoltativo con machine learning per dati di rilievo complessi. Un’anteprima (Tech Preview) di Daylight Feature Line crea le linee di intersezione con il terreno dai criteri di sterro e riporto.",
     "instead": "Adattare i tracciati ai dati di rilievo per tentativi."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Civil 3D 2027.1: drainage analysis, Assistant, connected references",
@@ -4668,7 +5042,8 @@
     "cost": "Incluso in Civil 3D",
     "what": "Analisi del drenaggio con portate note e controllo del livello a valle; Autodesk Assistant interroga drenaggio, profili e sezioni con richieste scritte; i riferimenti dei collegamenti ai dati si risolvono tramite Forma invece che con percorsi locali.",
     "instead": "Correggere i percorsi interrotti dei collegamenti ai dati ed esportare i dati di drenaggio in altri strumenti."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Forma site data in Revit: geolocation, roads, parcels",
@@ -4711,7 +5086,8 @@
     "cost": "Incluso in Revit",
     "what": "Imposta la posizione del sito da un indirizzo o da un punto sulla mappa; carica strade Forma che seguono il terreno; converte in elementi Revit solo il terreno, gli edifici o le particelle selezionati.",
     "instead": "Posizionare a mano i punti di rilievo e ricalcare il contesto da immagini o CAD."
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Toposolids (replace toposurfaces)",
@@ -4741,7 +5117,8 @@
     "what": "Terreno modellato con elementi solidi, creati da CAD, punti CSV o schizzi; si comportano come pavimenti, accettano materiali e motivi e possono essere tagliati da altre geometrie.",
     "instead": "Il vecchio elemento Superficie topografica.",
     "dateNote": "Introdotti in Revit 2024"
-   }
+   },
+   "price": "inc"
   },
   {
    "name": "Planting F/X for Revit",
@@ -4772,13 +5149,16 @@
     }
    ],
    "it": {
-    "src": "1c70ce31738d",
+    "src": "6a892dfffbd8",
     "status": "Disponibile",
     "cost": "A pagamento (abbonamento annuale; prezzo non indicato)",
     "what": "Posiziona e riempie le aree verdi, etichetta le piante, controlla quelle senza etichetta e genera gli abachi del verde; oltre 1.000 famiglie e un database di oltre 55.000 piante.",
     "instead": "Posizionare, etichettare e contare le piante a mano.",
-    "dateNote": "Data di uscita non verificata"
-   }
+    "dateNote": "Data di uscita non verificata",
+    "basis": "Letto sul sito del produttore; non abbiamo cercato recensioni indipendenti."
+   },
+   "price": "paid",
+   "basis": "Read on the maker’s site; we did not look for independent reviews."
   },
   {
    "name": "Naviate Environment",
@@ -4801,12 +5181,846 @@
    "checked": "2026-12-21",
    "dateNote": "Release date not verified",
    "it": {
-    "src": "4f21b5060239",
+    "src": "e66f4ae14cc6",
     "status": "Disponibile",
     "cost": "_",
     "what": "Strumenti per paesaggio e sito in Revit: importazione da Civil 3D/LandXML, da nuvola di punti a toposolido, solai adagiati sul terreno, modifica della topografia, gestione di famiglie di piante e aree.",
     "instead": "Ricostruire a mano il terreno e gli elementi del sito dai file di rilievo.",
-    "dateNote": "Data di uscita non verificata"
+    "dateNote": "Data di uscita non verificata",
+    "basis": "Venduto da Symetri; letto nel negozio del produttore."
+   },
+   "price": "unknown",
+   "basis": "Sold by Symetri; read on the maker’s store."
+  },
+  {
+   "name": "Walls hosted by other walls",
+   "vendor": "Autodesk (Revit 2027)",
+   "disc": [
+    "arc"
+   ],
+   "date": "2026-04-07",
+   "status": "Released",
+   "price": "inc",
+   "cost": "Included in Revit",
+   "what": "A finish wall can be attached to the wall behind it. When that wall moves, turns or changes section, the finish follows. The offset is a parameter, so you can filter and schedule it.",
+   "instead": "Moving finish layers one by one, or locking them with constraints.",
+   "sources": [
+    [
+     "Autodesk: from wall objects to wall systems",
+     "https://www.autodesk.com/blogs/aec/2026/06/10/from-wall-objects-to-wall-systems-revit-2027-supports-the-way-architects-model-real-buildings/"
+    ],
+    [
+     "Autodesk: Revit 2027",
+     "https://www.autodesk.com/blogs/aec/2026/04/07/whats-new-in-revit-2027/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "525156ec1d6b",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Una parete di finitura si può agganciare alla parete che ha dietro. Quando questa si sposta, ruota o cambia sezione, la finitura la segue. La distanza è un parametro, quindi si può filtrare e inserire negli abachi.",
+    "instead": "Spostare gli strati di finitura uno a uno, o bloccarli con vincoli."
+   }
+  },
+  {
+   "name": "Archicad 30",
+   "vendor": "Graphisoft",
+   "disc": [
+    "arc"
+   ],
+   "date": "2026-10-07",
+   "status": "Announced October 2026",
+   "price": "paid",
+   "cost": "Paid subscription (Studio, Collaborate or Max)",
+   "what": "For architects who work in Archicad: walls that cross several storeys are shown better, drawing labels and dimension lines have more options, and project information is searchable. MEP Designer reaches more than 40 new markets; its electrical part is still experimental.",
+   "instead": "Correcting by hand how multi-storey walls look on each floor plan.",
+   "basis": "Made by Graphisoft, an established BIM software company. Reported by two trade magazines.",
+   "sources": [
+    [
+     "AEC Magazine: Archicad 30",
+     "https://aecmag.com/bim/graphisoft-unveils-archicad-30-and-shares-ai-roadmap/"
+    ],
+    [
+     "Graphisoft: 2026 products",
+     "https://community.graphisoft.com/t5/Graphisoft-Insights/What-s-new-in-our-2026-Product-Portfolio/ba-p/716314"
+    ],
+    [
+     "Graphisoft help: electrical features (Italian)",
+     "https://help.graphisoft.com/AC/30/ITA/Topics/005_NewFeatures/ElectricalFeatures.html"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "b636318716bc",
+    "status": "Annunciato a ottobre 2026",
+    "cost": "Abbonamento a pagamento (Studio, Collaborate o Max)",
+    "what": "Per chi progetta in Archicad: le pareti che attraversano più piani si vedono meglio, etichette dei disegni e linee di quota hanno più opzioni e le informazioni di progetto sono ricercabili. MEP Designer arriva in oltre 40 nuovi mercati; la parte elettrica è ancora sperimentale.",
+    "instead": "Correggere a mano come appaiono le pareti su più piani in ogni pianta.",
+    "basis": "Prodotto da Graphisoft, un’azienda affermata di software BIM. Ne parlano due riviste di settore."
+   }
+  },
+  {
+   "name": "Archeform BIM 1.1 for SketchUp",
+   "vendor": "Archeform",
+   "disc": [
+    "arc"
+   ],
+   "date": "2026-11-13",
+   "status": "Released (v1.1)",
+   "price": "paid",
+   "cost": "€199 per year; free 30-day trial",
+   "what": "Turns SketchUp into a small BIM tool: walls, slabs, roofs, stairs, windows and doors as BIM elements, with plans, sections, elevations and IFC4 export. Version 1.1 handles renovations: existing, demolished and new parts in one model.",
+   "instead": "Redrawing plans and sections by hand from a SketchUp model.",
+   "basis": "Presented by AEC Magazine. It is young: check the IFC export on a small project first.",
+   "sources": [
+    [
+     "AEC Magazine: BIM for smaller practices",
+     "https://aecmag.com/bim/sketchup-add-on-brings-bim-to-smaller-practices/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "6dfb8fd6562b",
+    "status": "Disponibile (v1.1)",
+    "cost": "199 € all’anno; prova gratuita di 30 giorni",
+    "what": "Trasforma SketchUp in un piccolo strumento BIM: pareti, solai, tetti, scale, finestre e porte come elementi BIM, con piante, sezioni, prospetti ed esportazione IFC4. La versione 1.1 gestisce le ristrutturazioni: parti esistenti, demolite e nuove in un solo modello.",
+    "instead": "Ridisegnare a mano piante e sezioni da un modello SketchUp.",
+    "basis": "Presentato da AEC Magazine. È giovane: prova prima l’esportazione IFC su un progetto piccolo."
+   }
+  },
+  {
+   "name": "Snaptrude Agent",
+   "vendor": "Snaptrude",
+   "disc": [
+    "arc"
+   ],
+   "date": "2026-10-29",
+   "status": "Launched October 2026",
+   "price": "unknown",
+   "cost": "Price not announced",
+   "what": "A new method: you approve a written plan, then AI agents model architecture, structure and MEP and prepare the drawings. The model lives in Snaptrude in the browser and can be exchanged with Revit.",
+   "instead": "Modelling every early design option from zero.",
+   "basis": "Followed by AEC Magazine, but the company has not published how accurate it is. Good to know about, too early to rely on.",
+   "sources": [
+    [
+     "AEC+Tech: Snaptrude universal agent",
+     "https://www.aecplustech.com/blog/snaptrude-universal-agent-ai-bim"
+    ],
+    [
+     "AEC Magazine: building services automation, 8 Dec 2026",
+     "https://aecmag.com/mep/mep-a-go-go-building-services-automation/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "5c9952c06b17",
+    "status": "Lanciato a ottobre 2026",
+    "cost": "Prezzo non annunciato",
+    "what": "Un metodo nuovo: approvi un piano scritto, poi degli agenti AI modellano architettura, strutture e impianti e preparano gli elaborati. Il modello sta in Snaptrude, nel browser, e si può scambiare con Revit.",
+    "instead": "Modellare da zero ogni alternativa nelle prime fasi.",
+    "basis": "Seguito da AEC Magazine, ma l’azienda non ha pubblicato quanto è preciso. Utile da conoscere, presto per farci affidamento."
+   }
+  },
+  {
+   "name": "Bonsai",
+   "vendor": "IfcOpenShell community",
+   "disc": [
+    "arc"
+   ],
+   "date": "2026-04-10",
+   "status": "Released (v0.8.5)",
+   "price": "free",
+   "cost": "Free, open source (GPL-3.0)",
+   "what": "Models directly in IFC inside Blender, without Revit. This version adds handles to edit doors, windows, stairs, railings and roofs, and corrects drawings.",
+   "instead": "Exporting to IFC again every time to see what the other teams receive.",
+   "basis": "Open project, listed in Blender’s official extension catalogue.",
+   "repo": "https://github.com/ifcopenshell/ifcopenshell",
+   "sources": [
+    [
+     "OSArch: Bonsai 0.8.5",
+     "https://osarch.org/2026/04/17/bonsai-0-8-5-released/"
+    ],
+    [
+     "Blender extensions: versions and licence",
+     "https://extensions.blender.org/add-ons/bonsai/versions/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "1cef694d79f4",
+    "status": "Disponibile (v0.8.5)",
+    "cost": "Gratuito, open source (GPL-3.0)",
+    "what": "Modella direttamente in IFC dentro Blender, senza Revit. Questa versione aggiunge maniglie per modificare porte, finestre, scale, ringhiere e tetti, e corregge i disegni.",
+    "instead": "Riesportare in IFC ogni volta per vedere che cosa ricevono gli altri team.",
+    "basis": "Progetto aperto, presente nel catalogo ufficiale delle estensioni di Blender."
+   }
+  },
+  {
+   "name": "FreeCAD 26.3",
+   "vendor": "FreeCAD community",
+   "disc": [
+    "arc",
+    "str"
+   ],
+   "date": "2026-12-03",
+   "status": "Released (v26.3)",
+   "price": "free",
+   "cost": "Free, open source (LGPL-2.1)",
+   "what": "A free 3D modeller with a BIM part. New: reports that select and add up project data, a command that applies finishes to floors, walls and ceilings, and trimming or extending walls, pipes and structures.",
+   "instead": "Adding finishes face by face and counting them in a separate spreadsheet.",
+   "basis": "Open project with new versions published regularly on GitHub.",
+   "repo": "https://github.com/FreeCAD/FreeCAD",
+   "sources": [
+    [
+     "GitHub: FreeCAD releases",
+     "https://github.com/FreeCAD/FreeCAD/releases"
+    ],
+    [
+     "Ubunlog: what is new in 26.3",
+     "https://en.ubunlog.com/FreeCAD-26.3-Release-New-Features-Multi-document-CAM-OpenCascade-8/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "fd24cf0507f2",
+    "status": "Disponibile (v26.3)",
+    "cost": "Gratuito, open source (LGPL-2.1)",
+    "what": "Un modellatore 3D gratuito con una parte BIM. Novità: report che selezionano e sommano i dati del progetto, un comando che applica le finiture a pavimenti, pareti e soffitti, e il taglio o l’estensione di pareti, tubi e strutture.",
+    "instead": "Aggiungere le finiture faccia per faccia e contarle in un foglio di calcolo separato.",
+    "basis": "Progetto aperto, con nuove versioni pubblicate regolarmente su GitHub."
+   }
+  },
+  {
+   "name": "Stiffeners in custom steel connections",
+   "vendor": "Autodesk (Revit 2027.3)",
+   "disc": [
+    "str"
+   ],
+   "date": "2026-11-10",
+   "status": "Released",
+   "price": "inc",
+   "cost": "Included in Revit",
+   "what": "Adds one or more stiffeners to a custom steel connection and saves the whole as one connection type that you can use again.",
+   "instead": "Placing the stiffener plates again at every joint.",
+   "sources": [
+    [
+     "Autodesk: Revit 2027.3/2027.4",
+     "https://www.autodesk.com/blogs/aec/2026/11/10/whats-new-in-revit-2027-3-and-2027-4/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "ef53c49a7a26",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Aggiunge uno o più irrigidimenti a una connessione in acciaio personalizzata e salva tutto come un unico tipo di connessione riutilizzabile.",
+    "instead": "Inserire di nuovo le piastre di irrigidimento in ogni nodo."
+   }
+  },
+  {
+   "name": "Tekla Structures 2026",
+   "vendor": "Trimble (Tekla Structures 2026)",
+   "disc": [
+    "str"
+   ],
+   "date": "2026-03-13",
+   "status": "Released 2026; some parts in preview",
+   "price": "unknown",
+   "cost": "_",
+   "what": "You edit the general arrangement drawing and the model side by side. A cloud service prepares fabrication drawings from your past drawings, and you check them. Rebar sets can be frozen.",
+   "instead": "Preparing every fabrication drawing from an empty template.",
+   "basis": "Made by Trimble. Features read in the maker’s release notes and in the trade press.",
+   "sources": [
+    [
+     "Construction Management: Tekla 2026",
+     "https://constructionmanagement.co.uk/trimble-announces-tekla-2026-updates/"
+    ],
+    [
+     "Tekla: 2026 release notes",
+     "https://support.tekla.com/doc/tekla-structures/2026/rel_cover"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "b245e67f1e33",
+    "status": "Disponibile dal 2026; alcune parti in anteprima",
+    "cost": "_",
+    "what": "Modifichi il disegno d’insieme e il modello fianco a fianco. Un servizio cloud prepara i disegni di officina partendo dai tuoi disegni precedenti, e tu li controlli. I gruppi di armature si possono congelare.",
+    "instead": "Preparare ogni disegno di officina da un modello vuoto.",
+    "basis": "Prodotto da Trimble. Funzioni lette nelle note di versione del produttore e nella stampa di settore."
+   }
+  },
+  {
+   "name": "Naviate Rebar",
+   "vendor": "Symetri",
+   "disc": [
+    "str"
+   ],
+   "date": null,
+   "status": "Released",
+   "price": "paid",
+   "cost": "Paid (price not shown); free trial",
+   "what": "Reinforces concrete beams, columns and walls in Revit from saved settings, for many elements at once. When you change a setting, the reinforcement follows.",
+   "instead": "Placing stirrups and bars beam by beam.",
+   "basis": "Sold by Symetri and listed among Autodesk’s partner integrations.",
+   "sources": [
+    [
+     "Symetri: Naviate Rebar",
+     "https://store.symetri.com/naviate-for-revit/naviate-rebar/"
+    ],
+    [
+     "Autodesk: partner integrations",
+     "https://www.autodesk.com/integrations/partner/naviate-rebar"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": "Release date not verified; Revit 2023 and later",
+   "it": {
+    "src": "31a5f827e370",
+    "status": "Disponibile",
+    "cost": "A pagamento (prezzo non indicato); prova gratuita",
+    "what": "Arma travi, pilastri e pareti in calcestruzzo in Revit da impostazioni salvate, per molti elementi insieme. Se cambi un’impostazione, l’armatura si aggiorna.",
+    "instead": "Inserire staffe e barre trave per trave.",
+    "basis": "Venduto da Symetri e presente tra le integrazioni dei partner Autodesk.",
+    "dateNote": "Data di uscita non verificata; Revit 2023 e successivi"
+   }
+  },
+  {
+   "name": "MLabs MEP Automation Suite",
+   "vendor": "MLabs",
+   "disc": [
+    "mep"
+   ],
+   "date": null,
+   "status": "Released",
+   "price": "paid",
+   "cost": "Paid: $16.90 once from the maker; free trial",
+   "what": "Places hangers along pipes, ducts and cable trays, and sleeves where they cross walls and floors. It also goes around a beam with a 45° or 90° bypass, moves and reconnects runs, and adds dimensions and tags.",
+   "instead": "Placing every hanger, sleeve and bypass by hand.",
+   "basis": "The maker reports 4.5 of 5 from 22 Autodesk store reviews and 6,000+ downloads; we could not check these figures in the store.",
+   "sources": [
+    [
+     "MLabs: Revit MEP plugin",
+     "https://mlabsolution.com/revit-mep-plugin/"
+    ],
+    [
+     "Autodesk store: MEP Automation",
+     "https://marketplace.autodesk.com/apps/af21cc34-cbbc-45fb-bd6d-1eee83c5494c"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": "Release date not verified; Revit 2025–2027",
+   "it": {
+    "src": "2ebf823e614d",
+    "status": "Disponibile",
+    "cost": "A pagamento: 16,90 $ una tantum dal produttore; prova gratuita",
+    "what": "Inserisce staffaggi lungo tubi, canali e passerelle, e manicotti dove attraversano pareti e solai. Inoltre aggira una trave con un bypass a 45° o 90°, sposta e ricollega i tratti e aggiunge quote ed etichette.",
+    "instead": "Inserire a mano ogni staffaggio, manicotto e bypass.",
+    "basis": "Il produttore riporta 4,5 su 5 da 22 recensioni nello store Autodesk e oltre 6.000 download; non abbiamo potuto verificare questi dati nello store.",
+    "dateNote": "Data di uscita non verificata; Revit 2025–2027"
+   }
+  },
+  {
+   "name": "Honeybee Energy 1.62",
+   "vendor": "Ladybug Tools",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "hvac"
+   ],
+   "date": "2026-09-28",
+   "status": "Released (v1.62.0)",
+   "price": "free",
+   "cost": "Free, open source (AGPL-3.0); runs in Grasshopper for Rhino",
+   "what": "Builds an energy model of the building in Grasshopper, the visual programming part of Rhino. For mechanical designers who study a building before sizing its systems.",
+   "instead": "Rebuilding the same rooms in separate energy software.",
+   "basis": "Open project on GitHub; the latest version is from September 2026.",
+   "repo": "https://github.com/ladybug-tools/honeybee-grasshopper-energy",
+   "sources": [
+    [
+     "PyPI: version, date and licence",
+     "https://pypi.org/project/honeybee-grasshopper-energy"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "791252713bbb",
+    "status": "Disponibile (v1.62.0)",
+    "cost": "Gratuito, open source (AGPL-3.0); funziona in Grasshopper per Rhino",
+    "what": "Costruisce un modello energetico dell’edificio in Grasshopper, la parte di programmazione visuale di Rhino. Per chi progetta impianti meccanici e studia l’edificio prima di dimensionarli.",
+    "instead": "Ricostruire gli stessi locali in un software energetico separato.",
+    "basis": "Progetto aperto su GitHub; l’ultima versione è di settembre 2026."
+   }
+  },
+  {
+   "name": "Pipeit Plumbing Copilot",
+   "vendor": "Pipeit",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "plumb"
+   ],
+   "date": null,
+   "status": "On sale",
+   "price": "paid",
+   "cost": "Paid: $99 per user per month, billed yearly",
+   "what": "You choose two elements, for example a fixture and a riser. It proposes several routes without clashes, for drainage, vent, water or fire protection, and places the one you choose as normal Revit pipes with your project’s slopes and fittings. One route at a time.",
+   "instead": "Drawing and correcting each drainage branch by hand when a beam or duct is in the way.",
+   "basis": "The maker states prices, limits and Revit versions clearly. We found no independent reviews: ask for a demo on your own project.",
+   "sources": [
+    [
+     "Pipeit: Plumbing Copilot",
+     "https://pipeit.co/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": "Release date not verified; Revit 2024–2027",
+   "it": {
+    "src": "4d92d9de0a48",
+    "status": "In vendita",
+    "cost": "A pagamento: 99 $ per utente al mese, fatturati ogni anno",
+    "what": "Scegli due elementi, per esempio un apparecchio e una colonna. Propone più percorsi senza interferenze, per scarichi, ventilazione, acqua o antincendio, e inserisce quello scelto come normali tubi di Revit, con le pendenze e i raccordi del progetto. Un percorso alla volta.",
+    "instead": "Disegnare e correggere a mano ogni diramazione di scarico quando c’è una trave o un canale in mezzo.",
+    "basis": "Il produttore indica con chiarezza prezzi, limiti e versioni di Revit. Non abbiamo trovato recensioni indipendenti: chiedi una demo su un tuo progetto.",
+    "dateNote": "Data di uscita non verificata; Revit 2024–2027"
+   }
+  },
+  {
+   "name": "Geberit BIM plug-in",
+   "vendor": "Geberit",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "plumb"
+   ],
+   "date": null,
+   "status": "Released",
+   "price": "free",
+   "cost": "Free catalogue and wizard; roof drainage and installation frames need a licence",
+   "what": "Puts Geberit pipes, fittings and frames into Revit from a catalogue. The wizard splits pipes, labels elements and reduces cutting waste. Choose Italy as the country at the start of the project.",
+   "instead": "Looking for each manufacturer family, then splitting and labelling the pipes one by one.",
+   "basis": "Made by the manufacturer of the products, updated in October 2026. It shows only Geberit products.",
+   "sources": [
+    [
+     "Geberit: BIM plug-in",
+     "https://www.geberit-global.com/BIM"
+    ],
+    [
+     "Geberit: release notes",
+     "https://www.geberit-global.com/sanitary-piping-systems/digital-tools-software/geberit-bim-plug-in/bim-helpcenter/bim-release-notes.html"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": "October 2026 update; Revit 2025–2027",
+   "it": {
+    "src": "605331213208",
+    "status": "Disponibile",
+    "cost": "Catalogo e wizard gratuiti; scarico dei tetti e telai richiedono una licenza",
+    "what": "Porta in Revit tubi, raccordi e telai Geberit da un catalogo. Il wizard divide i tubi, etichetta gli elementi e riduce gli sfridi di taglio. Scegli l’Italia come paese all’inizio del progetto.",
+    "instead": "Cercare ogni famiglia del produttore, poi dividere ed etichettare i tubi uno a uno.",
+    "basis": "Fatto dal produttore, aggiornato a ottobre 2026. Contiene solo prodotti Geberit.",
+    "dateNote": "Aggiornamento di ottobre 2026; Revit 2025–2027"
+   }
+  },
+  {
+   "name": "DIALux evo 14",
+   "vendor": "DIAL",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "elec"
+   ],
+   "date": "2026-04-22",
+   "status": "Released",
+   "price": "free",
+   "cost": "Free download",
+   "what": "Lighting design software. Version 14 calculates room by room and joins the results, and exports IFC with the right position and orientation for the building model.",
+   "instead": "Recalculating the whole building after changing one room.",
+   "basis": "Made by DIAL. Release date and price read on the maker’s site.",
+   "sources": [
+    [
+     "DIAL: DIALux evo 14",
+     "https://www.dial.de/en-GB/press/dialux-evo-14-is-now-available-faster-planning-thanks-to-room-by-room-calculation"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "fbc05f7d5867",
+    "status": "Disponibile",
+    "cost": "Download gratuito",
+    "what": "Software per il progetto della luce. La versione 14 calcola locale per locale e unisce i risultati, ed esporta l’IFC con posizione e orientamento corretti per il modello dell’edificio.",
+    "instead": "Ricalcolare tutto l’edificio dopo aver cambiato un solo locale.",
+    "basis": "Prodotto da DIAL. Data di uscita e prezzo letti sul sito del produttore."
+   }
+  },
+  {
+   "name": "DIALux Bridge for Revit",
+   "vendor": "DIAL",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "elec"
+   ],
+   "date": "2026-09-03",
+   "status": "Released",
+   "price": "paid",
+   "cost": "Included in a DIALux Pro subscription (paid)",
+   "what": "Brings a lighting design from DIALux into Revit: the lights arrive as native Revit families, in the right position. It also takes the lights of a Revit model back to DIALux.",
+   "instead": "Placing again in Revit every light already designed in DIALux.",
+   "basis": "Made by DIAL, with a manual and a list of supported versions: Revit 2025, 2026 and 2027.",
+   "sources": [
+    [
+     "DIAL: press release",
+     "https://www.dial.de/en-GB/press/dialux-bridge-for-revit-brings-lighting-design-into-the-bim-workflow"
+    ],
+    [
+     "DIALux: requirements and cost",
+     "https://www.dialux.com/en-GB/dialux-pro/dialux-bridge-for-revit"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "bfbf192ac587",
+    "status": "Disponibile",
+    "cost": "Incluso nell’abbonamento DIALux Pro (a pagamento)",
+    "what": "Porta in Revit un progetto di illuminazione fatto in DIALux: gli apparecchi arrivano come famiglie native di Revit, nella posizione giusta. Riporta anche gli apparecchi di un modello Revit in DIALux.",
+    "instead": "Inserire di nuovo in Revit ogni apparecchio già progettato in DIALux.",
+    "basis": "Prodotto da DIAL, con un manuale e l’elenco delle versioni supportate: Revit 2025, 2026 e 2027."
+   }
+  },
+  {
+   "name": "Your own cable sizes and types",
+   "vendor": "Autodesk (Revit 2026)",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "elec"
+   ],
+   "date": "2025-06-23",
+   "status": "Released",
+   "price": "inc",
+   "cost": "Included in Revit",
+   "what": "You define conductor sizes and cable types yourself, so they no longer follow American AWG sizes. Multi-core cables are supported. Revit no longer sizes wires automatically: calculate the size elsewhere, then assign it to the circuit.",
+   "instead": "Working around American wire sizes in a project with sizes in mm².",
+   "sources": [
+    [
+     "Autodesk: conductors in Revit 2026",
+     "https://www.autodesk.com/blogs/aec/2025/06/23/new-conductor-capabilities-in-revit-2026/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "6a07d758b0cc",
+    "status": "Disponibile",
+    "cost": "Incluso in Revit",
+    "what": "Definisci tu le sezioni dei conduttori e i tipi di cavo, che non seguono più le misure americane AWG. Sono supportati i cavi multipolari. Revit non dimensiona più i cavi in automatico: calcola la sezione altrove, poi assegnala al circuito.",
+    "instead": "Aggirare le misure americane in un progetto con sezioni in mm²."
+   }
+  },
+  {
+   "name": "ElectroBIM",
+   "vendor": "Electro Graphics",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "elec"
+   ],
+   "date": null,
+   "status": "Released",
+   "price": "paid",
+   "cost": "Paid: about $2,500 per user per year, as reported by another plugin maker; trial with watermarks",
+   "what": "Electrical design inside Revit: routes cables automatically, calculates sections and voltage drop, and checks how full the cable trays are. It exchanges data with the calculation software Ampère.",
+   "instead": "Copying loads and cable sizes by hand between Revit and the calculation software.",
+   "basis": "Its cable tray and conduit catalogue includes ABB, Gewiss and Legrand. Its description is on the site of the Fiera Milano security fair.",
+   "sources": [
+    [
+     "Fiera Milano: ElectroBIM",
+     "https://expoplaza-sicurezza.fieramilano.it/en/exhibitor/electro-graphics-srl/products/22608-electrobim-progettazione-elettrica-in-revit-r"
+    ],
+    [
+     "atomatiq: Revit plugins for electrical engineers",
+     "https://www.atomatiq.io/blog/best-revit-electrical-plugins"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": "Release date not verified; Revit 2021–2027",
+   "it": {
+    "src": "e57e66495ef7",
+    "status": "Disponibile",
+    "cost": "A pagamento: circa 2.500 $ per utente all’anno, secondo un altro produttore di plugin; prova con filigrana",
+    "what": "Progettazione elettrica dentro Revit: posa i cavi in automatico, calcola sezioni e cadute di tensione e controlla il riempimento delle passerelle. Scambia dati con il software di calcolo Ampère.",
+    "instead": "Copiare a mano carichi e sezioni dei cavi tra Revit e il software di calcolo.",
+    "basis": "Il catalogo di passerelle e tubi comprende ABB, Gewiss e Legrand. La descrizione è sul sito della fiera Sicurezza di Fiera Milano.",
+    "dateNote": "Data di uscita non verificata; Revit 2021–2027"
+   }
+  },
+  {
+   "name": "Endra Power Studio",
+   "vendor": "Endra",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "elec"
+   ],
+   "date": "2026-09-17",
+   "status": "Launched September 2026",
+   "price": "unknown",
+   "cost": "Price not stated",
+   "what": "A new method from a Swedish company: you load the building model and the requirements, and AI agents prepare the electrical design in steps that an engineer approves. It checks cable sizes and voltage drop, and gives Revit models and single-line diagrams.",
+   "instead": "Repeating the same electrical calculations and diagrams for each floor.",
+   "basis": "Followed by AEC Magazine. The time savings are the company’s own claims, and we found no statement that it follows Italian standards.",
+   "sources": [
+    [
+     "AEC Magazine: Endra Power Studio",
+     "https://aecmag.com/mep/endra-launches-electrical-design-platform-and-buys-planlabs/"
+    ],
+    [
+     "AEC Magazine: building services automation, 8 Dec 2026",
+     "https://aecmag.com/mep/mep-a-go-go-building-services-automation/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "4bbd1eebc80e",
+    "status": "Lanciato a settembre 2026",
+    "cost": "Prezzo non indicato",
+    "what": "Un metodo nuovo di un’azienda svedese: carichi il modello dell’edificio e i requisiti, e degli agenti AI preparano il progetto elettrico in passaggi che un ingegnere approva. Controlla sezioni dei cavi e cadute di tensione, e produce modelli Revit e schemi unifilari.",
+    "instead": "Ripetere gli stessi calcoli e schemi elettrici per ogni piano.",
+    "basis": "Seguito da AEC Magazine. I tempi risparmiati sono dichiarati dall’azienda, e non abbiamo trovato indicazioni che segua le norme italiane."
+   }
+  },
+  {
+   "name": "QElectroTech 0.100",
+   "vendor": "QElectroTech community",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "elec"
+   ],
+   "date": "2026-01-25",
+   "status": "Released (v0.100)",
+   "price": "free",
+   "cost": "Free, open source (GPL-2.0)",
+   "what": "Draws electrical diagrams in 2D. This version adds an editor for terminal strips and example projects, also for photovoltaic systems. It draws diagrams only: it is not a BIM tool and does not calculate.",
+   "instead": "Drawing diagrams line by line in CAD, without ready symbols.",
+   "basis": "Open project; source code and versions are public.",
+   "repo": "https://github.com/qelectrotech/qelectrotech-source-mirror",
+   "sources": [
+    [
+     "QElectroTech: version 0.100",
+     "https://qelectrotech.org/forum/viewtopic.php?id=3099"
+    ],
+    [
+     "GitHub: QElectroTech",
+     "https://www.github.com/qelectrotech/qelectrotech-source-mirror"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "32e3b0d85836",
+    "status": "Disponibile (v0.100)",
+    "cost": "Gratuito, open source (GPL-2.0)",
+    "what": "Disegna schemi elettrici in 2D. Questa versione aggiunge un editor per le morsettiere e progetti di esempio, anche per il fotovoltaico. Disegna soltanto: non è uno strumento BIM e non esegue calcoli.",
+    "instead": "Disegnare gli schemi linea per linea in CAD, senza simboli pronti.",
+    "basis": "Progetto aperto; codice e versioni sono pubblici."
+   }
+  },
+  {
+   "name": "DiCivil",
+   "vendor": "DiRoots",
+   "disc": [
+    "infra"
+   ],
+   "date": null,
+   "status": "Released (v0.11.0)",
+   "price": "paid",
+   "cost": "Paid: €200 to €300 per user per year",
+   "what": "Nine tools for Civil 3D, among them automatic annotation, grading, earthworks and pipe networks, plus tools to manage styles, layers and templates.",
+   "instead": "Annotating alignments and correcting styles and layers drawing by drawing.",
+   "basis": "Made by DiRoots, the maker of DiRootsOne. Supports Civil 3D 2022 to 2027.",
+   "sources": [
+    [
+     "DiRoots: DiCivil",
+     "https://diroots.com/civil3d-plugins/dicivil/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": "v0.11.0; date not stated",
+   "it": {
+    "src": "c59962e68c15",
+    "status": "Disponibile (v0.11.0)",
+    "cost": "A pagamento: da 200 a 300 € per utente all’anno",
+    "what": "Nove strumenti per Civil 3D, tra cui annotazione automatica, livellamenti, movimenti terra e reti di tubazioni, più strumenti per gestire stili, layer e modelli.",
+    "instead": "Annotare i tracciati e correggere stili e layer disegno per disegno.",
+    "basis": "Prodotto da DiRoots, l’azienda di DiRootsOne. Supporta Civil 3D dal 2022 al 2027.",
+    "dateNote": "v0.11.0; data non indicata"
+   }
+  },
+  {
+   "name": "pyRevit 7.1",
+   "vendor": "pyRevit Labs",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-11-15",
+   "status": "Released (v7.1.0)",
+   "price": "free",
+   "cost": "Free, open source (GPL-3.0)",
+   "what": "A ready set of extra commands inside Revit. New: Deep Purge, a report that explains why an element is not visible, and a count of faces in the Family Editor. Revit 2023–2027.",
+   "instead": "Checking view settings one by one to find a missing element.",
+   "basis": "Open project since 2014, with regular versions on GitHub.",
+   "repo": "https://github.com/pyrevitlabs/pyRevit",
+   "sources": [
+    [
+     "GitHub: pyRevit releases",
+     "https://github.com/pyrevitlabs/pyRevit/releases"
+    ],
+    [
+     "GitHub: pyRevit",
+     "https://github.com/pyrevitlabs/pyRevit"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "06fdf5d72657",
+    "status": "Disponibile (v7.1.0)",
+    "cost": "Gratuito, open source (GPL-3.0)",
+    "what": "Una serie di comandi in più, già pronti, dentro Revit. Novità: Deep Purge, un report che spiega perché un elemento non si vede e il conteggio delle facce nell’Editor di famiglie. Revit 2023–2027.",
+    "instead": "Controllare le impostazioni della vista una a una per trovare un elemento che non si vede.",
+    "basis": "Progetto aperto dal 2014, con versioni regolari su GitHub."
+   }
+  },
+  {
+   "name": "IFC exporter for Revit 2027",
+   "vendor": "Autodesk (Revit 2027)",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-10-30",
+   "status": "Released (v27.4.0.30)",
+   "price": "free",
+   "cost": "Free, open source (LGPL-2.0)",
+   "what": "An update of Revit’s IFC export that you install separately. The 2027 versions correct errors in many disciplines: stair and ramp data, footing quantities, MEP parts exported twice and light colour not exported.",
+   "instead": "Correcting the same export errors by hand before each delivery.",
+   "basis": "Made by Autodesk; every correction is listed on GitHub.",
+   "repo": "https://github.com/Autodesk/revit-ifc",
+   "sources": [
+    [
+     "GitHub: revit-ifc releases",
+     "https://github.com/Autodesk/revit-ifc/releases"
+    ],
+    [
+     "GitHub: revit-ifc",
+     "https://github.com/Autodesk/revit-ifc"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "63a72f45a166",
+    "status": "Disponibile (v27.4.0.30)",
+    "cost": "Gratuito, open source (LGPL-2.0)",
+    "what": "Un aggiornamento dell’esportazione IFC di Revit che si installa a parte. Le versioni 2027 correggono errori in molte discipline: dati di scale e rampe, quantità delle fondazioni, elementi MEP esportati due volte e colore delle luci non esportato.",
+    "instead": "Correggere a mano gli stessi errori di esportazione prima di ogni consegna.",
+    "basis": "Prodotto da Autodesk; ogni correzione è elencata su GitHub."
+   }
+  },
+  {
+   "name": "Solibri opens Revit files",
+   "vendor": "Solibri (26.12.0)",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-12-16",
+   "status": "Released (v26.12.0)",
+   "price": "paid",
+   "cost": "Paid; checking starts with the Essential plan",
+   "what": "Solibri now opens Revit files directly, from Revit 2017 on, and checks them together with IFC models. Map your own property sets first, otherwise the results can differ from those on the IFC.",
+   "instead": "Exporting to IFC again before each internal check.",
+   "basis": "Read in the maker’s release notes.",
+   "sources": [
+    [
+     "Solibri: December 2026 release notes",
+     "https://www.solibri.com/articles/solibri-release-notes-december-2026"
+    ],
+    [
+     "Solibri: Revit models without IFC export",
+     "https://www.solibri.com/articles/check-revit-models-directly-in-solibri-with-no-ifc-export-step"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "aa77f96db136",
+    "status": "Disponibile (v26.12.0)",
+    "cost": "A pagamento; i controlli partono dal piano Essential",
+    "what": "Ora Solibri apre direttamente i file Revit, da Revit 2017 in poi, e li controlla insieme ai modelli IFC. Prima associa i tuoi set di proprietà, altrimenti i risultati possono essere diversi da quelli sull’IFC.",
+    "instead": "Riesportare in IFC prima di ogni controllo interno.",
+    "basis": "Letto nelle note di versione del produttore."
+   }
+  },
+  {
+   "name": "Family Fabricator (FamFab) 1.0",
+   "vendor": "ArchSmarter",
+   "disc": [
+    "arc",
+    "str",
+    "mep"
+   ],
+   "date": "2026-06-25",
+   "status": "Released (v1.0)",
+   "price": "free",
+   "cost": "Free, open source (MIT); you pay the AI use, about $0.20 per attempt",
+   "what": "Makes a Revit family from one photo with an AI model, and shows a preview before anything enters Revit. The family has no materials and its dimensions are not yet linked to parameters. Revit 2025–2027.",
+   "instead": "Modelling the basic shape of an object from zero.",
+   "basis": "Published by ArchSmarter with its limits stated openly. Good for a first shape, not for a finished family.",
+   "repo": "https://github.com/kilkellym/ArchSmarterFamFab",
+   "sources": [
+    [
+     "ArchSmarter: open-source family generator",
+     "https://www.archsmarter.com/blog/open-source-revit-family-generator"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "dateNote": null,
+   "it": {
+    "src": "998ed2066b12",
+    "status": "Disponibile (v1.0)",
+    "cost": "Gratuito, open source (MIT); paghi l’uso dell’AI, circa 0,20 $ a tentativo",
+    "what": "Crea una famiglia Revit da una foto con un modello AI e mostra un’anteprima prima di inserire qualcosa in Revit. La famiglia non ha materiali e le dimensioni non sono ancora collegate ai parametri. Revit 2025–2027.",
+    "instead": "Modellare da zero la forma di base di un oggetto.",
+    "basis": "Pubblicato da ArchSmarter, che dichiara apertamente i limiti. Va bene per una prima forma, non per una famiglia finita."
    }
   }
  ],
@@ -5511,5 +6725,507 @@
    "source": "Annunci BIM pubblici in Italia (registro di questo sito)",
    "note": "Annunci pubblici trovati con un motore di ricerca e letti il 24 e 25 dicembre 2026 da un assistente AI: un piccolo campione, non una statistica di mercato. Un annuncio non è stato riletto, quindi alcune competenze sono contate su 52. Una competenza conta quando il testo la cita, come requisito o come titolo preferenziale."
   }
- }
+ },
+ "problems": [
+  {
+   "id": "slope",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "plumb"
+   ],
+   "title": "My drain pipes lose their slope, or do not connect",
+   "why": "A drain works by gravity. One wrong slope moves every pipe after it, and the pipe can end in a beam or hang below the ceiling.",
+   "steps": [
+    "Ask the plumbing designer for the slope of each part, and write it down before you model.",
+    "Add those values in Mechanical Settings, so you choose them from a list and do not type them.",
+    "Draw from the lowest point, usually the stack, with Slope Up. The first point you click is the reference end.",
+    "Turn on Show Slope Tooltip while you draw, and check the slope before you connect the next pipe."
+   ],
+   "rule": "UNI EN 12056 covers gravity drainage inside buildings. One public summary gives a recommended minimum of 1% from DN 100 and 2% for smaller pipes. We have not read the standard itself, so the designer’s value always comes first.",
+   "help": [
+    {
+     "name": "Autodesk: working with sloped piping",
+     "url": "https://www.autodesk.com/learn/ondemand/module/working-with-sloped-piping-in-revit",
+     "price": "unknown",
+     "text": "A short official lesson on drawing and changing slopes."
+    },
+    {
+     "tool": "Pipeit Plumbing Copilot",
+     "text": "Proposes a route around beams and ducts with your project’s slopes, one at a time."
+    }
+   ],
+   "sources": [
+    [
+     "Autodesk: draw sloped pipes",
+     "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-MEPEng/files/GUID-23F109EE-7230-4CB5-B0DC-C03AF2FF1A49.htm"
+    ],
+    [
+     "CalcoloGratis: summary of UNI EN 12056",
+     "https://calcologratis.it/normative/uni-en-12056/"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "I tubi di scarico perdono la pendenza o non si collegano",
+    "why": "Uno scarico funziona per gravità. Una pendenza sbagliata sposta tutti i tubi che seguono, e il tubo può finire in una trave o sotto il controsoffitto.",
+    "steps": [
+     "Chiedi al progettista idraulico la pendenza di ogni tratto e scrivila prima di modellare.",
+     "Aggiungi quei valori nelle Impostazioni meccaniche, così li scegli da un elenco e non li digiti.",
+     "Disegna dal punto più basso, di solito la colonna, con la pendenza verso l’alto. Il primo punto che clicchi è l’estremità di riferimento.",
+     "Attiva la descrizione della pendenza mentre disegni e controllala prima di collegare il tubo successivo."
+    ],
+    "help": [
+     "Una breve lezione ufficiale su come disegnare e modificare le pendenze.",
+     "Propone un percorso attorno a travi e canali con le pendenze del progetto, uno alla volta."
+    ],
+    "rule": "La UNI EN 12056 riguarda gli scarichi a gravità dentro gli edifici. Un riassunto pubblico indica una pendenza minima raccomandata dell’1% da DN 100 e del 2% per i diametri inferiori. Non abbiamo letto la norma, quindi il valore del progettista viene sempre prima.",
+    "src": "7526dd797348"
+   }
+  },
+  {
+   "id": "fittings",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "plumb",
+    "hvac"
+   ],
+   "title": "I don’t know which fitting to use, or Revit chooses the wrong one",
+   "why": "Revit takes fittings from the settings of the pipe type. If the list is wrong, every bend, branch and reducer is wrong, and so are the quantities.",
+   "steps": [
+    "Open the pipe type and go to Routing Preferences. Revit uses the first fitting in the list that fits.",
+    "For each material, set the elbow, junction and transition you want, with the range of sizes for each.",
+    "Set the range to None for a fitting that Revit must never place by itself.",
+    "To correct pipes already drawn, select them and use Reapply Type.",
+    "Do not decide alone if a pipe can get smaller after a fitting. Ask the designer and note the answer for next time."
+   ],
+   "help": [
+    {
+     "tool": "Geberit BIM plug-in",
+     "text": "Its own pipes with matching fittings, from one manufacturer’s range."
+    },
+    {
+     "tool": "MEP Sizing Calculator",
+     "text": "Suggests sizes from speed and friction. It is not for gravity drains."
+    }
+   ],
+   "sources": [
+    [
+     "Autodesk: routing preferences",
+     "https://help.autodesk.com/cloudhelp/2020/ENU/Revit-Model/files/GUID-6CCBC8BF-CB33-4470-BD83-6A9AADE4592B.htm"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Non so quale raccordo usare, o Revit sceglie quello sbagliato",
+    "why": "Revit prende i raccordi dalle impostazioni del tipo di tubo. Se l’elenco è sbagliato, lo sono anche ogni curva, braga e riduzione, e quindi le quantità.",
+    "steps": [
+     "Apri il tipo di tubo e vai alle Preferenze di instradamento. Revit usa il primo raccordo dell’elenco che va bene.",
+     "Per ogni materiale imposta il gomito, la giunzione e la transizione che vuoi, con l’intervallo di diametri di ciascuno.",
+     "Imposta l’intervallo su Nessuno per un raccordo che Revit non deve mai inserire da solo.",
+     "Per correggere i tubi già disegnati, selezionali e usa Riapplica tipo.",
+     "Non decidere da solo se un tubo può diventare più piccolo dopo un raccordo. Chiedi al progettista e annota la risposta per la prossima volta."
+    ],
+    "help": [
+     "Tubi con i raccordi corrispondenti, dalla gamma di un solo produttore.",
+     "Suggerisce i diametri da velocità e attrito. Non serve per gli scarichi a gravità."
+    ],
+    "src": "fd7b076c932c"
+   }
+  },
+  {
+   "id": "pvc",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "plumb"
+   ],
+   "title": "I can’t find reliable Revit families for the pipes used in Italy",
+   "why": "Without the right library you type sizes by hand from a drawing, and small errors enter the model and the quantities.",
+   "steps": [
+    "Ask which product and which standard the project uses, for example PVC to UNI EN 1329.",
+    "Look for the manufacturer’s own Revit files before general libraries.",
+    "Test the family in an empty file: outside diameter, connection to a bend, and size shown in a schedule.",
+    "Keep the ones that pass in one clean project file, and copy from it."
+   ],
+   "help": [
+    {
+     "tool": "Geberit BIM plug-in",
+     "text": "The most complete free set we found, with fittings. Choose Italy as the country. Geberit products only."
+    },
+    {
+     "name": "Lareter PVC pipes, UNI EN 1329",
+     "url": "https://www.bimandco.com/en/bim-objects/39652-lareter-pvc-pipes-for-buildings-and-wastewater-treatment-uni-en-1329/details",
+     "price": "free",
+     "text": "Revit files for pipes from DN 32 to DN 200, with a free account. The page lists no fittings."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Non trovo famiglie Revit affidabili per i tubi usati in Italia",
+    "why": "Senza la libreria giusta inserisci i diametri a mano da un disegno, e i piccoli errori entrano nel modello e nelle quantità.",
+    "steps": [
+     "Chiedi quale prodotto e quale norma usa il progetto, per esempio PVC secondo UNI EN 1329.",
+     "Cerca i file Revit del produttore prima delle librerie generiche.",
+     "Prova la famiglia in un file vuoto: diametro esterno, collegamento a una curva e misura mostrata in un abaco.",
+     "Tieni quelle che funzionano in un unico file di progetto pulito, e copia da lì."
+    ],
+    "help": [
+     "Il gruppo gratuito più completo che abbiamo trovato, con i raccordi. Scegli l’Italia come paese. Solo prodotti Geberit.",
+     "File Revit per tubi da DN 32 a DN 200, con un account gratuito. La pagina non elenca raccordi."
+    ],
+    "src": "d56b0849dae4"
+   }
+  },
+  {
+   "id": "clash",
+   "disc": [],
+   "title": "I find hundreds of clashes and don’t know which ones matter",
+   "why": "A hard clash means that two objects touch. A soft clash, called clearance in Navisworks, means that they are too close: no room for insulation or for a person to work. Mixing the two makes a long list that nobody reads.",
+   "steps": [
+    "Do the hard clashes first, for two disciplines at a time, for example ducts against beams.",
+    "Do a separate clearance test only where distance matters, such as insulated pipes and equipment.",
+    "Agree the distance with the designer and write it in the name of the test.",
+    "Group clashes with the same cause. One duct that is too low can make thirty."
+   ],
+   "help": [
+    {
+     "name": "Interference Check in Revit",
+     "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Collaborate/files/GUID-890A9FE0-EFF4-4CFB-9E81-B0DE1A132BEC.htm",
+     "price": "inc",
+     "text": "Already in Revit, for hard clashes. It does not measure distances."
+    },
+    {
+     "tool": "Solibri opens Revit files",
+     "text": "Checks Revit and IFC models together with rules."
+    },
+    {
+     "name": "BIMcollab Zoom",
+     "url": "https://helpcenter.bimcollab.com/articles/340793",
+     "price": "paid",
+     "text": "The free mode shows IFC models; clash and distance checks need the licence."
+    }
+   ],
+   "sources": [
+    [
+     "Autodesk: clash test types",
+     "https://help.autodesk.com/cloudhelp/2019/ENU/Navisworks/files/GUID-B13377D4-8AFA-4E95-8435-C6DC4DF26AF4.htm"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Trovo centinaia di interferenze e non so quali contano",
+    "why": "Un’interferenza hard vuol dire che due oggetti si toccano. Una soft, chiamata clearance in Navisworks, vuol dire che sono troppo vicini: manca lo spazio per l’isolamento o per lavorare. Se le mescoli ottieni un elenco lungo che nessuno legge.",
+    "steps": [
+     "Fai prima le interferenze hard, due discipline alla volta, per esempio canali contro travi.",
+     "Fai un controllo di distanza separato solo dove la distanza conta, come tubi isolati e apparecchiature.",
+     "Concorda la distanza con il progettista e scrivila nel nome del controllo.",
+     "Raggruppa le interferenze con la stessa causa. Un solo canale troppo basso può crearne trenta."
+    ],
+    "help": [
+     "Già in Revit, per le interferenze hard. Non misura le distanze.",
+     "Controlla insieme modelli Revit e IFC con delle regole.",
+     "La modalità gratuita mostra i modelli IFC; i controlli di interferenza e distanza richiedono la licenza."
+    ],
+    "src": "4377021a806f"
+   }
+  },
+  {
+   "id": "clearance",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "hvac",
+    "elec"
+   ],
+   "title": "There is no space left to open or repair the equipment",
+   "why": "The unit fits in the model, but on site the filter cannot come out or the panel door cannot open. A normal clash check does not see empty space.",
+   "steps": [
+    "Take the free space from the data sheet of the real product, not from memory.",
+    "In the family, model that space as a transparent solid, in its own subcategory called Clearance Zones.",
+    "Hide the subcategory on drawings and show it when you check.",
+    "Run the clash check with the zones visible: now the empty space can clash."
+   ],
+   "help": [
+    {
+     "tool": "DiRootsOne (free tier)",
+     "text": "Finds and selects all the equipment at once with OneFilter, before you check it."
+    },
+    {
+     "tool": "Solibri opens Revit files",
+     "text": "Checks models with rules, so the same check can run again after each change."
+    }
+   ],
+   "sources": [
+    [
+     "AEC Tech Talk: clearance zones in families",
+     "https://aectechtalk.wordpress.com/2012/01/12/clearance-zones-in-revit-families-part-1/"
+    ],
+    [
+     "Autodesk: clash test types",
+     "https://help.autodesk.com/cloudhelp/2019/ENU/Navisworks/files/GUID-B13377D4-8AFA-4E95-8435-C6DC4DF26AF4.htm"
+    ]
+   ],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Non resta spazio per aprire o riparare le apparecchiature",
+    "why": "La macchina entra nel modello, ma in cantiere il filtro non si sfila o la porta del quadro non si apre. Un normale controllo delle interferenze non vede lo spazio vuoto.",
+    "steps": [
+     "Prendi lo spazio libero dalla scheda tecnica del prodotto reale, non a memoria.",
+     "Nella famiglia, modella quello spazio come un solido trasparente, in una sottocategoria propria, per esempio Clearance Zones.",
+     "Nascondi la sottocategoria nelle tavole e mostrala quando controlli.",
+     "Esegui il controllo con le zone visibili: ora anche lo spazio vuoto può interferire."
+    ],
+    "help": [
+     "Trova e seleziona tutte le apparecchiature insieme con OneFilter, prima del controllo.",
+     "Controlla i modelli con delle regole, così lo stesso controllo si ripete dopo ogni modifica."
+    ],
+    "src": "7732e1ee900e"
+   }
+  },
+  {
+   "id": "families",
+   "disc": [],
+   "title": "Making families takes more time than the technical work",
+   "why": "A family that is too detailed slows the project, and one without the right parameters is useless in schedules. Many can be avoided.",
+   "steps": [
+    "First look for the manufacturer’s family. Make one only if it does not exist.",
+    "Decide what it must do: which dimensions change, and which data the schedule needs.",
+    "Draw reference planes and dimensions first, test them by changing the values, then add the solids.",
+    "Keep the geometry simple: the outside shape and the connectors.",
+    "Save it as a base, and make the next family from it."
+   ],
+   "help": [
+    {
+     "tool": "Family Fabricator (FamFab) 1.0",
+     "text": "Makes a first shape from a photo. You still add materials and parameters."
+    },
+    {
+     "tool": "DiRootsOne (free tier)",
+     "text": "FamilyReviser and ParaManager change many families and parameters together."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Creare famiglie richiede più tempo del lavoro tecnico",
+    "why": "Una famiglia troppo dettagliata rallenta il progetto, e una senza i parametri giusti non serve negli abachi. Molte si possono evitare.",
+    "steps": [
+     "Prima cerca la famiglia del produttore. Creane una solo se non esiste.",
+     "Decidi che cosa deve fare: quali dimensioni cambiano e quali dati servono all’abaco.",
+     "Disegna prima piani di riferimento e quote, provali cambiando i valori, poi aggiungi i solidi.",
+     "Mantieni semplice la geometria: la forma esterna e i connettori.",
+     "Salvala come base e crea la famiglia successiva da quella."
+    ],
+    "help": [
+     "Crea una prima forma da una foto. Materiali e parametri restano da aggiungere.",
+     "FamilyReviser e ParaManager modificano insieme molte famiglie e parametri."
+    ],
+    "src": "1c09dd9bce55"
+   }
+  },
+  {
+   "id": "cloud",
+   "disc": [],
+   "title": "I want to learn ACC (now Autodesk Forma), but my company doesn’t use it",
+   "why": "Small companies often have no licence, or only the coordinator can use it. Then it is hard to show experience in an interview.",
+   "steps": [
+    "Prepare first: one small model of your own, three folders and a list of what you want to try. Never use your company’s files.",
+    "Then start the 30-day trial of Forma Data Management. It cannot be extended, so do not start it before you are ready.",
+    "Try a complete exercise: upload, new version, issue, review and approval.",
+    "Take screenshots of your own project. In an interview, say clearly that it was practice."
+   ],
+   "help": [
+    {
+     "name": "Forma Data Management trial",
+     "url": "https://www.autodesk.com/products/forma-data-management/free-trial",
+     "price": "free",
+     "text": "30 days. Formerly Autodesk Docs. The page does not say if it asks for a card."
+    },
+    {
+     "name": "Autodesk: construction courses for education",
+     "url": "https://www.autodesk.com/learn/ondemand/collection/autodesk-construction-cloud-education",
+     "price": "unknown",
+     "text": "Courses of about 90 minutes on data management and model coordination, made for students and teachers."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Voglio imparare ACC (ora Autodesk Forma), ma la mia azienda non lo usa",
+    "why": "Le aziende piccole spesso non hanno la licenza, o la usa solo il coordinator. Così è difficile mostrare esperienza in un colloquio.",
+    "steps": [
+     "Prima preparati: un piccolo modello tuo, tre cartelle e un elenco di cosa vuoi provare. Non usare mai i file dell’azienda.",
+     "Poi avvia la prova di 30 giorni di Forma Data Management. Non si può prolungare, quindi non iniziarla prima di essere pronto.",
+     "Fai un esercizio completo: caricamento, nuova versione, segnalazione, revisione e approvazione.",
+     "Fai schermate del tuo progetto. In un colloquio di’ chiaramente che era un esercizio."
+    ],
+    "help": [
+     "30 giorni. Prima si chiamava Autodesk Docs. La pagina non dice se chiede una carta.",
+     "Corsi di circa 90 minuti su gestione dei dati e coordinamento dei modelli, pensati per studenti e docenti."
+    ],
+    "src": "b238e52a87b5"
+   }
+  },
+  {
+   "id": "lights",
+   "disc": [
+    "mep"
+   ],
+   "sys": [
+    "elec"
+   ],
+   "title": "I place the same lights twice: once to calculate, once in Revit",
+   "why": "The calculated positions and the model drift apart after the first change, and nobody knows which one is right.",
+   "steps": [
+    "Decide which file is the master for positions, and say so to the team.",
+    "Export the building to IFC and use it as the base of the lighting calculation.",
+    "After each change, compare the number of lights per room in a Revit schedule with the calculation."
+   ],
+   "help": [
+    {
+     "tool": "DIALux evo 14",
+     "text": "Calculates the lighting and exports IFC in the right position."
+    },
+    {
+     "tool": "DIALux Bridge for Revit",
+     "text": "Brings the lights into Revit as native families. Needs DIALux Pro."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Inserisco gli stessi apparecchi due volte: per il calcolo e in Revit",
+    "why": "Dopo la prima modifica le posizioni calcolate e il modello non coincidono più, e nessuno sa quale sia giusto.",
+    "steps": [
+     "Decidi quale file comanda per le posizioni e dillo al team.",
+     "Esporta l’edificio in IFC e usalo come base del calcolo illuminotecnico.",
+     "Dopo ogni modifica confronta il numero di apparecchi per locale in un abaco di Revit con il calcolo."
+    ],
+    "help": [
+     "Calcola l’illuminazione ed esporta l’IFC nella posizione giusta.",
+     "Porta gli apparecchi in Revit come famiglie native. Richiede DIALux Pro."
+    ],
+    "src": "95bbef047697"
+   }
+  },
+  {
+   "id": "finishes",
+   "disc": [
+    "arc"
+   ],
+   "title": "When a wall moves, the finishes stay behind",
+   "why": "Plaster, tiles and linings modelled as separate walls must follow the wall behind them, or areas and quantities are wrong.",
+   "steps": [
+    "Decide first if finishes are layers of the wall or separate walls, and use one way in the whole project.",
+    "Name finish wall types with a clear prefix, so you can filter them.",
+    "Make a view with a filter that colours the finishes, and look at it after each change."
+   ],
+   "help": [
+    {
+     "tool": "Walls hosted by other walls",
+     "text": "In Revit 2027 the finish follows the wall behind it."
+    },
+    {
+     "tool": "FreeCAD 26.3",
+     "text": "Has a command that applies finishes to floors, walls and ceilings."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Quando una parete si sposta, le finiture restano indietro",
+    "why": "Intonaco, piastrelle e rivestimenti modellati come pareti separate devono seguire la parete che hanno dietro, altrimenti aree e quantità sono sbagliate.",
+    "steps": [
+     "Decidi prima se le finiture sono strati della parete o pareti separate, e usa un solo modo in tutto il progetto.",
+     "Dai ai tipi di parete di finitura un prefisso chiaro, così puoi filtrarli.",
+     "Crea una vista con un filtro che colora le finiture e guardala dopo ogni modifica."
+    ],
+    "help": [
+     "In Revit 2027 la finitura segue la parete che ha dietro.",
+     "Ha un comando che applica le finiture a pavimenti, pareti e soffitti."
+    ],
+    "src": "97ab9d47f19b"
+   }
+  },
+  {
+   "id": "rebar",
+   "disc": [
+    "str"
+   ],
+   "title": "I model the same reinforcement again for every beam",
+   "why": "Repeating stirrups and bars by hand is slow, and when a beam changes size some bars stay as they were.",
+   "steps": [
+    "Group the beams that have the same section and the same reinforcement.",
+    "Model one completely, have the structural engineer check it, then copy it.",
+    "After a change of section, check cover and bar positions in a section view before you update the schedule."
+   ],
+   "help": [
+    {
+     "tool": "Rebar adaptation and 3D rebar placement",
+     "text": "In Revit 2027 the bars follow changes of the host element."
+    },
+    {
+     "tool": "Naviate Rebar",
+     "text": "Applies saved settings to many beams, columns and walls."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Rimodello la stessa armatura per ogni trave",
+    "why": "Ripetere a mano staffe e barre è lento, e quando una trave cambia dimensione alcune barre restano com’erano.",
+    "steps": [
+     "Raggruppa le travi con la stessa sezione e la stessa armatura.",
+     "Modellane una completa, falla controllare all’ingegnere strutturista, poi copiala.",
+     "Dopo un cambio di sezione controlla copriferro e posizione delle barre in una vista di sezione, prima di aggiornare l’abaco."
+    ],
+    "help": [
+     "In Revit 2027 le barre seguono le modifiche dell’elemento che le ospita.",
+     "Applica impostazioni salvate a molte travi, pilastri e pareti."
+    ],
+    "src": "96aad121dd5f"
+   }
+  },
+  {
+   "id": "civil",
+   "disc": [
+    "infra"
+   ],
+   "title": "I correct labels, styles and layers in every road drawing",
+   "why": "When each drawing has its own styles, the same correction is repeated in all of them and the set does not look like one project.",
+   "steps": [
+    "Put styles and layers in one template, and start every drawing from it.",
+    "Correct the template first, then bring the styles into the drawings.",
+    "Keep a short list of the styles that are allowed in the project."
+   ],
+   "help": [
+    {
+     "tool": "DiCivil",
+     "text": "Automatic annotation, and tools for styles, layers and templates in Civil 3D."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-25",
+   "it": {
+    "title": "Correggo etichette, stili e layer in ogni disegno stradale",
+    "why": "Se ogni disegno ha i suoi stili, la stessa correzione si ripete in tutti e le tavole non sembrano di un solo progetto.",
+    "steps": [
+     "Metti stili e layer in un unico modello e inizia ogni disegno da quello.",
+     "Correggi prima il modello, poi porta gli stili nei disegni.",
+     "Tieni un breve elenco degli stili ammessi nel progetto."
+    ],
+    "help": [
+     "Annotazione automatica e strumenti per stili, layer e modelli in Civil 3D."
+    ],
+    "src": "649d4b71d094"
+   }
+  }
+ ]
 }

@@ -44,9 +44,15 @@ A returning visitor sees on My plan (or on the to-do list, once the plan is save
 
 Every new entry in `changes` needs `topics`: the ids of the skills it affects, or an empty list. If it changes whole plans, add `roles` (`"all"` or a list such as `["coord","mgr"]`). An entry with no skills and no roles appears only in What’s new.
 
+## What’s new: problems and tools
+
+“Problems at work” (`problems` in `radar.json`, `renderProblems` in `app.js`) starts from a problem that people meet while modelling: why it matters, steps that need no purchase, the Italian rule when there is a source for it, and what can help. `disc` is empty for every discipline; `sys` (`hvac`, `plumb`, `elec`) narrows an MEP problem. Write problems as general ones, never about a person or a company.
+
+Tools (`tools`) come from makers anywhere in the world and from open projects. Each needs `price` (`free`, `paid`, `inc` for included in the software, `unknown`) and, unless Autodesk makes it, `basis`: what the choice rests on, such as the maker, reviews or regular versions. Nobody installs or tests the tools for this site, so never write that one was tested. Before adding one, check the supported versions, the licence and the date of the last version; leave out projects without recent versions or a clear licence. `repo` is the address on GitHub. Review both lists every two weeks and remove what is no longer maintained.
+
 ## Scoring
 
-Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Level (+ data points for data-focused plans)
+Score = 3 × Role value + Job demand + Legal weight + Settled − Time + Level. It ranks the skills outside the plan; it does not choose the plan (see “Plans” below).
 
 - Role value (1–5): how much the topic matters for the target role (author's judgment, one weight per role). For the data goal: two thirds BIM data manager, one third current role.
 - Job demand (1–5): only Italian job ads count, checked by `scripts/validate-radar.js` through the field `demandBasis`. 5: half or more of the sampled ads. 4: a quarter to half. 3: 10–25%, or two ads for a single-discipline skill (`disc`). 2: fewer ads, or not counted in the sample (`unmeasured`). 1: no ads or no evidence.
@@ -54,17 +60,16 @@ Score = 2 × Role value + 2 × Job demand + Legal weight + Settled − Time + Le
 - Settled: Standard or Established +3, Emerging +2, Experimental 0.
 - Time: Low 0, Medium −1, High −2.
 - Level: points by category and level (`LEVEL_ADJ`, `LEVEL_ADJ_ID` in `app.js`).
-- Data points: data focus +3 for five data skills; data path +4, +3, +2 for its three steps (data goal).
+- Plans: `PATHS` in `app.js` has one path of six skills per role, level and goal, in study order. The profession decides it (UNI 11337-7 tasks for four roles, the author's judgement for the rest); job adverts do not. The first four steps are “Learn now”, the other two “Learn later”. A known skill is replaced by the other steps of the same role and level, then AutoCAD (modelers), then the best scores. `REASON` holds the reason shown for each step.
 - “Check what changed” (`Check`): ISO 19650, UNI 11337 and art. 43 for senior coordinators, BIM managers and CDE managers, except for the UNI 11337 goal. They stay out of the roadmap.
-- Coordinators, goal “current role”: clash detection is in phase 1. Mid and senior, target role coordinator (goals “current role” and “next role”): Solibri is in the roadmap. Mid level, same goals: information documents (`infoplans`) are “Learn now” (`infoFirst` in `app.js`), because 5 of the 12 coordinator adverts name them (register, 25 Dec 2026); count again at each job update. UNI 11337 goal, junior modelers and specialists: Revit comes before UNI 11337 and ISO 19650 (`revitFirst`). Mid-level specialists, goal “current role”: Revit (Advanced Revit) is in the roadmap. Both take the last place that is not “Learn now”. BIM manager and BIM data manager: the goal “next role” is not offered; BIM data manager: the goal “BIM data” is not offered either. BIM data manager, junior and mid: Python is “Learn now”.
+- BIM manager and BIM data manager: the goal “next role” is not offered; BIM data manager: the goal “BIM data” is not offered either.
 - One-line definitions: `DEF` in `app.js` (English and Italian), one for every topic, and the same in a few words in `DEF_SHORT` (62 characters at most), shown under the skill’s name. First steps for seniors: `nextSenior` in `radar.json`.
 - `scripts/check-plans.js` (part of `npm run check`) builds every plan and stops if a “Learn now” skill is missing from its roadmap or comes before one it needs.
 - Prerequisites: `needs` (moves in front in the roadmap) and `helps` (text only) in `radar.json`; the author's judgement.
 - `KNOW` in `app.js`: one practical test per skill (English and Italian), shown on the cards and before “I already know this”; `MEP_SYS`: the exercises for each MEP system. Both are the author's judgement.
-- `node scripts/sensitivity.js` shows how the plans change with other weights; its results are quoted on the method page.
-- Verdict: Learn now ≥ 18 (at most 5 skills), Learn later 13–17, Watch 7–12, Ignore ≤ 6.
-- Equal scores: earlier data path step, stronger evidence, shorter time, higher role value, then alphabetical order (English name).
-- `only` in a topic limits it to some roles (today: three MEP skills for MEP modelers, two BIM management skills for the other roles except modelers). For the goal “Get stronger in my current role”, the roadmap has at least one of them. Junior and mid-level MEP modelers have a fixed set for the goals “current role” and “next role” (`mepPlan` in `app.js`), and juniors can tick that they already model in Revit.
+- Verdict outside the plan: Learn later ≥ 13, Watch 7–12, Ignore ≤ 6.
+- Equal scores: stronger evidence, shorter time, higher role value, then alphabetical order (English name).
+- `only` in a topic or a course limits it to some roles. Junior modelers of architecture and structures have their own Revit exercise (`REVIT_DISC`), MEP modelers one per system (`MEP_SYS`); MEP juniors can tick that they already model in Revit.
 
 The full method, with every rule for goals and levels, is on the site under Reference → How verdicts are decided.
 
