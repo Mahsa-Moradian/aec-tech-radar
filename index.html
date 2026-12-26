@@ -524,8 +524,6 @@ main .band{padding-top:16px}
 .vhead h2{font-size:24px;margin:0}
 .profile{border:0;border-radius:0;padding:0;background:none;color:var(--soft);line-height:1.4;margin:4px 0 0}
 .sub{margin:10px 0 16px}
-#v-plan .sub{display:grid;grid-template-columns:auto auto auto auto}
-#v-plan .sub a{text-align:center;padding:6px 4px}
 #v-start .btn{display:flex;justify-content:center}
 }
 @media(max-width:380px){.tabs a{padding:0 7px;font-size:13px}}
@@ -617,7 +615,13 @@ main .band{padding-top:16px}
 .how{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;counter-reset:h}
 .how li{counter-increment:h;position:relative;padding-left:36px;min-height:24px}
 .how li::before{content:counter(h);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font:600 13px "Space Grotesk",sans-serif}
-#v-plan .sub a[data-s=saved] .ic{margin-right:5px}@media(max-width:640px){#v-plan .sub a[data-s=saved] .ic{display:none}}@media(max-width:359px){#v-plan .sub{gap:4px}#v-plan .sub a{font-size:13px;padding:6px 2px}}
+.tabq{font:600 19px/1.3 "Space Grotesk",sans-serif;margin:0 0 14px}
+#topList .fc{margin:10px 0 8px}#topList .cbtn{display:inline-flex;margin:4px 0 8px;min-height:44px;font-size:15px;color:var(--on);text-decoration:none}#sumText{margin-top:0}@media(max-width:640px){#planMsg:empty{display:none}.seg{margin-bottom:12px}#sumText{margin-bottom:12px}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 18px;background:var(--panel)}.seg[hidden]{display:none}
+.seg a{padding:8px 18px;border-radius:8px;font-weight:600;font-size:14px;color:var(--soft);text-decoration:none}.seg a[aria-current]{background:var(--a2);color:var(--accent)}.seg a:focus-visible,#savedLink:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#savedLink{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14px;min-height:36px;margin-right:auto}#savedLink .cnt{margin-left:2px}
+@media(max-width:640px){#savedLink{margin:0 0 0 auto}#v-plan .vhead .profile{flex-basis:100%}#v-plan .sub{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;border-bottom:1px solid var(--line)}#v-plan .sub a{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 3px}#v-plan .sub a[aria-current]{border-bottom-color:var(--accent)}.seg{display:flex}.seg a{flex:1;text-align:center}}
+@media(max-width:359px){#v-plan .sub a{font-size:13px;padding:10px 1px}}
 .howstar{color:var(--accent);white-space:nowrap}.howstar .ic{margin-right:4px}
 [data-sub=saved] .rbox{max-width:560px}
 .rsaved{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
@@ -842,24 +846,23 @@ main .band{padding-top:16px}
 <!-- MY PLAN -->
 <section class="view band" id="v-plan" hidden>
   <div class="wrap">
-    <div class="vhead"><h2>My plan</h2><p class="profile" id="profile1"></p></div>
+    <div class="vhead"><h2>My plan</h2><a id="savedLink" href="#plan/saved">Saved</a><p class="profile" id="profile1"></p></div>
     <nav class="sub" aria-label="My plan">
       <a href="#plan/road" data-s="road">Steps</a>
       <a href="#plan/courses" data-s="courses">Courses</a>
       <a href="#plan/cert" data-s="cert">Certificates</a>
       <a href="#plan/tools" data-s="tools">Tools</a>
       <a href="#plan/radar" data-s="radar">Radar</a>
-      <a href="#plan/roadmap" data-s="roadmap">Roadmap</a>
-      <a href="#plan/videos" data-s="videos">Videos</a>
-      <a href="#plan/saved" data-s="saved">Saved</a>
     </nav>
+    <h3 class="tabq" id="tabQ"></h3>
+    <nav class="seg" id="seg" hidden></nav>
 
     <div class="panel" data-sub="road">
       <div id="planTop"><div id="sinceBox"></div><div id="stdBox"></div></div>
       <p class="small" id="planMsg" role="status" aria-live="polite"></p>
       <div class="grid2 roadgrid">
         <div>
-          <h3 id="sumTitle">Your plan</h3>
+          <p class="small" id="sumTitle" hidden></p>
           <p class="muted small" id="sumText"></p>
           <ol class="route road" id="topList"></ol>
           <p class="small muted" id="tieNote"></p>
@@ -910,7 +913,7 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="tools" hidden>
-      <h3 id="ovTitle">Tools for your work</h3>
+      <p class="muted small" id="ovTitle"></p>
       <div id="planTools"></div>
       <p class="ovlinks"><a href="#new/tools">All tools, for every discipline</a> · <a href="#new/problems">Problems at work</a></p>
     </div>
@@ -924,8 +927,8 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="videos" hidden>
-      <p class="muted intro"><b>Optional.</b> Your roadmap and the <a href="#plan/courses">courses</a> are the main recommendation. These free YouTube videos are only a quick introduction to a skill. Only videos from official channels (the organisation behind the standard or product) and videos in Italian are included. Each one was confirmed to exist, with its title and channel, through YouTube’s official oEmbed service; <b>content quality, views and likes are not verified</b>, so videos are not ranked by popularity.</p>
-      <details class="crank"><summary>How videos are chosen and checked</summary><p>Videos are linked, not embedded, so no YouTube player or Google tracking loads on this site. A video is chosen if it explains a radar skill and comes from an official channel or is in Italian. YouTube does not show a rating, and views and likes could not be checked and the videos were not watched for this list, so no quality or popularity claim is made. Titles and channels are shown as YouTube lists them.</p></details>
+      <p class="muted intro"><b>Optional.</b> Short free videos to get a first idea of a skill. Start with the <a href="#plan/courses">courses</a>.</p>
+      <details class="crank"><summary>How videos are chosen and checked</summary><p>Your roadmap and the <a href="#plan/courses">courses</a> are the main recommendation. These free YouTube videos are only a quick introduction to a skill. Only videos from official channels (the organisation behind the standard or product) and videos in Italian are included. Each one was confirmed to exist, with its title and channel, through YouTube’s official oEmbed service; <b>content quality, views and likes are not verified</b>, so videos are not ranked by popularity.</p><p>Videos are linked, not embedded, so no YouTube player or Google tracking loads on this site. A video is chosen if it explains a radar skill and comes from an official channel or is in Italian. YouTube does not show a rating, and views and likes could not be checked and the videos were not watched for this list, so no quality or popularity claim is made. Titles and channels are shown as YouTube lists them.</p></details>
       <div class="filters" id="vfilters"></div>
       <p class="small muted" id="vplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
       <div class="clist" id="videoList"></div>
@@ -1109,7 +1112,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-26u"></script>
+<script src="app.js?v=2026-12-26v"></script>
 <script src="game.js?v=2026-12-25b"></script>
 </body>
 </html>
