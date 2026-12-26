@@ -3,7 +3,7 @@
 Site: https://biviobim.com (English) and https://biviobim.com/it/ (Italian). Snapshot of 26 December 2026.
 The site builds the plans, courses, radar and tools with JavaScript, so a tool that reads only the HTML does not see them. This file has the same content as plain text, in English. It does not show the design, the colours or how the buttons work.
 
-How it works: the visitor chooses a role, a level (junior 0-2 years, mid 3-6, senior 7+) and a goal, and gets six steps for 9 months (170-310 hours in total, 4.5-8 hours a week). Each step has an exercise, a result, a self-test, one first course and other courses. My plan has four tabs: Plan, Courses, Radar, Save plan. Other sections: At work (problems, tools and plugins, Italy now) and Reference (skills, certificates, guides, method, latest review).
+How it works: the visitor chooses a role, a level (junior 0-2 years, mid 3-6, senior 7+) and a goal, and gets six steps for 9 months (170-310 hours in total, 4.5-8 hours a week). Each step has an exercise, a result to show, a self-test, a line for the CV, a practice interview question, one first course and other courses. The plan is saved in the browser as a to-do list, one skill at a time. My plan has four tabs: Plan, Courses, Radar, Save plan. Other sections: At work (problems, tools and plugins, Italy now) and Reference (skills, certificates, guides, method, latest review).
 
 ## 9. Guide pages
 
