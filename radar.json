@@ -1878,6 +1878,21 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "Course details in Italian, and clearer pages",
+   "kind": "New",
+   "text": "The details of all 98 courses are now also in Italian. Each step of the plan says how to test yourself. The certificate table shows which ones certify you as a person. Each part of the site has its own title, for screen readers and browser tabs, and the numbers on the radar are easier to read.",
+   "effect": "Layout and texts, no scores",
+   "topics": [],
+   "roles": "all",
+   "it": {
+    "src": "6fb53557c510",
+    "topic": "Dettagli dei corsi in italiano e pagine più chiare",
+    "text": "I dettagli di tutti i 98 corsi ora sono anche in italiano. Ogni passo del piano dice come metterti alla prova. La tabella delle certificazioni mostra quali certificano la persona. Ogni parte del sito ha un suo titolo, per gli screen reader e le schede del browser, e i numeri sul radar si leggono meglio.",
+    "effect": "Struttura e testi, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Better videos and five new courses",
    "topics": [
     "revit",
@@ -2963,7 +2978,11 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "a3e8b3f735f7",
+    "notes": "8 h, studio autonomo, certificato BSI. Prezzo indicato nella pagina il 6 nov 2026."
+   }
   },
   {
    "topics": [
@@ -2982,7 +3001,11 @@
     "url": "https://www.udemy.com/course/bim-101-iso-19650-demystified",
     "checked": "2026-12-21"
    },
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "61c0bc04de55",
+    "notes": "5 h 53 m, livello base. Aggiornato 07/2024."
+   }
   },
   {
    "topics": [
@@ -2998,7 +3021,11 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "certification"
+   "kind": "certification",
+   "it": {
+    "src": "ebeb4a55a355",
+    "notes": "5 moduli: basi del BIM, ISO 19650, openBIM e IFC. Formazione ed esame presso enti di formazione registrati. È il passo dopo l’Entry Level."
+   }
   },
   {
    "topics": [
@@ -3014,7 +3041,11 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "certification"
+   "kind": "certification",
+   "it": {
+    "src": "990b1252999b",
+    "notes": "Per persone esperte: richiede la Foundation, un corso approvato di 24 h e 2 anni di esperienza openBIM. Esame di 2 h."
+   }
   },
   {
    "topics": [
@@ -3032,7 +3063,11 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "c047060e81ed",
+    "notes": "10 brevi episodi video più i materiali su GitHub. Serve una base di Python."
+   }
   },
   {
    "topics": [
@@ -3051,7 +3086,11 @@
    "softwareCo": "vendor",
    "startForSenior": [
     "ifc43"
-   ]
+   ],
+   "it": {
+    "src": "3130c6f492ef",
+    "notes": "Manuale online di Autodesk sull’esportazione e l’importazione IFC in Revit, con la mappatura delle categorie in esportazione, gli IFC collegati e le proprietà definite dall’utente. Ha pagine per Revit 2025 e 2026. Riguarda solo Revit ed è materiale da leggere, non un corso."
+   }
   },
   {
    "topics": [
@@ -3067,7 +3106,11 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "it": {
+    "src": "694d62cb063c",
+    "notes": "Materiali di un corso universitario in un repository pubblico: IFC, IfcOpenShell, Bonsai, Python."
+   }
   },
   {
    "topics": [
@@ -3083,7 +3126,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "8b6f455697b1",
+    "notes": "4 h, certificato dopo 3 esami. Servono un BIMcollab ID e una licenza o una prova di BIMcollab Zoom."
+   }
   },
   {
    "topics": [
@@ -3100,7 +3147,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "bdcc7634dd75",
+    "notes": "129 min on demand, attestato di partecipazione."
+   }
   },
   {
    "topics": [
@@ -3117,7 +3168,11 @@
    "ratingCount": null,
    "kind": "course",
    "until": "2027-03-24",
-   "examPrep": true
+   "examPrep": true,
+   "it": {
+    "src": "a65f74433699",
+    "notes": "8 h online in diretta in due mattine o due pomeriggi: 21 e 22 gennaio 2027 (9:00–13:00) oppure 23 e 24 marzo 2027 (14:00–18:00). Per i quattro ruoli della UNI 11337-7: come funziona l’esame, ripasso della teoria e una simulazione d’esame. Per chi conosce già il BIM. L’esame è separato e non incluso. L’ente è anche un organismo di certificazione; la pagina precisa che il corso non garantisce il superamento."
+   }
   },
   {
    "topics": [
@@ -3134,7 +3189,11 @@
    "rating": null,
    "ratingCount": null,
    "long": true,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "1334d4eb128d",
+    "notes": "Tutto online, 60 CFU, un anno. Iniziato il 12 nov 2026; iscrizioni tardive dal 9 nov 2026 al 19 feb 2027."
+   }
   },
   {
    "topics": [
@@ -3152,7 +3211,11 @@
    "ratingCount": null,
    "long": true,
    "kind": "course",
-   "until": "2026-10-12"
+   "until": "2026-10-12",
+   "it": {
+    "src": "041e3daa909b",
+    "notes": "12 mesi, Milano. Le iscrizioni 2026–27 si sono chiuse il 12 ott 2026; tieni d’occhio la prossima edizione. Durata: 12 mesi (edizione ott 2026 – ott 2027). Quota: non verificata, è nel bando ufficiale."
+   }
   },
   {
    "topics": [
@@ -3167,7 +3230,11 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "cacf9aad3928",
+    "notes": "12 h on demand più l’esame di certificazione accreditato Accredia. Annunciato per le imprese associate ad ANCE Macerata; requisiti di accesso non confermati."
+   }
   },
   {
    "topics": [
@@ -3183,7 +3250,11 @@
    "checked": "2026-12-21",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "it": {
+    "src": "fa1f7907b668",
+    "notes": "Materiale didattico (licenza MIT): Python, IfcOpenShell, Dynamo, matplotlib. 2 × 4 h."
+   }
   },
   {
    "topics": [
@@ -3206,7 +3277,11 @@
    "kind": "course",
    "startForSenior": [
     "python"
-   ]
+   ],
+   "it": {
+    "src": "9f8f13917a6e",
+    "notes": "4 h 31 m, usa RevitPythonShell. Aggiornato 06/2024."
+   }
   },
   {
    "topics": [
@@ -3225,7 +3300,11 @@
     "url": "https://www.udemy.com/course/pyrevit-for-revit-bim-automate-and-optimize-your-workflow/",
     "checked": "2026-12-21"
    },
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "d9d253826eb3",
+    "notes": "6 h 22 m. Aggiornato 08/2026."
+   }
   },
   {
    "topics": [
@@ -3242,7 +3321,11 @@
    "ratingCount": null,
    "costSource": "https://learn.microsoft.com/en-us/training/support/faq",
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "7f26a26905fc",
+    "notes": "Studio autonomo. Porta verso la certificazione Microsoft Data Analyst Associate."
+   }
   },
   {
    "topics": [
@@ -3257,7 +3340,11 @@
    "checked": "2026-12-21",
    "rating": 4.5,
    "ratingCount": 787,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "c199ec84c0fb",
+    "notes": "Panoramica di 50 min sulla ISO 19650. Pubblicato il 19 mar 2020. Attestato di completamento."
+   }
   },
   {
    "topics": [
@@ -3274,7 +3361,11 @@
    "checked": "2026-12-21",
    "rating": 4.7,
    "ratingCount": 323,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "72305c0260a7",
+    "notes": "3 h 36 m, livello intermedio. Python dentro Dynamo e le API di Revit. Pubblicato il 14 dic 2018."
+   }
   },
   {
    "topics": [
@@ -3289,7 +3380,11 @@
    "checked": "2026-12-21",
    "rating": 4.3,
    "ratingCount": 6,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "0a51804ec90d",
+    "notes": "3 h 5 m, livello intermedio. Power Query, modello dati, DAX, dashboard. Pubblicato il 24 nov 2026."
+   }
   },
   {
    "topics": [
@@ -3304,7 +3399,11 @@
    "checked": "2026-12-21",
    "rating": 4.8,
    "ratingCount": 20204,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "a6d621f56faf",
+    "notes": "4 h 36 m, livello base. Pubblicato il 7 feb 2023."
+   }
   },
   {
    "topics": [
@@ -3327,7 +3426,11 @@
    "kind": "course",
    "startFor": [
     "cde"
-   ]
+   ],
+   "it": {
+    "src": "aab77480bddc",
+    "notes": "3 h 30 m. Aggiornato 10/2026."
+   }
   },
   {
    "topics": [
@@ -3347,7 +3450,11 @@
     "url": "https://www.udemy.com/course/bim-coordinator-masterclass-project-based-with-iso-19650/",
     "checked": "2026-12-21"
    },
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "4a3c27fd0333",
+    "notes": "2 h 32 m. Aggiornato 9/2026."
+   }
   },
   {
    "topics": [
@@ -3366,7 +3473,11 @@
     "url": "https://www.udemy.com/course/bd01-using-bim-with-databases/",
     "checked": "2026-12-21"
    },
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "0829697f9f40",
+    "notes": "1 h 56 m. Collega Revit a database Access e SQL. Meno recente (aggiornato 08/2020)."
+   }
   },
   {
    "topics": [
@@ -3385,7 +3496,11 @@
     "url": "https://www.udemy.com/course/revitapi/",
     "checked": "2026-12-21"
    },
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "58d6a9d7068f",
+    "notes": "6 h 26 m. Usa C#, non Python. Aggiornato 03/2019."
+   }
   },
   {
    "topics": [
@@ -3402,7 +3517,11 @@
    "checked": "2026-12-21",
    "rating": 4.6,
    "ratingCount": 185,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "f9fb0501cd1f",
+    "notes": "3 corsi: fondamenti BIM, coordinamento, BIM in cantiere. Tratta ISO 19650 e CDE. Certificato."
+   }
   },
   {
    "name": "Find an accredited body for BIM role certification (UNI/PdR 78)",
@@ -3418,7 +3537,11 @@
    "ratingCount": null,
    "kind": "certification",
    "notes": "Official page of the Italian accreditation body. Certification of BIM Specialist, Coordinator, Manager and CDE Manager is voluntary, issued by personnel certification bodies accredited under ISO/IEC 17024, valid 5 years. Use its database to compare bodies.",
-   "accreditor": true
+   "accreditor": true,
+   "it": {
+    "src": "8ba8678d2510",
+    "notes": "Pagina ufficiale dell’ente italiano di accreditamento. La certificazione di BIM Specialist, Coordinator, Manager e CDE Manager è volontaria, rilasciata da organismi di certificazione delle persone accreditati secondo la ISO/IEC 17024, e vale 5 anni. Usa la sua banca dati per confrontare gli organismi."
+   }
   },
   {
    "name": "BIM role certification rules: prerequisites and exam (RP01 rev. 15)",
@@ -3433,7 +3556,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "certification",
-   "notes": "One certification body's rules (19 Jul 2024): written test (30 questions, 60 min), 2-hour case study, oral up to 30 min. BIM Specialist needs 6 months of technical work and 3 months of BIM work; BIM Coordinator and CDE Manager 3 years and 1 year; BIM Manager 5 years and 1 year. Use it to prepare; other bodies' rules can differ."
+   "notes": "One certification body's rules (19 Jul 2024): written test (30 questions, 60 min), 2-hour case study, oral up to 30 min. BIM Specialist needs 6 months of technical work and 3 months of BIM work; BIM Coordinator and CDE Manager 3 years and 1 year; BIM Manager 5 years and 1 year. Use it to prepare; other bodies' rules can differ.",
+   "it": {
+    "src": "919203128e1e",
+    "notes": "Le regole di un organismo di certificazione (19 lug 2024): prova scritta (30 domande, 60 min), caso di studio di 2 ore, orale fino a 30 min. Il BIM Specialist deve avere 6 mesi di lavoro tecnico e 3 mesi di lavoro BIM; BIM Coordinator e CDE Manager 3 anni e 1 anno; BIM Manager 5 anni e 1 anno. Usale per prepararti; le regole di altri organismi possono essere diverse."
+   }
   },
   {
    "name": "UNI 11337-7 certification: BIM Specialist, Coordinator, Manager, CDE Manager",
@@ -3448,7 +3575,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "certification",
-   "notes": "Two written tests and an individual interview, remote or in Limena (PD). Certification valid 5 years."
+   "notes": "Two written tests and an individual interview, remote or in Limena (PD). Certification valid 5 years.",
+   "it": {
+    "src": "c2b098f36d2b",
+    "notes": "Due prove scritte e un colloquio individuale, da remoto o a Limena (PD). La certificazione vale 5 anni."
+   }
   },
   {
    "topics": [
@@ -3465,7 +3596,11 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "certification"
+   "kind": "certification",
+   "it": {
+    "src": "cef436e88115",
+    "notes": "Accreditato da Accredia secondo la ISO/IEC 17024 (accreditamento n. 00064) per CDE Manager, BIM Manager, BIM Coordinator e BIM Specialist secondo UNI 11337-7:2018 e UNI/PdR 78:2020 (banca dati Accredia, controllata il 22 dic 2026). Esame: prova scritta, prova pratica e prova orale. BIM Specialist: si sceglie architettura, strutture, impianti (MEP) o infrastrutture. Vale 5 anni, con una verifica annuale dei documenti di mantenimento e un esame orale al rinnovo."
+   }
   },
   {
    "topics": [
@@ -3490,7 +3625,11 @@
    ],
    "startFor": [
     "revit"
-   ]
+   ],
+   "it": {
+    "src": "66a2c0ca4a0a",
+    "notes": "Componenti architettonici, impostazione del progetto, documentazione, fasi e varianti di progetto, e lavoro con le altre discipline, in Revit e Autodesk Forma. File di esercizio in unità metriche e imperiali. Se Revit è del tutto nuovo per te, guarda prima “Learn Revit in 90 minutes”. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo. Può servire un account Autodesk gratuito. Revit non è incluso."
+   }
   },
   {
    "topics": [
@@ -3516,7 +3655,11 @@
    ],
    "startFor": [
     "revit"
-   ]
+   ],
+   "it": {
+    "src": "095b7614b364",
+    "notes": "Parte da un modello architettonico: fondazioni, carpenteria metallica, solai e platee, armature, viste, sezioni e abachi, in Revit, con alcune parti in Civil 3D e Autodesk Forma. File di esercizio in unità metriche e imperiali. Se Revit è del tutto nuovo per te, guarda prima “Learn Revit in 90 minutes”. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo. Può servire un account Autodesk gratuito. Revit non è incluso."
+   }
   },
   {
    "topics": [
@@ -3537,7 +3680,11 @@
    "softwareCo": "vendor",
    "startFor": [
     "arcdocs"
-   ]
+   ],
+   "it": {
+    "src": "d0998281f5ca",
+    "notes": "Viste, prospetti, quote, etichette, tavole e i campi di un abaco: le basi di un insieme di elaborati. Non tratta i dettagli costruttivi. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo. Può servire un account Autodesk gratuito. Revit non è incluso."
+   }
   },
   {
    "topics": [
@@ -3558,7 +3705,11 @@
    "softwareCo": "vendor",
    "startFor": [
     "strdocs"
-   ]
+   ],
+   "it": {
+    "src": "c3ca8c610c5d",
+    "notes": "Forme dei ferri, una gabbia di armatura in un pilastro e le impostazioni di vista per mostrarla. Bisogna conoscere le basi di Revit. La stessa serie ha lezioni sulle fondazioni e sul copriferro. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo. Può servire un account Autodesk gratuito. Revit non è incluso."
+   }
   },
   {
    "topics": [
@@ -3577,7 +3728,11 @@
    "level": "Professional",
    "length": "20 min",
    "softwareCo": "vendor",
-   "notFirst": true
+   "notFirst": true,
+   "it": {
+    "src": "e81c9ddf94ed",
+    "notes": "Distinte dei ferri, pannelli prefabbricati e disegni d’officina. Seguilo dopo aver modellato qualche armatura. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo. Può servire un account Autodesk gratuito. Revit non è incluso."
+   }
   },
   {
    "topics": [
@@ -3596,7 +3751,11 @@
    "length": "11 h 13 m",
    "startFor": [
     "arcfam"
-   ]
+   ],
+   "it": {
+    "src": "ccfda48fe993",
+    "notes": "72 lezioni, aggiornato nov 2024, fatto con Revit 2024. Comprende una porta e una finestra. Bisogna conoscere le basi di Revit."
+   }
   },
   {
    "topics": [
@@ -3616,7 +3775,11 @@
    "length": "13 h 7 m",
    "only": [
     "mod-str"
-   ]
+   ],
+   "it": {
+    "src": "b516d2dd6404",
+    "notes": "63 lezioni, aggiornato giugno 2024: edifici in calcestruzzo e in acciaio, tavole, abachi, connessioni in acciaio e armature del calcestruzzo con una distinta dei ferri. Richiede qualche conoscenza di progettazione strutturale."
+   }
   },
   {
    "topics": [
@@ -3635,7 +3798,11 @@
    "ratingCount": null,
    "kind": "course",
    "softwareCo": "vendor",
-   "for": "junior"
+   "for": "junior",
+   "it": {
+    "src": "60acaa9e7e4b",
+    "notes": "90 min di video passo dopo passo per principianti, più esercizi, una sfida e un test finale. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo, la lingua del corso né la versione di Revit. Può servire un account Autodesk gratuito. Revit non è incluso. È un primo passo, non un corso completo."
+   }
   },
   {
    "topics": [
@@ -3655,7 +3822,11 @@
    "length": "13 h 33 m",
    "startFor": [
     "revit"
-   ]
+   ],
+   "it": {
+    "src": "8f56e8f8f1dd",
+    "notes": "13 h 33 m, aggiornato ago 2026. Modelli di progetto, modelli di vista, parametri condivisi, annotazioni e tipi di famiglie di sistema, impostazioni di stampa ed esportazione. La parte della pagina che abbiamo potuto leggere non cita il worksharing né le famiglie condivise."
+   }
   },
   {
    "topics": [
@@ -3672,7 +3843,11 @@
    "rating": 4.6,
    "ratingCount": 40,
    "kind": "course",
-   "for": "senior"
+   "for": "senior",
+   "it": {
+    "src": "3173552a4c50",
+    "notes": "4 h 31 m, aggiornato mar 2026. Modelli e host, famiglie parametriche, nidificate e condivise, formule e cataloghi dei tipi. Non tratta i modelli di progetto né il worksharing."
+   }
   },
   {
    "topics": [
@@ -3689,7 +3864,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "c7dc948ac7c9",
+    "notes": "Revit e Navisworks Manage. Durata, costo e lingua del corso non sono indicati nella pagina."
+   }
   },
   {
    "topics": [
@@ -3704,7 +3883,11 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "b199a9eb7f5f",
+    "notes": "2 h 24 m, livello intermedio. Uscito l’11 mag 2020. Il link porta alla pagina di Lynda.com, oggi parte di LinkedIn Learning."
+   }
   },
   {
    "topics": [
@@ -3720,7 +3903,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "ef5953a4250e",
+    "notes": "29 min in 9 lezioni: creare e configurare i progetti, membri, ruoli, aziende e permessi. Serve la registrazione; costo non indicato."
+   }
   },
   {
    "topics": [
@@ -3736,7 +3923,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "guide",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "3673d1e88155",
+    "notes": "9 tutorial: primi passi come amministratore, creare e modificare i progetti, Settings, e gestire membri, ruoli e permessi. Durata e costo non indicati."
+   }
   },
   {
    "topics": [
@@ -3751,7 +3942,11 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "it": {
+    "src": "e10c0826834f",
+    "notes": "Guida gratuita e open source (Apache 2.0) per Dynamo 2.13 e versioni successive, scritta dal team di Dynamo e da collaboratori. Studio autonomo. Livello e durata non indicati; versioni in altre lingue non verificate."
+   }
   },
   {
    "topics": [
@@ -3767,7 +3962,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "guide",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "d1988537776c",
+    "notes": "11 tutorial, livello base; 3 riguardano i test delle interferenze, la revisione delle interferenze e la loro assegnazione. Durata totale e costo non indicati."
+   }
   },
   {
    "topics": [
@@ -3783,7 +3982,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "6f2cbe23ea8a",
+    "notes": "Importare scansioni laser, registrarle in nuvole di punti, navigazione, misure e regioni di scansione. Copre solo la parte dello scan-to-BIM sulla nuvola di punti: la pagina non cita la modellazione in Revit. Livello, durata e costo non indicati."
+   }
   },
   {
    "topics": [
@@ -3798,7 +4001,11 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "ea5f5d0c19e1",
+    "notes": "Corso online in diretta di 3 h (5 feb 2026); la registrazione resta disponibile per 365 giorni. Tratta il DM 24 nov 2025, le specifiche tecniche, le clausole di gara e la relazione CAM. Attestato di partecipazione utilizzabile per i CFP in autocertificazione. Livello non indicato."
+   }
   },
   {
    "topics": [
@@ -3815,7 +4022,11 @@
    "ratingCount": null,
    "kind": "course",
    "until": "2026-12-31",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "13f8623d350c",
+    "notes": "6 h in 2 sessioni online in diretta con un formatore autorizzato, livello introduttivo. Interfaccia, revisione di modelli IFC, controlli di base e report semplici; la pagina non cita i ruleset né il BCF. Data esatta non indicata. Il 22 dic 2026 la pagina dei corsi di Solibri non elencava date successive, quindi dopo il 31 dic 2026 è segnato come terminato."
+   }
   },
   {
    "topics": [
@@ -3831,7 +4042,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "5ab5def7e164",
+    "notes": "1 h, studio autonomo, livello base. Gratuito con un BIMcollab ID. Gestire le issue BCF in Revit con BCF Manager di BIMcollab (uno strumento del produttore). Lingua non indicata; la pagina è in inglese."
+   }
   },
   {
    "topics": [
@@ -3847,7 +4062,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "cecac325eb38",
+    "notes": "2 h, studio autonomo, livello esperto, con un esame (80% per superarlo) e un certificato. Gratuito con un BIMcollab ID; serve uno spazio BIMcollab, e le parti avanzate richiedono una licenza BIMcollab Zoom. Lingua non indicata; la pagina è in inglese."
+   }
   },
   {
    "topics": [
@@ -3862,7 +4081,11 @@
    "checked": "2026-12-22",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "d282af0412e5",
+    "notes": "1 giorno, da remoto, livello specialistico. La pagina è in italiano; i materiali del corso sono in inglese. Serve una conoscenza di base del BIM. Tratta i requisiti informativi dell’asset, la consegna delle informazioni, il CDE per la gestione dell’asset e il modello informativo dell’asset (AIM)."
+   }
   },
   {
    "topics": [
@@ -3878,7 +4101,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "guide",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "7c3cd1b86907",
+    "notes": "Tutorial ufficiali per sviluppatori (configurazione, prime query, geometria, proprietà personalizzate). Servono una licenza Forma Data Management, un hub abilitato per l’AEC Data Model e file di Revit 2024 o successivi. Livello, durata e costo non indicati."
+   }
   },
   {
    "topics": [
@@ -3899,7 +4126,11 @@
    "providerRatingCount": 2976,
    "softwareCo": "vendor",
    "kind": "course",
-   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification."
+   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification.",
+   "it": {
+    "src": "ae4f51fff34c",
+    "notes": "1 h 9 m: 3 argomenti (Docs, Scope, Verify), 32 lezioni. Gratuito, con un attestato di completamento gratuito. Il certificato è di Plannerly, non è una certificazione ufficiale ISO 19650. Lingua del corso non indicata; la pagina è in inglese."
+   }
   },
   {
    "topics": [
@@ -3920,7 +4151,11 @@
    "providerRatingCount": 1210,
    "softwareCo": "vendor",
    "kind": "course",
-   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification."
+   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification.",
+   "it": {
+    "src": "b02f180b9bed",
+    "notes": "1 h 3 m: 3 argomenti, 9 lezioni e 2 brevi quiz. Gratuito, con un attestato di completamento gratuito. Il certificato è di Plannerly, non è una certificazione ufficiale ISO 19650. Prerequisiti non indicati. Lingua del corso non indicata; la pagina è in inglese."
+   }
   },
   {
    "topics": [
@@ -3944,7 +4179,11 @@
    "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification.",
    "startFor": [
     "iso19650"
-   ]
+   ],
+   "it": {
+    "src": "76264341adfe",
+    "notes": "Circa 2 h 30 m: 5 argomenti, 23 lezioni: ruoli e responsabilità, requisiti informativi (OIR, AIR, PIR, EIR), risposta alla gara e BEP, matrice delle responsabilità, MIDP e TIDP, CDE e federazione. Gratuito, con un attestato di completamento gratuito. Il certificato è di Plannerly, non è una certificazione ufficiale ISO 19650. Livello 3 di 3 per Plannerly, ma la pagina non indica prerequisiti. Lingua del corso non indicata; la pagina è in inglese."
+   }
   },
   {
    "topics": [
@@ -3963,7 +4202,11 @@
    "rating": null,
    "ratingCount": null,
    "juniorStart": true,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "7fbafcf5cfb6",
+    "notes": "Videocorso on demand di 30 min, studio autonomo. Esame online gratuito sulla piattaforma di buildingSMART International: 10 domande in 10 minuti, fino a 3 tentativi (a 24 h di distanza). Chi lo supera riceve il badge buildingSMART Entry Level: un badge digitale, non un certificato. Nessuna scadenza, nessun prerequisito. Corso ed esame sono gratuiti. Lingua del corso non indicata; la pagina di IBIMI è in italiano. Il passo successivo è la certificazione Foundation."
+   }
   },
   {
    "topics": [
@@ -3982,7 +4225,11 @@
    "rating": null,
    "ratingCount": null,
    "softwareCo": "vendor",
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "2916ff7b52e1",
+    "notes": "14 h di e-learning, moduli in ordine. Prepara all’esame buildingSMART Foundation (la pagina dice che prepara all’esame di certificazione professionale “Foundation” e segue il buildingSMART Learning Outcome Framework). Tratta la storia del BIM, le norme italiane, i capitolati, i ruoli (BIM Manager, CDE Manager, BIM Coordinator, BIM Specialist) e l’openBIM. Pagina, programma e CFP sono italiani; la lingua del corso non è indicata a parte. IBIMI buildingSMART Italia lo elenca tra gli enti di formazione riconosciuti per “BIM Fondamenti”."
+   }
   },
   {
    "topics": [
@@ -4001,7 +4248,11 @@
    "rating": null,
    "ratingCount": null,
    "softwareCo": "vendor",
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "17abe8822d56",
+    "notes": "12 h: 6 h di video on demand in 3 moduli più 6 h di studio individuale, accesso per 12 mesi. Prepara all’esame di qualificazione individuale buildingSMART (“Qualificazione Individuale”; IBIMI elenca questo corso sotto “BIM Fondamenti”). Solo l’esame: 150 €, pagati a buildingSMART International; un secondo tentativo costa altri 100 €. Tratta openBIM, IFC, MVD, IDM, BCF e i ruoli BIM. La pagina indica 12 CFP per architetti in un punto e 20 CFP in un altro. Pagina del corso in italiano; la lingua del corso non è indicata a parte."
+   }
   },
   {
    "topics": [
@@ -4019,7 +4270,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "b230e984c52a",
+    "notes": "Modelli meccanici, elettrici e idraulici in Revit, viste e abachi MEP di base, e coordinamento con le altre discipline. La parte idraulica comprende acqua sanitaria, scarichi e ventilazione degli scarichi. File di esercizio in unità metriche e imperiali, esercizi e un progetto finale. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo né la versione di Revit. Può servire un account Autodesk gratuito. Revit non è incluso."
+   }
   },
   {
    "topics": [
@@ -4036,7 +4291,11 @@
    "checked": "2026-12-23",
    "rating": 4.7,
    "ratingCount": 2000,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "04a77b0c73a2",
+    "notes": "21 h 42 m, aggiornato nov 2026. HVAC, impianti idraulici, antincendio ed elettrici; abachi, clash detection e forometrie nei muri (con Dynamo). Circa 2.000 valutazioni."
+   }
   },
   {
    "topics": [
@@ -4052,7 +4311,11 @@
    "checked": "2026-12-23",
    "rating": null,
    "ratingCount": null,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "d5697c151e74",
+    "notes": "5 h 48 m, livello base. Uscito il 21 mag 2021. Parametri, connettori, famiglie HVAC, di tubazioni ed elettriche. Il link porta alla pagina di Lynda.com, oggi parte di LinkedIn Learning."
+   }
   },
   {
    "topics": [
@@ -4068,7 +4331,11 @@
    "checked": "2026-12-23",
    "rating": 4.7,
    "ratingCount": 183,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "cda7732f160d",
+    "notes": "10 h 55 m, aggiornato gen 2025. HVAC, impianti idraulici, antincendio ed elettrici; abachi e famiglie MEP."
+   }
   },
   {
    "topics": [
@@ -4084,7 +4351,11 @@
    "checked": "2026-12-23",
    "rating": 4.3,
    "ratingCount": 75,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "12dbc481ac13",
+    "notes": "11 h 37 m, aggiornato nov 2026. HVAC, impianti idraulici, scarichi, antincendio ed elettrici su un unico progetto."
+   }
   },
   {
    "checked": "2026-12-23",
@@ -4103,7 +4374,11 @@
    "notes": "8 h online, on demand. D.Lgs. 36/2023 and Annex I.9, capitolato informativo, oGI and pGI, ACDat, model validation. For BIM professionals; does not cover modelling.",
    "startFor": [
     "infoplans"
-   ]
+   ],
+   "it": {
+    "src": "520434452674",
+    "notes": "8 h online, on demand. D.Lgs. 36/2023 e Allegato I.9, capitolato informativo, oGI e pGI, ACDat, validazione dei modelli. Per professionisti BIM; non tratta la modellazione."
+   }
   },
   {
    "checked": "2026-12-23",
@@ -4118,7 +4393,11 @@
    "url": "https://www.serteco.biz/corsi/videocorsi/capitolato-informativo-e-piano-di-gestione-conoscerli-e-redigerli",
    "cost": "Paid",
    "lang": "IT",
-   "notes": "3 h recorded video course. How to read a capitolato informativo and prepare the offer and the information management plan. Only 2 reviews on the page. The page names neither D.Lgs. 36/2023 nor D.Lgs. 209/2024 and shows no date: ask if it is up to date before you buy."
+   "notes": "3 h recorded video course. How to read a capitolato informativo and prepare the offer and the information management plan. Only 2 reviews on the page. The page names neither D.Lgs. 36/2023 nor D.Lgs. 209/2024 and shows no date: ask if it is up to date before you buy.",
+   "it": {
+    "src": "14dec3a610e2",
+    "notes": "Videocorso registrato di 3 h. Come leggere un capitolato informativo e preparare l’offerta e il piano di gestione informativa. Solo 2 recensioni nella pagina. La pagina non cita il D.Lgs. 36/2023 né il D.Lgs. 209/2024 e non mostra una data: chiedi se è aggiornato prima di acquistarlo."
+   }
   },
   {
    "checked": "2026-12-23",
@@ -4133,7 +4412,11 @@
    "url": "https://www.naturalnzeb.it/corso/esperto-cam-edilizia-nuova-edizione/",
    "cost": "Paid",
    "lang": "IT",
-   "notes": "16 h on demand. DM 24 Nov 2025, criteria for buildings and products, CAM report exercise. The kit includes a guide to criterion 2.1.3 (BIM)."
+   "notes": "16 h on demand. DM 24 Nov 2025, criteria for buildings and products, CAM report exercise. The kit includes a guide to criterion 2.1.3 (BIM).",
+   "it": {
+    "src": "9ae5244273a6",
+    "notes": "16 h on demand. DM 24 nov 2025, criteri per edifici e prodotti, esercitazione sulla relazione CAM. Il kit comprende una guida al criterio 2.1.3 (BIM)."
+   }
   },
   {
    "checked": "2026-12-23",
@@ -4148,7 +4431,11 @@
    "url": "https://www.udemy.com/course/model-checking-for-bim-with-solibri/",
    "cost": "Paid",
    "lang": "EN",
-   "notes": "3 h 26 m recorded course on model checking with Solibri, last updated Feb 2025."
+   "notes": "3 h 26 m recorded course on model checking with Solibri, last updated Feb 2025.",
+   "it": {
+    "src": "9103be4f7479",
+    "notes": "Corso registrato di 3 h 26 m sul model checking con Solibri, ultimo aggiornamento feb 2025."
+   }
   },
   {
    "topics": [
@@ -4165,7 +4452,11 @@
    "ratingCount": null,
    "kind": "course",
    "for": "junior",
-   "length": "19 h"
+   "length": "19 h",
+   "it": {
+    "src": "92a61da9522b",
+    "notes": "19 h on demand, accesso per 6 mesi, con esercizi guidati e un esame finale. Basi per l’architettura: livelli e griglie, muri, pavimenti, tetti, scale, famiglie, abachi, viste e tavole. Indicati 19 CFP. Versione di Revit non indicata; software non incluso. La pagina è in italiano; non indica a parte la lingua del corso."
+   }
   },
   {
    "topics": [
@@ -4181,7 +4472,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "46 h"
+   "length": "46 h",
+   "it": {
+    "src": "a1895d00ba28",
+    "notes": "46 h di video on demand in 20 lezioni; 6 mesi di accesso per ciascuno dei due livelli. Base: impostazione del progetto, elementi dell’edificio, famiglie, abachi e tavole. Avanzato: fasi, tetti complessi, strutture, terreno e famiglie parametriche. La pagina non cita il worksharing. Software non incluso. La pagina è in italiano; non indica a parte la lingua del corso."
+   }
   },
   {
    "topics": [
@@ -4196,7 +4491,11 @@
    "checked": "2026-12-25",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "it": {
+    "src": "40ed4363a5ce",
+    "notes": "La guida di Dynamo in italiano: open source (Apache 2.0), per Dynamo 2.13 e versioni successive, con un capitolo su Dynamo per Revit. Studio autonomo. Livello e durata non indicati."
+   }
   },
   {
    "topics": [
@@ -4212,7 +4511,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "24 h"
+   "length": "24 h",
+   "it": {
+    "src": "a4951f3a60b0",
+    "notes": "24 h on demand in 6 moduli, con esercizi. Geometria parametrica, dati di Revit, collegamento con Excel e Dynamo Player. Per chi usa già bene Revit; Revit è necessario. Versione di Dynamo non indicata."
+   }
   },
   {
    "topics": [
@@ -4227,7 +4530,11 @@
    "checked": "2026-12-23",
    "rating": 4.5,
    "ratingCount": 237,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "029230c3d60a",
+    "notes": "20 h, aggiornato ago 2026, con un file di esercizio in ogni sezione. Clash Detective: regole, risultati e report."
+   }
   },
   {
    "topics": [
@@ -4243,7 +4550,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "4 h"
+   "length": "4 h",
+   "it": {
+    "src": "7b37651d51cd",
+    "notes": "Circa 4 h di video on demand, accesso per 6 mesi, versione 2026. Revisione del modello, clash detection, 4D con TimeLiner e quantità. La pagina dice “Italiano / Inglese” senza chiarire quale sia l’audio. Non è chiaro se l’esame ufficiale Autodesk sia incluso: chiedi prima di acquistarlo."
+   }
   },
   {
    "topics": [
@@ -4260,7 +4571,11 @@
    "ratingCount": null,
    "kind": "course",
    "until": "2027-02-26",
-   "length": "8 h"
+   "length": "8 h",
+   "it": {
+    "src": "92ce02ecdbfe",
+    "notes": "8 h online in diretta: 26 e 27 febbraio 2027, 9:00–13:00. Il sistema di gestione aziendale per i processi digitali: campo di applicazione, leadership, attività operative, ACDat, valutazione e miglioramento. Secondo la pagina vale come aggiornamento annuale di 8 h per la certificazione di BIM Manager. La pagina è in italiano; non indica a parte la lingua del corso."
+   }
   },
   {
    "topics": [
@@ -4277,7 +4592,11 @@
    "ratingCount": null,
    "kind": "course",
    "softwareCo": "vendor",
-   "length": "18 h"
+   "length": "18 h",
+   "it": {
+    "src": "c757112558aa",
+    "notes": "18 h di videolezioni, accesso per 6 mesi. Il BIM in azienda: standard interni, controllo qualità e gestione del cambiamento, con UNI 11337, ISO 19650 e D.Lgs. 36/2023. La pagina è in italiano; non indica a parte la lingua del corso."
+   }
   },
   {
    "topics": [
@@ -4293,7 +4612,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "12 h"
+   "length": "12 h",
+   "it": {
+    "src": "1a78818c0b72",
+    "notes": "12 h, studio autonomo, con un badge digitale. Come pianificare l’adozione del BIM in un’organizzazione, dalla strategia al piano d’azione. È un corso statunitense: non segue le norme italiane. Lingua del corso non indicata; la pagina è in inglese."
+   }
   },
   {
    "topics": [
@@ -4309,7 +4632,11 @@
    "rating": 4.6,
    "ratingCount": 137,
    "kind": "course",
-   "length": "10 h"
+   "length": "10 h",
+   "it": {
+    "src": "fc57f8a38467",
+    "notes": "Circa 10 h, di cui circa 6 h di video su Revit: introduzione, architettura, strutture e MEP. Livello intermedio. Serve Revit 2020 o successivo."
+   }
   },
   {
    "topics": [
@@ -4324,7 +4651,11 @@
    "checked": "2026-12-14",
    "rating": 4.6,
    "ratingCount": 86,
-   "kind": "course"
+   "kind": "course",
+   "it": {
+    "src": "fe213dc93903",
+    "notes": "9 h 44 m, aggiornato nov 2026. Basi di Dynamo e automazione di Revit, con un file di esercizio e pratica su un modello reale."
+   }
   },
   {
    "topics": [
@@ -4340,7 +4671,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "7 h"
+   "length": "7 h",
+   "it": {
+    "src": "62736c0aa2c0",
+    "notes": "Circa 7 h, studio autonomo, 14 moduli, aggiornato ott 2026. Modelli federati, test delle interferenze e tolleranze, matrice delle interferenze, issue BCF e report, in Navisworks o nel gratuito Bonsai. Certificato facoltativo: 19 £ IVA inclusa; è rilasciato dall’ente stesso. I video su Navisworks sono di altri autori."
+   }
   },
   {
    "topics": [
@@ -4356,7 +4691,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "guide",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "263ddce1be88",
+    "notes": "Articolo gratuito, aggiornato ott 2026. Spiega geometria, informazioni e documentazione per scopo e milestone, con un esempio svolto (una porta tagliafuoco in due milestone) e un confronto con il LOD. Cita la EN ISO 7817-1."
+   }
   },
   {
    "topics": [
@@ -4371,7 +4710,11 @@
    "checked": "2026-12-24",
    "rating": null,
    "ratingCount": null,
-   "kind": "guide"
+   "kind": "guide",
+   "it": {
+    "src": "63cc4bbf0be4",
+    "notes": "Guida in PDF, febbraio 2021. La sezione 2 spiega il livello di fabbisogno informativo e l’Allegato A contiene esempi svolti di requisiti informativi. Cita la BS EN 17412-1, la norma sostituita dalla ISO 7817-1, e la pratica britannica, non le norme italiane."
+   }
   },
   {
    "topics": [
@@ -4390,7 +4733,11 @@
    "softwareCo": "vendor",
    "startFor": [
     "autocad"
-   ]
+   ],
+   "it": {
+    "src": "3e0ada06f5ef",
+    "notes": "Lezioni per principianti nella guida aperta di AutoCAD, con esercizi: interfaccia, disegno, layer, quote, blocchi e stampa, più due progetti completi. Solo in inglese. La guida si apre senza accesso; per esercitarti ti serve AutoCAD."
+   }
   },
   {
    "topics": [
@@ -4406,7 +4753,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "100 h"
+   "length": "100 h",
+   "it": {
+    "src": "1b8a3c24cd39",
+    "notes": "On demand, 12 mesi di accesso, 12 moduli da zero: disegno, layer, blocchi, stampa, 3D e tre progetti guidati. La pagina non dice se l’IVA è inclusa, né la versione di AutoCAD. L’esame Autodesk non è incluso."
+   }
   },
   {
    "topics": [
@@ -4422,7 +4773,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "5 h"
+   "length": "5 h",
+   "it": {
+    "src": "6a2543df591a",
+    "notes": "Videocorso di 5 h in 12 lezioni, dall’interfaccia a una tavola stampata in PDF; 5 CFP per architetti e ingegneri secondo la pagina. Versione di AutoCAD e data non indicate; i file di esercizio sono in un formato vecchio, quindi può essere un corso meno recente."
+   }
   },
   {
    "topics": [
@@ -4438,7 +4793,11 @@
    "rating": 4.9,
    "ratingCount": 38,
    "kind": "course",
-   "notFirst": true
+   "notFirst": true,
+   "it": {
+    "src": "38e8f8bc22c2",
+    "notes": "4 h 25 m, aggiornato nov 2025. Esportazione da Revit a DWG con layer controllati e una checklist. Per chi usa già Revit."
+   }
   },
   {
    "topics": [
@@ -4454,7 +4813,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "badf9c784ebe",
+    "notes": "Sei moduli e un test: un piccolo modello con plinti, colonne, travi e connessioni, disegni, un report e un’esportazione IFC. Le lezioni si possono passare in italiano nel lettore. La pagina italiana di Tekla definisce gratuiti questi corsi e-learning; serve un account e la durata non è indicata."
+   }
   },
   {
    "topics": [
@@ -4471,7 +4834,11 @@
    "ratingCount": null,
    "kind": "course",
    "softwareCo": "vendor",
-   "notFirst": true
+   "notFirst": true,
+   "it": {
+    "src": "7bdc16acb446",
+    "notes": "Introduzione e 40 moduli per chi fa i disegni costruttivi in acciaio: colonne, travi, controventi, connessioni, controllo delle interferenze, numerazione, disegni, file NC e report. Non è legato a una versione. Seguilo dopo “First steps”."
+   }
   },
   {
    "topics": [
@@ -4489,7 +4856,11 @@
    "kind": "course",
    "softwareCo": "vendor",
    "length": "4 h",
-   "level": "Basics (for beginners)"
+   "level": "Basics (for beginners)",
+   "it": {
+    "src": "fea15b1c382c",
+    "notes": "4 h, studio autonomo, per principianti; certificato dopo un esame. Validare i modelli con le smart view e assegnare le issue, nella versione gratuita di BIMcollab Zoom. Serve un BIMcollab ID. La clash detection non è nella versione gratuita."
+   }
   },
   {
    "topics": [
@@ -4505,7 +4876,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "guide",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "b85e35a74add",
+    "notes": "Articolo che spiega i tre controlli di un modello informativo (BIM validation, clash detection, code checking), con le definizioni della UNI 11337. Non ha esercizi e promuove anche il software di controllo di ACCA. Aggiornato il 26 nov 2026."
+   }
   },
   {
    "topics": [
@@ -4526,7 +4901,11 @@
    "length": "30 min",
    "startForSenior": [
     "qaqc"
-   ]
+   ],
+   "it": {
+    "src": "dac8a0d7d32a",
+    "notes": "Modulo di 30 min con un file di esercizio: configurare ed eseguire Autodesk Model Checker per Revit, leggere il report e approvare un modello per la consegna. Il file di esercizio è per Revit 2021 o successivo. Per chi usa già Revit."
+   }
   },
   {
    "topics": [
@@ -4544,7 +4923,11 @@
    "kind": "guide",
    "startFor": [
     "uni11337"
-   ]
+   ],
+   "it": {
+    "src": "ffd633b195c7",
+    "notes": "Guida di circa 32 pagine della sottocommissione UNI per il BIM, marzo 2024. Spiega le Parti da 1 a 7, con i quattro ruoli della Parte 7, e il legame con il D.Lgs. 36/2023. È precedente al D.Lgs. 209/2024, alla UNI 11337-8:2026 e alla bozza della nuova Parte 7."
+   }
   },
   {
    "topics": [
@@ -4561,7 +4944,11 @@
    "ratingCount": null,
    "kind": "guide",
    "softwareCo": "vendor",
-   "length": "4 min"
+   "length": "4 min",
+   "it": {
+    "src": "40a54ceab8f0",
+    "notes": "Tutorial di 4 min, livello base: attivare il worksharing e condividere i file con file centrale e locali. La pagina non indica il costo né la lingua del video."
+   }
   },
   {
    "topics": [
@@ -4581,7 +4968,11 @@
    "length": "10 weeks",
    "startFor": [
     "python"
-   ]
+   ],
+   "it": {
+    "src": "df83dc218dca",
+    "notes": "10 settimane, da 3 a 9 h a settimana, studio autonomo, con esercizi ogni settimana e un progetto finale. Pensato per chi non ha mai programmato. Per il lavoro BIM, inizia dalle settimane 0–4 (funzioni, condizioni, cicli, eccezioni, librerie) e dalla settimana 6 (file). È Python generale: non tratta Revit né IFC. Il certificato verificato facoltativo su edX è a pagamento."
+   }
   },
   {
    "topics": [
@@ -4599,7 +4990,11 @@
    "kind": "course",
    "level": "Beginner",
    "costSource": "https://learn.microsoft.com/en-us/training/support/faq",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "04e5b59d9cf9",
+    "notes": "6 moduli, livello base, studio autonomo: filtrare e ordinare, unire tabelle, sottoquery, raggruppare e modificare i dati. Aggiornato dic 2026. La pagina è disponibile anche in italiano. Insegna la versione Microsoft di SQL, con esempi generali, non BIM. Durata non indicata."
+   }
   },
   {
    "topics": [
@@ -4617,7 +5012,11 @@
    "ratingCount": null,
    "kind": "course",
    "length": "1 h 30 m",
-   "softwareCo": "vendor"
+   "softwareCo": "vendor",
+   "it": {
+    "src": "9e8872680a9d",
+    "notes": "1 h 30 m di video, più esercizi, quiz e un progetto finale. Struttura delle cartelle, permessi, versioni, issue, revisioni, trasmissioni e report sullo stato. Attestato di completamento dopo un test finale (75% per superarlo). Insegna il software, non le regole della ISO 19650. Costo non indicato; per esercitarti ti serve l’accesso al software."
+   }
   },
   {
    "topics": [
@@ -4633,7 +5032,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "length": "19 h"
+   "length": "19 h",
+   "it": {
+    "src": "89c5583f3832",
+    "notes": "19 h, 46 lezioni in 3 parti con un test dopo ciascuna: ReCap, CloudCompare, poi modellazione in Revit dal rilievo (muri, solai, tetti, volte, terreno). La pagina non indica la versione di Revit, la data dell’ultimo aggiornamento né recensioni: chiedi la lezione di prova gratuita prima di acquistarlo."
+   }
   },
   {
    "topics": [
@@ -4649,7 +5052,11 @@
    "rating": null,
    "ratingCount": null,
    "kind": "course",
-   "notFirst": true
+   "notFirst": true,
+   "it": {
+    "src": "668cc78a28cc",
+    "notes": "2 h 29 m, livello intermedio. Dagli abachi di Revit a Excel e poi a grafici, filtri e piante in Power BI, con file di esercizio. Uscito il 2 nov 2020: oggi Power BI ha un aspetto diverso, ma i passaggi da Revit seguono la stessa idea. Il link porta alla pagina di Lynda.com, oggi parte di LinkedIn Learning."
+   }
   }
  ],
  "tools": [
@@ -6429,7 +6836,11 @@
    ],
    "checked": "2026-10-20",
    "stats": null,
-   "note": "BSI is the UK national standards body that publishes BS EN ISO 19650."
+   "note": "BSI is the UK national standards body that publishes BS EN ISO 19650.",
+   "it": {
+    "src": "8a2fa5749622",
+    "note": "BSI è l’ente di normazione nazionale britannico che pubblica la BS EN ISO 19650."
+   }
   },
   {
    "id": "gie0ryGD3NQ",
@@ -6491,7 +6902,11 @@
    ],
    "checked": "2026-12-21",
    "stats": null,
-   "note": "The title says 2024: newer Tandem features are not shown."
+   "note": "The title says 2024: newer Tandem features are not shown.",
+   "it": {
+    "src": "2d8097c31aca",
+    "note": "Il titolo dice 2024: le funzioni più recenti di Tandem non si vedono."
+   }
   },
   {
    "id": "lLT7l89-gDE",
@@ -6516,7 +6931,11 @@
    ],
    "checked": "2026-12-21",
    "stats": null,
-   "note": "Publish date not verified. The building CAM were replaced by the DM of 24 Nov 2025: check that the video covers the current rules."
+   "note": "Publish date not verified. The building CAM were replaced by the DM of 24 Nov 2025: check that the video covers the current rules.",
+   "it": {
+    "src": "c227077d1ed9",
+    "note": "Data di pubblicazione non verificata. I CAM edilizia sono stati sostituiti dal DM 24 nov 2025: controlla che il video tratti le regole attuali."
+   }
   },
   {
    "id": "bxYAks4OUUs",

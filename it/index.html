@@ -36,7 +36,7 @@
 html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h3{font-size:18px}
+h1{font-size:clamp(34px,5vw,52px)}.vhead h1,.view>.wrap>h1{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h3{font-size:18px}
 a{color:var(--accent)}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -316,7 +316,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 #radar .dn.dk{fill:var(--ink)}
 #radar .ring{font:800 21px Inter,sans-serif!important}
 @media(max-width:640px){#radar .ring{font-size:19px!important;letter-spacing:.02em}#radar .dn{font-size:22px}}
-.kchips .kn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--c);color:#fff;font-size:12px;font-weight:800;margin-right:6px;flex:none}
+.kchips .kn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--c);color:#fff;font-size:12px;font-weight:800;margin-right:6px;flex:none}.kchips .kn.dark{color:var(--onIgnore)}
 .knownbtn[aria-pressed="true"]{background:var(--a2);border-color:var(--accent)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--accent);text-decoration:underline;cursor:pointer}
 .evid{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
@@ -523,7 +523,7 @@ html[lang=it]{--pillw:158px}
 .tabs a{padding:0 11px;font-size:14px}
 main .band{padding-top:16px}
 .vhead{gap:2px 24px}
-.vhead h2{font-size:24px;margin:0}
+.vhead h1{font-size:24px;margin:0}
 .profile{border:0;border-radius:0;padding:0;background:none;color:var(--soft);line-height:1.4;margin:4px 0 0}
 .sub{margin:10px 0 16px}
 #v-start .btn{display:flex;justify-content:center}
@@ -599,7 +599,7 @@ main .band{padding-top:16px}
 .road details>p{margin:0 0 4px}
 .road details a{color:var(--accent);text-decoration:underline}
 /* the to-do list: one tick per skill */
-#v-mine h2:focus{outline:none}.mlinks{margin:-6px 0 18px}
+#v-mine h1:focus{outline:none}.mlinks{margin:-6px 0 18px}
 #todoList .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#todoList h3{margin:0;font-size:18px}
 .todoitem{display:grid!important;grid-template-columns:26px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px}
 .todoitem input{width:26px;height:26px;margin:0;accent-color:var(--accent);cursor:pointer}
@@ -736,7 +736,7 @@ main .band{padding-top:16px}
     <div class="herob">
     <div class="startgrid">
       <div class="hleft">
-    <h1><span class="hq">Lavori in architettura, ingegneria o edilizia?</span> Impara come si progettano gli edifici oggi</h1>
+    <h1><span class="hq">Lavori in architettura, ingegneria o edilizia?</span> Scopri che cosa imparare adesso per il tuo ruolo</h1>
     <p class="lead">Oggi i team condividono modelli 3D ricchi di informazioni. Questo si chiama BIM. Scegli il ruolo e ricevi un piano gratuito per lavorare in Italia.</p>
     <p class="newto" id="newTo"><b>Che cos’è il BIM?</b> <a href="cos-e-il-bim/">Guarda un esempio semplice</a></p>
         <form class="pick" id="pick" onsubmit="return false">
@@ -803,7 +803,7 @@ main .band{padding-top:16px}
 <!-- MY TO-DO LIST: the saved plan, 26 Dec 2026 -->
 <section class="view band" id="v-mine" hidden>
   <div class="wrap">
-    <div class="vhead"><h2 tabindex="-1">La mia lista</h2><p class="profile" id="mineProfile"></p></div>
+    <div class="vhead"><h1 tabindex="-1">La mia lista</h1><p class="profile" id="mineProfile"></p></div>
     <nav class="sub psub" aria-label="My to-do list">
       <a href="#plan/road" data-s="road">Piano</a>
       <a href="#plan/courses" data-s="courses">Corsi</a>
@@ -833,14 +833,14 @@ main .band{padding-top:16px}
 <!-- MY PLAN -->
 <section class="view band" id="v-plan" hidden>
   <div class="wrap">
-    <div class="vhead"><h2>Il mio piano</h2><p class="profile" id="profile1"></p></div>
+    <div class="vhead"><h1>Il mio piano</h1><p class="profile" id="profile1"></p></div>
     <nav class="sub psub" aria-label="My plan">
       <a href="#plan/road" data-s="road">Piano</a>
       <a href="#plan/courses" data-s="courses">Corsi</a>
       <a href="#plan/radar" data-s="radar">Radar</a>
       <a href="#plan/saved" data-s="saved">Salva piano</a>
     </nav>
-    <h3 class="tabq" id="tabQ"></h3>
+    <h2 class="tabq" id="tabQ"></h2>
     <nav class="seg" id="seg" hidden></nav>
 
     <div class="panel" data-sub="road">
@@ -914,12 +914,13 @@ main .band{padding-top:16px}
 <!-- AT WORK (addresses #new/… are older than the name) -->
 <section class="view band" id="v-new" hidden>
   <div class="wrap">
-    <div class="vhead"><h2>Al lavoro</h2><p class="profile" id="profile2"></p></div>
+    <div class="vhead"><h1>Al lavoro</h1><p class="profile" id="profile2"></p></div>
     <nav class="sub" aria-label="At work">
       <a href="#new/problems" data-s="problems">Problemi sul lavoro</a>
       <a href="#new/tools" data-s="tools">Strumenti e plugin</a>
       <a href="#new/italy" data-s="italy">Italia adesso</a>
     </nav>
+    <h2 class="sr" data-viewh></h2>
     <div class="panel" data-sub="problems">
       <p class="muted intro">Prima trovi i problemi del tuo ruolo: perché contano, cosa puoi fare senza comprare niente e quali strumenti possono aiutare. <b>Non abbiamo installato né provato gli strumenti:</b> prova prima su una copia del file.</p>
       <div class="filters" id="hfilters" role="group" aria-label="Role or discipline"></div>
@@ -946,7 +947,7 @@ main .band{padding-top:16px}
 <!-- REFERENCE -->
 <section class="view band" id="v-ref" hidden>
   <div class="wrap">
-    <h2><span class="lg">Approfondimenti</span><span class="sm">Dettagli</span></h2>
+    <h1><span class="lg">Approfondimenti</span><span class="sm">Dettagli</span></h1>
     <nav class="sub" aria-label="Reference">
       <a href="#ref/topics" data-s="topics">Tutte le competenze</a>
       <a href="#ref/guides" data-s="guides">Guide</a>
@@ -954,6 +955,7 @@ main .band{padding-top:16px}
       <a href="#ref/method" data-s="method">Come si decidono i giudizi</a>
       <a href="#ref/week" data-s="week">Ultima revisione</a>
     </nav>
+    <h2 class="sr" data-viewh></h2>
     <div class="panel" data-sub="topics">
       <p class="muted intro">Ogni competenza, valutata per il tuo ruolo obiettivo (<span id="refTarget"></span>). Aprila per vedere il prossimo passo, lo stato verificato e le fonti (i nomi delle fonti sono nella lingua originale).</p>
       <div class="filters" id="filters"></div>
@@ -968,7 +970,7 @@ main .band{padding-top:16px}
       <div id="certMine"></div>
       <div class="certbox" id="certList"></div>
     </div>
-    <div class="panel" data-sub="method" hidden><div class="mwrap"><p class="lead2">Prima viene il piano. Ogni ruolo ha un suo percorso, in ordine di studio: il lavoro di base del ruolo, poi controllarlo e scambiarlo, poi il lavoro con gli altri o il ruolo successivo. Gli annunci di lavoro non scelgono e non ordinano i passi.</p><p>I compiti di BIM specialist, coordinator, manager e CDE manager seguono la UNI 11337-7, nella sintesi di <a href="https://biblus.acca.it/le-figure-chiave-del-bim-nella-uni-11337-7-bim-manager-bim-coordinator-bim-specialist-cde-manager/">BibLus</a>. L’ordine dei passi, e i percorsi dei modellatori e del BIM data manager, sono una mia valutazione.</p><p>Ogni competenza ha anche un giudizio. <b>Da imparare ora</b>: i primi quattro passi del tuo piano. <b>Più avanti</b>, <b>Da seguire</b> o <b>Da ignorare</b>: per le competenze fuori dal piano il giudizio nasce da cinque motivi:</p><ul class="mreasons"><li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><b>Valore per il tuo ruolo</b> Quanto conta la competenza per il ruolo a cui punti, da molto marginale a fondamentale. È una valutazione dell’autrice, diversa per ogni ruolo; i modellatori di architettura, strutture e impianti hanno valori diversi. <i>Conta tre volte.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>Domanda di lavoro in Italia</b> Quanto la chiedono gli annunci di lavoro italiani, da bassa a forte, in un campione datato di 53 annunci BIM pubblici. Una competenza non contata nel campione ha una domanda “bassa” finché non è misurata. La regola esatta è qui sotto. <i>Conta una volta.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-reg"/></svg><b>Peso normativo</b> Se le norme italiane sui lavori pubblici la richiedono o la citano, oppure se la chiedono documenti ufficiali. È separato dalla domanda di lavoro: una competenza può essere obbligatoria nelle gare pubbliche e rara negli annunci. <i>Aggiunge 2, 1 o 0 punti.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-std"/></svg><b>Quanto è consolidata</b> Una norma consolidata o uno strumento molto diffuso è più sicuro da imparare di qualcosa ancora emergente o sperimentale.</li><li><svg class="ic" aria-hidden="true"><use href="#i-later"/></svg><b>Tempo per un livello operativo</b> Poche settimane, circa 1–3 mesi, oppure 3 mesi o più. Più tempo toglie punti. Le stime presuppongono circa 4–6 ore di studio a settimana, studiando nel tempo libero, con un lavoro a tempo pieno. Sono stime dell’autrice, non misurate.</li></ul><div class="mex" id="methodEx"></div><p><b>Limiti dei punteggi</b> I pesi sono una mia scelta di metodo, non il risultato di uno studio statistico, e non li ho verificati su carriere reali. Il valore per il ruolo conta tre volte perché penso che il lavoro del ruolo debba pesare più della domanda negli annunci. Gli annunci sono un campione piccolo. Una differenza di uno o due punti quindi dice poco: segui l’ordine del tuo piano e guarda la solidità delle evidenze nella scheda di ogni competenza. Il giudizio e il piano sono raccomandazioni di questo sito, non fatti.</p><details class="crank"><summary>Formula esatta</summary><div class="formula">Punteggio = 3 × Valore per il ruolo + Domanda di lavoro + Peso normativo + Consolidamento − Tempo + Livello</div><p>Valore per il ruolo e domanda di lavoro vanno da 1 a 5. Peso normativo: citata o richiesta dalle norme sui lavori pubblici +2, documenti ufficiali o norme adottate +1, nessuno 0. Consolidamento: norma o consolidato +3, emergente +2, sperimentale 0. Tempo: poche settimane 0, 1–3 mesi −1, 3 mesi o più −2. Livello: junior +2 per gli strumenti di modellazione e coordinamento; livello intermedio +1 per norme, normativa e openBIM e −2 per gli strumenti di modellazione; senior +2 per gestione e analisi dei dati, +1 per automazione e piattaforme cloud, −2 per norme e normativa (che di solito un senior conosce già) e −5 per gli strumenti di modellazione. Il clash detection è lavoro di coordinamento, quindi mantiene il suo valore ai livelli intermedio e senior; Revit ha −3 al livello intermedio e appare come Revit avanzato. Per l’obiettivo dati, il valore per il ruolo è per due terzi quello del BIM data manager e per un terzo quello del tuo ruolo attuale.</p><p><b>Gestione del BIM e livello senior.</b> Le due competenze di gestione del BIM sono mostrate a specialist, coordinator, BIM manager, CDE manager e data manager (livello intermedio +1, senior +2). Coordinator, BIM manager e CDE manager senior di solito conoscono già ISO 19650, UNI 11337 e art. 43: per loro questi temi hanno il giudizio “Controlla le novità” invece di un posto nella roadmap, tranne che per l’obiettivo UNI 11337. BIM manager e BIM data manager non vedono l’obiettivo “Passare al ruolo successivo”, e i BIM data manager non vedono neanche quello sui dati BIM, perché ripeterebbero lo stesso piano.</p><p><b>Domanda di lavoro, da 1 a 5.</b> Conta solo la quota degli annunci italiani del campione. <b>5</b>: almeno metà degli annunci. <b>4</b>: da un quarto a metà. <b>3</b>: dal 10% al 25%, oppure almeno due annunci italiani per una competenza di una sola disciplina. <b>2</b>: meno annunci, oppure competenza non contata nel campione. <b>1</b>: nessun annuncio o nessuna evidenza. Il campione è piccolo (53 annunci, elencati nella pagina sugli annunci di lavoro), quindi uno o due annunci possono cambiare una valutazione. Alcune competenze sono di una sola disciplina e sono mostrate solo ai suoi modellatori: tre per gli impianti, due per l’architettura, due per le strutture.</p><p>Fuori dal piano: 13 o più è Più avanti, da 7 a 12 è Da seguire, 6 o meno è Da ignorare. Nessuna competenza fuori dal piano è Da imparare ora, qualunque sia il punteggio.</p></details><p><b>Roadmap</b> I prossimi sei passi del tuo percorso, due per fase. I junior partono dal lavoro di base del ruolo; ai livelli intermedio e senior le basi non ci sono e il lavoro va più a fondo. Con l’obiettivo “Passare al ruolo successivo” completi prima la parte centrale del tuo percorso, poi fai i primi passi del ruolo successivo. Con l’obiettivo UNI 11337 i junior che modellano imparano prima a modellare, perché l’esame chiede esperienza BIM; UNI 11337 e ISO 19650 vengono subito dopo. Le competenze segnate “La conosco già” escono dal piano e al loro posto entra il passo successivo: prima gli altri passi del tuo ruolo e livello, poi, per i modellatori, AutoCAD come competenza secondaria, poi le competenze con il punteggio migliore.</p><p><b>Cosa imparare prima</b> Alcune competenze si basano su altre: per esempio, la gestione dell’ACDat si basa sulla ISO 19650 e Dynamo sulle basi di Revit. Se un piano mette una competenza prima di quella su cui si basa, quella di base passa davanti. Se ti serve qualcosa che non è nel piano o che arriva più tardi, la roadmap te lo dice. Questi collegamenti sono una mia valutazione, non dati misurati.</p><p><b>Quando conosci una competenza?</b> Ci sono tre passi: 1. la capisco (so spiegarla); 2. la so fare (supero la prova pratica della scheda senza video e senza aiuto); 3. la uso al lavoro (l’ho fatta su un altro progetto e qualcuno ha controllato). Su questo sito una competenza è conosciuta dal passo 2. I piani richiedono circa 170–310 ore in 9 mesi (39 settimane): 4,5–8 ore a settimana, secondo le mie stime. La roadmap mostra il totale del tuo piano. Porta al passo 2, non al livello esperto. Le prove sono una mia valutazione, non un esame ufficiale.</p><p><b>Discipline</b> Architettura, strutture e impianti imparano in parte le stesse competenze, ma ogni disciplina ha esercizi, risultati e prove propri. Un BIM specialist può indicare la sua disciplina: il piano prende anche le competenze di quella disciplina. Coordinator, manager, CDE manager e data manager hanno esercizi legati al loro lavoro. Norme e leggi sono uguali per tutti. Gli esercizi sono una mia valutazione. I modellatori MEP scelgono l’impianto principale: cambiano l’esercizio, il risultato e la prova, non i punteggi, perché la domanda per ogni impianto non è stata misurata. I junior che modellano già in Revit in un’altra disciplina possono indicarlo nel modulo MEP: Revit esce dal piano.</p><p><b>Strumenti e plugin</b> Inseriti solo se una pagina ufficiale del produttore li conferma. Una data o un prezzo non confermati sono indicati come “non verificato”.</p></div><p class="small muted" style="max-width:75ch;margin-top:16px">Scarica tutti i dati: <a href="../radar.json">radar.json</a>.</p></div>
+    <div class="panel" data-sub="method" hidden><div class="mwrap"><p class="lead2">Prima viene il piano. Ogni ruolo ha un suo percorso, in ordine di studio: il lavoro di base del ruolo, poi controllarlo e scambiarlo, poi il lavoro con gli altri o il ruolo successivo. Gli annunci di lavoro non scelgono e non ordinano i passi.</p><p>I compiti di BIM specialist, coordinator, manager e CDE manager seguono la UNI 11337-7, nella sintesi di <a href="https://biblus.acca.it/le-figure-chiave-del-bim-nella-uni-11337-7-bim-manager-bim-coordinator-bim-specialist-cde-manager/">BibLus</a>. L’ordine dei passi, e i percorsi dei modellatori e del BIM data manager, sono una mia valutazione.</p><p>Ogni competenza ha anche un giudizio. <b>Da imparare ora</b>: i primi quattro passi del tuo piano. <b>Più avanti</b>, <b>Da seguire</b> o <b>Da ignorare</b>: per le competenze fuori dal piano il giudizio nasce da cinque motivi:</p><ul class="mreasons"><li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><b>Valore per il tuo ruolo</b> Quanto conta la competenza per il ruolo a cui punti, da molto marginale a fondamentale. È una valutazione dell’autrice, diversa per ogni ruolo; i modellatori di architettura, strutture e impianti hanno valori diversi. <i>Conta tre volte.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>Domanda di lavoro in Italia</b> Quanto la chiedono gli annunci di lavoro italiani, da bassa a forte, in un campione di 53 annunci BIM pubblici, contati il 25 dicembre 2026. Una competenza non contata nel campione ha una domanda “bassa” finché non è misurata. La regola esatta è qui sotto. <i>Conta una volta.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-reg"/></svg><b>Peso normativo</b> Se le norme italiane sui lavori pubblici la richiedono o la citano, oppure se la chiedono documenti ufficiali. È separato dalla domanda di lavoro: una competenza può essere obbligatoria nelle gare pubbliche e rara negli annunci. <i>Aggiunge 2, 1 o 0 punti.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-std"/></svg><b>Quanto è consolidata</b> Una norma consolidata o uno strumento molto diffuso è più sicuro da imparare di qualcosa ancora emergente o sperimentale.</li><li><svg class="ic" aria-hidden="true"><use href="#i-later"/></svg><b>Tempo per un livello operativo</b> Poche settimane, circa 1–3 mesi, oppure 3 mesi o più. Più tempo toglie punti. Le stime presuppongono circa 4–6 ore di studio a settimana, studiando nel tempo libero, con un lavoro a tempo pieno. Sono stime dell’autrice, non misurate.</li></ul><div class="mex" id="methodEx"></div><p><b>Limiti dei punteggi</b> I pesi sono una mia scelta di metodo, non il risultato di uno studio statistico, e non li ho verificati su carriere reali. Il valore per il ruolo conta tre volte perché penso che il lavoro del ruolo debba pesare più della domanda negli annunci. Gli annunci sono un campione piccolo. Una differenza di uno o due punti quindi dice poco: segui l’ordine del tuo piano e guarda la solidità delle evidenze nella scheda di ogni competenza. Il giudizio e il piano sono raccomandazioni di questo sito, non fatti.</p><details class="crank"><summary>Formula esatta</summary><div class="formula">Punteggio = 3 × Valore per il ruolo + Domanda di lavoro + Peso normativo + Consolidamento − Tempo + Livello</div><p>Valore per il ruolo e domanda di lavoro vanno da 1 a 5. Peso normativo: citata o richiesta dalle norme sui lavori pubblici +2, documenti ufficiali o norme adottate +1, nessuno 0. Consolidamento: norma o consolidato +3, emergente +2, sperimentale 0. Tempo: poche settimane 0, 1–3 mesi −1, 3 mesi o più −2. Livello: junior +2 per gli strumenti di modellazione e coordinamento; livello intermedio +1 per norme, normativa e openBIM e −2 per gli strumenti di modellazione; senior +2 per gestione e analisi dei dati, +1 per automazione e piattaforme cloud, −2 per norme e normativa (che di solito un senior conosce già) e −5 per gli strumenti di modellazione. Il clash detection è lavoro di coordinamento, quindi mantiene il suo valore ai livelli intermedio e senior; Revit ha −3 al livello intermedio e appare come Revit avanzato. Per l’obiettivo dati, il valore per il ruolo è per due terzi quello del BIM data manager e per un terzo quello del tuo ruolo attuale.</p><p><b>Gestione del BIM e livello senior.</b> Le due competenze di gestione del BIM sono mostrate a specialist, coordinator, BIM manager, CDE manager e data manager (livello intermedio +1, senior +2). Coordinator, BIM manager e CDE manager senior di solito conoscono già ISO 19650, UNI 11337 e art. 43: per loro questi temi hanno il giudizio “Controlla le novità” invece di un posto nella roadmap, tranne che per l’obiettivo UNI 11337. BIM manager e BIM data manager non vedono l’obiettivo “Passare al ruolo successivo”, e i BIM data manager non vedono neanche quello sui dati BIM, perché ripeterebbero lo stesso piano.</p><p><b>Domanda di lavoro, da 1 a 5.</b> Conta solo la quota degli annunci italiani del campione. <b>5</b>: almeno metà degli annunci. <b>4</b>: da un quarto a metà. <b>3</b>: dal 10% al 25%, oppure almeno due annunci italiani per una competenza di una sola disciplina. <b>2</b>: meno annunci, oppure competenza non contata nel campione. <b>1</b>: nessun annuncio o nessuna evidenza. Il campione è piccolo (53 annunci, elencati nella pagina sugli annunci di lavoro), quindi uno o due annunci possono cambiare una valutazione. Alcune competenze sono di una sola disciplina e sono mostrate solo ai suoi modellatori: tre per gli impianti, due per l’architettura, due per le strutture.</p><p>Fuori dal piano: 13 o più è Più avanti, da 7 a 12 è Da seguire, 6 o meno è Da ignorare. Nessuna competenza fuori dal piano è Da imparare ora, qualunque sia il punteggio.</p></details><p><b>Roadmap</b> I prossimi sei passi del tuo percorso, due per fase. I junior partono dal lavoro di base del ruolo; ai livelli intermedio e senior le basi non ci sono e il lavoro va più a fondo. Con l’obiettivo “Passare al ruolo successivo” completi prima la parte centrale del tuo percorso, poi fai i primi passi del ruolo successivo. Con l’obiettivo UNI 11337 i junior che modellano imparano prima a modellare, perché l’esame chiede esperienza BIM; UNI 11337 e ISO 19650 vengono subito dopo. Le competenze segnate “La conosco già” escono dal piano e al loro posto entra il passo successivo: prima gli altri passi del tuo ruolo e livello, poi, per i modellatori, AutoCAD come competenza secondaria, poi le competenze con il punteggio migliore.</p><p><b>Cosa imparare prima</b> Alcune competenze si basano su altre: per esempio, la gestione dell’ACDat si basa sulla ISO 19650 e Dynamo sulle basi di Revit. Se un piano mette una competenza prima di quella su cui si basa, quella di base passa davanti. Se ti serve qualcosa che non è nel piano o che arriva più tardi, la roadmap te lo dice. Questi collegamenti sono una mia valutazione, non dati misurati.</p><p><b>Quando conosci una competenza?</b> Ci sono tre passi: 1. la capisco (so spiegarla); 2. la so fare (supero la prova pratica della scheda senza video e senza aiuto); 3. la uso al lavoro (l’ho fatta su un altro progetto e qualcuno ha controllato). Su questo sito una competenza è conosciuta dal passo 2. I piani richiedono circa 170–310 ore in 9 mesi (39 settimane): 4,5–8 ore a settimana, secondo le mie stime. La roadmap mostra il totale del tuo piano. Porta al passo 2, non al livello esperto. Le prove sono una mia valutazione, non un esame ufficiale.</p><p><b>Discipline</b> Architettura, strutture e impianti imparano in parte le stesse competenze, ma ogni disciplina ha esercizi, risultati e prove propri. Un BIM specialist può indicare la sua disciplina: il piano prende anche le competenze di quella disciplina. Coordinator, manager, CDE manager e data manager hanno esercizi legati al loro lavoro. Norme e leggi sono uguali per tutti. Gli esercizi sono una mia valutazione. I modellatori MEP scelgono l’impianto principale: cambiano l’esercizio, il risultato e la prova, non i punteggi, perché la domanda per ogni impianto non è stata misurata. I junior che modellano già in Revit in un’altra disciplina possono indicarlo nel modulo MEP: Revit esce dal piano.</p><p><b>Strumenti e plugin</b> Inseriti solo se una pagina ufficiale del produttore li conferma. Una data o un prezzo non confermati sono indicati come “non verificato”.</p></div><p class="small muted" style="max-width:75ch;margin-top:16px">Scarica tutti i dati: <a href="../radar.json">radar.json</a>.</p></div>
     <div class="panel" data-sub="week" hidden>
       <p class="muted intro" id="weekText"></p>
       <div id="changes"></div>
@@ -978,12 +980,13 @@ main .band{padding-top:16px}
 <!-- ABOUT -->
 <section class="view band" id="v-about" hidden>
   <div class="wrap">
-    <h2>Chi sono</h2>
+    <h1>Chi sono</h1>
     <nav class="sub" aria-label="About">
       <a href="#about/story" data-s="story">La mia storia</a>
       <a href="#about/privacy" data-s="privacy">Come è fatto e privacy</a>
       <a href="#about/policy" data-s="policy">Linee editoriali</a>
     </nav>
+    <h2 class="sr" data-viewh></h2>
     <div class="panel" data-sub="story">
     <div class="story"><h3>Perché ho creato questo sito</h3><img class="me" src="../mahsa-moradian.jpg" width="140" height="140" alt="Ritratto di Mahsa Moradian"><p>Ciao! Sono Mahsa Moradian e sto costruendo la mia carriera verso il BIM data management in Italia.</p><p>Quando ho iniziato nel settore AEC avevo la continua paura di restare indietro: nuovi strumenti, plugin e norme ogni settimana, e nessuna risposta chiara a “cosa devo imparare adesso?”. Poi, nel lavoro di tutti i giorni, mi sono chiesta spesso come restare aggiornata e svolgere i miei compiti in modo più professionale.</p><p>Questo sito è la guida che avrei voluto avere: gratuita, con fonti e punteggi chiari, per capire cosa vale il tuo tempo in base al tuo ruolo e al tuo obiettivo. Spero che faccia risparmiare tempo anche a te; il tuo feedback è molto gradito.</p><p style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">Lascia un feedback (2 minuti)</a></p></div>
     </div>
@@ -1038,7 +1041,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-26y"></script>
+<script src="../app.js?v=2026-12-26z"></script>
 <script src="../game.js?v=2026-12-25b"></script>
 </body>
 </html>

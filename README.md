@@ -106,7 +106,7 @@ The full method, with every rule for goals and levels, is on the site under Refe
 3. Update `status`, `sources`, `sourceDate` and `reviewed` for that topic, and add an entry to `changes`.
 4. A fix to an older fact is a correction, logged with kind `Correction`.
 5. Set `lastReview` to the review date.
-6. Every new or changed English text in `radar.json` (tools, Italy now, changes, skill `status`, `jobSample`) needs its Italian text in the item's `it` object. `node scripts/validate-radar.js` stops if one is missing or out of date, and prints the new `it.src` value.
+6. Every new or changed English text in `radar.json` (tools, Italy now, changes, skill `status`, course `notes`, video `note`, `jobSample`) needs its Italian text in the item's `it` object. `node scripts/validate-radar.js` stops if one is missing or out of date, and prints the new `it.src` value.
    Then run `node scripts/build-pages.js` to rebuild the guide pages, the Italian home page and `sitemap.xml`. Run it also after any change to `index.html` or `app.js`. If it stops because an English status or next step changed, update that topic's Italian text and `srcHash` in `scripts/pages-it.json`, then run it again.
 7. Upload `radar.json` and the rebuilt pages together.
 
