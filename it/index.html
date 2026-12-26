@@ -89,6 +89,8 @@ select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px soli
 .step .kind{font-size:13px;color:var(--soft)}
 .step .name{font-weight:600}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.savebtn.ftog{display:none}@media(max-width:640px){.savebtn.ftog{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;min-height:44px}.ftog::after{content:"▾"}.ftog[aria-expanded=true]::after{content:"▴"}.fwrap:not(.open){display:none}}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:12px 18px;border-radius:0 0 12px 12px;background:var(--accent);color:var(--on);font-weight:600}.skip:focus{top:0}main:focus{outline:none}
 .filters button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 details.topic{border-top:1px solid var(--line);padding:12px 0}
@@ -136,7 +138,7 @@ footer{font-size:14px}
 
 /* tabs */
 .backto{max-width:calc(1240px + 10vw);margin:0 auto;padding:12px max(5vw,16px) 0}.backto a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}.backto a:hover{text-decoration:underline}
-#refGuides ul{list-style:none;margin:0;padding:0}#refGuides a{display:flex;align-items:center;min-height:44px;font-weight:600}
+#refGuides ul{list-style:none;margin:0;padding:0}#refGuides li{padding:10px 0;border-bottom:1px solid var(--line);max-width:75ch}#refGuides a{display:flex;align-items:center;min-height:32px;font-weight:600}#refGuides p{margin:0;color:var(--soft)}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
 .tagline{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:600;color:var(--accent);margin:-6px 0 10px}
@@ -714,6 +716,7 @@ main .band{padding-top:16px}
 <symbol id="i-course" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 8v6"/></symbol>
 </defs></svg>
 
+<a class="skip" id="skip" href="#main">Vai al contenuto</a>
 <header class="top">
   <div class="in">
     <a class="brand" href="#start"><img src="../icon.svg" alt="" width="28" height="28">Bivio BIM</a>
@@ -728,7 +731,7 @@ main .band{padding-top:16px}
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <p class="backto" id="backTo" hidden></p>
 <!-- START HERE -->
 <section class="view band" id="v-start">
@@ -923,13 +926,15 @@ main .band{padding-top:16px}
     <h2 class="sr" data-viewh></h2>
     <div class="panel" data-sub="problems">
       <p class="muted intro">Prima trovi i problemi del tuo ruolo: perché contano, cosa puoi fare senza comprare niente e quali strumenti possono aiutare. <b>Non abbiamo installato né provato gli strumenti:</b> prova prima su una copia del file.</p>
-      <div class="filters" id="hfilters" role="group" aria-label="Role or discipline"></div>
+      <button type="button" class="savebtn ftog" data-ftog="hwrap" aria-expanded="false" aria-controls="hwrap"></button>
+      <div class="fwrap" id="hwrap"><div class="filters" id="hfilters" role="group" aria-label="Role or discipline"></div></div>
       <div id="probList"></div>
     </div>
     <div class="panel" data-sub="tools" hidden>
       <p class="muted intro">Nuovi strumenti, plugin e metodi da tutto il mondo, scelti per il lavoro ripetitivo che fanno risparmiare. Quelli per il tuo ruolo sono i primi. <b>Non li abbiamo installati né provati:</b> ogni scheda dice perché è in elenco e da dove vengono le informazioni. Provali prima su una copia del file e, sul computer dell’azienda, chiedi prima all’IT.</p>
-      <div class="filters" id="tfilters" role="group" aria-label="Role or discipline"></div>
-      <div class="filters pf" id="pfilters" role="group" aria-label="Price"></div>
+      <button type="button" class="savebtn ftog" data-ftog="twrap" aria-expanded="false" aria-controls="twrap"></button>
+      <div class="fwrap" id="twrap"><div class="filters" id="tfilters" role="group" aria-label="Role or discipline"></div>
+      <div class="filters pf" id="pfilters" role="group" aria-label="Price"></div></div>
       <div id="toolList"></div>
     </div>
     <div class="panel" data-sub="italy" hidden>
@@ -1041,7 +1046,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-26z"></script>
+<script src="../app.js?v=2026-12-26za"></script>
 <script src="../game.js?v=2026-12-25b"></script>
 </body>
 </html>
