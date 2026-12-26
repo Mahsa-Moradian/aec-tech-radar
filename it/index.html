@@ -659,7 +659,7 @@ main .band{padding-top:16px}
 .route .ds{flex:1 0 100%;line-height:1.35}
 #v-start .route ul{gap:6px}@media(min-width:821px){#v-start .herob .pick select{min-height:56px}}
 .cphase{grid-column:1/-1;margin:14px 0 -4px;font:600 16px/1.4 "Space Grotesk",Inter,sans-serif;color:var(--accent)}
-#courseList.byskill{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+:is(#courseList,#videoList).byskill{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
 .cgroup{display:flex;flex-direction:column;gap:10px;scroll-margin-top:84px}.cgroup.open{grid-column:1/-1}
 .cgroup h3{margin:0}.cgroup h3+p{margin:-6px 0 0}.cgroup .clist{margin:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .cgroup:not(.open) .clist{grid-template-columns:minmax(0,1fr)}
@@ -667,12 +667,12 @@ main .band{padding-top:16px}
 .csame{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
 .needs{margin-top:28px}.needs h2{font-size:22px;margin:0 0 12px}.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ngrid a{display:block;background:var(--a2);border:1px solid transparent;border-radius:14px;padding:18px 20px;color:var(--ink);text-decoration:none}.ngrid a:hover{border-color:var(--accent)}.ngrid a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ngrid a>b{display:block;font:600 18px/1.25 "Space Grotesk",sans-serif;color:var(--accent)}.ngrid a>b::after{content:" →"}.ngrid span{display:block;margin-top:6px;font-size:15px}@media(max-width:820px){.ngrid{grid-template-columns:minmax(0,1fr);gap:10px}.ngrid a{padding:14px 16px}}@media(max-width:640px){.herob .glance,.ngrid a>span{display:none}.ngrid{gap:8px}.ngrid a{padding:13px 16px}}
 #roadNews .sactions{align-items:center}
-@media(max-width:820px){#courseList.byskill{grid-template-columns:minmax(0,1fr)}#roadNews{margin:14px 0 0}}
+@media(max-width:820px){:is(#courseList,#videoList).byskill{grid-template-columns:minmax(0,1fr)}#roadNews{margin:14px 0 0}}
 /* what changed for a returning visitor, 25 Dec 2026 */
 .since{border:1px solid var(--accent);border-radius:14px;padding:18px 20px;margin:0 0 22px}.since ul{list-style:none;margin:10px 0 0;padding:0}
 .since li{border-top:1px solid var(--line)}.since details{padding:10px 0}.since summary{cursor:pointer;font-weight:600}.since summary:hover{color:var(--accent)}
 .since .sm2{display:block;font-size:14px;font-weight:400;color:var(--soft);padding-left:18px}.since li p{margin:6px 0 0;padding-left:18px;font-size:14px;max-width:80ch}
-.since>p{margin:10px 0 0}.snone{margin:-8px 0 16px}
+.since>p{margin:10px 0 0}#roadNext{margin-top:16px}#mineEnd,#planNews{margin-top:18px}.mlinks{margin-top:14px}#sinceMore .since{margin:12px 0 0}
 .std li>p{padding-left:0;margin:10px 0}
 #topList details.why,#topList details.why[open]{border:0;padding:0;margin:0 0 10px;background:none}#topList details.why summary{display:list-item;list-style:disclosure-closed inside;padding:0;min-height:0}#topList details.why[open] summary{list-style-type:disclosure-open}#topList details.why p{padding:0}
 .snew{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:light-dark(#e9f0fa,#0b1f2a)}
@@ -810,18 +810,18 @@ main .band{padding-top:16px}
       <a href="#plan/radar" data-s="radar">Radar</a>
       <a href="#plan/saved" data-s="saved">Salva piano</a>
     </nav>
-    <p class="small mlinks"><a href="#plan/saved">Corsi e competenze salvati</a> · <a href="#ref/cert">Certificazioni</a> · <a href="#new/tools">Strumenti</a></p>
     <div id="roadNote"></div>
-    <div id="mineTop"></div>
     <p class="small" id="roadMsg" role="status" aria-live="polite"></p>
     <div class="grid2 roadgrid">
       <div>
         <div id="roadBar"></div>
+        <div class="rbox next" id="roadNext"></div>
         <ol class="route road" id="todoList"></ol>
         <div class="small muted" id="mineKnown"></div>
+        <div id="mineEnd"></div>
+        <p class="small mlinks"><a href="#plan/saved">Corsi e competenze salvati</a> · <a href="#ref/cert">Certificazioni</a> · <a href="#new/tools">Strumenti</a></p>
       </div>
       <div>
-        <div class="rbox next" id="roadNext"></div>
         <div class="rbox" id="roadNews" hidden></div>
         <div class="rbox" id="roadJobs"></div>
         <div class="rbox" id="roadKeep"></div>
@@ -844,7 +844,7 @@ main .band{padding-top:16px}
     <nav class="seg" id="seg" hidden></nav>
 
     <div class="panel" data-sub="road">
-      <div id="planTop"><div id="sinceBox"></div><div id="stdBox"></div></div>
+      <div id="planTop"><div id="stdBox"></div></div>
       <p class="small" id="planMsg" role="status" aria-live="polite"></p>
       <div class="planone">
         <div>
@@ -854,6 +854,7 @@ main .band{padding-top:16px}
           <p class="small muted" id="tieNote"></p>
           <p class="small scorehow" id="scoreHow"></p>
           <div id="planEnd"></div>
+      <div id="planNews"><div id="sinceBox"></div></div>
           <p class="ovlinks">Per il tuo ruolo: <a href="#ref/cert">certificazioni</a> · <a href="#new/tools">strumenti e plugin</a></p>
         </div>
       </div>
@@ -901,10 +902,10 @@ main .band{padding-top:16px}
 
     <div class="panel" data-sub="videos" hidden>
       <p class="muted intro"><b>Facoltativo.</b> Brevi video gratuiti per farsi una prima idea di una competenza. Comincia dai <a href="#plan/courses">corsi</a>.</p>
-      <details class="crank"><summary>Come sono scelti e controllati i video</summary><p>La raccomandazione principale sono la tua roadmap e i <a href="#plan/courses">corsi</a>. Questi video gratuiti su YouTube sono solo un’introduzione rapida a una competenza. Sono inclusi solo video di canali ufficiali (l’organizzazione che cura la norma o il prodotto) e video in italiano. Esistenza, titolo e canale sono confermati tramite il servizio ufficiale oEmbed di YouTube; <b>qualità dei contenuti, visualizzazioni e “mi piace” non sono verificati</b>, quindi i video non sono ordinati per popolarità.</p><p>I video sono collegati, non incorporati: su questo sito non si carica nessun player YouTube né tracciamento di Google. Un video è scelto se spiega una competenza del radar e proviene da un canale ufficiale oppure è in italiano. YouTube non mostra una valutazione, e per questo elenco non è stato possibile controllare visualizzazioni e “mi piace” né guardare i video, quindi non si afferma nulla sulla loro qualità o popolarità. Titoli e canali sono riportati come su YouTube; molti video sono in inglese.</p></details>
       <div class="filters" id="vfilters"></div>
       <p class="small muted" id="vplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
       <div class="clist" id="videoList"></div>
+      <details class="crank"><summary>Come sono scelti e controllati i video</summary><p>La raccomandazione principale sono la tua roadmap e i <a href="#plan/courses">corsi</a>. Questi video gratuiti su YouTube sono solo un’introduzione rapida a una competenza. Sono inclusi solo video di canali ufficiali (l’organizzazione che cura la norma o il prodotto) e video in italiano. Esistenza, titolo e canale sono confermati tramite il servizio ufficiale oEmbed di YouTube; <b>qualità dei contenuti, visualizzazioni e “mi piace” non sono verificati</b>, quindi i video non sono ordinati per popolarità.</p><p>I video sono collegati, non incorporati: su questo sito non si carica nessun player YouTube né tracciamento di Google. Un video è scelto se spiega una competenza del radar e proviene da un canale ufficiale oppure è in italiano. YouTube non mostra una valutazione, e per questo elenco non è stato possibile controllare visualizzazioni e “mi piace” né guardare i video, quindi non si afferma nulla sulla loro qualità o popolarità. Titoli e canali sono riportati come su YouTube; molti video sono in inglese.</p></details>
       <section class="ysearch" id="ysearch" aria-label="Search more on YouTube"></section>
     </div>
   </div>
@@ -1037,7 +1038,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-26w"></script>
+<script src="../app.js?v=2026-12-26x"></script>
 <script src="../game.js?v=2026-12-25b"></script>
 </body>
 </html>

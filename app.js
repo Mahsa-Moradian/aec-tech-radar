@@ -1024,6 +1024,7 @@ function renderList(list){
 }
 
 function render(){
+  if (!DATA) return; // a choice made before the data has arrived is used when it does
   syncGoals();
   { const on = $('#role').value === 'mod-mep', w = $('#sysW'); sp = $('#role').value === 'spec'; w.hidden = !on && !sp; $('#l-sys').textContent = sp ? tr('Your discipline','La tua disciplina') : tr('Your main system','Il tuo impianto principale');
 const kr = on && $('#level').value === 'junior'; $('#knowRevitW').hidden = !kr; $('#knowRevit').checked = knownSet().has('revit'); $('#l-kr').textContent = tr('I already model in Revit in another discipline','Modello già in Revit in un’altra disciplina'); }
@@ -1251,9 +1252,9 @@ function coursesFor(id, st){
   const js = list.filter(c => c.juniorStart), rest = list.filter(c => !c.juniorStart);
   return juniorFirst(id, st) ? js.concat(rest) : rest.concat(js);
 }
-let cfilter = 'plan', ctype = 'free'; // courses for the plan or all of them; free or paid (with the few whose cost is not verified)
-const ofType = c => (costKind(c) === 'free') === (ctype === 'free');
-const courseHash = c => costKind(c) === 'free' ? 'plan/courses' : 'plan/paid';
+let cfilter = 'plan', ctype = 'all'; // courses for the plan or all of them; every cost, free, or paid (with the few whose cost is not verified)
+const ofType = c => ctype === 'all' || (costKind(c) === 'free') === (ctype === 'free');
+const courseHash = () => 'plan/courses';
 // Brand colour only: the name is plain text, no logo (logo use is restricted by the companies' brand rules).
 const BRANDS = [['LinkedIn','#0A66C2'],['Udemy','#A435F0'],['Coursera','#0056D2'],['Autodesk','light-dark(#000000,#ffffff)'],['Trimble','#0063A3'],['GitHub','light-dark(#181717,#f0f0f0)']];
 const splitName = s => { const m = /^(.*?)\s*(\(.*\))?$/.exec(s || ''); return [m[1], m[2] || '']; };
@@ -1295,13 +1296,15 @@ function renderCourses(){
   order = roadHere(st) ? ROAD.ids.filter(id => sc[id]) : planIds(scored(st.target), st);
   phasesOf(order).forEach((p, i) => p.forEach(id => { plan[id] = {phase: i + 1, t: sc[id]}; }));
   const free = ctype === 'free', nAll = all.filter(ofType).length, byPlan = cfilter === 'plan', short = PHONE.matches && !cshow;
-  $('#cplanNote').innerHTML = `${byPlan ? (free ? tr('Free courses for the skills in your plan, in order.','Corsi gratuiti per le competenze del tuo piano, in ordine.') : tr('Paid courses for the skills in your plan, in order. See the price on the course page.','Corsi a pagamento per le competenze del tuo piano, in ordine. Il prezzo è nella pagina del corso.')) : free ? tr(`All ${nAll} free courses, for every role.`,`Tutti i ${nAll} corsi gratuiti, per ogni ruolo.`) : tr(`All ${nAll} paid courses, for every role. For some the cost is not verified.`,`Tutti i ${nAll} corsi a pagamento, per ogni ruolo. Per alcuni il costo non è verificato.`)} <button type="button" class="linkbtn" data-call>${byPlan ? (free ? tr(`See all ${nAll} free courses`,`Vedi tutti i ${nAll} corsi gratuiti`) : tr(`See all ${nAll} paid courses`,`Vedi tutti i ${nAll} corsi a pagamento`)) : tr('Back to your plan','Torna al tuo piano')}</button>`;
+  const any = ctype === 'all', kindEn = any ? '' : free ? 'free ' : 'paid ', kindIt = any ? '' : free ? ' gratuiti' : ' a pagamento';
+  $('#cplanNote').innerHTML = `${byPlan ? (any ? tr('One course for each step of your plan, in order.','Un corso per ogni passo del tuo piano, in ordine.') : free ? tr('The same steps, only free courses.','Gli stessi passi, solo corsi gratuiti.') : tr('The same steps, only paid courses. See the price on the course page.','Gli stessi passi, solo corsi a pagamento. Il prezzo è nella pagina del corso.')) : tr(`All ${nAll} ${kindEn}courses, for every role; the skills of your plan come first.`,`Tutti i ${nAll} corsi${kindIt}, per ogni ruolo; prima le competenze del tuo piano.`)} <button type="button" class="linkbtn" data-call>${byPlan ? tr(`See all ${nAll} ${kindEn}courses`,`Vedi tutti i ${nAll} corsi${kindIt}`) : tr('Back to your plan','Torna al tuo piano')}</button>`;
   const platform = c => c.provider.replace(/\s*\(.*$/,'');
   const rate = c => c.rating == null && c.providerRating != null ? `${c.providerRating.toFixed(2)} (${c.providerRatingCount.toLocaleString(LANG === 'it' ? 'it-IT' : 'en-US')} ${tr('ratings','valutazioni')}) · ${tr('rating from the provider’s own site; not used for the order','valutazione dal sito del fornitore stesso; non usata per l’ordine')}` : c.rating == null ? tr('No rating on the page','Nessuna valutazione sulla pagina') : `${c.rating.toFixed(1)} (${c.ratingCount.toLocaleString(LANG === 'it' ? 'it-IT' : 'en-US')} ${tr('ratings','valutazioni')}) · ${esc(platform(c))}`;
   const langL = l => l === 'EN' ? tr('English','Inglese') : l === 'IT' ? tr('Italian','Italiano') : tr('Language not stated','Lingua non indicata');
   // course length: only when the checked notes start with a stated duration (e.g. "4 h 31 m", "129 min", "12 months"); never estimated
   const clen = c => { const m = /^((?:\d+\s*×\s*)?\d+ h(?: \d+ m)?|\d+ min|\d+ months)\b/.exec(c.notes || ''); return m ? (LANG === 'it' ? m[1].replace('months','mesi') : m[1]) : ''; };
-  const shown = byPlan ? [] : all.filter(ofType).sort(byScore);
+  const step = c => Math.min(...c.topics.map(id => order.includes(id) ? order.indexOf(id) : 99)); // the order of the plan comes before the ratings
+  const shown = byPlan ? [] : all.filter(ofType).sort((a, b) => step(a) - step(b) || byScore(a, b));
   const later = c => short && shown.indexOf(c) > 5;
   const used = new Set(); // a course can support two skills: only its first card gets the id
   const card = (c, start) => {
@@ -1333,11 +1336,10 @@ function renderCourses(){
       </details>
     </article>`; };
   // the plan: one course per skill, the same one that My plan names, and the others behind a button
-  const none = []; // skills of the plan without a course of this type
   const firstFor = {}; // course -> the skill that already shows it
   const group = (id, n) => {
     const t = plan[id].t, first = bestCourse(id, st), items = [first, ...otherCourses(id, st), ...all.filter(c => c.long && !ended(c) && c.topics.includes(id))].filter((c, i, a) => c && a.indexOf(c) === i && ofType(c)), best = items[0], rest = items.slice(1), open = cOpen.has(id) && rest.length;
-    if (!best) { none.push(t); return ''; }
+    if (!best) return `<section class="cgroup" data-skill="${esc(id)}" aria-labelledby="cg-${esc(id)}"><h3 id="cg-${esc(id)}">${n}. ${esc(t.topic)}</h3><p class="csame">${free ? tr('No free course found yet.','Nessun corso gratuito trovato per ora.') : any ? tr('No checked course yet.','Nessun corso verificato per ora.') : tr('No paid course listed.','Nessun corso a pagamento in elenco.')} ${first ? `${tr('Use','Usa')} ${startLink(first)} (${startMeta(first)}).` : `<a href="#skill/${esc(id)}">${tr('See the sources','Vedi le fonti')}</a>.`}</p></section>`;
     const same = best && firstFor[cidx(best)]; if (best && !same) firstFor[cidx(best)] = n;
     const top = same ? `<p class="csame">${tr(`The course for skill ${same} covers this one too:`, `Il corso della competenza ${same} vale anche per questa:`)} <a href="#${courseHash(best)}" data-course="${cidx(best)}">${esc(best.name)}</a>.</p>`
       : isGuide(best) ? `<p class="csame">${best === first ? `<span class="inplan">${ic('fit')}${tr('Start with this one','Inizia da questo')}</span><br>` : ''}${startLink(best)} (${startMeta(best)}).</p>`
@@ -1345,11 +1347,10 @@ function renderCourses(){
     return `<section class="cgroup${open ? ' open' : ''}" data-skill="${esc(id)}" aria-labelledby="cg-${esc(id)}"><h3 id="cg-${esc(id)}">${n}. ${esc(t.topic)}</h3><p class="small muted">${esc(shortOf(t))}</p><div class="clist">${top}${open ? rest.map(c => card(c)).join('') : ''}</div>${rest.length ? `<button type="button" class="savebtn ghost" data-group="${esc(id)}" aria-expanded="${!!open}">${open ? tr('Hide the other courses','Nascondi gli altri corsi') : tr(`See ${rest.length} other ${rest.length === 1 ? 'course' : 'courses'}`, rest.length === 1 ? 'Vedi 1 altro corso' : `Vedi altri ${rest.length} corsi`)}<span class="sr">: ${esc(t.topic)}</span></button>` : ''}</section>`; };
   $('#courseList').classList.toggle('byskill', byPlan);
   $('#courseList').innerHTML = byPlan ? phasesOf(order).map((p, i) => { const g = p.map(id => group(id, order.indexOf(id) + 1)).join(''); return g && `<p class="cphase">${tr('Months','Mesi')} ${i*3 + 1}–${i*3 + 3}</p>${g}`; }).join('')
-      + (none.length ? `<p class="csame cnone"><b>${free ? tr('No free course found yet for:','Nessun corso gratuito trovato per ora per:') : tr('No paid course listed for:','Nessun corso a pagamento in elenco per:')}</b> ${none.map(t => `<a href="#skill/${esc(t.id)}">${esc(t.topic)}</a>`).join('; ')}. <a href="#plan/${free ? 'paid' : 'courses'}">${free ? tr('See the paid courses','Vedi i corsi a pagamento') : tr('See the free courses','Vedi i corsi gratuiti')}</a></p>` : '')
     : shown.map(c => card(c)).join('') + (shown.some(later) ? `<button type="button" class="morebtn" data-more-courses>${tr(`Show the other ${shown.filter(later).length} courses`, `Mostra gli altri ${shown.filter(later).length} corsi`)}</button>` : '');
   // guides and certification pages: listed apart from courses and not counted
   const guides = (DATA.courses || []).filter(isGuide);
-  $('#guideList').innerHTML = guides.length && free ? folded(tr('Free guides and tutorials (not courses)','Guide e tutorial gratuiti (non corsi)'), `<h3>${tr('Free guides and tutorials (not courses)','Guide e tutorial gratuiti (non corsi)')}</h3><p class="small muted">${tr('Reading material, documentation and short tutorial collections. Useful, but not structured courses, so they are not counted as courses.','Materiale di lettura, documentazione e brevi raccolte di tutorial. Utili, ma non sono corsi strutturati, quindi non sono contati come corsi.')}</p><ul class="certs">${guides.map(c => `<li><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}<span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a> <span class="small muted">${esc(c.provider)} · ${esc(c.topics.map(id => names[id] || id).join(', '))} · ${tr('checked','controllato il')} ${esc(fmtDate(c.checked))}</span>${swNote(c) ? ` <span class="small muted">${esc(swNote(c))}</span>` : ''}</li>`).join('')}</ul>`) : '';
+  $('#guideList').innerHTML = guides.length && (free || any) ? folded(tr('Free guides and tutorials (not courses)','Guide e tutorial gratuiti (non corsi)'), `<h3>${tr('Free guides and tutorials (not courses)','Guide e tutorial gratuiti (non corsi)')}</h3><p class="small muted">${tr('Reading material, documentation and short tutorial collections. Useful, but not structured courses, so they are not counted as courses.','Materiale di lettura, documentazione e brevi raccolte di tutorial. Utili, ma non sono corsi strutturati, quindi non sono contati come corsi.')}</p><ul class="certs">${guides.map(c => `<li><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}<span class="sr">${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a> <span class="small muted">${esc(c.provider)} · ${esc(c.topics.map(id => names[id] || id).join(', '))} · ${tr('checked','controllato il')} ${esc(fmtDate(c.checked))}</span>${swNote(c) ? ` <span class="small muted">${esc(swNote(c))}</span>` : ''}</li>`).join('')}</ul>`) : '';
   // certification bodies: official pages, listed apart from courses
   const certs = (DATA.courses || []).filter(isCert);
   const certLi = c => `<li><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.name)}<span class="sr">${tr(' (official page, opens in a new tab)',' (pagina ufficiale, si apre in una nuova scheda)')}</span></a> <span class="small muted">${esc(c.provider)} · ${tr('checked','controllato il')} ${esc(fmtDate(c.checked))}</span></li>`;
@@ -1364,18 +1365,21 @@ function renderVideos(){
   const all = DATA.videos || [];
   const names = Object.fromEntries(DATA.topics.map(t => [t.id, t.topic]));
   let plan = {};
-  try { const st = state(); roadmap(scored(st.target), st).forEach((p,i) => [p.m,p.s].forEach(t => { if (t) plan[t.id] = {phase:i+1, t}; })); } catch(e) {}
+  try { const st = state(), by = Object.fromEntries(scored(st.target).map(t => [t.id, t])), order = roadHere(st) ? ROAD.ids.filter(id => by[id]) : planIds(scored(st.target), st); phasesOf(order).forEach((p, i) => p.forEach(id => { plan[id] = {phase: i + 1, t: by[id], n: order.indexOf(id) + 1}; })); } catch(e) {}
   const sc = (() => { try { return Object.fromEntries(scored(state().target).map(t => [t.id, t])); } catch(e) { return {}; } })();
   const inPlanV = v => v.topics.some(id => plan[id]);
-  const phaseOf = v => Math.min(...v.topics.map(id => plan[id] ? plan[id].phase : 9));
   const fit = v => vfilter === 'all' || (vfilter === 'plan' ? inPlanV(v) : vfilter === 'official' ? v.official : v.lang === 'IT');
   const n = k => k === 'all' ? all.length : k === 'plan' ? all.filter(inPlanV).length : k === 'official' ? all.filter(v => v.official).length : all.filter(v => v.lang === 'IT').length;
   const opts = [['plan',tr('For your plan','Per il tuo piano')],['all',tr('All videos','Tutti i video')],['official',tr('Official channels','Canali ufficiali')],['it',tr('In Italian','In italiano')]];
   $('#vfilters').innerHTML = opts.map(([k,l]) => `<button type="button" data-f="${k}" aria-pressed="${vfilter===k}">${esc(l)} (${n(k)})</button>`).join('');
-  $('#vplanNote').textContent = vfilter === 'plan' ? tr(`Showing the ${n('plan')} of ${all.length} videos that match a skill in your 9-month roadmap. Choose "All videos" to see every video.`, `Sono mostrati i ${n('plan')} video su ${all.length} collegati a una competenza della tua roadmap di 9 mesi. Scegli "Tutti i video" per vederli tutti.`) : '';
+  $('#vplanNote').textContent = vfilter === 'plan' ? tr('The steps of your plan, in order.','I passi del tuo piano, in ordine.') : '';
   const langL = l => l === 'EN' ? tr('English','Inglese') : l === 'IT' ? tr('Italian','Italiano') : tr('Language not stated','Lingua non indicata');
-  const list = all.filter(fit).sort((a,b) => (b.official - a.official) || (phaseOf(a) - phaseOf(b)) || a.title.localeCompare(b.title));
-  $('#videoList').innerHTML = list.length ? list.map(v => {
+  const ids = Object.keys(plan).sort((a, b) => plan[a].n - plan[b].n), stepOf = v => Math.min(...v.topics.map(id => plan[id] ? plan[id].n : 99));
+  const list = all.filter(fit).sort((a,b) => (stepOf(a) - stepOf(b)) || (b.official - a.official) || a.title.localeCompare(b.title));
+  const ytq = id => (DATA.ytSearch && DATA.ytSearch[id]) || {q: names[id] || id, lang: 'EN'};
+  const yurl = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const ylink = id => { const s = ytq(id); return `<a class="ysl" href="${esc(yurl(s.q))}" target="_blank" rel="noopener">${ic('ext')}<span><b>${esc(names[id] || id)}</b> <span class="muted">· “${esc(s.q)}”${s.lang === 'IT' ? ' · ' + tr('in Italian','in italiano') : ''}</span><span class="sr">${tr(' (YouTube search, opens in a new tab)',' (ricerca su YouTube, si apre in una nuova scheda)')}</span></span></a>`; };
+  const vcard = v => {
     const inPlan = v.topics.map(id => plan[id]).filter(Boolean).sort((a,b) => a.phase - b.phase)[0];
     const main = inPlan ? inPlan.t : v.topics.map(id => sc[id]).filter(Boolean).sort((a,b) => b.score - a.score)[0];
     const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
@@ -1397,14 +1401,16 @@ function renderVideos(){
         <p><b>${tr('All supported skills:','Tutte le competenze collegate:')}</b> ${allFits}</p>
         <p class="muted">${tr('Title and channel checked via YouTube oEmbed on','Titolo e canale controllati tramite oEmbed di YouTube il')} ${esc(fmtDate(v.checked))}. ${tr('Publish date, views and likes: not verified.','Data di pubblicazione, visualizzazioni e “mi piace”: non verificati.')}</p>
       </details>
-    </article>`; }).join('') : `<p class="muted">${vfilter === 'plan' ? tr('No optional video for the skills in your roadmap yet. Choose "All videos" to see the others.','Ancora nessun video facoltativo per le competenze della tua roadmap. Scegli "Tutti i video" per vedere gli altri.') : tr('No video matches this filter yet.','Nessun video corrisponde ancora a questo filtro.')}</p>`;
+    </article>`; };
+  // for the plan: every step in order; a step without a checked video gets YouTube's own search
+  const vgroup = id => { const own = list.filter(v => stepOf(v) === plan[id].n), also = own.length ? null : list.find(v => v.topics.includes(id));
+    return `<section class="cgroup" aria-labelledby="vg-${esc(id)}"><h3 id="vg-${esc(id)}">${plan[id].n}. ${esc(plan[id].t.topic)}</h3>${own.length ? `<div class="clist">${own.map(vcard).join('')}</div>` : also ? `<p class="csame">${tr(`The video for step ${stepOf(also)} covers this one too.`,`Il video del passo ${stepOf(also)} vale anche per questo.`)}</p>` : `<p class="csame">${tr('No checked video yet.','Nessun video verificato per ora.')} <a href="${esc(yurl(ytq(id).q))}" target="_blank" rel="noopener">${tr('Search on YouTube','Cerca su YouTube')}<span class="sr">: ${esc(plan[id].t.topic)}${tr(' (opens in a new tab)',' (si apre in una nuova scheda)')}</span></a>.</p>`}</section>`; };
+  $('#videoList').classList.toggle('byskill', vfilter === 'plan');
+  $('#videoList').innerHTML = vfilter === 'plan' && ids.length ? ids.map(vgroup).join('') : list.length ? list.map(vcard).join('') : `<p class="muted">${vfilter === 'plan' ? tr('No optional video for the skills in your roadmap yet. Choose "All videos" to see the others.','Ancora nessun video facoltativo per le competenze della tua roadmap. Scegli "Tutti i video" per vedere gli altri.') : tr('No video matches this filter yet.','Nessun video corrisponde ancora a questo filtro.')}</p>`;
 
   // "Search more": plain links to YouTube's own search results (nothing loads from YouTube here)
-  const ytq = id => (DATA.ytSearch && DATA.ytSearch[id]) || {q: names[id] || id, lang: 'EN'};
-  const yurl = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-  const ylink = id => { const s = ytq(id); return `<a class="ysl" href="${esc(yurl(s.q))}" target="_blank" rel="noopener">${ic('ext')}<span><b>${esc(names[id] || id)}</b> <span class="muted">· “${esc(s.q)}”${s.lang === 'IT' ? ' · ' + tr('in Italian','in italiano') : ''}</span><span class="sr">${tr(' (YouTube search, opens in a new tab)',' (ricerca su YouTube, si apre in una nuova scheda)')}</span></span></a>`; };
-  const planIds = Object.values(plan).sort((a,b) => a.phase - b.phase).map(p => p.t.id);
-  const otherIds = DATA.topics.filter(t => visible(t, stNow())).map(t => t.id).filter(id => !planIds.includes(id)).sort((a,b) => (names[a] || a).localeCompare(names[b] || b));
+  const inOrder = Object.values(plan).sort((a,b) => a.n - b.n).map(p => p.t.id);
+  const otherIds = DATA.topics.filter(t => visible(t, stNow())).map(t => t.id).filter(id => !inOrder.includes(id)).sort((a,b) => (names[a] || a).localeCompare(names[b] || b));
   $('#ysearch').innerHTML = `
     <h3>${ic('play')}${tr('Search more on YouTube','Cerca altro su YouTube')}</h3>
     <p class="small muted">${tr('These links open YouTube’s own search results in a new tab. The results are ranked by YouTube, not checked by this site.','Questi link aprono i risultati di ricerca di YouTube in una nuova scheda. I risultati sono ordinati da YouTube e non sono controllati da questo sito.')}</p>
@@ -1412,7 +1418,7 @@ function renderVideos(){
       <label for="yq">${tr('Search YouTube for','Cerca su YouTube')}</label>
       <div><input id="yq" name="search_query" type="search" required placeholder="${tr('e.g. IFC property sets tutorial','es. IFC property set tutorial')}" autocomplete="off"><button type="submit" class="btn">${tr('Search','Cerca')}<span class="sr">${tr(' (opens YouTube in a new tab)',' (apre YouTube in una nuova scheda)')}</span></button></div>
     </form>
-    ${planIds.length ? `<p class="small"><b>${tr('Skills in your roadmap','Competenze della tua roadmap')}</b></p><div class="yslist">${planIds.map(ylink).join('')}</div>` : ''}
+    ${inOrder.length ? `<p class="small"><b>${tr('Skills in your roadmap','Competenze della tua roadmap')}</b></p><div class="yslist">${inOrder.map(ylink).join('')}</div>` : ''}
     <details class="cdet"><summary>${tr('All other skills','Tutte le altre competenze')} (${otherIds.length})</summary><div class="yslist">${otherIds.map(ylink).join('')}</div></details>`;
 }
 
@@ -1655,8 +1661,8 @@ function renderPlan(list, st){
   $('#planSave').innerHTML = !ROAD ? `<h3>${tr('Make it your to-do list','Fanne la tua lista')}</h3>${isExample() ? `<p>${tr('This is an example for a','Questo è un esempio per')} ${esc(RL(st.role))}. <a href="#start"><b>${tr('Choose your role first','Scegli prima il tuo ruolo')}</b></a>.</p>` : ''}<p>${tr('Save the plan and get your own page. Tick what you finish, take out what you already know, and the list updates itself.','Salva il piano e ricevi una pagina tua. Spunta quello che finisci, togli quello che sai già, e la lista si aggiorna da sola.')}</p>${ids.length ? `<button type="button" class="btn" data-road="start">${tr('Save my plan','Salva il mio piano')}</button>` : ''}<p class="small">${tr('No account. It stays in this browser.','Senza account. Resta in questo browser.')}</p>`
     : here ? `<h3>${tr('You saved this plan','Hai salvato questo piano')}</h3><p>${esc(roadCount())}.</p><a class="btn" href="#mine">${openL}</a>`
     : `<h3>${tr('You saved another plan','Hai salvato un altro piano')}</h3><p>${esc(profileL(ROAD))}. ${tr('If you save this one, it takes its place. What you ticked stays.','Se salvi questo, ne prende il posto. Quello che hai spuntato resta.')}</p><button type="button" class="btn" data-road="start">${tr('Save this plan instead','Salva questo piano')}</button><p class="small"><a href="#mine">${openL}</a></p>`;
-  // news and changed standards belong next to the list once this plan is saved
-  $(ROAD && here ? '#mineTop' : '#planTop').append($('#sinceBox'), $('#stdBox'));
+  // the news comes after the plan or the list, never before it; changed standards open a senior's plan, and follow the list once it is saved
+  $(ROAD && here ? '#mineEnd' : '#planNews').append($('#sinceBox')); $(ROAD && here ? '#mineEnd' : '#planTop').append($('#stdBox'));
   $('#planEnd').innerHTML = !ids.length ? '' : ROAD && here ? `<a class="btn" href="#mine">${openL}</a>` : `<button type="button" class="btn" data-road="start">${ROAD ? tr('Save this plan instead','Salva questo piano') : tr('Save my plan','Salva il mio piano')}</button>`;
   document.querySelectorAll('.psub a[data-s=saved]').forEach(a => { a.textContent = ROAD ? tr('Saved plan','Piano salvato') : tr('Save plan','Salva piano'); a.setAttribute('href', ROAD && here ? '#mine' : '#plan/saved'); });
   const tab = $('.tabs a[data-v=plan]'); if (tab) tab.setAttribute('href', ROAD ? '#mine' : '#plan');
@@ -1806,7 +1812,8 @@ const VISIT_GAP = 8 * 3600 * 1000;
 let VISIT = null; // {last: time of the latest load, cur: codes on the site then, base: {t, k} of the visit before, or null}
 const codeOf = s => { let h = 5381; for (const ch of s) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(36); };
 const newsItems = () => [
-  ...DATA.changes.map(c => ({code: codeOf('c' + c.date + c.topic), kind: 'change', x: c, date: c.date, topics: c.topics || [], roles: c.roles})),
+  // a change without skills is a note about the site itself: it stays in the latest review and is not news for the visitor
+  ...DATA.changes.filter(c => (c.topics || []).length).map(c => ({code: codeOf('c' + c.date + c.topic), kind: 'change', x: c, date: c.date, topics: c.topics || [], roles: c.roles})),
   ...((DATA.italyNow || {}).items || []).map(i => ({code: codeOf('i' + i.date + i.title), kind: 'italy', x: i, date: i.date, topics: i.topics || []})),
   ...(DATA.tools || []).map(t => ({code: codeOf('t' + t.name), kind: 'tool', x: t, date: t.date || '', topics: []}))];
 const storeVisit = () => { try { localStorage.setItem('aecVisit', JSON.stringify(VISIT)); } catch(e) {} };
@@ -1836,7 +1843,9 @@ function newsFor(list, st, ids){
   return out.sort((a, b) => a.rank - b.rank || K[a.kind] - K[b.kind] || b.date.localeCompare(a.date));
 }
 const visitDay = () => { const d = new Date(VISIT.base.t), p = x => String(x).padStart(2, '0'); return fmtDate(`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`); };
-const sinceMax = () => PHONE.matches ? 2 : 4; // the next step must stay close to the top on phones
+let sinceOpen = false; // the news is one folded line; the link on the start page opens it
+document.addEventListener('click', e => { if (!e.target.closest('[data-news]')) return; sinceOpen = true; setTimeout(() => { const d = $('#sinceMore'); if (!d) return; d.open = true; d.scrollIntoView({block: 'center'}); d.querySelector('summary').focus({preventScroll: true}); }, 80); });
+document.addEventListener('toggle', e => { if (e.target.id === 'sinceMore') sinceOpen = e.target.open; }, true);
 // The name of a skill without its explanation in brackets
 const plainName = t => t.topic.replace(/ \([^)]*\)$/, '');
 // Seniors already use these standards, so their plan opens with what changed in them (nextCheck in radar.json).
@@ -1847,7 +1856,7 @@ function renderStandards(st){
   if (!ts.length) { box.innerHTML = ''; return; }
   const h = tr('What changed in the standards you use','Cosa è cambiato nelle norme che usi'), text = t => `${esc(nextL(t, 'nextCheck'))} <a href="#skill/${esc(t.id)}">${tr('Sources','Fonti')}<span class="sr">: ${esc(t.topic)}</span></a>`,
     ul = `<ul>${ts.map(t => PHONE.matches ? `<li><details><summary>${esc(plainName(t))}</summary><p>${text(t)}</p></details></li>` : `<li><p><b>${esc(plainName(t))}.</b> ${text(t)}</p></li>`).join('')}</ul>`;
-  box.innerHTML = ROAD || $('#sinceBox .since') ? `<details class="crank"><summary>${h}</summary><div class="since std">${ul}</div></details>` : `<section class="since std" aria-labelledby="stdT"><h3 id="stdT">${h}</h3>${ul}</section>`;
+  box.innerHTML = ROAD ? `<details class="crank"><summary>${h}</summary><div class="since std">${ul}</div></details>` : `<section class="since std" aria-labelledby="stdT"><h3 id="stdT">${h}</h3>${ul}</section>`;
 }
 function renderSince(list, st){
   const box = $('#sinceBox'), line = $('#startNew'); if (!box || !line) return;
@@ -1855,8 +1864,8 @@ function renderSince(list, st){
   if (!ready) { box.innerHTML = ''; line.hidden = true; return; }
   const mine = roadHere(st), ids = mine ? ROAD.ids : planIds(list, st), news = newsFor(list, st, ids), day = esc(visitDay()), name = id => (list.find(t => t.id === id) || {topic: id}).topic;
   line.hidden = !news.length;
-  line.innerHTML = news.length ? `${ic('refresh')} ${tr(`<b>${news.length} ${news.length === 1 ? 'thing' : 'things'} changed for your role</b> since your last visit (${day}).`, `<b>${news.length === 1 ? '1 novità' : news.length + ' novità'} per il tuo ruolo</b> dalla tua ultima visita (${day}).`)} <a href="#${mine ? 'mine' : 'plan/road'}">${tr('See what changed','Vedi le novità')}</a>` : '';
-  if (!news.length) { box.innerHTML = `<p class="small muted snone">${tr(`Nothing new for your role since your last visit (${day}).`, `Nessuna novità per il tuo ruolo dalla tua ultima visita (${day}).`)}</p>`; return; }
+  line.innerHTML = news.length ? `${ic('refresh')} ${tr(`<b>${news.length} ${news.length === 1 ? 'thing' : 'things'} changed for your role</b> since your last visit (${day}).`, `<b>${news.length === 1 ? '1 novità' : news.length + ' novità'} per il tuo ruolo</b> dalla tua ultima visita (${day}).`)} <a href="#${mine ? 'mine' : 'plan/road'}" data-news>${tr('See what changed','Vedi le novità')}</a>` : '';
+  if (!news.length) { box.innerHTML = ''; return; }
   const KIND = {change: tr('Bivio BIM update','Aggiornamento di Bivio BIM'), italy: tr('BIM in Italy','BIM in Italia'), tool: tr('BIM tool','Strumento BIM'), jobs: tr('Job adverts','Annunci di lavoro')};
   const row = n => {
     const x = n.x, on = n.on || [], some = on.slice(0, 2).map(name).join(', ') + (on.length > 2 ? tr(` and ${on.length - 2} more`, ` e altre ${on.length - 2}`) : '');
@@ -1865,8 +1874,7 @@ function renderSince(list, st){
     const body = n.kind === 'jobs' ? on.map(id => jobLine(id)).join('') : `<p>${esc(itOf(x, n.kind === 'tool' ? 'what' : 'text'))}</p>` + (n.kind === 'italy' ? `<p><b>${tr('Why it matters:','Perché conta:')}</b> ${esc(itOf(x, 'why'))}</p>` : '')
       + `<p><a href="#${{change: 'ref/week', italy: 'new/italy', tool: 'new/tools'}[n.kind]}">${{change: tr('See the latest review','Vedi l’ultima revisione'), italy: tr('See the source in Italy now','Vedi la fonte in Italia adesso'), tool: tr('See the tool and its sources','Vedi lo strumento e le fonti')}[n.kind]}</a></p>`;
     return `<li><details><summary>${esc(title)}<span class="sm2">${esc(KIND[n.kind])}${n.date ? ' · ' + esc(fmtDate(n.date)) : ''} · ${esc(why)}</span></summary>${body}</details></li>`; };
-  const max = sinceMax(), rest = news.length - max;
-  box.innerHTML = `<section class="since" aria-labelledby="sinceT"><h3 id="sinceT">${tr(`What changed for your role since your last visit (${day})`, `Cosa è cambiato per il tuo ruolo dalla tua ultima visita (${day})`)}</h3><ul>${news.slice(0, max).map(row).join('')}</ul>${rest > 0 ? `<details class="crank"><summary>${tr(`See ${rest} more`, rest === 1 ? 'Vedi 1 altra novità' : `Vedi altre ${rest} novità`)}</summary><ul>${news.slice(max).map(row).join('')}</ul></details>` : ''}</section>`;
+  box.innerHTML = `<details class="crank" id="sinceMore"${sinceOpen ? ' open' : ''}><summary>${tr(`${news.length} ${news.length === 1 ? 'change' : 'changes'} for your role since your last visit (${day})`, `${news.length === 1 ? '1 novità' : news.length + ' novità'} per il tuo ruolo dalla tua ultima visita (${day})`)}</summary><div class="since"><ul>${news.map(row).join('')}</ul></div></details>`;
 }
 
 // Start page: date of the latest review and, from the change list, of the last correction
@@ -1939,7 +1947,7 @@ $('#rcard').addEventListener('click', async e => { const a = e.target.closest('a
 $('#radar').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) selectSkill(d.dataset.id, matchMedia('(max-width: 900px)').matches); });
 $('#radar').addEventListener('keydown', e => { const d = e.target.closest('.dot'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectSkill(d.dataset.id, true); } });
 
-const VIEWS = {start:[], mine:[], plan:['road','courses','paid','videos','saved','radar','roadmap'], new:['problems','tools','italy'], ref:['topics','guides','cert','method','week'], about:['story','privacy','policy']};
+const VIEWS = {start:[], mine:[], plan:['road','courses','free','paid','videos','saved','radar','roadmap'], new:['problems','tools','italy'], ref:['topics','guides','cert','method','week'], about:['story','privacy','policy']};
 const OLD = {'plan/cert':'ref/cert', 'plan/tools':'new/tools', top:'plan/radar', overview:'plan/road', 'plan/summary':'plan/road', tools:'new/tools', roadmap:'plan/roadmap', topics:'ref/topics', week:'ref/week', 'new/week':'ref/week', 'ref/italy':'new/italy', courses:'plan/courses', method:'ref/method', 'ref/about':'about/privacy'};
 // GoatCounter: count each tab once per visit to it; works only after count.js has loaded
 function gcCount(o){
@@ -1952,9 +1960,9 @@ let here = '', click = null; // click: the last click on the page, {from, y, men
 const places = {}; // for each view: how far it was scrolled when left, and the view that opened it
 document.addEventListener('click', e => { click = {from: here, y: scrollY, menu: !!e.target.closest('.tabs, .sub, .seg, .brand'), at: Date.now()}; }, true);
 // My plan has four tabs: the plan (steps, full roadmap), the courses (free, paid, videos), the radar and the saved plan
-const PLAN_TAB = {roadmap: 'road', paid: 'courses', videos: 'courses'};
+const PLAN_TAB = {roadmap: 'road', free: 'courses', paid: 'courses', videos: 'courses'};
 const planQ = () => ({road: tr('What should I learn, and in which order?','Che cosa imparo, e in che ordine?'), radar: tr('Why these skills?','Perché queste competenze?'), courses: tr('Where can I learn it?','Dove posso impararlo?'), saved: tr('Keep your plan','Conserva il tuo piano')});
-const planSwitch = () => ({road: [['road', tr('Steps','Passi')], ['roadmap', tr('Full roadmap','Roadmap completa')]], courses: [['courses', tr('Free','Gratuiti')], ['paid', tr('Paid','A pagamento')], ['videos', tr('YouTube videos','Video YouTube')]]});
+const planSwitch = () => ({road: [['road', tr('Steps','Passi')], ['roadmap', tr('Full roadmap','Roadmap completa')]], courses: [['courses', tr('In order','In ordine')], ['free', tr('Free','Gratuiti')], ['paid', tr('Paid','A pagamento')], ['videos', 'YouTube']]});
 function planHead(s){
   const tab = PLAN_TAB[s] || s, sw = planSwitch()[tab];
   $('#tabQ').textContent = planQ()[s] || planQ()[tab]; $('#seg').hidden = !sw;
@@ -1964,7 +1972,7 @@ function planHead(s){
 function viewName(k){
   const [v, s] = k.split('/');
   if (v === 'mine') return tr('My to-do list','La mia lista');
-  if (v === 'plan' && s) return tr('My plan, ','Il mio piano, ') + (s === 'saved' ? tr('Saved','Salvati') : s === 'radar' ? 'Radar' : (planSwitch()[PLAN_TAB[s] || s].find(x => x[0] === s) || ['', ''])[1]);
+  if (v === 'plan' && s) return tr('My plan, ','Il mio piano, ') + (s === 'saved' ? tr('Saved','Salvati') : s === 'radar' ? 'Radar' : s === 'courses' ? tr('Courses','Corsi') : (planSwitch()[PLAN_TAB[s] || s].find(x => x[0] === s) || ['', ''])[1]);
   const a = (s && document.querySelector(`#v-${v} .sub a[data-s="${s}"]`)) || document.querySelector(`.tabs a[data-v="${v}"]`);
   return ((a && (a.querySelector('.lg') || a)) || {textContent: ''}).textContent.trim();
 }
@@ -1987,10 +1995,10 @@ function route(keepScroll){
   if (!VIEWS[v]) v = 'start';
   if (VIEWS[v].length && !VIEWS[v].includes(s)) s = VIEWS[v][0];
   document.querySelectorAll('.view').forEach(e => { e.hidden = e.id !== 'v-' + v; });
-  document.querySelectorAll('#v-' + v + ' .panel').forEach(p => { p.hidden = p.dataset.sub !== (s === 'paid' ? 'courses' : s); });
+  document.querySelectorAll('#v-' + v + ' .panel').forEach(p => { p.hidden = p.dataset.sub !== (s === 'paid' || s === 'free' ? 'courses' : s); });
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === (v === 'mine' ? 'plan' : v) ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   document.querySelectorAll('#v-' + v + ' .sub a').forEach(a => a.dataset.s === (v === 'mine' ? 'saved' : v === 'plan' && PLAN_TAB[s] || s) ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
-  if (v === 'plan') { planHead(s); const k = s === 'paid' ? 'paid' : 'free'; if ((s === 'courses' || s === 'paid') && ctype !== k) { ctype = k; cshow = false; if (DATA) renderCourses(); } }
+  if (v === 'plan') { planHead(s); const k = s === 'courses' ? 'all' : s; if (['courses','free','paid'].includes(s) && ctype !== k) { ctype = k; cshow = false; if (DATA) renderCourses(); } }
   requestAnimationFrame(revealSub);
   const now = v + (s ? '/' + s : ''), c = click && Date.now() - click.at < 1000 ? click : null; click = null;
   if (now !== here) {

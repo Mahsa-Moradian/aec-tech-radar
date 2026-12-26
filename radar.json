@@ -1880,14 +1880,14 @@
    "date": "2026-12-26",
    "topic": "A simpler My plan",
    "kind": "New",
-   "text": "My plan now has four parts: your plan, the courses (free, paid, YouTube videos), the radar and your saved plan. The full roadmap is inside the plan. The certificates are now under Reference and the tools under At work, both still chosen for your role.",
+   "text": "My plan now has four parts: your plan, the courses in the order of the steps (you can then choose free, paid or YouTube), the radar and your saved plan. The full roadmap is inside the plan. The certificates are now under Reference and the tools under At work, both still chosen for your role.",
    "effect": "Layout of My plan, no scores",
    "topics": [],
    "roles": "all",
    "it": {
-    "src": "55ac37cd9f54",
+    "src": "6c4c9c8581b2",
     "topic": "Il mio piano, più semplice",
-    "text": "Il mio piano ora ha quattro parti: il tuo piano, i corsi (gratuiti, a pagamento, video YouTube), il radar e il piano salvato. La roadmap completa è dentro il piano. Le certificazioni ora sono in Dettagli e gli strumenti in Al lavoro, sempre scelti per il tuo ruolo.",
+    "text": "Il mio piano ora ha quattro parti: il tuo piano, i corsi nell’ordine dei passi (poi puoi scegliere gratuiti, a pagamento o YouTube), il radar e il piano salvato. La roadmap completa è dentro il piano. Le certificazioni ora sono in Dettagli e gli strumenti in Al lavoro, sempre scelti per il tuo ruolo.",
     "effect": "Struttura del piano, nessun punteggio"
    }
   },
