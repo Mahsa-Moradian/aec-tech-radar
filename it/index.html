@@ -299,8 +299,8 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .kgrp h4 .ic{color:var(--c)}
 #radarKey{display:block}
 .onlyphone{display:none}
-/* the drawing is too small to read on a phone: the list of skills takes its place */
-@media(max-width:560px){.onlyphone{display:block;margin:0 0 14px}.notphone,#radar,#radar+.legend{display:none}.panel[data-sub=radar]:not([hidden]){display:flex;flex-direction:column;gap:20px}.panel[data-sub=radar] .grid2{display:contents}.panel[data-sub=radar] .grid2>div:first-child{display:none}.panel[data-sub=radar] .grid2>div:last-child{display:contents}#radarKey{order:2}#rcard{order:3}#radarKey{margin-top:0}#radarKey .kchips{grid-template-columns:1fr}#radarKey button{min-height:44px;font-size:14px;padding:6px 14px}#radarKey .kn{display:none}}
+/* phones: the drawing shows the six skills of the plan with large numbers and the others as small dots; the names are in the list */
+@media(max-width:640px){.onlyphone{display:block;margin:0 0 6px}.notphone{display:none}.panel[data-sub=radar]:not([hidden]){display:flex;flex-direction:column;gap:18px}.panel[data-sub=radar] .grid2,.panel[data-sub=radar] .grid2>div:last-child{display:contents}#radarPhone{order:1}.panel[data-sub=radar] .grid2>div:first-child{order:2}#rcard{order:3}#radarKey{order:4;margin-top:0}#radarKey .kchips{grid-template-columns:1fr}#radarKey button{min-height:44px;font-size:14px;padding:6px 14px}#radarKey .kn{display:none}#radarKey .kn.pl{display:grid;font-size:12px}.legend .lg-rm{display:none}}
 .kgrp+.kgrp{margin-top:20px}
 .kchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px 12px}
 .kchips button{width:auto;grid-template-columns:none}
@@ -315,7 +315,7 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 #radar .dn{font:800 13px Inter,sans-serif;fill:#fff;pointer-events:none}
 #radar .dn.dk{fill:var(--ink)}
 #radar .ring{font:800 21px Inter,sans-serif!important}
-@media(max-width:560px){#radar .ring{font-size:26px!important;letter-spacing:.02em}}
+@media(max-width:640px){#radar .ring{font-size:19px!important;letter-spacing:.02em}#radar .dn{font-size:22px}}
 .kchips .kn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--c);color:#fff;font-size:12px;font-weight:800;margin-right:6px;flex:none}
 .knownbtn[aria-pressed="true"]{background:var(--a2);border-color:var(--accent)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--accent);text-decoration:underline;cursor:pointer}
@@ -619,7 +619,7 @@ main .band{padding-top:16px}
 .how{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;counter-reset:h}
 .how li{counter-increment:h;position:relative;padding-left:36px;min-height:24px}
 .how li::before{content:counter(h);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on);display:grid;place-items:center;font:600 13px "Space Grotesk",sans-serif}
-#planMore a[data-s=saved] .ic{margin-right:5px}
+#v-plan .sub a[data-s=saved] .ic{margin-right:5px}@media(max-width:640px){#v-plan .sub a[data-s=saved] .ic{display:none}}@media(max-width:359px){#v-plan .sub{gap:4px}#v-plan .sub a{font-size:13px;padding:6px 2px}}
 .howstar{color:var(--accent);white-space:nowrap}.howstar .ic{margin-right:4px}
 [data-sub=saved] .rbox{max-width:560px}
 .rsaved{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
@@ -646,7 +646,6 @@ main .band{padding-top:16px}
 #useful{padding-block:24px}
 @media(max-width:640px){.herob{padding:16px 0 24px}.herob .pick{margin-top:12px;padding-block:12px;gap:10px}.herob .glance{padding:18px 16px;width:100%}}
 /* simpler My plan: other views under "More detail", one course per skill, a short meaning under each skill, 25 Dec 2026 */
-#planMore{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}#planMore h3{flex:1 0 100%;margin:0 0 2px;font-size:17px}#planMore a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none}#planMore a[aria-current]{border-color:var(--accent);background:var(--a2)}
 .starthere{display:block;width:max-content;font:600 12px Inter,sans-serif;color:var(--accent);margin-bottom:2px}
 .cinfo{margin-top:26px}.plist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.plist b{font-weight:600}#certMine .rbox{max-width:720px}#certMine h3{margin:0}
 .tgrp{margin:22px 0 4px}.tgrp h4{margin:0;font:600 18px "Space Grotesk",Inter,sans-serif}.tgrp>p{margin:2px 0 8px}
@@ -831,6 +830,10 @@ main .band{padding-top:16px}
       <a href="#plan/courses" data-s="courses">Corsi</a>
       <a href="#plan/cert" data-s="cert">Certificati</a>
       <a href="#plan/tools" data-s="tools">Strumenti</a>
+      <a href="#plan/radar" data-s="radar">Radar</a>
+      <a href="#plan/roadmap" data-s="roadmap">Roadmap</a>
+      <a href="#plan/videos" data-s="videos">Video</a>
+      <a href="#plan/saved" data-s="saved">Saved</a>
     </nav>
 
     <div class="panel" data-sub="road">
@@ -857,7 +860,7 @@ main .band{padding-top:16px}
           <div class="legend"> <span style="--c:var(--now)"><svg class="ic" aria-hidden="true"><use href="#i-now"/></svg>Da imparare ora</span><span class="lg-chk" style="--c:var(--check)" hidden><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Controlla le novità</span><span style="--c:var(--later)"><svg class="ic" aria-hidden="true"><use href="#i-later"/></svg>Più avanti</span><span style="--c:var(--watch)"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg>Da seguire</span><span style="--c:var(--ignore)"><svg class="ic" aria-hidden="true"><use href="#i-ignore"/></svg>Da ignorare</span><span class="lg-rm"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Punto cerchiato: nella tua roadmap</span></div>
         </div>
         <div>
-          <p class="small muted onlyphone" id="radarPhone">Le tue competenze per giudizio. Tocca un nome per vedere il perché. Il segno della mappa indica che è nel tuo piano.</p>
+          <p class="small muted onlyphone" id="radarPhone">Più vicino al centro = più utile da imparare ora. I numeri sono i sei passi del tuo piano. Tocca un punto o un nome per vedere perché.</p>
           <p class="small muted notphone" style="margin:0">Più vicino al centro = più utile da imparare adesso. Ogni spicchio è un tipo di competenza. Tocca un punto o un nome per vedere perché ha quel giudizio. I numeri da 1 a 6 seguono l’ordine della tua roadmap; gli altri servono solo a collegare ogni punto al suo nome.</p>
           <div class="rcard" id="rcard" aria-live="polite"></div>
         </div>
@@ -908,9 +911,6 @@ main .band{padding-top:16px}
       <div class="clist" id="videoList"></div>
       <section class="ysearch" id="ysearch" aria-label="Search more on YouTube"></section>
     </div>
-    <nav id="planMore" aria-labelledby="planMoreT"><h3 id="planMoreT">Altro sul tuo piano</h3>
-      <a href="#plan/saved" data-s="saved">Saved</a><a href="#plan/radar" data-s="radar">Radar delle competenze</a><a href="#plan/roadmap" data-s="roadmap">Roadmap di 9 mesi</a><a href="#plan/videos" data-s="videos">Video facoltativi</a>
-    </nav>
   </div>
 </section>
 
@@ -1035,7 +1035,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-26t"></script>
+<script src="../app.js?v=2026-12-26u"></script>
 <script src="../game.js?v=2026-12-25b"></script>
 </body>
 </html>
