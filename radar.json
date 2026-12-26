@@ -1878,6 +1878,24 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "First courses that match the step",
+   "kind": "Correction",
+   "text": "The ISO 19650 step now starts with a free course about ISO 19650 itself; before, it started with a short openBIM course or a general one. Advanced Revit now starts with a course on templates, with a short Autodesk tutorial for worksharing; before, it started with a course on families only.",
+   "effect": "First course of two skills, no scores",
+   "topics": [
+    "iso19650",
+    "revit"
+   ],
+   "roles": "all",
+   "it": {
+    "topic": "Primi corsi adatti al passo",
+    "text": "Il passo ISO 19650 ora inizia con un corso gratuito proprio sulla ISO 19650; prima iniziava con un breve corso openBIM o con uno generale. Revit avanzato ora inizia con un corso sui template, con un breve tutorial Autodesk per il worksharing; prima iniziava con un corso solo sulle famiglie.",
+    "effect": "Primo corso di due competenze, nessun punteggio",
+    "src": "a2923540bd09"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Work problems and tools for every role",
    "kind": "New",
    "text": "“At work” replaces “What’s new” in the menu and opens with the problems of your own role. There are nine new problems, among them the first ones for BIM specialists, coordinators, managers, CDE managers and data managers. The facts about Italy are now in one place, and this list of reviews is in Reference.",
@@ -3562,6 +3580,26 @@
   },
   {
    "topics": [
+    "revit"
+   ],
+   "name": "Revit Template Masterclass – For Revit Users and BIM Modelers",
+   "provider": "Udemy (Ghasem Ariyani)",
+   "url": "https://www.udemy.com/course/revit-template-masterclass-for-revit-users-and-bim-modelers/",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "13 h 33 m, updated Aug 2026. Project templates, view templates, shared parameters, annotation and system family types, output settings. The part of the page we could read does not mention worksharing or shared families.",
+   "checked": "2026-12-26",
+   "rating": 4.5,
+   "ratingCount": 125,
+   "kind": "course",
+   "for": "senior",
+   "length": "13 h 33 m",
+   "startFor": [
+    "revit"
+   ]
+  },
+  {
+   "topics": [
     "revit",
     "arcfam"
    ],
@@ -3575,10 +3613,7 @@
    "rating": 4.6,
    "ratingCount": 40,
    "kind": "course",
-   "for": "senior",
-   "startFor": [
-    "revit"
-   ]
+   "for": "senior"
   },
   {
    "topics": [
@@ -3839,15 +3874,18 @@
    "lang": "Not stated",
    "level": "Level 3 of 3 (expert)",
    "length": "2 h 30 m",
-   "notes": "2 h 30 m: 5 topics, 23 lessons. Free, with a free certificate of completion. The certificate is Plannerly's own, not an official ISO 19650 certification. The page says every lesson is open; prerequisites not stated. Course language not stated; the page is in English.",
-   "checked": "2026-12-22",
+   "notes": "About 2 h 30 m: 5 topics, 23 lessons: roles and responsibilities, information requirements (OIR, AIR, PIR, EIR), tender response and BEP, responsibility matrix, MIDP and TIDP, CDE and federation. Free, with a free certificate of completion. The certificate is Plannerly's own, not an official ISO 19650 certification. Level 3 of 3 at Plannerly, but the page states no prerequisites. Course language not stated; the page is in English.",
+   "checked": "2026-12-26",
    "rating": null,
    "ratingCount": null,
    "providerRating": 4.92,
    "providerRatingCount": 2066,
    "softwareCo": "vendor",
    "kind": "course",
-   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification."
+   "certNote": "The certificate is Plannerly’s own, not an official ISO 19650 certification.",
+   "startFor": [
+    "iso19650"
+   ]
   },
   {
    "topics": [
@@ -4448,6 +4486,23 @@
    "startFor": [
     "uni11337"
    ]
+  },
+  {
+   "topics": [
+    "revit"
+   ],
+   "name": "Enabling worksharing and sharing project files",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/tutorial/enabling-worksharing-and-sharing-project-files",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "4 min tutorial, Foundational level: enable worksharing and share files with central and local files. The page does not state the cost or the language of the video.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide",
+   "softwareCo": "vendor",
+   "length": "4 min"
   }
  ],
  "tools": [

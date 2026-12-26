@@ -296,6 +296,9 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 .kgrp h4{margin:0 0 6px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
 .kgrp h4 .ic{color:var(--c)}
 #radarKey{display:block}
+.onlyphone{display:none}
+/* the drawing is too small to read on a phone: the list of skills takes its place */
+@media(max-width:560px){.onlyphone{display:block;margin:0 0 14px}.notphone,#radar,#radar+.legend{display:none}.panel[data-sub=radar]:not([hidden]){display:flex;flex-direction:column;gap:20px}.panel[data-sub=radar] .grid2{display:contents}.panel[data-sub=radar] .grid2>div:first-child{display:none}.panel[data-sub=radar] .grid2>div:last-child{display:contents}#radarKey{order:2}#rcard{order:3}#radarKey{margin-top:0}#radarKey .kchips{grid-template-columns:1fr}#radarKey button{min-height:44px;font-size:14px;padding:6px 14px}#radarKey .kn{display:none}}
 .kgrp+.kgrp{margin-top:20px}
 .kchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px 12px}
 .kchips button{width:auto;grid-template-columns:none}
@@ -591,6 +594,7 @@ main .band{padding-top:16px}
 .road summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 0;cursor:pointer;list-style:none}
 .road summary::-webkit-details-marker{display:none}
 .road summary:hover .rn{color:var(--accent)}
+.road .chev{flex:none;width:9px;height:9px;margin:0 3px 4px 0;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}.road details[open]>summary .chev{transform:rotate(225deg);margin-bottom:-4px}
 .road .rn{font-weight:600}.road .cn{flex:none;display:inline-flex;align-items:center;gap:5px}.road .cn .ic,.route .cn .ic{color:var(--accent)}
 .road details>p{margin:0 0 4px}
 .road details a{color:var(--accent);text-decoration:underline}
@@ -849,7 +853,7 @@ main .band{padding-top:16px}
     <div id="moreNav" hidden>
       <p class="small muted" id="moreText">The same plan, seen in other ways. You do not need these pages to follow your plan.</p>
       <nav class="sub sub2" aria-label="More detail">
-        <a href="#plan/radar" data-s="radar"><span class="lg">Skills radar</span><span class="sm">Radar</span></a>
+        <a href="#plan/radar" data-s="radar"><span class="lg">Skills radar</span><span class="sm">Skills</span></a>
         <a href="#plan/roadmap" data-s="roadmap"><span class="lg">9-month roadmap</span><span class="sm">Roadmap</span></a>
         <a href="#plan/videos" data-s="videos"><span class="lg">Optional videos</span><span class="sm">Videos</span></a>
       </nav>
@@ -885,7 +889,8 @@ main .band{padding-top:16px}
           </div>
         </div>
         <div>
-          <p class="small muted" style="margin:0">Closer to the centre = more worth learning now. Each slice is a type of skill. Tap a dot or a name to see why it got its verdict. Numbers 1 to 6 follow the order of your roadmap; the others only match a dot to its name.</p>
+          <p class="small muted onlyphone" id="radarPhone">Your skills by verdict. Tap a name to see why. The map sign means it is in your plan.</p>
+          <p class="small muted notphone" style="margin:0">Closer to the centre = more worth learning now. Each slice is a type of skill. Tap a dot or a name to see why it got its verdict. Numbers 1 to 6 follow the order of your roadmap; the others only match a dot to its name.</p>
           <div class="rcard" id="rcard" aria-live="polite"></div>
         </div>
       </div>
@@ -1102,7 +1107,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-26q"></script>
+<script src="app.js?v=2026-12-26r"></script>
 <script src="game.js?v=2026-12-25b"></script>
 </body>
 </html>
