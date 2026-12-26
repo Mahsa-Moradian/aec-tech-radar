@@ -4,15 +4,12 @@
 // Years of experience: one certification body's rules (NQA Italia, RP01 rev. 15), the same as CERT_REQ in app.js. The draft of the new UNI 11337-7 is not in force.
 // Fees and languages were read on CHECKED: read them again at each review. The jobs number comes from jobs.json.
 const CHECKED = '2026-12-25';   // the comparison table
-const DETAIL = '2026-12-26';    // the UNI and ISO blocks
+const DETAIL = '2026-12-26';    // the UNI fees and the ISO block
 const S = {
   acc: ['Accredia: certification of BIM professionals', 'https://www.accredia.it/servizio-accreditato/professionisti-bim/'],
   nqa: ['NQA Italia: exam rules for the UNI 11337-7 roles (RP01 rev. 15)', 'https://www.nqa.com/getmedia/9758cd0b-fcbb-49ac-b500-bb25cd7d578b/RP01_REGOL-TECNICO-certificazione-persone-BIM-rev-15.pdf'],
-  ibi: ['IBIMI: BIM Coordinator exam and fees', 'https://www.ibimi.it/certificazione/attestato-bim-coordinator/'],
   gce: ['GCERTI: BIM fees', 'https://www.certificazioneprofessionistibim.it/tariffario/'],
-  icm: ['ICMQ: BIM exam questions and answers', 'https://www.certificazionebim.com/faq/'],
   bre: ['BRE: ISO 19650 certification for individuals', 'https://bregroup.com/services/standards/information-management/iso-19650-individuals'],
-  bsi: ['BSI: BIM project information qualification', 'https://www.bsigroup.com/en-IE/training-courses/bim-project-information-practitioner-qualification/'],
   bsp: ['buildingSMART: professional certification programme', 'https://education.buildingsmart.org/our-program/'],
   ent: ['IBIMI: buildingSMART Entry Level badge', 'https://www.ibimi.it/certificazione/badge-entry-level/'],
   bs1: ['BSI: ISO 19650 Part 1 Fundamentals, on demand', 'https://www.bsigroup.com/en-GB/training-courses/bim-iso-19650-part-1-fundamentals-on-demand-training-course/'],
@@ -36,8 +33,6 @@ function certificatePage({page, lang, l, jobs, problems, shell, changed, esc}){
   const q = (name, legend, opts) => `<fieldset class="q"><legend>${legend}</legend>${opts.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"><span>${t}</span></label>`).join('')}</fieldset>`;
   const H = [tr('What it shows','Che cosa dimostra'), tr('Exam language','Lingua dell’esame'), tr('Cost','Costo')];
   const row = (n, a, b, c) => `<tr><td><b>${n}</b></td><td data-h="${H[0]}">${a}</td><td data-h="${H[1]}">${b}</td><td data-h="${H[2]}">${c}</td></tr>`;
-  const U = [tr('Role','Ruolo'), tr('To start','All’inizio'), tr('Every year','Ogni anno'), tr('Work experience','Esperienza di lavoro')];
-  const urow = (n, a, b, c) => { const m = x => lang === 'it' ? x.replace(/^€([\d,]+)$/, (_, d) => d.replace(',', '.') + ' €') : x; return `<tr><td><b>${n}</b></td><td data-h="${U[1]}">${m(a)}</td><td data-h="${U[2]}">${m(b)}</td><td data-h="${U[3]}">${c}</td></tr>`; };
   const T = {
     low: [tr('Start with the free Entry Level badge','Parti dal badge gratuito Entry Level'), tr(`The UNI exam asks for work experience first: at least 6 months of technical work and 3 months of BIM work, internships included in the first. Until then, take the ${src('ent','free buildingSMART badge')} and build a project you can show. A draft of the new rules asks for more and would not count internships: see “The rules are changing” below.`,`L’esame UNI chiede prima esperienza di lavoro: almeno 6 mesi di lavoro tecnico, tirocini compresi, e 3 mesi di lavoro BIM. Intanto prendi il ${src('ent','badge gratuito di buildingSMART')} e prepara un progetto da mostrare. Una bozza delle nuove regole chiede di più e non conterebbe i tirocini: leggi “Le regole stanno cambiando” più sotto.`)],
     spec: [tr('Aim for UNI 11337-7 BIM Specialist','Punta a BIM Specialist UNI 11337-7'), tr('It is the Italian certificate for people who model or work in depth on one discipline. You choose the discipline for the practical test.','È la certificazione italiana per chi modella o lavora a fondo su una disciplina. Per la prova pratica scegli la tua disciplina.')],
@@ -69,31 +64,20 @@ ${row('Autodesk (Revit)', tr('That you use the software well. Valid 3 years','Ch
 </tbody></table>
 <p class="small muted">${tr(`Fees and languages read on ${l.date(CHECKED)}; they can change.`,`Costi e lingue letti il ${l.date(CHECKED)}; possono cambiare.`)}</p></div>
 
-<div class="card" id="uni"><h2>${tr('UNI 11337-7 in detail','UNI 11337-7 in dettaglio')}</h2>
-<p><b>${tr('What you get:','Che cosa ottieni:')}</b> ${tr(`a certificate in your name for one role, valid 5 years, from a body accredited by ${src('acc','Accredia')}. Your name goes in a register.`,`una certificazione a tuo nome per un ruolo, valida 5 anni, da un ente accreditato da ${src('acc','Accredia')}. Il tuo nome entra in un registro.`)}</p>
-<p><b>${tr('What it is useful for:','A che cosa ti serve:')}</b> ${tr('to show an Italian employer that an outside body has tested you for that role. It is voluntary.','a mostrare a un’azienda italiana che un ente esterno ti ha esaminato per quel ruolo. È volontaria.')}</p>
-<h3>${tr('What you pay and what you need','Quanto paghi e che cosa ti serve')}</h3>
-<table class="t"><thead><tr>${U.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>
-${urow('BIM Specialist', '€450', '€100', tr('6 months technical, 3 months BIM','6 mesi tecnici, 3 mesi BIM'))}
-${urow('BIM Coordinator', '€650', '€100', tr('3 years technical, 1 year BIM','3 anni tecnici, 1 anno BIM'))}
-${urow('BIM Manager', '€850', '€100', tr('5 years technical, 1 year BIM','5 anni tecnici, 1 anno BIM'))}
-${urow('CDE Manager', '€1,000', '€200', tr('3 years technical, 1 year BIM','3 anni tecnici, 1 anno BIM'))}
-</tbody></table>
-<p class="small muted">${tr(`Fees of one body, ${src('gce','GCERTI')}: exam plus register, VAT not included, read on ${l.date(DETAIL)}. Another example: ${src('ibi','IBIMI')} asks €630 for Coordinator, €130 a year and €450 for the renewal after 5 years. Ask two or three bodies for a quote. The years of experience are the ${src('nqa','NQA Italia')} rules.`,`Tariffe di un ente, ${src('gce','GCERTI')}: esame più registro, IVA esclusa, lette il ${l.date(DETAIL)}. Un altro esempio: ${src('ibi','IBIMI')} chiede 630 € per il Coordinator, 130 € all’anno e 450 € per il rinnovo dopo 5 anni. Chiedi un preventivo a due o tre enti. Gli anni di esperienza seguono le regole di ${src('nqa','NQA Italia')}.`)}</p>
-<h3>${tr('The exam','L’esame')}</h3><ul class="facts">
-<li>${tr('<b>Written:</b> 30 multiple-choice questions in 60 minutes. A wrong or empty answer costs half a point.','<b>Scritto:</b> 30 domande a scelta multipla in 60 minuti. Una risposta sbagliata o vuota toglie mezzo punto.')}</li>
-<li>${tr('<b>Practical:</b> a case study, up to 2 hours.','<b>Pratico:</b> un caso di studio, fino a 2 ore.')}</li>
-<li>${tr('<b>Oral:</b> up to 30 minutes with the examiner.','<b>Orale:</b> fino a 30 minuti con l’esaminatore.')}</li></ul>
-<p>${tr(`These are the ${src('nqa','NQA Italia rules')}; ${src('icm','ICMQ')} also uses 30 questions and a case study for Coordinators. For a Coordinator, prepare the capitolato informativo, IFC models and model checking. ${link('uni-11337','it/uni-11337','More on UNI 11337')}`,`Sono le ${src('nqa','regole di NQA Italia')}; anche ${src('icm','ICMQ')} usa 30 domande e un caso di studio per i Coordinator. Per il Coordinator prepara capitolato informativo, modelli IFC e controllo dei modelli. ${link('uni-11337','it/uni-11337','Altro sulla UNI 11337')}`)}</p>
-<p><b>${tr('The rules are changing.','Le regole stanno cambiando.')}</b> ${tr(`A ${src('rev','draft of the new standard')} asks for more work experience: BIM Specialist 1 year of technical work and 1 year in the role (today 6 and 3 months), Coordinator 5 and 1 (today 3 and 1), Manager 5 and 2 (today 5 and 1). Internships would no longer count. It is not in force and can still change: ask the body which rules apply on your exam date.`,`Una ${src('rev','bozza della nuova norma')} chiede più esperienza: BIM Specialist 1 anno di lavoro tecnico e 1 anno nel ruolo (oggi 6 e 3 mesi), Coordinator 5 e 1 (oggi 3 e 1), Manager 5 e 2 (oggi 5 e 1). I tirocini non sarebbero più validi. Non è in vigore e può ancora cambiare: chiedi all’ente quali regole valgono alla data del tuo esame.`)}</p></div>
+<div class="card" id="uni"><h2>UNI 11337-7</h2>
+<ul class="facts">
+<li><b>${tr('What you get:','Che cosa ottieni:')}</b> ${tr(`a certificate in your name for one BIM role, valid 5 years, from a body accredited by ${src('acc','Accredia')}.`,`una certificazione a tuo nome per un ruolo BIM, valida 5 anni, da un ente accreditato da ${src('acc','Accredia')}.`)}</li>
+<li><b>${tr('Good for:','Utile per:')}</b> ${tr('showing an Italian employer that an outside body has tested you. It is voluntary, and you need work experience first.','mostrare a un’azienda italiana che un ente esterno ti ha esaminato. È volontaria e prima serve esperienza di lavoro.')}</li>
+<li><b>${tr('Cost:','Costo:')}</b> ${tr(`at ${src('gce','GCERTI')}, €450 for BIM Specialist, €650 for Coordinator, €850 for Manager and €1,000 for CDE Manager, then €100–200 a year. VAT is extra (read on ${l.date(DETAIL)}) and other bodies differ: ask for two quotes.`,`da ${src('gce','GCERTI')}, 450 € per BIM Specialist, 650 € per Coordinator, 850 € per Manager e 1.000 € per CDE Manager, poi 100–200 € all’anno. IVA esclusa (tariffe lette il ${l.date(DETAIL)}); altri enti hanno tariffe diverse: chiedi due preventivi.`)}</li>
+<li><b>${tr('Exam:','Esame:')}</b> ${tr(`30 written questions, a case study and an oral (${src('nqa','NQA Italia rules')}).`,`30 domande scritte, un caso di studio e un orale (${src('nqa','regole di NQA Italia')}).`)}</li>
+<li><b>${tr('The rules are changing.','Le regole stanno cambiando.')}</b> ${tr(`A ${src('rev','draft')} asks for more experience. It is not in force: ask which rules apply on your exam date.`,`Una ${src('rev','bozza')} chiede più esperienza. Non è in vigore: chiedi quali regole valgono alla data del tuo esame.`)}</li></ul>
+<p>${link('uni-11337','it/uni-11337',tr('More on UNI 11337','Altro sulla UNI 11337'))}</p></div>
 
-<div class="card" id="iso"><h2>${tr('ISO 19650 in detail','ISO 19650 in dettaglio')}</h2>
-<p><b>${tr('Know the difference:','Attenzione alla differenza:')}</b> ${tr('most “ISO 19650 certificates” say that you finished a course. Only a few certify you as a professional.','quasi tutti gli “attestati ISO 19650” dicono che hai finito un corso. Solo pochi certificano te come professionista.')}</p>
-<p><b>${tr('What it is useful for:','A che cosa ti serve:')}</b> ${tr('to understand who asks for, checks and approves project information. It helps most if you want to coordinate, manage or work with international teams. For an Italian role, UNI is the closer proof.','a capire chi chiede, controlla e approva le informazioni di una commessa. Aiuta soprattutto se vuoi coordinare, gestire o lavorare con team internazionali. Per un ruolo in Italia, la prova più vicina è la UNI.')}</p>
-<h3>${tr('Three ways, from the cheapest','Tre strade, dalla più economica')}</h3><ul class="facts">
-<li><b>${tr('Learn it free.','Studiala gratis.')}</b> ${tr(`${src('pla','ISO 19650 Expert by Plannerly')}, about 2 h 30 m. You get a certificate of completion from Plannerly, not an official one.`,`${src('pla','ISO 19650 Expert di Plannerly')}, circa 2 h 30 min; la pagina è in inglese. Ottieni un attestato di Plannerly, non ufficiale.`)}</li>
-<li><b>${tr('Pay for a known name.','Paga per un nome conosciuto.')}</b> ${tr(`${src('bs1','BSI Part 1 Fundamentals')}: 8 hours, £799 plus VAT (seen in November 2026), BSI course certificate. The longer ${src('bsi','BSI qualification')} takes 4 days live or 15 hours online, with a test after each part; the price is on request.`,`${src('bs1','BSI Parte 1 Fundamentals')}: 8 ore, 799 £ più IVA (visto a novembre 2026), attestato di corso BSI. La ${src('bsi','qualifica BSI')}, più lunga, richiede 4 giorni dal vivo o 15 ore online, con un test dopo ogni parte; il prezzo è su richiesta.`)}</li>
-<li><b>${tr('Get certified as a person.','Ottieni una certificazione personale.')}</b> ${tr(`${src('bre','BRE')} asks for two of its courses, then checks written evidence; there is no exam. One route needs no project experience, the other two do. Valid 3 years, with 15 hours of training a year. The price is on request.`,`${src('bre','BRE')} chiede due dei suoi corsi, poi valuta prove scritte; non c’è un esame. Un percorso non richiede esperienza di progetto, gli altri due sì. Vale 3 anni, con 15 ore di formazione all’anno. Il prezzo è su richiesta.`)}</li></ul>
+<div class="card" id="iso"><h2>ISO 19650</h2>
+<ul class="facts">
+<li><b>${tr('What you get:','Che cosa ottieni:')}</b> ${tr(`usually proof that you finished a course. Only a few bodies, such as ${src('bre','BRE')}, certify you as a person.`,`di solito un attestato che hai finito un corso. Solo pochi enti, come ${src('bre','BRE')}, certificano la persona.`)}</li>
+<li><b>${tr('Good for:','Utile per:')}</b> ${tr('coordinating, managing or working with international teams. For a role in Italy, UNI is the closer proof.','coordinare, gestire o lavorare con team internazionali. Per un ruolo in Italia, la prova più vicina è la UNI.')}</li>
+<li><b>${tr('Cost:','Costo:')}</b> ${tr(`start free with ${src('pla','ISO 19650 Expert by Plannerly')}. ${src('bs1','BSI Part 1 Fundamentals')} is £799 plus VAT (seen in November 2026). BRE gives its price on request.`,`parti gratis con ${src('pla','ISO 19650 Expert di Plannerly')}, in inglese. ${src('bs1','BSI Parte 1 Fundamentals')} costa 799 £ più IVA (visto a novembre 2026). BRE dà il prezzo su richiesta.`)}</li></ul>
 <p>${link('iso-19650','it/iso-19650',tr('What ISO 19650 says, in plain words','Che cosa dice la ISO 19650, in parole semplici'))}</p></div>
 
 <div class="card note"><h2>${tr('Before you pay','Prima di pagare')}</h2><ul class="facts">
