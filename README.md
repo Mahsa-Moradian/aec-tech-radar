@@ -44,9 +44,9 @@ A returning visitor sees on My plan (or on the to-do list, once the plan is save
 
 Every new entry in `changes` needs `topics`: the ids of the skills it affects, or an empty list. If it changes whole plans, add `roles` (`"all"` or a list such as `["coord","mgr"]`). An entry with no skills and no roles appears only in What’s new.
 
-## What’s new: problems and tools
+## At work: problems and tools
 
-“Problems at work” (`problems` in `radar.json`, `renderProblems` in `app.js`) starts from a problem that people meet while modelling: why it matters, steps that need no purchase, the Italian rule when there is a source for it, and what can help. `disc` is empty for every discipline; `sys` (`hvac`, `plumb`, `elec`) narrows an MEP problem. Write problems as general ones, never about a person or a company.
+“Problems at work” (`problems` in `radar.json`, `renderProblems` in `app.js`) starts from a problem that people meet in their role: why it matters, steps that need no purchase, the Italian rule when there is a source for it, and what can help. `disc` is empty for every discipline; `sys` (`hvac`, `plumb`, `elec`) narrows an MEP problem. `roles` (`spec`, `coord`, `mgr`, `cde`, `dm`) names the roles that are not tied to one discipline; tools use it too. The visitor’s own role comes first, and the validator asks for at least two problems per role. The menu name is “At work”; the addresses stay `#new/…`. Write problems as general ones, never about a person or a company.
 
 Tools (`tools`) come from makers anywhere in the world and from open projects. Each needs `price` (`free`, `paid`, `inc` for included in the software, `unknown`) and, unless Autodesk makes it, `basis`: what the choice rests on, such as the maker, reviews or regular versions. Nobody installs or tests the tools for this site, so never write that one was tested. Before adding one, check the supported versions, the licence and the date of the last version; leave out projects without recent versions or a clear licence. `repo` is the address on GitHub. Review both lists every two weeks and remove what is no longer maintained.
 
