@@ -24,6 +24,8 @@ The newsletter sign-up is a button to a page hosted by Brevo, one per language (
 
 ## My plan and the to-do list
 
+My plan has four parts for the chosen profile: Steps (`renderPlan`), Courses (`renderCourses`), Certificates (`renderCerts`; UNI fees come from `certFees` in `radar.json`, also used by the certificate page) and Tools (`renderPlanTools`; every tool needs `kind`: `plugin`, `builtin` or `app`). The other views (saved, radar, roadmap, videos) are listed under the plan and keep their addresses.
+
 My plan (`#plan/road`, `renderPlan` in `app.js`) shows the general plan for the chosen profile: three periods, six skills, nothing to tick. “Save my plan” opens the visitor’s own page, the to-do list (`#mine`, `renderMine`): the same skills by period, one tick per skill, and learn, practise and check yourself behind “How to do it”.
 
 The saved plan is kept in the visitor’s browser (`aecRoad` in localStorage): profile, six skills, and 3 for each finished skill (lists from before 26 Dec 2026 can also hold 1 or 2, shown as “started” on the first page). “I already know this” (`setKnown`) is not the same as done: the skill leaves the list, the others move up and the next skill of the plan comes in; “Put it back” undoes it. Apart from that the list never changes by itself: when a review changes the plan for that profile, the visitor sees what changed and chooses to update or keep it. The private link (`#plan/road?r=…&s=…`, unchanged so that old links work) holds the same data and the saved items, and nothing about the person; it is after the `#`, so it is not sent to the server, and it opens the list. If a topic id in `radar.json` is renamed or removed, that skill leaves existing lists.

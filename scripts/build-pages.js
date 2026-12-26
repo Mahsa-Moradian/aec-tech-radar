@@ -290,7 +290,7 @@ const introPage = (page, lang) => beginnerPage({page, lang, l: L(lang), jobs: JO
 const consultPage = (page, lang) => consultingPage({page, lang, l: L(lang), jobs: JOBS, topics: T, problems, shell, changed, esc});
 
 // which certificate to take
-const certPage = (page, lang) => certificatePage({page, lang, l: L(lang), jobs: JOBS, problems, shell, changed, esc});
+const certPage = (page, lang) => certificatePage({page, lang, l: L(lang), jobs: JOBS, fees: data.certFees, problems, shell, changed, esc});
 
 // ---- consistency with app.js (Italian topic names) ----
 const appJs = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
