@@ -126,6 +126,7 @@ for (const course of data.courses || []){
     else for (const id of course.startFor) if (!course.topics.includes(id)) errors.push(`course ${n}: startFor ${id} is not one of its topics`);
   }
   if (course.startForSenior !== undefined && (!Array.isArray(course.startForSenior) || !course.startForSenior.length || course.kind === 'certification' || course.examPrep || course.startForSenior.some(id => !course.topics.includes(id)))) errors.push(`course ${n}: startForSenior must be a list of its own topics, on a course or guide without examPrep (notFirst is allowed: seniors usually know the skill it needs)`);
+  if (course.startForMid !== undefined && (!Array.isArray(course.startForMid) || !course.startForMid.length || course.kind === 'certification' || course.examPrep || course.startForMid.some(id => !course.topics.includes(id)))) errors.push(`course ${n}: startForMid must be a list of its own topics, on a course or guide without examPrep (notFirst is allowed: people with some years of work usually know the skill it needs)`);
   if (course.juniorStart && !course.topics.every(id => ['iso19650','ifc43'].includes(id))) errors.push(`course ${n}: juniorStart only for ISO 19650 and IFC`);
   if (course.preview && (!/^https:\/\//.test(course.preview.url || '') || !isDate(course.preview.checked || ''))) errors.push(`course ${n}: preview needs an https url and a checked date`);
 }
