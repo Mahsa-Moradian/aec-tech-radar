@@ -1878,6 +1878,21 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "CV lines and first page on a phone",
+   "kind": "Correction",
+   "text": "Some CV lines said “your model” or “your clashes”; now they can be pasted into a CV as they are. On most phones “See my plan” is on the first screen for almost every role. A page explains what to do when an address does not exist.",
+   "effect": "Texts and layout, no scores",
+   "topics": [],
+   "roles": "all",
+   "it": {
+    "src": "54cfc79dd161",
+    "topic": "Righe per il CV e prima pagina sul telefono",
+    "text": "Alcune righe per il CV dicevano “il tuo modello” o “le tue interferenze”; ora si possono incollare nel CV così come sono. Su quasi tutti i telefoni “Vedi il mio piano” è nella prima schermata per quasi tutti i ruoli. Una pagina spiega che cosa fare quando un indirizzo non esiste.",
+    "effect": "Testi e struttura, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Mid-level steps are no longer the junior ones",
    "kind": "Correction",
    "text": "Plans for 3 to 6 years of experience now have their own exercise, result and test in the daily work of each role, instead of the junior ones. Two first courses change at this level: IFC starts from the Autodesk Revit IFC Manual, and structural drawings from Rebar schedules and shop drawings. Some steps stay the same because they are new at this level too, or the same for everybody: Dynamo, Tekla, point clouds, UNI 11337 and the public-works law.",

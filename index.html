@@ -131,7 +131,7 @@ details.topic summary::-webkit-details-marker{display:none}
 @media(max-width:820px){.toolgrid{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px}
 @media(max-width:820px){.hero,.grid2,.phases,.method{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}.change{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:480px){.change{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
 
 /* tabs */
@@ -316,14 +316,14 @@ main .band{padding-top:clamp(22px,3vw,40px)}
 #radar .dn.dk{fill:var(--ink)}
 #radar .ring{font:800 21px Inter,sans-serif!important}
 @media(max-width:640px){#radar .ring{font-size:19px!important;letter-spacing:.02em}#radar .dn{font-size:22px}}
-.kchips .kn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--c);color:#fff;font-size:12px;font-weight:800;margin-right:6px;flex:none}.kchips .kn.dark{color:var(--onIgnore)}
+.kchips .kn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--c);color:var(--on);font-size:12px;font-weight:800;margin-right:6px;flex:none}.kchips .kn.dark{color:var(--onIgnore)}
 .knownbtn[aria-pressed="true"]{background:var(--a2);border-color:var(--accent)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--accent);text-decoration:underline;cursor:pointer}
 .evid{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
 .evid .srcs{margin:4px 0 0;padding-left:0;list-style:none;display:grid;gap:4px}
 .stype{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--soft);margin-right:4px}
 .stype.off{border-color:var(--accent);color:var(--accent)}
-.kd{display:block;font-size:.78em;color:var(--muted);font-weight:400}
+.kd{display:block;font-size:12px;color:var(--muted);font-weight:400}
 .legal{display:flex;gap:6px;align-items:flex-start;margin:0}
 .inplan.ended{background:var(--bg);color:var(--soft)}
 .certbox{margin-top:22px}.certbox h3{margin:0 0 4px}.certs{padding-left:18px;display:grid;gap:6px}
@@ -677,6 +677,13 @@ main .band{padding-top:16px}
 #topList details.why,#topList details.why[open]{border:0;padding:0;margin:0 0 10px;background:none}#topList details.why summary{display:list-item;list-style:disclosure-closed inside;padding:0;min-height:0}#topList details.why[open] summary{list-style-type:disclosure-open}#topList details.why p{padding:0}
 .snew{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:light-dark(#e9f0fa,#0b1f2a)}
 .certreq{margin:0;padding:10px 12px;border-left:4px solid var(--accent,#1a56a8);background:var(--a2);font-size:14px}
+/* phones: level and discipline side by side, so that "See my plan" is on the first screen, 26 Dec 2026 */
+.pick label:first-child{grid-column:1/-1}.pick label:has(+#sysW[hidden]){grid-column:1/-1}
+@media(min-width:641px){.pick label:first-child,.pick label:has(+#sysW[hidden]){grid-column:auto}#sysW{grid-column:1/-1}}
+@media(max-width:640px){.herob .pick{column-gap:8px}.pick label:has(+#sysW:not([hidden])) select,#sysW select{padding-inline:8px 22px;background-position:right 7px center}}
+@media(max-width:359px){.pick>*{grid-column:1/-1!important}}
+/* phones: small links that open something are at least 32 px high */
+@media(max-width:640px){.crank>summary,.cdet>summary,#topList details.why summary{padding-block:5px}.linkbtn{padding-block:5px}}
 </style>
 </head>
 <body>
@@ -760,6 +767,9 @@ main .band{padding-top:16px}
               <option value="senior">Senior (7+ yrs)</option>
             </select>
           </label>
+          <label id="sysW" hidden><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span id="l-sys">Your main system</span></span>
+            <select id="sys"><option value="all" selected>All / not sure</option><option value="hvac">HVAC</option><option value="plumb">Plumbing and drainage</option><option value="elec">Electrical</option><option value="fire">Fire protection</option></select>
+          </label>
           <label class="full"><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-goal"/></svg><span id="l-goal">Your goal</span></span>
             <select id="goal">
               <option value="start">Start working in BIM</option>
@@ -769,13 +779,12 @@ main .band{padding-top:16px}
               <option value="data">Move toward BIM data and automation</option>
             </select>
           </label>
-          <label class="full" id="sysW" hidden><span class="lh"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg><span id="l-sys">Your main system</span></span>
-            <select id="sys"><option value="all" selected>All systems / not sure</option><option value="hvac">HVAC</option><option value="plumb">Plumbing and drainage</option><option value="elec">Electrical</option><option value="fire">Fire protection</option></select>
-          </label>
           <label class="full chk" id="knowRevitW" hidden><input type="checkbox" id="knowRevit"><span id="l-kr">I already model in Revit in another discipline</span></label>
-          <p class="full small muted" id="dmNote" style="margin:0" hidden></p>
           <p class="full small certreq" id="certNote" hidden></p>
+          <p class="full small" id="startErr" role="alert" style="margin:0" hidden></p>
+          <noscript><p class="full small" style="margin:0">The plans need JavaScript. The guides linked at the end of the page work without it. · I piani hanno bisogno di JavaScript. Le guide in fondo alla pagina funzionano anche senza.</p></noscript>
           <p class="go full"><a class="btn" href="#plan">See my plan</a></p>
+          <p class="full small muted" id="dmNote" style="margin:0" hidden></p>
         </form>
       </div>
       <div class="glance">
@@ -1120,7 +1129,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-26zc"></script>
+<script src="app.js?v=2026-12-26zd"></script>
 <script src="game.js?v=2026-12-25b"></script>
 </body>
 </html>

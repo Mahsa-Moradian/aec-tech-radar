@@ -60,6 +60,10 @@ for (const lang of ['en','it']) for (const [role, sys] of [['mod-arc','all'],['m
   for (const t of textsFor(role, 'mid', 'grow', sys, lang)) if (!SAME_MID.includes(t.id)){
     if (jr[t.id] && ['next','out','test'].some(f => jr[t.id][f] === t[f])) errors.push(`${role}/${sys}/mid: ${t.id} repeats the junior exercise, result or test (${lang})`);
     if (t.id !== 'revit' && sr[t.id] && sr[t.id].next === t.next) errors.push(`${role}/${sys}/mid: ${t.id} has the senior exercise (${lang})`); } }
+// A CV line is pasted into a CV, so it must not speak to the reader ("your model"): give the result a third and a fourth text (ownText in app.js)
+{ const seen = new Set();
+  for (const lang of ['en','it']) for (const {k, st} of plans) for (const t of textsFor(st.role, st.level, st.goal, st.sys, lang))
+    if ((lang === 'en' ? /\b(you|your)\b/i : /\b(tuo|tua|tuoi|tue)\b/i).test(t.cv) && !seen.has(t.cv)){ seen.add(t.cv); errors.push(`${k}: the CV line of ${t.id} says "your" (${lang}): ${t.cv}`); } }
 // The study hours in the method text must match the plans (39 weeks)
 { const H = {Low: 15, Medium: 43, High: 70}, page = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8');
   const h = plans.map(p => p.ids.reduce((s, id) => s + H[p.list.find(t => t.id === id).effort], 0)), lo = Math.min(...h), hi = Math.max(...h);
