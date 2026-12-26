@@ -1878,6 +1878,21 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "Work problems and tools for every role",
+   "kind": "New",
+   "text": "“At work” replaces “What’s new” in the menu and opens with the problems of your own role. There are nine new problems, among them the first ones for BIM specialists, coordinators, managers, CDE managers and data managers. The facts about Italy are now in one place, and this list of reviews is in Reference.",
+   "effect": "Menu and contents, no scores",
+   "topics": [],
+   "roles": "all",
+   "it": {
+    "topic": "Problemi e strumenti per ogni ruolo",
+    "text": "Nel menu “Al lavoro” sostituisce “Novità” e si apre con i problemi del tuo ruolo. Ci sono nove problemi nuovi, tra cui i primi per BIM specialist, coordinator, manager, CDE manager e data manager. I dati sull’Italia ora sono in un solo posto, e questo elenco delle revisioni è negli Approfondimenti.",
+    "effect": "Menu e contenuti, nessun punteggio",
+    "src": "1acd11c6eb0b"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Exercises by discipline and role",
    "kind": "Correction",
    "text": "Skills that several roles share now have their own exercise, result and test for each discipline: an architectural, a structural and a MEP modeler check, exchange and coordinate their own kind of model. Coordinators, BIM managers, CDE managers and data managers also have exercises about their own work. BIM specialists can choose their discipline, and their plan takes in its skills.",
@@ -4477,7 +4492,12 @@
     "what": "Modifica abachi (filtri, raggruppamento, ordinamento), sostituzioni grafiche e viste scrivendo una richiesta. Le modifiche sono registrate nel journal, contrassegnate con 'AI' in Annulla, e si possono interrompere.",
     "instead": "Passare una a una le finestre di abachi e visibilità."
    },
-   "price": "inc"
+   "price": "inc",
+   "roles": [
+    "spec",
+    "coord",
+    "mgr"
+   ]
   },
   {
    "name": "Revit Public MCP Server",
@@ -4515,7 +4535,11 @@
     "what": "Collega client AI come Claude Desktop o Cursor a Revit per interrogare il modello e creare report; i server Write ed Experimental possono anche modificarlo. Revit 2027.2 è l’unica versione supportata riportata a dicembre 2026.",
     "instead": "Scrivere a mano ogni interrogazione del modello."
    },
-   "price": "unknown"
+   "price": "unknown",
+   "roles": [
+    "mgr",
+    "dm"
+   ]
   },
   {
    "name": "DynamoMCP",
@@ -4545,7 +4569,11 @@
     "what": "Crea e corregge grafi Dynamo a partire da richieste scritte. È integrato in Dynamo e funziona anche con Autodesk Assistant.",
     "instead": "Costruire a mano ogni grafo Dynamo."
    },
-   "price": "inc"
+   "price": "inc",
+   "roles": [
+    "spec",
+    "dm"
+   ]
   },
   {
    "name": "DiRootsOne (free tier)",
@@ -4579,7 +4607,12 @@
     "basis": "Prodotto da DiRoots, che pubblica le versioni di Revit supportate e aggiornamenti regolari."
    },
    "price": "free",
-   "basis": "Made by DiRoots, which publishes the supported Revit versions and regular updates."
+   "basis": "Made by DiRoots, which publishes the supported Revit versions and regular updates.",
+   "roles": [
+    "spec",
+    "mgr",
+    "dm"
+   ]
   },
   {
    "name": "Isolate Annotations",
@@ -4640,7 +4673,10 @@
     "what": "Crea nuove etichette a partire da un’etichetta di esempio selezionata; i titoli delle viste si agganciano ai bordi di vista, ritaglio e cartiglio per impaginare le tavole più in fretta.",
     "instead": "Reimpostare le opzioni delle etichette e allineare i titoli a occhio."
    },
-   "price": "inc"
+   "price": "inc",
+   "roles": [
+    "spec"
+   ]
   },
   {
    "name": "Forma Carbon Insights",
@@ -5374,7 +5410,10 @@
     "what": "Modella direttamente in IFC dentro Blender, senza Revit. Questa versione aggiunge maniglie per modificare porte, finestre, scale, ringhiere e tetti, e corregge i disegni.",
     "instead": "Riesportare in IFC ogni volta per vedere che cosa ricevono gli altri team.",
     "basis": "Progetto aperto, presente nel catalogo ufficiale delle estensioni di Blender."
-   }
+   },
+   "roles": [
+    "dm"
+   ]
   },
   {
    "name": "FreeCAD 26.3",
@@ -5930,7 +5969,12 @@
     "what": "Una serie di comandi in più, già pronti, dentro Revit. Novità: Deep Purge, un report che spiega perché un elemento non si vede e il conteggio delle facce nell’Editor di famiglie. Revit 2023–2027.",
     "instead": "Controllare le impostazioni della vista una a una per trovare un elemento che non si vede.",
     "basis": "Progetto aperto dal 2014, con versioni regolari su GitHub."
-   }
+   },
+   "roles": [
+    "spec",
+    "coord",
+    "mgr"
+   ]
   },
   {
    "name": "IFC exporter for Revit 2027",
@@ -5967,7 +6011,12 @@
     "what": "Un aggiornamento dell’esportazione IFC di Revit che si installa a parte. Le versioni 2027 correggono errori in molte discipline: dati di scale e rampe, quantità delle fondazioni, elementi MEP esportati due volte e colore delle luci non esportato.",
     "instead": "Correggere a mano gli stessi errori di esportazione prima di ogni consegna.",
     "basis": "Prodotto da Autodesk; ogni correzione è elencata su GitHub."
-   }
+   },
+   "roles": [
+    "spec",
+    "coord",
+    "dm"
+   ]
   },
   {
    "name": "Solibri opens Revit files",
@@ -6003,7 +6052,11 @@
     "what": "Ora Solibri apre direttamente i file Revit, da Revit 2017 in poi, e li controlla insieme ai modelli IFC. Prima associa i tuoi set di proprietà, altrimenti i risultati possono essere diversi da quelli sull’IFC.",
     "instead": "Riesportare in IFC prima di ogni controllo interno.",
     "basis": "Letto nelle note di versione del produttore."
-   }
+   },
+   "roles": [
+    "coord",
+    "mgr"
+   ]
   },
   {
    "name": "Family Fabricator (FamFab) 1.0",
@@ -6036,7 +6089,10 @@
     "what": "Crea una famiglia Revit da una foto con un modello AI e mostra un’anteprima prima di inserire qualcosa in Revit. La famiglia non ha materiali e le dimensioni non sono ancora collegate ai parametri. Revit 2025–2027.",
     "instead": "Modellare da zero la forma di base di un oggetto.",
     "basis": "Pubblicato da ArchSmarter, che dichiara apertamente i limiti. Va bene per una prima forma, non per una famiglia finita."
-   }
+   },
+   "roles": [
+    "spec"
+   ]
   }
  ],
  "videos": [
@@ -6756,7 +6812,8 @@
     "Ask the plumbing designer for the slope of each part, and write it down before you model.",
     "Add those values in Mechanical Settings, so you choose them from a list and do not type them.",
     "Draw from the lowest point, usually the stack, with Slope Up. The first point you click is the reference end.",
-    "Turn on Show Slope Tooltip while you draw, and check the slope before you connect the next pipe."
+    "Turn on Show Slope Tooltip while you draw, and check the slope before you connect the next pipe.",
+    "To change pipes already drawn, select the main pipe together with the fittings of its branches, and set the new slope in the Slope Editor."
    ],
    "rule": "UNI EN 12056 covers gravity drainage inside buildings. One public summary gives a recommended minimum of 1% from DN 100 and 2% for smaller pipes. We have not read the standard itself, so the designer’s value always comes first.",
    "help": [
@@ -6779,9 +6836,13 @@
     [
      "CalcoloGratis: summary of UNI EN 12056",
      "https://calcologratis.it/normative/uni-en-12056/"
+    ],
+    [
+     "Symetri: working with sloped piping",
+     "https://www.symetri.us/insights/blog/working-with-sloped-piping-in-revit-mep/"
     ]
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "it": {
     "title": "I tubi di scarico perdono la pendenza o non si collegano",
     "why": "Uno scarico funziona per gravità. Una pendenza sbagliata sposta tutti i tubi che seguono, e il tubo può finire in una trave o sotto il controsoffitto.",
@@ -6789,14 +6850,15 @@
      "Chiedi al progettista idraulico la pendenza di ogni tratto e scrivila prima di modellare.",
      "Aggiungi quei valori nelle Impostazioni meccaniche, così li scegli da un elenco e non li digiti.",
      "Disegna dal punto più basso, di solito la colonna, con la pendenza verso l’alto. Il primo punto che clicchi è l’estremità di riferimento.",
-     "Attiva la descrizione della pendenza mentre disegni e controllala prima di collegare il tubo successivo."
+     "Attiva la descrizione della pendenza mentre disegni e controllala prima di collegare il tubo successivo.",
+     "Per cambiare tubi già disegnati, seleziona il tubo principale insieme ai raccordi delle sue diramazioni e imposta la nuova pendenza nell’editor delle pendenze."
     ],
     "help": [
      "Una breve lezione ufficiale su come disegnare e modificare le pendenze.",
      "Propone un percorso attorno a travi e canali con le pendenze del progetto, uno alla volta."
     ],
     "rule": "La UNI EN 12056 riguarda gli scarichi a gravità dentro gli edifici. Un riassunto pubblico indica una pendenza minima raccomandata dell’1% da DN 100 e del 2% per i diametri inferiori. Non abbiamo letto la norma, quindi il valore del progettista viene sempre prima.",
-    "src": "7526dd797348"
+    "src": "8fbe7a2ca30a"
    }
   },
   {
@@ -6873,6 +6935,12 @@
      "text": "The most complete free set we found, with fittings. Choose Italy as the country. Geberit products only."
     },
     {
+     "name": "Wavin Italia: Revit libraries",
+     "url": "https://wavin.com/it/downloads?t=3",
+     "price": "free",
+     "text": "Drainage systems sold in Italy, such as SiTech+, AS+ and ED-Tech (PP) and welded PE. Free, with an account. The page does not state the Revit version."
+    },
+    {
      "name": "Lareter PVC pipes, UNI EN 1329",
      "url": "https://www.bimandco.com/en/bim-objects/39652-lareter-pvc-pipes-for-buildings-and-wastewater-treatment-uni-en-1329/details",
      "price": "free",
@@ -6880,7 +6948,7 @@
     }
    ],
    "sources": [],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "it": {
     "title": "Non trovo famiglie Revit affidabili per i tubi usati in Italia",
     "why": "Senza la libreria giusta inserisci i diametri a mano da un disegno, e i piccoli errori entrano nel modello e nelle quantità.",
@@ -6892,9 +6960,10 @@
     ],
     "help": [
      "Il gruppo gratuito più completo che abbiamo trovato, con i raccordi. Scegli l’Italia come paese. Solo prodotti Geberit.",
+     "Sistemi di scarico venduti in Italia, come SiTech+, AS+ ed ED-Tech (PP) e PE a saldare. Gratuito, con un account. La pagina non indica la versione di Revit.",
      "File Revit per tubi da DN 32 a DN 200, con un account gratuito. La pagina non elenca raccordi."
     ],
-    "src": "d56b0849dae4"
+    "src": "e53da11e8fbe"
    }
   },
   {
@@ -6948,7 +7017,11 @@
      "La modalità gratuita mostra i modelli IFC; i controlli di interferenza e distanza richiedono la licenza."
     ],
     "src": "4377021a806f"
-   }
+   },
+   "roles": [
+    "spec",
+    "coord"
+   ]
   },
   {
    "id": "clearance",
@@ -7043,7 +7116,10 @@
      "FamilyReviser e ParaManager modificano insieme molte famiglie e parametri."
     ],
     "src": "1c09dd9bce55"
-   }
+   },
+   "roles": [
+    "spec"
+   ]
   },
   {
    "id": "cloud",
@@ -7086,7 +7162,12 @@
      "Corsi di circa 90 minuti su gestione dei dati e coordinamento dei modelli, pensati per studenti e docenti."
     ],
     "src": "b238e52a87b5"
-   }
+   },
+   "roles": [
+    "spec",
+    "coord",
+    "cde"
+   ]
   },
   {
    "id": "lights",
@@ -7240,6 +7321,392 @@
      "Annotazione automatica e strumenti per stili, layer e modelli in Civil 3D."
     ],
     "src": "649d4b71d094"
+   }
+  },
+  {
+   "id": "views",
+   "disc": [
+    "arc",
+    "str"
+   ],
+   "title": "My drawings look different from one sheet to the next",
+   "why": "When every view is set by hand, line weights, scales and hidden categories drift apart, and each issue needs the same corrections again.",
+   "steps": [
+    "Make one view template for each kind of drawing, for example plan, section and detail.",
+    "Assign the template to the view. If you only apply it once, later changes to the template do not reach the view.",
+    "To correct something, change the template, not the single view.",
+    "Before you issue a sheet, check that every view on it has its template."
+   ],
+   "help": [
+    {
+     "tool": "Tag by Example and view title snapping",
+     "text": "Makes new tags from an example, and lines up the view titles on the sheet."
+    }
+   ],
+   "sources": [
+    [
+     "Autodesk: apply a view template to all views on a sheet",
+     "https://help.autodesk.com/cloudhelp/2022/ENU/Revit-Customize/files/GUID-43E21863-BB99-42BF-A3AE-1AC6FD043073.htm"
+    ]
+   ],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "Le mie tavole sono diverse da un foglio all’altro",
+    "why": "Se ogni vista è impostata a mano, spessori, scale e categorie nascoste diventano diversi, e a ogni consegna si ripetono le stesse correzioni.",
+    "steps": [
+     "Crea un modello di vista per ogni tipo di disegno, per esempio pianta, sezione e dettaglio.",
+     "Assegna il modello alla vista. Se lo applichi solo una volta, le modifiche successive del modello non arrivano alla vista.",
+     "Per correggere qualcosa, cambia il modello e non la singola vista.",
+     "Prima di consegnare una tavola, controlla che ogni vista abbia il suo modello."
+    ],
+    "help": [
+     "Crea nuove etichette da un esempio e allinea i titoli delle viste sulla tavola."
+    ],
+    "src": "cdafe1245276"
+   }
+  },
+  {
+   "id": "analysis",
+   "disc": [
+    "str"
+   ],
+   "title": "The engineer’s calculation model and my Revit model no longer match",
+   "why": "A section or a level changes in one model and not in the other. The drawings then show a beam that was never calculated.",
+   "steps": [
+    "Agree with the engineer which model decides the positions and which one decides the sections.",
+    "Use the same grids, levels and section names in both models.",
+    "After each exchange, compare the number of beams and columns for each section.",
+    "Write the date of the last exchange on the model, so that everybody knows how old it is."
+   ],
+   "help": [
+    {
+     "tool": "Analytical model that follows the physical model",
+     "text": "In Revit 2027 the analytical model follows changes of the physical one."
+    },
+    {
+     "tool": "Tekla Structures ↔ Revit exchange with CXL",
+     "text": "For teams that use Tekla and Revit together."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "Il modello di calcolo dell’ingegnere e il mio modello Revit non coincidono più",
+    "why": "Una sezione o un livello cambia in un modello e non nell’altro. Le tavole mostrano allora una trave che nessuno ha calcolato.",
+    "steps": [
+     "Concorda con l’ingegnere quale modello decide le posizioni e quale decide le sezioni.",
+     "Usa le stesse griglie, gli stessi livelli e gli stessi nomi delle sezioni nei due modelli.",
+     "Dopo ogni scambio confronta il numero di travi e pilastri per ogni sezione.",
+     "Scrivi sul modello la data dell’ultimo scambio, così tutti sanno quanto è vecchio."
+    ],
+    "help": [
+     "In Revit 2027 il modello analitico segue le modifiche di quello fisico.",
+     "Per i gruppi che usano insieme Tekla e Revit."
+    ],
+    "src": "59769a4a1b2a"
+   }
+  },
+  {
+   "id": "ifcdata",
+   "disc": [],
+   "roles": [
+    "spec",
+    "dm"
+   ],
+   "title": "My IFC file arrives without the data that is in the Revit model",
+   "why": "The other team opens the IFC, not your Revit file. If a parameter is not exported, it does not exist for them.",
+   "steps": [
+    "Ask which properties the receiver needs, and in which property set.",
+    "In the IFC export settings, add those parameters to a user-defined property set.",
+    "Export a few elements first, open the IFC in a viewer and read their properties.",
+    "Save the export settings and use the same ones for every delivery."
+   ],
+   "help": [
+    {
+     "tool": "IFC exporter for Revit 2027",
+     "text": "The current version of Revit’s own export, installed separately."
+    },
+    {
+     "name": "buildingSMART Validation Service",
+     "url": "https://www.buildingsmart.org/users/services/validation-service/",
+     "price": "free",
+     "text": "Checks online that the file is correct IFC. It does not check the requirements of your project."
+    }
+   ],
+   "sources": [
+    [
+     "Autodesk: user-defined property sets",
+     "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-E6B1753C-7396-4176-995B-8306C4F50EF4.htm"
+    ]
+   ],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "Il mio file IFC arriva senza i dati che sono nel modello Revit",
+    "why": "L’altro gruppo apre l’IFC, non il tuo file Revit. Se un parametro non è esportato, per loro non esiste.",
+    "steps": [
+     "Chiedi quali proprietà servono a chi riceve il file, e in quale gruppo di proprietà.",
+     "Nelle impostazioni di esportazione IFC aggiungi quei parametri a un gruppo di proprietà personalizzato.",
+     "Esporta prima pochi elementi, apri l’IFC in un visualizzatore e leggi le proprietà.",
+     "Salva le impostazioni di esportazione e usa sempre le stesse per ogni consegna."
+    ],
+    "help": [
+     "La versione attuale dell’esportazione di Revit, da installare a parte.",
+     "Controlla online che il file sia un IFC corretto. Non controlla i requisiti del tuo progetto."
+    ],
+    "src": "8ca28e278974"
+   }
+  },
+  {
+   "id": "clashback",
+   "disc": [],
+   "roles": [
+    "coord"
+   ],
+   "title": "The same clashes come back at every coordination meeting",
+   "why": "A clash that nobody owns stays open. The list grows, and the meeting reads old problems again instead of solving new ones.",
+   "steps": [
+    "Keep the same tests and run them again on the new models. New tests lose the history.",
+    "Read the status first. In Navisworks, New was found now, Active was already there, and Resolved was not found any more.",
+    "Give each group of clashes one responsible person and a date.",
+    "Approve only what the team accepts, with a comment that says why."
+   ],
+   "help": [
+    {
+     "tool": "Solibri opens Revit files",
+     "text": "Checks Revit and IFC models together with rules."
+    }
+   ],
+   "sources": [
+    [
+     "Autodesk: clash results and status",
+     "https://help.autodesk.com/cloudhelp/2027/ENU/Navisworks-Clash-Detective/files/GUID-FCC9E5E1-2717-48D2-8DBE-2055CF2DC61E.htm"
+    ]
+   ],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "Le stesse interferenze tornano a ogni riunione di coordinamento",
+    "why": "Un’interferenza senza un responsabile resta aperta. L’elenco cresce, e la riunione rilegge problemi vecchi invece di risolvere quelli nuovi.",
+    "steps": [
+     "Tieni gli stessi controlli e ripetili sui nuovi modelli. Con controlli nuovi perdi la storia.",
+     "Leggi prima lo stato. In Navisworks, New è trovata ora, Active c’era già, Resolved non è stata più trovata.",
+     "Dai a ogni gruppo di interferenze un responsabile e una data.",
+     "Approva solo ciò che il gruppo accetta, con un commento che spiega perché."
+    ],
+    "help": [
+     "Controlla insieme modelli Revit e IFC con delle regole."
+    ],
+    "src": "e74670753a2c"
+   }
+  },
+  {
+   "id": "standard",
+   "disc": [],
+   "roles": [
+    "mgr"
+   ],
+   "title": "We have a BIM standard, but every project does it differently",
+   "why": "A long document is read once. The differences come out later, when models must be joined or a colleague changes project.",
+   "steps": [
+    "Take two recent projects and write where they differ: names, views, parameters.",
+    "Put into the project template everything that the file can carry, so nobody has to remember it.",
+    "For open projects, copy the corrected settings with Transfer Project Standards. Try it on a copy first, because it can overwrite types.",
+    "Keep the written part to a few pages, with one person who answers questions and a date for the next review."
+   ],
+   "help": [
+    {
+     "name": "Transfer Project Standards in Revit",
+     "url": "https://help.autodesk.com/cloudhelp/2015/ENU/Revit-Customize/files/GUID-2A49FE80-1B07-4C95-A0FE-42CE2001F3C2.htm",
+     "price": "inc",
+     "text": "Copies view templates, materials, line weights and settings between projects. It does not copy loaded families."
+    },
+    {
+     "tool": "pyRevit 7.1",
+     "text": "Free extra commands for the whole team, inside Revit."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "Abbiamo uno standard BIM, ma ogni progetto fa in modo diverso",
+    "why": "Un documento lungo si legge una volta. Le differenze escono dopo, quando si uniscono i modelli o un collega cambia progetto.",
+    "steps": [
+     "Prendi due progetti recenti e scrivi dove sono diversi: nomi, viste, parametri.",
+     "Metti nel modello di progetto tutto ciò che il file può contenere, così nessuno deve ricordarlo.",
+     "Per i progetti aperti copia le impostazioni corrette con Trasferisci norme progetto. Prova prima su una copia, perché può sovrascrivere i tipi.",
+     "Riduci la parte scritta a poche pagine, con una persona che risponde alle domande e la data della prossima revisione."
+    ],
+    "help": [
+     "Copia modelli di vista, materiali, spessori e impostazioni tra progetti. Non copia le famiglie caricate.",
+     "Comandi gratuiti in più per tutto il gruppo, dentro Revit."
+    ],
+    "src": "e648ab8ebbb9"
+   }
+  },
+  {
+   "id": "request",
+   "disc": [],
+   "roles": [
+    "mgr"
+   ],
+   "title": "The client asks for BIM, but does not say what they need",
+   "why": "Without clear requirements you promise too much, or you deliver models that the client cannot use.",
+   "steps": [
+    "Ask what the client will do with the model: check the design, count quantities, manage the building.",
+    "For each use write four things: which information, who provides it, when, and in which format.",
+    "Send your open questions before the offer, not after the contract.",
+    "Put the answers in the information management plan and use them to check each delivery."
+   ],
+   "help": [
+    {
+     "name": "Ministry of Defence: capitolato informativo",
+     "url": "https://www.difesa.it/assets/allegati/34395/09_capitolato_informativo_firmato.pdf",
+     "price": "free",
+     "text": "A real Italian example from November 2023, in Italian. It was written before the 2024 changes to the Code."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "Il committente chiede il BIM, ma non dice che cosa gli serve",
+    "why": "Senza requisiti chiari prometti troppo, o consegni modelli che il committente non può usare.",
+    "steps": [
+     "Chiedi che cosa farà il committente con il modello: verificare il progetto, calcolare quantità, gestire l’edificio.",
+     "Per ogni uso scrivi quattro cose: quale informazione, chi la fornisce, quando e in quale formato.",
+     "Manda le domande aperte prima dell’offerta, non dopo il contratto.",
+     "Metti le risposte nel piano di gestione informativa e usale per controllare ogni consegna."
+    ],
+    "help": [
+     "Un esempio italiano reale di novembre 2023, scritto prima delle modifiche al Codice del 2024."
+    ],
+    "src": "29bb8cdb2ef7"
+   }
+  },
+  {
+   "id": "oldfile",
+   "disc": [],
+   "roles": [
+    "cde",
+    "coord"
+   ],
+   "title": "People still work from an old file",
+   "why": "One person models on last week’s drawing, and the mistake is found on site or in the next clash test.",
+   "steps": [
+    "Choose one place for valid files, and stop sending files by email.",
+    "Keep the same file name and upload the new version over it, so the history stays together.",
+    "Keep work in progress apart from the files that others may use.",
+    "Once a month, ask three colleagues which file they have open and compare it with the valid version."
+   ],
+   "help": [
+    {
+     "name": "Reviews in Forma Data Management",
+     "url": "https://help.autodesk.com/view/DOCS/ENU/?guid=BIM360D_Document_Management_About_Reviews_Reviews_FAQs_Reference_html",
+     "price": "paid",
+     "text": "Shows if the current version of a file is in review, approved or rejected."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "C’è ancora chi lavora su un file vecchio",
+    "why": "Una persona modella sul disegno della settimana scorsa, e l’errore si scopre in cantiere o al controllo successivo delle interferenze.",
+    "steps": [
+     "Scegli un solo posto per i file validi e smetti di mandare file per email.",
+     "Tieni lo stesso nome e carica la nuova versione sopra la vecchia, così la storia resta insieme.",
+     "Tieni il lavoro in corso separato dai file che gli altri possono usare.",
+     "Una volta al mese chiedi a tre colleghi quale file hanno aperto e confrontalo con la versione valida."
+    ],
+    "help": [
+     "Mostra se la versione attuale di un file è in revisione, approvata o respinta."
+    ],
+    "src": "cb6d10268dea"
+   }
+  },
+  {
+   "id": "access",
+   "disc": [],
+   "roles": [
+    "cde"
+   ],
+   "title": "I give access to one person at a time, and nobody knows who sees what",
+   "why": "Permissions given one by one are never taken away. After some months, people who left the project can still open the files.",
+   "steps": [
+    "Give permission to a role or a company, not to a single person.",
+    "Write one table: folders in the rows, roles in the columns, and what each role may do.",
+    "Try it with a test user before you invite the others.",
+    "Review the list at every project phase and remove who has left."
+   ],
+   "help": [
+    {
+     "name": "Our guide: why can’t I see the clashes?",
+     "url": "https://biviobim.com/cde-acdat/#forma",
+     "price": "free",
+     "text": "How product access and folder permission work together in Autodesk Forma."
+    }
+   ],
+   "sources": [],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "Do l’accesso a una persona alla volta, e nessuno sa chi vede che cosa",
+    "why": "I permessi dati uno per uno non vengono mai tolti. Dopo qualche mese, chi ha lasciato il progetto può ancora aprire i file.",
+    "steps": [
+     "Dai il permesso a un ruolo o a un’azienda, non a una singola persona.",
+     "Scrivi una tabella: le cartelle nelle righe, i ruoli nelle colonne e che cosa può fare ogni ruolo.",
+     "Provala con un utente di prova prima di invitare gli altri.",
+     "Rivedi l’elenco a ogni fase del progetto e togli chi non c’è più."
+    ],
+    "help": [
+     "Come funzionano insieme l’accesso al prodotto e il permesso della cartella in Autodesk Forma."
+    ],
+    "src": "27f0bd3c609f"
+   }
+  },
+  {
+   "id": "names",
+   "disc": [],
+   "roles": [
+    "dm"
+   ],
+   "title": "The same information has a different name in every model",
+   "why": "If the fire rating is written in three ways, a report counts one of them and misses the other two, and nobody sees the error.",
+   "steps": [
+    "Make one list of the data you need: name, type, unit and who fills it in.",
+    "Use shared parameters from one file, so that families, projects and schedules use the same definition.",
+    "Make a multi-category schedule to find empty or wrong values.",
+    "Correct the model, not the report. Otherwise the error comes back with the next export."
+   ],
+   "help": [
+    {
+     "tool": "DiRootsOne (free tier)",
+     "text": "ParaManager edits many parameters together, also with Excel."
+    },
+    {
+     "name": "IDS, by buildingSMART",
+     "url": "https://www.buildingsmart.org/standards/bsi-standards/information-delivery-specification-ids/",
+     "price": "free",
+     "text": "An open standard to write the required data so that software can check it in IFC models."
+    }
+   ],
+   "sources": [
+    [
+     "Autodesk: schedules with shared parameters",
+     "https://help.autodesk.com/cloudhelp/2023/ENU/Revit-Model/files/GUID-3684FC23-379B-4860-B10C-23C376AFEFF2.htm"
+    ]
+   ],
+   "checked": "2026-12-26",
+   "it": {
+    "title": "La stessa informazione ha un nome diverso in ogni modello",
+    "why": "Se la resistenza al fuoco è scritta in tre modi, un report ne conta uno e perde gli altri due, e nessuno vede l’errore.",
+    "steps": [
+     "Fai un solo elenco dei dati che servono: nome, tipo, unità e chi li compila.",
+     "Usa parametri condivisi da un solo file, così famiglie, progetti e abachi usano la stessa definizione.",
+     "Crea un abaco multicategoria per trovare i valori vuoti o sbagliati.",
+     "Correggi il modello, non il report. Altrimenti l’errore torna alla prossima esportazione."
+    ],
+    "help": [
+     "ParaManager modifica molti parametri insieme, anche con Excel.",
+     "Uno standard aperto per scrivere i dati richiesti in modo che un software li controlli nei modelli IFC."
+    ],
+    "src": "1340b6eafb79"
    }
   }
  ]

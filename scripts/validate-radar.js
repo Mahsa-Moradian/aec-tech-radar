@@ -141,6 +141,10 @@ for (const tool of data.tools || []){
   if (!Array.isArray(tool.sources) || !tool.sources.length || tool.sources.some(x => !Array.isArray(x) || !/^https:\/\//.test(x[1] || ''))) errors.push(`tool ${n}: sources must be [label, https:// URL]`);
 }
 
+const workRoles = ['spec','coord','mgr','cde','dm'], badRoles = x => x.roles !== undefined && !(Array.isArray(x.roles) && x.roles.length && x.roles.every(r => workRoles.includes(r)));
+for (const x of (data.tools || []).concat(data.problems || [])) if (badRoles(x)) errors.push(`${x.name || x.id}: roles must be a list of ${workRoles.join('/')}`);
+// every role finds at least two problems of its own work
+for (const [r, ok] of [...workRoles.map(r => [r, p => (p.roles || []).includes(r)]), ...['arc','str','mep'].map(d => [d, p => p.disc.includes(d)])]) if ((data.problems || []).filter(ok).length < 2) errors.push(`problems: fewer than two for ${r}`);
 const toolNames = new Set((data.tools || []).map(t => t.name));
 for (const p of data.problems || []){
   const n = `problem ${p.id}`, I = p.it || {}, http = u => /^https:\/\//.test(u || '');

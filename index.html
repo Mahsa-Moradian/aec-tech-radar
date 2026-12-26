@@ -710,7 +710,7 @@ main .band{padding-top:16px}
     <nav class="tabs" aria-label="Main">
       <a href="#start" data-v="start"><span class="lg">Start here</span><span class="sm">Start</span></a>
       <a href="#plan" data-v="plan"><span class="lg">My plan</span><span class="sm">Plan</span></a>
-      <a href="#new" data-v="new"><span class="lg">What's new</span><span class="sm">News</span></a>
+      <a href="#new" data-v="new"><span class="lg">At work</span><span class="sm">Work</span></a>
       <a href="#ref" data-v="ref">Reference</a>
       <a href="#about" data-v="about">About</a>
     </nav>
@@ -791,7 +791,7 @@ main .band{padding-top:16px}
         <li><b>Scores:</b> every skill is scored with the same method. <a href="#ref/method">See the method</a></li>
         <li><b>Sources:</b> facts link to their sources. Anything that could not be checked says “not verified”.</li>
         <li><b>Only Italy:</b> laws, certifications and job demand are researched for Italy only.</li>
-        <li><b>Updates:</b> the site is reviewed every two weeks. <a href="#new/week">See the latest review</a></li>
+        <li><b>Updates:</b> the site is reviewed every two weeks. <a href="#ref/week">See the latest review</a></li>
         <li><b>Saving:</b> your choices, your ticks and what you save with ☆ are saved by themselves, in this browser only. <a href="#mine">My to-do list</a> gives you a link to continue elsewhere.</li>
       </ul>
     </details>
@@ -924,36 +924,38 @@ main .band{padding-top:16px}
   </div>
 </section>
 
-<!-- WHAT'S NEW -->
+<!-- AT WORK (addresses #new/… are older than the name) -->
 <section class="view band" id="v-new" hidden>
   <div class="wrap">
-    <div class="vhead"><h2>What's new</h2><p class="profile" id="profile2"></p></div>
-    <nav class="sub" aria-label="What's new">
+    <div class="vhead"><h2>At work</h2><p class="profile" id="profile2"></p></div>
+    <nav class="sub" aria-label="At work">
       <a href="#new/problems" data-s="problems">Problems at work</a>
       <a href="#new/tools" data-s="tools">Tools and plugins</a>
       <a href="#new/italy" data-s="italy">Italy now</a>
-      <a href="#new/week" data-s="week">Latest review</a>
     </nav>
     <div class="panel" data-sub="problems">
-      <p class="muted intro">Start from the problem you meet at work: why it matters, what you can do without buying anything, and which tools can help. <b>We have not installed or tested the tools:</b> try them on a copy of your file first.</p>
-      <div class="filters" id="hfilters" role="group" aria-label="Discipline"></div>
+      <p class="muted intro">The problems of your role come first: why each one matters, what you can do without buying anything, and which tools can help. <b>We have not installed or tested the tools:</b> try them on a copy of your file first.</p>
+      <div class="filters" id="hfilters" role="group" aria-label="Role or discipline"></div>
       <div id="probList"></div>
     </div>
     <div class="panel" data-sub="tools" hidden>
-      <p class="muted intro">New tools, plugins and methods from around the world, chosen for the repetitive work they save. Choose your discipline. <b>We have not installed or tested them:</b> each card says why it is listed and where the information comes from. Try them on a copy of your file first, and on a company computer ask IT before you install anything.</p>
-      <div class="filters" id="tfilters" role="group" aria-label="Discipline"></div>
+      <p class="muted intro">New tools, plugins and methods from around the world, chosen for the repetitive work they save. Those for your role come first. <b>We have not installed or tested them:</b> each card says why it is listed and where the information comes from. Try them on a copy of your file first, and on a company computer ask IT before you install anything.</p>
+      <div class="filters" id="tfilters" role="group" aria-label="Role or discipline"></div>
       <div class="filters pf" id="pfilters" role="group" aria-label="Price"></div>
       <div id="toolList"></div>
     </div>
     <div class="panel" data-sub="italy" hidden>
       <p class="muted intro">What changed in the Italian BIM market in the last weeks: rules and tenders, job demand and events. Every item has a date and a source. Job items are <b>small samples from job searches (Indeed, and one earlier LinkedIn search of 25 ads, read with an AI assistant), not market statistics</b>. LinkedIn posts are not included.</p>
       <p class="icard" id="jobsLink"><span><b><a href="bim-jobs-italy/">What Italian BIM employers ask for</a></b><br>Software, standards and experience counted in public job adverts, updated every two weeks. A small sample, not market statistics.</span></p>
+      <details class="prob" id="itBasics"><summary><span class="pq">The basics: obligation, tenders and certified roles</span></summary>
+      <div class="facts" style="max-width:75ch">
+        <div class="fact"><strong>€2 million</strong>BIM is mandatory in public works above this estimated cost since 1 Jan 2025, for new works and for work on existing buildings. For protected heritage buildings the EU threshold applies (€5,404,000 from 1 Jan 2026). D.Lgs. 36/2023 art. 43, as amended by D.Lgs. 209/2024. <a href="https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649">Source</a></div>
+        <div class="fact"><strong>638 tenders</strong>BIM tender procedures in 2025, worth €1,496 million: 27% of engineering and architecture service tenders, up from 13.2% in 2024 (OICE 9th report). <a href="https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838">Source</a></div>
+        <div class="fact"><strong>4 certifiable roles</strong>UNI 11337-7 defines BIM Specialist, BIM Coordinator, BIM Manager and CDE Manager, certified under UNI/PdR 78:2020. Modeler and data manager are not UNI roles. A draft revision, not in force, has six roles. <a href="https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf">Source</a></div>
+      </div>
+      </details>
       <p class="small muted" id="itChecked"></p>
       <div id="italyNow"></div>
-    </div>
-    <div class="panel" data-sub="week" hidden>
-      <p class="muted intro" id="weekText"></p>
-      <div id="changes"></div>
     </div>
   </div>
 </section>
@@ -964,20 +966,13 @@ main .band{padding-top:16px}
     <h2>Reference</h2>
     <nav class="sub" aria-label="Reference">
       <a href="#ref/topics" data-s="topics">All skills</a>
-      <a href="#ref/italy" data-s="italy">Italian context</a>
       <a href="#ref/method" data-s="method">How verdicts are decided</a>
+      <a href="#ref/week" data-s="week">Latest review</a>
     </nav>
     <div class="panel" data-sub="topics">
       <p class="muted intro">Every skill, scored for your target role (<span id="refTarget"></span>). Open one to see the verified status, the next step and the sources.</p>
       <div class="filters" id="filters"></div>
       <div id="list"></div>
-    </div>
-    <div class="panel" data-sub="italy" hidden>
-      <div class="facts" style="max-width:75ch">
-        <div class="fact"><strong>€2 million</strong>BIM is mandatory in public works above this estimated cost since 1 Jan 2025, for new works and for work on existing buildings. For protected heritage buildings the EU threshold applies (€5,404,000 from 1 Jan 2026). D.Lgs. 36/2023 art. 43, as amended by D.Lgs. 209/2024. <a href="https://www.codiceappalti.it/DLGS_36_2023/Articolo_43__Metodi_e_strumenti_di_gestione_informativa_digitale_delle_costruzioni_/12649">Source</a></div>
-        <div class="fact"><strong>638 tenders</strong>BIM tender procedures in 2025, worth €1,496 million: 27% of engineering and architecture service tenders, up from 13.2% in 2024 (OICE 9th report). <a href="https://www.lavoripubblici.it/news/gare-bim-2025-report-oice-crescita-digitalizzazione-ia-37838">Source</a></div>
-        <div class="fact"><strong>4 certifiable roles</strong>UNI 11337-7 defines BIM Specialist, BIM Coordinator, BIM Manager and CDE Manager, certified under UNI/PdR 78:2020. Modeler and data manager are not UNI roles. A draft revision, not in force, has six roles. <a href="https://www.accredia.it/app/uploads/2020/03/Comunicato-Stampa-UNI-Accredia-BIM.-la-certificazione-e-la-valutazione-dei-professionisti-passa-per-la-UNI-PdR-78-03-03-2020.pdf">Source</a></div>
-      </div>
     </div>
     <div class="panel" data-sub="method" hidden>
       <div class="mwrap">
@@ -1002,6 +997,10 @@ main .band{padding-top:16px}
       </div>
       <p class="small muted" style="max-width:75ch;margin-top:16px">Download all the data: <a href="radar.json">radar.json</a>.</p>
     </div>
+    <div class="panel" data-sub="week" hidden>
+      <p class="muted intro" id="weekText"></p>
+      <div id="changes"></div>
+    </div>
   </div>
 </section>
 <!-- ABOUT -->
@@ -1024,7 +1023,7 @@ main .band{padding-top:16px}
     </div>
     </div>
     <div class="panel" data-sub="policy" hidden>
-      <div class="method"><div><h3>How sources are chosen</h3><p>For each skill I look for the most authoritative source first: the law text or the standard (ISO, UNI, buildingSMART), then accreditation and certification bodies, then public clients' documents. Vendors' own pages are used only for facts about their products. Job ads and job searches are used as small, dated samples of demand, never as market statistics. News articles are used only to point to something that a primary source confirms. Every link in a skill card is labelled with its type.</p><h3 style="margin-top:18px">How recommendations are reviewed</h3><p>The site is reviewed every two weeks. Each skill card shows the date of its source and the date it was last checked. Scores and role weights are my assessment of the evidence, following the method in <a href="#ref/method">How verdicts are decided</a>; they are not objective facts. Research is done with an AI assistant. I check facts against the linked source wherever I can; what could not be checked says "not verified". Mistakes are still possible, so please tell me if you find one.</p></div><div><h3>Corrections</h3><p>If something is wrong or out of date, please tell me through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">feedback form</a>. I check the source, fix the data and record each meaningful change to a score, a verdict or a piece of guidance, with its date and source, in <a href="#new/week">Latest review</a>.</p><h3 style="margin-top:18px">Laws, standards and certification</h3><p>This site summarises and links; it does not replace the official texts, accredited certification bodies, training providers or professional advice. Before you act on a legal or certification topic, check the current official source: rules and requirements change.</p></div></div>
+      <div class="method"><div><h3>How sources are chosen</h3><p>For each skill I look for the most authoritative source first: the law text or the standard (ISO, UNI, buildingSMART), then accreditation and certification bodies, then public clients' documents. Vendors' own pages are used only for facts about their products. Job ads and job searches are used as small, dated samples of demand, never as market statistics. News articles are used only to point to something that a primary source confirms. Every link in a skill card is labelled with its type.</p><h3 style="margin-top:18px">How recommendations are reviewed</h3><p>The site is reviewed every two weeks. Each skill card shows the date of its source and the date it was last checked. Scores and role weights are my assessment of the evidence, following the method in <a href="#ref/method">How verdicts are decided</a>; they are not objective facts. Research is done with an AI assistant. I check facts against the linked source wherever I can; what could not be checked says "not verified". Mistakes are still possible, so please tell me if you find one.</p></div><div><h3>Corrections</h3><p>If something is wrong or out of date, please tell me through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-yd_MGCUNgLLi4n1z4sXxIT5Dbux_o_kN7b2n-jPgO1uKEw/viewform" target="_blank" rel="noopener">feedback form</a>. I check the source, fix the data and record each meaningful change to a score, a verdict or a piece of guidance, with its date and source, in <a href="#ref/week">Latest review</a>.</p><h3 style="margin-top:18px">Laws, standards and certification</h3><p>This site summarises and links; it does not replace the official texts, accredited certification bodies, training providers or professional advice. Before you act on a legal or certification topic, check the current official source: rules and requirements change.</p></div></div>
     </div>
     <div class="panel" data-sub="privacy" hidden>
       <div class="method">
@@ -1094,7 +1093,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-26m"></script>
+<script src="app.js?v=2026-12-26n"></script>
 <script src="game.js?v=2026-12-25b"></script>
 </body>
 </html>
