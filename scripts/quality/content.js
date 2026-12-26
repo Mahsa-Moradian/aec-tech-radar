@@ -13,9 +13,9 @@ for(const m of app.matchAll(/tr\('((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'\)/g)
 const pi=JSON.parse(fs.readFileSync(path.join(root,'scripts/pages-it.json'),'utf8'));for(const k in pi){const x=pi[k];if(x&&x.en&&x.it)pair('pages-it.'+k,JSON.stringify(x.en),JSON.stringify(x.it))}
 // numbers of adverts written by hand
 const sites=fs.readFileSync(path.join(root,'index.html'),'utf8')+app+JSON.stringify(d.topics);for(const m of sites.matchAll(/(?:sample of|campione di|of|su) (\d\d) (?:public|annunci|ads|adverts)/g))if(![25,d.jobSample.n,jobs.n,51,52].includes(+m[1]))say('advert total',m[0]);
-// rules
+// rules (prices are checked by validate-radar.js)
 const all=JSON.stringify(d);for(const m of all.matchAll(/.{40}(?:we|I) (?:have )?(?:tested|installed|watched) .{40}/g))if(!/not/.test(m[0]))say('claims a test',m[0]);
-for(const c of d.courses){if(/€|EUR|\$|£/.test(c.cost||'')&&!/19650|11337|certificazione/i.test(c.name))say('price on a course',c.name+' '+c.cost);if(/[?&](ref|aff|affiliate|coupon|couponCode|deal_code|ranMID)=/i.test(c.url))say('affiliate or coupon link',c.url)}
+for(const c of d.courses){if(/[?&](ref|aff|affiliate|coupon|couponCode|deal_code|ranMID)=/i.test(c.url))say('affiliate or coupon link',c.url)}
 for(const t of d.tools)if(/[?&](ref|aff|affiliate|coupon)=/i.test(t.url||''))say('affiliate link',t.name);
 // things that go out of date
 const M=/(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/g;
