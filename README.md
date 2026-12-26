@@ -24,7 +24,7 @@ The newsletter sign-up is a button to a page hosted by Brevo, one per language (
 
 ## My plan and the to-do list
 
-My plan has four tabs for the chosen profile: Plan (`renderPlan`, with the full roadmap as a switch, `planSwitch`), Radar, Courses (`renderCourses`: free, paid, YouTube videos; `ctype`) and Saved plan (the save box, saved courses and skills; the to-do list `#mine` once a plan is saved). Certificates (`renderCerts`; UNI fees come from `certFees` in `radar.json`, also used by the certificate page) are under Reference, and the tools (`renderTools`, `toolGroups`; every tool needs `kind`: `plugin`, `builtin` or `app`) under At work, both for the chosen role. Old addresses still work (`OLD`). On phones `drawRadar` shows only the six steps with numbers, the other skills as small dots, and no slices.
+My plan has four tabs for the chosen profile: Plan (`renderPlan`, with the full roadmap as a switch, `planSwitch`), Radar, Courses (`renderCourses`, `ctype`, `renderVideos`: always the steps of the plan in order, 1 to 6; then the visitor can choose free, paid or YouTube; a step without that type says so in its place) and Saved plan (the save box, saved courses and skills; the to-do list `#mine` once a plan is saved). Certificates (`renderCerts`; UNI fees come from `certFees` in `radar.json`, also used by the certificate page) are under Reference, and the tools (`renderTools`, `toolGroups`; every tool needs `kind`: `plugin`, `builtin` or `app`) under At work, both for the chosen role. Old addresses still work (`OLD`). On phones `drawRadar` shows only the six steps with numbers, the other skills as small dots, and no slices.
 
 My plan (`#plan/road`, `renderPlan` in `app.js`) shows the general plan for the chosen profile: three periods, six skills, nothing to tick. “Save my plan” opens the visitor’s own page, the to-do list (`#mine`, `renderMine`): the same skills by period, one tick per skill, and learn, practise and check yourself behind “How to do it”.
 
@@ -44,7 +44,7 @@ The buttons of the beginner and consultant pages link to `#plan/road?p=mod-arc.j
 
 A returning visitor sees on My plan (or on the to-do list, once the plan is saved), and in one line on the first page, the news added since the visit before: entries of `changes`, items of `italyNow`, tools and a new job-advert count. `aecVisit` in localStorage keeps the time of the last load and short codes of the news that was on the site then; nothing is sent. Loads within 8 hours are one visit. First come the skills of the road or plan, then other skills worth learning in the role, then news for the role.
 
-Every new entry in `changes` needs `topics`: the ids of the skills it affects, or an empty list. If it changes whole plans, add `roles` (`"all"` or a list such as `["coord","mgr"]`). An entry with no skills and no roles appears only in What’s new.
+Every new entry in `changes` needs `topics`: the ids of the skills it affects, or an empty list. If it changes whole plans, add `roles` (`"all"` or a list such as `["coord","mgr"]`). An entry without skills is a note about the site itself: it appears only in the latest review, never in the visitor's news. The news is one folded line after the plan or the list; the link on the first page opens it.
 
 ## At work: problems and tools
 
