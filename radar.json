@@ -1878,6 +1878,36 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "Mid-level steps are no longer the junior ones",
+   "kind": "Correction",
+   "text": "Plans for 3 to 6 years of experience now have their own exercise, result and test in the daily work of each role, instead of the junior ones. Two first courses change at this level: IFC starts from the Autodesk Revit IFC Manual, and structural drawings from Rebar schedules and shop drawings. Some steps stay the same because they are new at this level too, or the same for everybody: Dynamo, Tekla, point clouds, UNI 11337 and the public-works law.",
+   "effect": "Exercises of mid-level plans and two first courses, no scores",
+   "topics": [
+    "qaqc",
+    "clash",
+    "ifc43",
+    "strdocs",
+    "mepparams",
+    "mepopenings",
+    "solibri",
+    "iso19650",
+    "infoplans",
+    "bimorg",
+    "cde",
+    "accadmin",
+    "ids",
+    "sql",
+    "python"
+   ],
+   "it": {
+    "src": "3b6a641af681",
+    "topic": "I passi mid non sono più quelli junior",
+    "text": "I piani per chi ha da 3 a 6 anni di esperienza hanno ora esercizio, risultato e prova propri nel lavoro quotidiano di ogni ruolo, al posto di quelli junior. A questo livello cambiano due primi corsi: per IFC si parte dal manuale IFC di Autodesk Revit, per le tavole strutturali da Rebar schedules and shop drawings. Alcuni passi restano uguali perché sono nuovi anche a questo livello, o uguali per tutti: Dynamo, Tekla, nuvole di punti, UNI 11337 e norme sui lavori pubblici.",
+    "effect": "Esercizi dei piani mid e due primi corsi, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Senior steps match senior work",
    "kind": "Correction",
    "text": "Senior plans no longer repeat the junior exercise for the skills that are the daily work of the role. The exercise, the result and the test are new for: CDE (modelers), MEP parameters and openings (MEP modelers), Solibri (coordinators), company standards (BIM managers), IDS, SQL and Python (data managers), and asset information (managers and data managers). The method and the job adverts page now explain why some skills are counted on 52 or 51 adverts instead of 53.",
@@ -3148,7 +3178,10 @@
    "it": {
     "src": "3130c6f492ef",
     "notes": "Manuale online di Autodesk sull’esportazione e l’importazione IFC in Revit, con la mappatura delle categorie in esportazione, gli IFC collegati e le proprietà definite dall’utente. Ha pagine per Revit 2025 e 2026. Riguarda solo Revit ed è materiale da leggere, non un corso."
-   }
+   },
+   "startForMid": [
+    "ifc43"
+   ]
   },
   {
    "topics": [
@@ -3790,7 +3823,10 @@
    "it": {
     "src": "e81c9ddf94ed",
     "notes": "Distinte dei ferri, pannelli prefabbricati e disegni d’officina. Seguilo dopo aver modellato qualche armatura. La pagina di formazione di Autodesk dice che i suoi corsi skill builder sono gratuiti; la pagina del corso non indica il costo. Può servire un account Autodesk gratuito. Revit non è incluso."
-   }
+   },
+   "startForMid": [
+    "strdocs"
+   ]
   },
   {
    "topics": [

@@ -138,7 +138,7 @@ Skip to the content
 # What Italian BIM employers ask for
 What 53 public BIM job adverts in Italy name, read on 24 December 2026 and counted on 25 December 2026. The most frequent: Revit (47 of 53), Navisworks (23 of 53).
 ### Read this first
-This is a small sample of adverts found with a search engine on public pages, not a complete list and not market statistics. LinkedIn and Indeed are not included. Differences between two updates are not a trend.
+This is a small sample of adverts found with a search engine on public pages, not a complete list and not market statistics. LinkedIn and Indeed are not included. Differences between two updates are not a trend. For some entries one or two adverts could not be checked, so their total is lower than 53.
 ### Software
 Adverts that name each one, out of those checked for it.
 - Revit47 of 53

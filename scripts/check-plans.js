@@ -51,6 +51,15 @@ const DAILY = {'mod-arc':['revit','qaqc','cde'], 'mod-str':['revit','qaqc','cde'
 for (const lang of ['en','it']) for (const [role, own] of Object.entries(DAILY)){ const jr = {};
   for (const goal of ['grow','next','cert','data']) for (const t of textsFor(role, 'junior', goal, 'all', lang)) jr[t.id] = t;
   for (const t of textsFor(role, 'senior', 'grow', 'all', lang)) if (own.includes(t.id) && jr[t.id] && (jr[t.id].next === t.next || jr[t.id].out === t.out)) errors.push(`${role}/senior: ${t.id} repeats the junior exercise or result (${lang})`); }
+// The mid level does not repeat the junior exercise either. SAME_MID: new also at mid level (first automation, a second program, point clouds) or the same for everybody (certification, law)
+const SAME_MID = ['dynamo','tekla','scan2bim','uni11337','art43'];
+for (const lang of ['en','it']) for (const [role, sys] of [['mod-arc','all'],['mod-str','all'],['mod-mep','all'],['spec','all'],['spec','arc'],['spec','str'],['spec','mep'],['coord','all'],['mgr','all'],['cde','all'],['dm','all']]){
+  const jr = {}, sr = {};
+  for (const goal of ['grow','next','cert','data']) for (const t of textsFor(role, 'junior', goal, sys, lang)) jr[t.id] = t;
+  for (const t of textsFor(role, 'senior', 'grow', sys, lang)) sr[t.id] = t;
+  for (const t of textsFor(role, 'mid', 'grow', sys, lang)) if (!SAME_MID.includes(t.id)){
+    if (jr[t.id] && ['next','out','test'].some(f => jr[t.id][f] === t[f])) errors.push(`${role}/${sys}/mid: ${t.id} repeats the junior exercise, result or test (${lang})`);
+    if (t.id !== 'revit' && sr[t.id] && sr[t.id].next === t.next) errors.push(`${role}/${sys}/mid: ${t.id} has the senior exercise (${lang})`); } }
 // The study hours in the method text must match the plans (39 weeks)
 { const H = {Low: 15, Medium: 43, High: 70}, page = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8');
   const h = plans.map(p => p.ids.reduce((s, id) => s + H[p.list.find(t => t.id === id).effort], 0)), lo = Math.min(...h), hi = Math.max(...h);
