@@ -172,7 +172,9 @@ for (const v of data.videos || []){
   if (typeof v.official !== 'boolean') errors.push(`video ${n}: official must be true or false`);
   if (!['EN','IT'].includes(v.lang)) errors.push(`video ${n}: lang must be EN or IT`);
   if (v.checked && !isDate(v.checked)) errors.push(`video ${n}: invalid checked date`);
-  if (v.stats != null && typeof v.stats !== 'string') errors.push(`video ${n}: stats must be text or null`);
+  if (v.stats != null && !(Array.isArray(v.stats) && v.stats.length === 2 && v.stats.every(Number.isInteger))) errors.push(`video ${n}: stats must be [views, likes] or null`);
+  if (v.published != null && !isDate(v.published)) errors.push(`video ${n}: invalid published date`);
+  if (v.teaches && !(v.it && v.it.teaches)) errors.push(`video ${n}: teaches needs its Italian text in it.teaches`);
   if (!Array.isArray(v.topics) || !v.topics.length) errors.push(`video ${n}: no topics`);
   else for (const id of v.topics) if (!ids.has(id)) errors.push(`video ${n}: unknown topic ${id}`);
 }
