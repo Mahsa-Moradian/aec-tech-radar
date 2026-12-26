@@ -20,32 +20,14 @@ const IT = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'pages-it.json'
 const CHECK = process.argv.includes('--check');
 const problems = [];
 
-// ---- same scoring as app.js ----
+// ---- roles and verdicts ----
 const ROLES = {'mod-arc':'arc','mod-str':'str','mod-mep':'mep',spec:'spec',coord:'coord',mgr:'mgr',cde:'cde',dm:'dm'};
 const ROLE_EN = {'mod-arc':'BIM modeler – Architecture','mod-str':'BIM modeler – Structure','mod-mep':'BIM modeler – MEP',spec:'BIM specialist',coord:'BIM coordinator',mgr:'BIM manager',cde:'CDE manager',dm:'BIM data manager'};
 const ROLE_IT = {...ROLE_EN, 'mod-arc':'Modellatore BIM – Architettura','mod-str':'Modellatore BIM – Strutture','mod-mep':'Modellatore BIM – Impianti (MEP)'};
-const MAT = {Standard:3, Established:3, Emerging:2, Experimental:0};
-const EFF = {Low:0, Medium:1, High:2};
-const LAW = {law:2, docs:1, none:0};
-const EVR = {Strong:2, Medium:1, Weak:0};
-const verdict = s => s >= 18 ? 'Learn now' : s >= 13 ? 'Learn later' : s >= 7 ? 'Watch' : 'Ignore';
-// the guide pages show a mid-level professional (the site also adjusts by level: see LEVEL_ADJ in app.js)
-const MID = {'Standards & methods': 1, 'Regulation': 1, 'openBIM': 1, 'BIM management': 1, 'Modelling & coordination': -2};
-const MID_ID = {revit: -3, clash: 0, mepopenings: 0};
-const midAdj = t => MID_ID[t.id] !== undefined ? MID_ID[t.id] : (MID[t.cat] || 0);
-// BIM data manager: data skills +3 and at most 2 standards or laws "Learn now" (as dataFocus in app.js)
-const DATA_SKILLS = ['qaqc','powerbi','sql','python','dynamo'];
-const STD_LAW = new Set(['iso19650','uni11337','iso7817','art43','cam']);
-// coordinators: clash detection and information documents are always "Learn now" (as forceNow in app.js for a mid-level coordinator, goal "current role")
-const FORCED = ['clash','infoplans'];
-const forceCoord = (role, arr) => role !== 'coord' ? arr : FORCED.reduce((a, id) => { const c = a.find(t => t.id === id); if (!c || c.v === 'Learn now') return a; const now = a.filter(t => t.v === 'Learn now' && !FORCED.includes(t.id)), low = now[now.length - 1]; return a.map(t => t === low ? {...t, v: 'Learn later'} : t === c ? {...t, v: 'Learn now'} : t); }, arr);
-function scored(role){
-  const key = ROLES[role], dm = key === 'dm';
-  return forceCoord(role, data.topics.filter(t => !t.only || t.only.includes(role)).map(t => { const score = 2*t.w[key] + 2*t.demand + LAW[t.legal] + MAT[t.maturity] - EFF[t.effort] + midAdj(t) + (dm && DATA_SKILLS.includes(t.id) ? 3 : 0); return {...t, score, v: verdict(score)}; })
-    .sort((a,b) => b.score - a.score || (EVR[b.evidence] || 0) - (EVR[a.evidence] || 0) || EFF[a.effort] - EFF[b.effort] || b.w[key] - a.w[key] || a.topic.localeCompare(b.topic))
-    .map((t, i, arr) => dm && t.v === 'Learn now' && STD_LAW.has(t.id) && arr.slice(0, i).filter(x => x.v === 'Learn now' && STD_LAW.has(x.id)).length >= 2 ? {...t, v: 'Learn later'} : t)
-    .map((t, i, arr) => t.v === 'Learn now' && arr.slice(0, i).filter(x => x.v === 'Learn now').length >= 5 ? {...t, v: 'Learn later'} : t));
-}
+// the guide pages show a mid-level professional with the goal "current role", with the verdicts of the real plans (app.js)
+const {planFor} = require('./plan-harness.js').load();
+const plansOf = {};
+const scored = role => plansOf[role] = plansOf[role] || (() => { const {list, ph} = planFor(role, 'mid', 'grow'), six = ph.flatMap(p => [p.m, p.s]); return six.concat(list.filter(t => !six.some(x => x.id === t.id))); })();
 const verdictFor = (role, id) => scored(role).find(t => t.id === id).v;
 
 // ---- page dates: a page's date moves only when its content changes (not on every review) ----
@@ -246,7 +228,7 @@ function rolePage(page, lang){
   const lead = esc(l.tr(`All ${list.length} skills on the radar, judged for a mid-level BIM coordinator in the Italian market. Start with the ${now.length} marked “Learn now”.`,
     `Tutte le ${list.length} competenze del radar, valutate per un BIM coordinator di livello intermedio nel mercato italiano. Parti dalle ${now.length} indicate come “Da imparare ora”.`));
   const body = `
-<div class="card"><h2>${l.tr('Skills by verdict','Competenze per giudizio')}</h2>${groups}<p class="small muted">${l.tr('Each verdict combines value for the role (counts double), job demand in Italy (counts double), legal weight, how settled the skill is, and the time to reach a working level. At most 5 skills are “Learn now”: the highest scores, plus information documents, because 5 of the 12 coordinator adverts in our sample name them (25 December 2026).','Ogni giudizio combina il valore per il ruolo (conta doppio), la domanda di lavoro in Italia (conta doppio), il peso normativo, quanto è consolidata la competenza e il tempo per un livello operativo. Al massimo 5 competenze sono “Da imparare ora”: quelle con il punteggio più alto, più i documenti informativi, perché li citano 5 dei 12 annunci per coordinator del nostro campione (25 dicembre 2026).')}</p></div>
+<div class="card"><h2>${l.tr('Skills by verdict','Competenze per giudizio')}</h2>${groups}<p class="small muted">${l.tr('“Learn now” are the first four steps of the learning path for this role, set by the author from the work of a coordinator. The other verdicts combine value for the role (counts three times), job demand in Italy, legal weight, how settled the skill is, and the time to reach a working level.','“Da imparare ora” sono i primi quattro passi del percorso di studio di questo ruolo, definito dall’autrice in base al lavoro di un coordinator. Gli altri giudizi combinano il valore per il ruolo (conta tre volte), la domanda di lavoro in Italia, il peso normativo, quanto è consolidata la competenza e il tempo per un livello operativo.')}</p></div>
 <div class="card"><h2>${l.tr('Certification in Italy','Certificazione in Italia')}</h2><p>${esc(uStatus)}</p>${certs.length ? `<ul class="src">${certs.map(c => `<li><a href="${esc(safeUrl(c.url))}" rel="noopener">${esc(c.name)}</a> <span class="small muted">· ${esc(c.provider)}${c.accreditor ? l.tr(' (accreditation body; it accredits the certification bodies and does not certify people)',' (ente di accreditamento; accredita gli enti di certificazione e non certifica le persone)') : ''}</span></li>`).join('')}</ul>` : ''}<p class="small muted">${l.tr('Rules differ between certification bodies; check the requirements with the body you choose.','Le regole cambiano da un organismo all’altro; verifica i requisiti con l’organismo che scegli.')}</p></div>
 <div class="card"><h2>${l.tr('Courses for the “Learn now” skills','Corsi per le competenze “Da imparare ora”')}</h2><p class="small muted">${l.tr('Cost and language as shown on the official page on the date checked; prices can change.','Costo e lingua come indicati dalla pagina ufficiale alla data del controllo; i prezzi possono cambiare.')}</p>${courseList(now.map(t => t.id), l)}</div>`;
   const key = JSON.stringify([groups, uStatus, certs.map(c => c.url), courseList(now.map(t => t.id), l)]);

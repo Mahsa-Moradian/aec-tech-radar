@@ -1,12 +1,12 @@
-// Runs the real code of app.js without a browser. Used by check-plans.js and sensitivity.js.
-// load(change): "change" can edit the code before it runs (for tests with other weights).
+// Runs the real code of app.js without a browser. Used by check-plans.js and build-pages.js.
+
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'radar.json'), 'utf8'));
 const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
-function load(change){
-const code = change ? change(source) : source;
+function load(){
+const code = source;
 
 // a minimal page: app.js only needs the three selects to build a plan
 const val = {'#role': 'spec', '#level': 'mid', '#goal': 'grow'};

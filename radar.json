@@ -1731,6 +1731,148 @@
     "src": "1e487a67fe8d",
     "status": "Il software di Trimble per modelli, disegni e report dettagliati di acciaio e calcestruzzo. Lo citano 6 annunci BIM italiani pubblici su 53 nel campione del sito (dic 2026), e 5 dei 6 annunci letti per ruoli strutturali, spesso come titolo preferenziale o in alternativa a Revit. Sei annunci sono pochissimi. La versione 2026 migliora l’esportazione IFC, compreso IFC4.3."
    }
+  },
+  {
+   "id": "arcfam",
+   "topic": "Architectural families in Revit (doors, windows, facades)",
+   "cat": "Modelling & coordination",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "The Milan studio ACPV Architects asks its BIM technician to create and maintain complex parametric Revit families, and requires advanced knowledge of the Family Editor (page read 25 Dec 2026). One advert is only an example. This skill was not counted in the site's job-ad sample; its place in the plan is the author's judgement.",
+   "next": "Make one door family: width and height as parameters, frame and panel materials, and the correct symbol in plan. Then make a window in the same way.",
+   "nextIt": "Crea una famiglia di porta: larghezza e altezza come parametri, materiali di telaio e anta, e il simbolo corretto in pianta. Poi crea una finestra nello stesso modo.",
+   "sources": [
+    [
+     "ACPV Architects: BIM Technician job ad (read 25 Dec 2026)",
+     "https://acpvarchitects.com/join-acpv/",
+     "listings"
+    ],
+    [
+     "Udemy: Revit Families, from beginner to pro (contents)",
+     "https://www.udemy.com/course/revit-families-from-beginner-to-pro/",
+     "training"
+    ]
+   ],
+   "sourceDate": "2026-12-25",
+   "reviewed": "2026-12-25",
+   "w": {
+    "arc": 5,
+    "str": 1,
+    "mep": 1,
+    "spec": 4,
+    "coord": 2,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-arc"
+   ],
+   "demandBasis": "unmeasured",
+   "legal": "none",
+   "needs": [
+    "revit"
+   ],
+   "it": {
+    "src": "867fab0a642e",
+    "status": "Lo studio milanese ACPV Architects chiede al suo BIM Technician di creare e mantenere famiglie parametriche complesse in Revit, con conoscenza avanzata dell’editor di famiglie (pagina letta il 25 dic 2026). Un annuncio è solo un esempio. Questa competenza non è stata contata nel campione di annunci del sito; il suo posto nel piano è una valutazione dell’autrice."
+   }
+  },
+  {
+   "id": "arcdocs",
+   "topic": "Architectural drawings and schedules from the model",
+   "cat": "Modelling & coordination",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Low",
+   "evidence": "Medium",
+   "status": "BibLus lists producing plans and elevations from the 3D model among the tasks of a BIM modeler (updated 26 Nov 2026), and Autodesk's course on BIM for architectural design includes construction documentation. This skill was not counted in the site's job-ad sample; its place in the plan is the author's judgement.",
+   "next": "From your own model make three sheets: a dimensioned plan, a section and one detail. Add a door and a window schedule, then change the model and check that every sheet is still right.",
+   "nextIt": "Dal tuo modello crea tre tavole: una pianta quotata, una sezione e un dettaglio. Aggiungi un abaco delle porte e uno delle finestre, poi cambia il modello e controlla che ogni tavola sia ancora corretta.",
+   "sources": [
+    [
+     "BibLus: what a BIM modeler does (updated 26 Nov 2026)",
+     "https://biblus.acca.it/bim-modeler/"
+    ],
+    [
+     "Autodesk Learning: Introduction to BIM for architectural design",
+     "https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-architectural-design",
+     "training"
+    ]
+   ],
+   "sourceDate": "2026-11-26",
+   "reviewed": "2026-12-25",
+   "w": {
+    "arc": 5,
+    "str": 1,
+    "mep": 1,
+    "spec": 4,
+    "coord": 2,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-arc"
+   ],
+   "demandBasis": "unmeasured",
+   "legal": "none",
+   "needs": [
+    "revit"
+   ],
+   "it": {
+    "src": "60ff14461ebd",
+    "status": "BibLus inserisce tra i compiti di un BIM modeler la produzione di piante e prospetti dal modello 3D (aggiornato il 26 nov 2026), e il corso Autodesk sul BIM per la progettazione architettonica comprende la documentazione di costruzione. Questa competenza non è stata contata nel campione di annunci del sito; il suo posto nel piano è una valutazione dell’autrice."
+   }
+  },
+  {
+   "id": "strdocs",
+   "topic": "Reinforcement and structural drawings in Revit",
+   "cat": "Modelling & coordination",
+   "demand": 2,
+   "maturity": "Established",
+   "effort": "Medium",
+   "evidence": "Medium",
+   "status": "BibLus describes the structural drawings: formwork plans with beams, columns, slabs and walls, and reinforcement drawings with bar diameters, numbers, lengths and shapes; it says that plans, sections and schedules can come from the model, and that the designer still has to check them (updated 2 Dec 2026). Politecnica asks its structural BIM modeler to produce models and drawings. This skill was not counted in the site's job-ad sample; its place in the plan is the author's judgement.",
+   "next": "Take one column and one beam from an engineer's drawing: model the bars and the cover, then make a formwork plan, a reinforcement sheet and a bar list. You model the design; the engineer decides it.",
+   "nextIt": "Prendi un pilastro e una trave dal disegno di uno strutturista: modella ferri e copriferro, poi crea una carpenteria, una tavola di armatura e una distinta dei ferri. Tu modelli il progetto; lo decide lo strutturista.",
+   "sources": [
+    [
+     "BibLus: structural drawings and how to coordinate them with BIM (updated 2 Dec 2026)",
+     "https://biblus.acca.it/disegni-strutturali-cosa-sono-come-leggerli-e-coordinarli-con-il-bim/"
+    ],
+    [
+     "Politecnica: BIM Modeler, structures (job ad)",
+     "https://www.politecnica.it/en/work-with-us/modellatore-bim-strutture/",
+     "listings"
+    ]
+   ],
+   "sourceDate": "2026-12-02",
+   "reviewed": "2026-12-25",
+   "w": {
+    "arc": 1,
+    "str": 5,
+    "mep": 1,
+    "spec": 4,
+    "coord": 2,
+    "mgr": 1,
+    "cde": 1,
+    "dm": 1
+   },
+   "only": [
+    "mod-str"
+   ],
+   "demandBasis": "unmeasured",
+   "legal": "none",
+   "needs": [
+    "revit"
+   ],
+   "it": {
+    "src": "942fb0762ece",
+    "status": "BibLus descrive i disegni strutturali: carpenterie con travi, pilastri, solai e setti, e tavole di armatura con diametro, numero, lunghezza e sagoma dei ferri; spiega che piante, sezioni e abachi possono uscire dal modello e che il progettista deve comunque controllarli (aggiornato il 2 dic 2026). Politecnica chiede al suo BIM Modeler strutturale di produrre modelli ed elaborati. Questa competenza non è stata contata nel campione di annunci del sito; il suo posto nel piano è una valutazione dell’autrice."
+   }
   }
  ],
  "changes": [
@@ -1751,6 +1893,31 @@
     "text": "Novità ora parte da 11 problemi che si incontrano mentre si modella, come pendenze dei tubi, interferenze, spazi liberi e famiglie: perché contano, cosa fare senza comprare niente e cosa può aiutare. Gli strumenti hanno elenchi separati per meccanico, idrico-sanitario ed elettrico, un filtro per gratuiti e a pagamento e 24 nuove voci da tutto il mondo.",
     "effect": "Nuova pagina ed elenco degli strumenti, nessun punteggio",
     "src": "6263a7bbca8b"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "topic": "Plans follow the work of the role",
+   "kind": "Correction",
+   "text": "Every plan now follows one path of learning for its role, level and goal: first the core work of the role, then checking and exchanging it, then the work with others or the next role. Job adverts no longer choose or order the skills. Architectural and structural modelers have their own Revit exercises and three new skills: architectural families, architectural drawings and schedules, and reinforcement and structural drawings. AutoCAD is now a side skill. In the score, value for the role counts three times and job demand once.",
+   "effect": "All plans and scores",
+   "roles": "all",
+   "topics": [
+    "arcfam",
+    "arcdocs",
+    "strdocs",
+    "revit",
+    "autocad"
+   ],
+   "source": [
+    "Bivio BIM method",
+    "https://biviobim.com/#ref/method"
+   ],
+   "it": {
+    "src": "8c55da82bb37",
+    "topic": "I piani seguono il lavoro del ruolo",
+    "text": "Ogni piano ora segue un percorso di studio per il suo ruolo, livello e obiettivo: prima il lavoro di base del ruolo, poi controllarlo e scambiarlo, poi il lavoro con gli altri o il ruolo successivo. Gli annunci di lavoro non scelgono e non ordinano più le competenze. I modellatori di architettura e di strutture hanno esercizi Revit propri e tre nuove competenze: famiglie architettoniche, tavole e abachi architettonici, armature e tavole strutturali. AutoCAD ora è una competenza secondaria. Nel punteggio il valore per il ruolo conta tre volte e la domanda di lavoro una.",
+    "effect": "Tutti i piani e i punteggi"
    }
   },
   {
@@ -3197,6 +3364,157 @@
    "topics": [
     "revit"
    ],
+   "name": "Introduction to BIM for architectural design",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-architectural-design",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Architectural components, project set-up, construction documentation, phases and design options, and work with the other disciplines, in Revit and Autodesk Forma. Practice files in metric and imperial units. If Revit is completely new to you, watch “Learn Revit in 90 minutes” first. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Associate",
+   "length": "about 7 h",
+   "softwareCo": "vendor",
+   "for": "junior",
+   "only": [
+    "mod-arc"
+   ],
+   "startFor": [
+    "revit"
+   ]
+  },
+  {
+   "topics": [
+    "revit",
+    "strdocs"
+   ],
+   "name": "Introduction to BIM for structural design and engineering",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/introduction-to-bim-for-structural-design-and-engineering",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Starts from an architectural model: foundations, structural steel, floors and slabs, reinforcement, views, sections and schedules, in Revit, with parts in Civil 3D and Autodesk Forma. Practice files in metric and imperial units. If Revit is completely new to you, watch “Learn Revit in 90 minutes” first. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Associate",
+   "length": "about 7 h 30 m",
+   "softwareCo": "vendor",
+   "for": "junior",
+   "only": [
+    "mod-str"
+   ],
+   "startFor": [
+    "revit"
+   ]
+  },
+  {
+   "topics": [
+    "arcdocs"
+   ],
+   "name": "Foundations of Revit",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/foundations-of-revit",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Views, elevations, dimensions, tags, sheets and the fields of a schedule: the basics of a drawing set. It does not cover construction details. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Foundational",
+   "length": "short lessons, 2 to 8 min each",
+   "softwareCo": "vendor",
+   "startFor": [
+    "arcdocs"
+   ]
+  },
+  {
+   "topics": [
+    "strdocs"
+   ],
+   "name": "Add reinforcement to concrete columns",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/module/adding-reinforcement-to-concrete-columns",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Rebar shapes, a rebar cage in a column and the view settings that show it. You need to know basic Revit. The same series has lessons on footings and on reinforcement cover. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Professional",
+   "length": "15 min",
+   "softwareCo": "vendor",
+   "startFor": [
+    "strdocs"
+   ]
+  },
+  {
+   "topics": [
+    "strdocs"
+   ],
+   "name": "Rebar schedules and shop drawings in Revit",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/module/rebar-schedules-and-shop-drawings-in-revit",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Rebar schedules, precast panels and shop drawings. Do it after you have modelled some reinforcement. Autodesk's learning page says its skill-builder courses are free; the page itself does not state the cost. You may need a free Autodesk account. Revit is not included.",
+   "checked": "2026-12-25",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Professional",
+   "length": "20 min",
+   "softwareCo": "vendor",
+   "notFirst": true
+  },
+  {
+   "topics": [
+    "arcfam"
+   ],
+   "name": "Revit Families - From Beginner to Pro",
+   "provider": "Udemy (Mark Thompson)",
+   "url": "https://www.udemy.com/course/revit-families-from-beginner-to-pro/",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "72 lessons, updated Nov 2024, made with Revit 2024. It includes a door and a window. You need to know basic Revit.",
+   "checked": "2026-12-25",
+   "rating": 4.8,
+   "ratingCount": 1618,
+   "kind": "course",
+   "length": "11 h 13 m",
+   "startFor": [
+    "arcfam"
+   ]
+  },
+  {
+   "topics": [
+    "revit",
+    "strdocs"
+   ],
+   "name": "Revit Structure 2025 from Zero to Hero",
+   "provider": "Udemy (Munir Hamad)",
+   "url": "https://www.udemy.com/course/revit-structure-2025-from-zero-to-hero",
+   "cost": "Paid (price not shown on the page checked)",
+   "lang": "EN",
+   "notes": "63 lessons, updated June 2024: concrete and steel buildings, sheets, schedules, steel connections and concrete rebar with a rebar schedule. It asks for some knowledge of structural design.",
+   "checked": "2026-12-25",
+   "rating": 4.5,
+   "ratingCount": 209,
+   "kind": "course",
+   "length": "13 h 7 m",
+   "only": [
+    "mod-str"
+   ]
+  },
+  {
+   "topics": [
+    "revit"
+   ],
    "name": "Learn Revit in 90 minutes",
    "provider": "Autodesk Learning",
    "url": "https://www.autodesk.com/learn/ondemand/course/learn-revit-in-90-minutes",
@@ -3214,7 +3532,8 @@
   },
   {
    "topics": [
-    "revit"
+    "revit",
+    "arcfam"
    ],
    "name": "Build any Revit Family: Content creation for all skill levels",
    "provider": "Udemy (Chris Senior)",
