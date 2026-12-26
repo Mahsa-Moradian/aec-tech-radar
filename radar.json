@@ -1877,6 +1877,21 @@
  ],
  "changes": [
   {
+   "date": "2026-12-26",
+   "topic": "Exercises by discipline and role",
+   "kind": "Correction",
+   "text": "Skills that several roles share now have their own exercise, result and test for each discipline: an architectural, a structural and a MEP modeler check, exchange and coordinate their own kind of model. Coordinators, BIM managers, CDE managers and data managers also have exercises about their own work. BIM specialists can choose their discipline, and their plan takes in its skills.",
+   "effect": "Exercises of most plans; new choice for BIM specialists; some data and certification plans",
+   "topics": [],
+   "roles": "all",
+   "it": {
+    "topic": "Esercizi per disciplina e per ruolo",
+    "text": "Le competenze comuni a più ruoli hanno ora un esercizio, un risultato e una prova per ogni disciplina: chi modella architettura, strutture o impianti controlla, scambia e coordina il proprio tipo di modello. Anche coordinator, BIM manager, CDE manager e data manager hanno esercizi sul loro lavoro. I BIM specialist possono scegliere la disciplina e il piano ne prende anche le competenze.",
+    "effect": "Esercizi di quasi tutti i piani; nuova scelta per i BIM specialist; alcuni piani dati e certificazione",
+    "src": "c1c345b3b783"
+   }
+  },
+  {
    "date": "2026-12-25",
    "topic": "Problems at work, and tools by discipline",
    "kind": "New",
