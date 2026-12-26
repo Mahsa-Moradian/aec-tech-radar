@@ -100,10 +100,14 @@ function courseList(ids, l){
 const CSS = `:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0c3141);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#3d5a66,#9fbcc8);--line:light-dark(#b9dbe7,#1d4a5c);--accent:light-dark(#c0104f,#ff6b9f);--a2:light-dark(#ffe0ec,#4a1530);--now:light-dark(#d8125f,#ff4f8f);--later:light-dark(#0a6f8f,#4fc3e8);--watch:light-dark(#5f727a,#8aa3ad);--ignore:light-dark(#b8c6cc,#3d5966);--on:light-dark(#ffffff,#06222e)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:var(--accent)}h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.15}
-.top{border-bottom:1px solid var(--line)}.top .in,.wrap{max-width:900px;margin:0 auto;padding:12px 16px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}[id]{scroll-margin-top:70px}.top .in,.wrap{max-width:900px;margin:0 auto;padding:12px 16px}
 .top .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.brand img{width:28px;height:28px;border-radius:6px}.lang{font-size:14px;font-weight:600}
+.brand img{width:28px;height:28px;border-radius:6px}.lang{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:40px}
+.tabs{display:flex;gap:2px}.tabs a{display:flex;align-items:center;min-height:40px;padding:0 11px;border-radius:20px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}.tabs a[aria-current]{background:var(--ink);color:var(--bg)}.tabs a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.tabs .sm{display:none}
+.backto{margin:6px 0 -14px}.backto a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}.backto a:hover{text-decoration:underline}
+@media(max-width:860px){.top{top:-46px}.top .in{gap:0 12px;padding-block:6px}.tabs{order:3;width:100%;justify-content:space-between}.tabs .lg{display:none}.tabs .sm{display:inline}}
+@media(max-width:380px){.tabs a{padding:0 7px;font-size:13px}}
 h1{font-size:clamp(28px,5vw,40px);margin:28px 0 10px}.lead{font-size:18px;color:var(--soft);margin:0 0 20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0}
 .card h2{font-size:20px;margin:0 0 8px}.card p{margin:6px 0}
@@ -119,6 +123,13 @@ ul.courses .m{display:block;font-size:14px;color:var(--soft)}
 .cta{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;margin:6px 0}
 .guides{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
 footer{border-top:1px solid var(--line);margin-top:28px}footer .wrap{font-size:14px;color:var(--soft)}`;
+
+// the menu of the site on every guide, and a link to the place the guide belongs to: it also works for visitors who arrive from a search or from LinkedIn
+const placeOf = page => page.key === 'jobs' ? {tab: 'new', to: 'new/italy', name: l => l.tr('At work: Italy now','Al lavoro: Italia adesso')}
+  : page.type === 'beginner' ? {tab: 'start', to: 'start', name: l => l.tr('Start here','Inizia qui')}
+  : {tab: 'ref', to: 'ref/guides', name: l => l.tr('All guides','Tutte le guide')};
+const menu = (l, home, page) => `<nav class="tabs" aria-label="${l.tr('Main','Principale')}">${[['start',['Start here','Start'],['Inizia qui','Inizio']],['plan',['My plan','Plan'],['Il mio piano','Piano']],['new',['At work','Work'],['Al lavoro','Lavoro']],['ref',['Reference','Reference'],['Approfondimenti','Dettagli']],['about',['About','About'],['Chi sono','Chi sono']]]
+  .map(([k, en, it]) => { const [lg, sm] = l.it ? it : en; return `<a href="${home}#${k}"${placeOf(page).tab === k ? ' aria-current="true"' : ''}><span class="lg">${lg}</span><span class="sm">${sm}</span></a>`; }).join('')}</nav>`;
 
 function shell({lang, page, title, desc, h1, lead, body, modified, planCard = true}){
   const l = L(lang);
@@ -160,8 +171,9 @@ function shell({lang, page, title, desc, h1, lead, body, modified, planCard = tr
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="${home}"><img src="${up}icon.svg" alt="" width="28" height="28">Bivio BIM</a><a class="lang" href="${otherUrl}" hreflang="${other}" lang="${other}">${lang === 'it' ? 'English' : 'Italiano'}</a></div></header>
+<header class="top"><div class="in"><a class="brand" href="${home}"><img src="${up}icon.svg" alt="" width="28" height="28">Bivio BIM</a>${menu(l, home, page)}<a class="lang" href="${otherUrl}" hreflang="${other}" lang="${other}">${lang === 'it' ? 'English' : 'Italiano'}</a></div></header>
 <main class="wrap">
+<p class="backto"><a href="${home}#${placeOf(page).to}">‹ ${esc(placeOf(page).name(l))}</a></p>
 <h1>${esc(h1)}</h1>
 <p class="lead">${lead}</p>
 ${body}

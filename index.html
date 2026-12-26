@@ -133,6 +133,8 @@ footer{font-size:14px}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
 
 /* tabs */
+.backto{max-width:calc(1240px + 10vw);margin:0 auto;padding:12px max(5vw,16px) 0}.backto a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}.backto a:hover{text-decoration:underline}
+#refGuides ul{list-style:none;margin:0;padding:0}#refGuides a{display:flex;align-items:center;min-height:44px;font-weight:600}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
 .tagline{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:600;color:var(--accent);margin:-6px 0 10px}
@@ -719,6 +721,7 @@ main .band{padding-top:16px}
 </header>
 
 <main>
+<p class="backto" id="backTo" hidden></p>
 <!-- START HERE -->
 <section class="view band" id="v-start">
   <div class="wrap">
@@ -966,6 +969,7 @@ main .band{padding-top:16px}
     <h2>Reference</h2>
     <nav class="sub" aria-label="Reference">
       <a href="#ref/topics" data-s="topics">All skills</a>
+      <a href="#ref/guides" data-s="guides">Guides</a>
       <a href="#ref/method" data-s="method">How verdicts are decided</a>
       <a href="#ref/week" data-s="week">Latest review</a>
     </nav>
@@ -973,6 +977,10 @@ main .band{padding-top:16px}
       <p class="muted intro">Every skill, scored for your target role (<span id="refTarget"></span>). Open one to see the verified status, the next step and the sources.</p>
       <div class="filters" id="filters"></div>
       <div id="list"></div>
+    </div>
+    <div class="panel" data-sub="guides" hidden>
+      <p class="muted intro">One page for each question, with its sources.</p>
+      <div id="refGuides"></div>
     </div>
     <div class="panel" data-sub="method" hidden>
       <div class="mwrap">
@@ -1094,7 +1102,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="app.js?v=2026-12-26p"></script>
+<script src="app.js?v=2026-12-26q"></script>
 <script src="game.js?v=2026-12-25b"></script>
 </body>
 </html>
