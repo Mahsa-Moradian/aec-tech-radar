@@ -1878,6 +1878,32 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "Better videos and five new courses",
+   "topics": [
+    "revit",
+    "arcfam",
+    "clash",
+    "iso19650",
+    "autocad",
+    "sql",
+    "python",
+    "accadmin",
+    "cde",
+    "scan2bim",
+    "powerbi"
+   ],
+   "kind": "New courses",
+   "text": "Added 8 videos and 5 courses. Each video now shows its length, its year and what it teaches. New free courses: Python by Harvard and SQL by Microsoft Learn. The scan-to-BIM step now has a course that also teaches the modelling in Revit, in Italian, and Power BI has one that starts from Revit data.",
+   "effect": "Courses",
+   "it": {
+    "src": "b4b04e149228",
+    "topic": "Video migliori e cinque nuovi corsi",
+    "text": "Aggiunti 8 video e 5 corsi. Ogni video ora indica la durata, l’anno e che cosa insegna. Nuovi corsi gratuiti: Python di Harvard e SQL di Microsoft Learn. Il passo scan-to-BIM ora ha un corso in italiano che insegna anche la modellazione in Revit, e Power BI ne ha uno che parte dai dati di Revit.",
+    "effect": "Corsi"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "A simpler My plan",
    "kind": "New",
    "text": "My plan now has four parts: your plan, the courses in the order of the steps (you can then choose free, paid or YouTube), the radar and your saved plan. The full roadmap is inside the plan. The certificates are now under Reference and the tools under At work, both still chosen for your role.",
@@ -3177,7 +3203,10 @@
     "url": "https://www.udemy.com/course/python-revit-custom-tools/",
     "checked": "2026-12-21"
    },
-   "kind": "course"
+   "kind": "course",
+   "startForSenior": [
+    "python"
+   ]
   },
   {
    "topics": [
@@ -4533,6 +4562,94 @@
    "kind": "guide",
    "softwareCo": "vendor",
    "length": "4 min"
+  },
+  {
+   "topics": [
+    "python"
+   ],
+   "name": "CS50’s Introduction to Programming with Python",
+   "provider": "Harvard University",
+   "url": "https://cs50.harvard.edu/python/",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "10 weeks, 3 to 9 h a week, self-paced, with exercises every week and a final project. Made for people who have never programmed. For BIM work, start with weeks 0 to 4 (functions, conditions, loops, exceptions, libraries) and week 6 (files). General Python: it does not cover Revit or IFC. The optional verified certificate on edX is paid.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Beginner",
+   "length": "10 weeks",
+   "startFor": [
+    "python"
+   ]
+  },
+  {
+   "topics": [
+    "sql"
+   ],
+   "name": "Query and modify data with Transact-SQL (learning path)",
+   "provider": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "6 modules, beginner, self-paced: filtering and sorting, joining tables, subqueries, grouping, and changing data. Updated Dec 2026. The page is also available in Italian. It teaches Microsoft’s version of SQL, with general examples, not BIM. Length not stated.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "level": "Beginner",
+   "costSource": "https://learn.microsoft.com/en-us/training/support/faq",
+   "softwareCo": "vendor"
+  },
+  {
+   "topics": [
+    "accadmin",
+    "cde"
+   ],
+   "name": "Learn Forma Data Management in 90 minutes",
+   "provider": "Autodesk Learning",
+   "url": "https://www.autodesk.com/learn/ondemand/course/learn-forma-data-management-in-90-minutes",
+   "cost": "_",
+   "lang": "EN",
+   "notes": "1 h 30 m of video, plus exercises, quizzes and a final project. Folder structure, permissions, versions, issues, reviews, transmittals and status reports. A completion certificate after a final test (75% to pass). It teaches the software, not the ISO 19650 rules. Cost not stated; to practise you need access to the software.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "1 h 30 m",
+   "softwareCo": "vendor"
+  },
+  {
+   "topics": [
+    "scan2bim"
+   ],
+   "name": "Corso Scan to BIM Completo – Gestione Nuvole di Punti su Revit",
+   "provider": "GoPillar Academy",
+   "url": "https://www.gopillaracademy.com/it/product/corso-scan-to-bim/",
+   "cost": "Paid",
+   "lang": "IT",
+   "notes": "19 h, 46 lessons in 3 parts with a test after each: ReCap, CloudCompare, then modelling in Revit from the survey (walls, floors, roofs, vaults, terrain). The page does not state the Revit version, the date of the last update or any reviews: ask for the free trial lesson before buying.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "19 h"
+  },
+  {
+   "topics": [
+    "powerbi"
+   ],
+   "name": "Power BI and BIM: Analysis and Visualization",
+   "provider": "LinkedIn Learning (Brian Myers)",
+   "url": "https://www.lynda.com/Power-BI-tutorials/Power-BI-BIM-Analysis-Visualization/2849199-2.html",
+   "cost": "Paid",
+   "lang": "EN",
+   "notes": "2 h 29 m, intermediate. From Revit schedules to Excel and then to Power BI charts, filters and floor plans, with exercise files. Released 2 Nov 2020: Power BI looks different today, but the steps from Revit are the same idea. Link to the Lynda.com page, now part of LinkedIn Learning.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "notFirst": true
   }
  ],
  "tools": [
@@ -6425,6 +6542,166 @@
    ],
    "checked": "2026-10-27",
    "stats": null
+  },
+  {
+   "id": "pQLrIcVxTy4",
+   "title": "The Complete Revit Course for Architectural Design",
+   "channel": "Archgyan Academy",
+   "official": false,
+   "lang": "EN",
+   "topics": [
+    "revit",
+    "arcfam"
+   ],
+   "checked": "2026-12-26",
+   "stats": [
+    99533,
+    2653
+   ],
+   "length": "5 h 45 m",
+   "published": "2025-06-16",
+   "teaches": "A building in Revit from a DWG file, with the drawing files to follow along: levels and grids, walls, floors, stairs, curtain walls, roof parapets, and your own door and window families.",
+   "it": {
+    "teaches": "Un edificio in Revit a partire da un DWG, con i file per esercitarsi: livelli e griglie, muri, solai, scale, facciate continue, parapetti e famiglie di porte e finestre create da zero."
+   }
+  },
+  {
+   "id": "EywRwwE4HoQ",
+   "title": "Primo progetto in Revit - corso completo | adp workshop ✏️📐",
+   "channel": "adp workshop",
+   "official": false,
+   "lang": "IT",
+   "topics": [
+    "revit"
+   ],
+   "checked": "2026-12-26",
+   "stats": [
+    75519,
+    1335
+   ],
+   "length": "58 min",
+   "published": "2020-09-16",
+   "teaches": "A small house in Revit from a CAD plan: walls, doors, floors, stairs, roof, windows, railings and rooms. Made in 2020: some menus look different today. The practice file is for the author’s supporters.",
+   "it": {
+    "teaches": "Una piccola casa in Revit a partire da una pianta CAD: muri, porte, pavimenti, scala, copertura, infissi, ringhiere e locali. È del 2020: alcuni menu oggi sono diversi. Il file per esercitarsi è riservato ai sostenitori dell’autore."
+   }
+  },
+  {
+   "id": "2xcZ10rnW94",
+   "title": "Navisworks Clash Detection: Step-by-Step BIM Coordination Workflow",
+   "channel": "Bonro",
+   "official": false,
+   "lang": "EN",
+   "topics": [
+    "clash"
+   ],
+   "checked": "2026-12-26",
+   "stats": [
+    6745,
+    98
+   ],
+   "length": "1 h 15 m",
+   "published": "2025-07-24",
+   "teaches": "The full clash detection work in Navisworks: preparing the models, test types and clearances, selection sets, rules, and following each clash from new to resolved.",
+   "it": {
+    "teaches": "Tutto il lavoro di clash detection in Navisworks: preparazione dei modelli, tipi di test e distanze minime, set di selezione, regole e gestione di ogni interferenza da nuova a risolta."
+   }
+  },
+  {
+   "id": "lS96t1r0HDI",
+   "title": "Clash Detection with Navisworks 2026 | Real Project Workflows",
+   "channel": "Bonro",
+   "official": false,
+   "lang": "EN",
+   "topics": [
+    "clash"
+   ],
+   "checked": "2026-12-26",
+   "stats": [
+    7957,
+    126
+   ],
+   "length": "15 min",
+   "published": "2025-10-24",
+   "teaches": "The short version, in Navisworks 2026: a clash matrix with priorities, selection sets, results with status and comments, and the report for the team.",
+   "it": {
+    "teaches": "La versione breve, in Navisworks 2026: matrice delle interferenze con le priorità, set di selezione, risultati con stato e commenti e il report per il team."
+   }
+  },
+  {
+   "id": "9uElHB2lJDI",
+   "title": "ISO 19650 explained - with example OIR, EIR, BEP (and more) templates [EPISODE 1 of 6]",
+   "channel": "Plannerly - The BIM Management Platform",
+   "official": false,
+   "lang": "EN",
+   "topics": [
+    "iso19650"
+   ],
+   "checked": "2026-12-26",
+   "stats": [
+    40352,
+    463
+   ],
+   "length": "21 min",
+   "published": "2020-12-13",
+   "teaches": "The ISO 19650 process from tender to mobilisation, with example documents (OIR, EIR, BEP, MIDP). The channel belongs to a software company and shows the examples in its own platform.",
+   "it": {
+    "teaches": "Il processo ISO 19650 dalla gara alla mobilitazione, con documenti di esempio (OIR, EIR, BEP, MIDP). Il canale è di una software house, che mostra gli esempi nella propria piattaforma."
+   }
+  },
+  {
+   "id": "VtLXKU1PpRU",
+   "title": "AutoCAD for Beginners - Full University Course",
+   "channel": "freeCodeCamp.org",
+   "official": false,
+   "lang": "EN",
+   "topics": [
+    "autocad"
+   ],
+   "checked": "2026-12-26",
+   "stats": null,
+   "length": "6 h",
+   "published": "2022-01-24",
+   "teaches": "A university lecturer and architect teaches 2D architectural drawing from zero on a small cabin: drawing, notes, dimensions and viewports.",
+   "it": {
+    "teaches": "Un architetto e docente universitario insegna da zero il disegno architettonico 2D su una piccola casetta: disegno, note, quote e finestre di layout."
+   }
+  },
+  {
+   "id": "HXV3zeQKqGY",
+   "title": "SQL Tutorial - Full Database Course for Beginners",
+   "channel": "freeCodeCamp.org",
+   "official": false,
+   "lang": "EN",
+   "topics": [
+    "sql"
+   ],
+   "checked": "2026-12-26",
+   "stats": null,
+   "length": "4 h",
+   "published": null,
+   "teaches": "Databases from zero with MySQL: tables and keys, queries, joins, functions and diagrams. General examples, not BIM.",
+   "it": {
+    "teaches": "I database da zero con MySQL: tabelle e chiavi, query, join, funzioni e diagrammi. Esempi generali, non BIM."
+   }
+  },
+  {
+   "id": "qwAFL1597eM",
+   "title": "Python Tutorial for Beginners (with mini-projects)",
+   "channel": "freeCodeCamp.org",
+   "official": false,
+   "lang": "EN",
+   "topics": [
+    "python"
+   ],
+   "checked": "2026-12-26",
+   "stats": null,
+   "length": null,
+   "published": null,
+   "teaches": "Python from zero in 23 chapters with small projects: data types, lists, loops, functions, files and packages. General examples, not BIM.",
+   "it": {
+    "teaches": "Python da zero in 23 capitoli con piccoli progetti: tipi di dati, liste, cicli, funzioni, file e pacchetti. Esempi generali, non BIM."
+   }
   }
  ],
  "ytSearch": {

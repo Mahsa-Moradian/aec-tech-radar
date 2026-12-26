@@ -46,6 +46,10 @@ A returning visitor sees on My plan (or on the to-do list, once the plan is save
 
 Every new entry in `changes` needs `topics`: the ids of the skills it affects, or an empty list. If it changes whole plans, add `roles` (`"all"` or a list such as `["coord","mgr"]`). An entry without skills is a note about the site itself: it appears only in the latest review, never in the visitor's news. The news is one folded line after the plan or the list; the link on the first page opens it.
 
+## Videos
+
+`videos` in `radar.json`: fewer and good is better than one for every step. Add a video only when its page (description, chapters, date) or its publisher's page was read and it covers the step. `length`, `published`, `teaches` (with `it.teaches`) and `stats` (`[views, likes]` on the `checked` date) come from there; leave out what was not read. Never write that a video was watched. A step without a good video shows a YouTube search (`ytSearch`).
+
 ## At work: problems and tools
 
 “Problems at work” (`problems` in `radar.json`, `renderProblems` in `app.js`) starts from a problem that people meet in their role: why it matters, steps that need no purchase, the Italian rule when there is a source for it, and what can help. `disc` is empty for every discipline; `sys` (`hvac`, `plumb`, `elec`) narrows an MEP problem. `roles` (`spec`, `coord`, `mgr`, `cde`, `dm`) names the roles that are not tied to one discipline; tools use it too. The visitor’s own role comes first, and the validator asks for at least two problems per role. The menu name is “At work”; the addresses stay `#new/…`. Write problems as general ones, never about a person or a company.
