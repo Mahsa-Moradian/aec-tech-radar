@@ -24,7 +24,7 @@ The newsletter sign-up is a button to a page hosted by Brevo, one per language (
 
 ## My plan and the to-do list
 
-My plan has four parts for the chosen profile: Steps (`renderPlan`), Courses (`renderCourses`), Certificates (`renderCerts`; UNI fees come from `certFees` in `radar.json`, also used by the certificate page) and Tools (`renderPlanTools`; every tool needs `kind`: `plugin`, `builtin` or `app`). The other views (saved, radar, roadmap, videos) are listed under the plan and keep their addresses.
+My plan has four parts for the chosen profile: Steps (`renderPlan`), Courses (`renderCourses`), Certificates (`renderCerts`; UNI fees come from `certFees` in `radar.json`, also used by the certificate page) and Tools (`renderPlanTools`; every tool needs `kind`: `plugin`, `builtin` or `app`). The other views (radar, roadmap, videos, saved) are in the second row of the same menu on phones. On phones `drawRadar` shows only the six steps with numbers, the other skills as small dots, and no slices.
 
 My plan (`#plan/road`, `renderPlan` in `app.js`) shows the general plan for the chosen profile: three periods, six skills, nothing to tick. “Save my plan” opens the visitor’s own page, the to-do list (`#mine`, `renderMine`): the same skills by period, one tick per skill, and learn, practise and check yourself behind “How to do it”.
 

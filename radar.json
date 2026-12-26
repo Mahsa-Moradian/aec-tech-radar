@@ -1880,14 +1880,14 @@
    "date": "2026-12-26",
    "topic": "My plan in four parts",
    "kind": "New",
-   "text": "My plan now has four parts for your role: steps, courses, certificates and tools. The tools are grouped into plugins, functions already in your software and separate programs. Saved items, the skills radar, the roadmap and the videos are listed under the plan.",
+   "text": "My plan now has four parts for your role: steps, courses, certificates and tools. The tools are grouped into plugins, functions already in your software and separate programs. The radar, the roadmap, the videos and the saved items are in the same menu.",
    "effect": "Layout of My plan, no scores",
    "topics": [],
    "roles": "all",
    "it": {
-    "src": "cb1debb5da96",
+    "src": "18abd4c9e84c",
     "topic": "Il mio piano in quattro parti",
-    "text": "Il mio piano ora ha quattro parti per il tuo ruolo: passi, corsi, certificazioni e strumenti. Gli strumenti sono divisi in plugin, funzioni già nel tuo software e programmi a sé. Elementi salvati, radar delle competenze, roadmap e video sono elencati sotto il piano.",
+    "text": "Il mio piano ora ha quattro parti per il tuo ruolo: passi, corsi, certificazioni e strumenti. Gli strumenti sono divisi in plugin, funzioni già nel tuo software e programmi a sé. Radar, roadmap, video ed elementi salvati sono nello stesso menu.",
     "effect": "Struttura del piano, nessun punteggio"
    }
   },
