@@ -46,6 +46,11 @@ for (const lang of ['en','it']) for (const level of ['junior','mid','senior']){
 for (const id of ['qaqc','cde','infoplans','iso19650','powerbi']){ const out = {};
   for (const role of ['coord','mgr','cde','dm']) for (const goal of ['grow','cert','data']) if (!(role === 'dm' && goal === 'data')) for (const t of textsFor(role, 'mid', goal)) if (t.id === id) out[role] = t.out;
   if (new Set(Object.values(out)).size !== Object.keys(out).length) errors.push(`${id}: two roles share the same result`); }
+// A senior does not repeat the junior exercise in the daily work of the role. New skills for a senior (SQL for a coordinator, Tekla...) keep the general one on purpose
+const DAILY = {'mod-arc':['revit','qaqc','cde'], 'mod-str':['revit','qaqc','cde'], 'mod-mep':['revit','mepparams','mepopenings','qaqc','cde'], spec:['revit','qaqc','ifc43','infoplans'], coord:['clash','solibri','ifc43','qaqc','cde','infoplans'], mgr:['infoplans','bimorg','qaqc','cde','assetinfo'], cde:['cde','accadmin','qaqc','infoplans','assetinfo'], dm:['qaqc','ids','sql','python','assetinfo']};
+for (const lang of ['en','it']) for (const [role, own] of Object.entries(DAILY)){ const jr = {};
+  for (const goal of ['grow','next','cert','data']) for (const t of textsFor(role, 'junior', goal, 'all', lang)) jr[t.id] = t;
+  for (const t of textsFor(role, 'senior', 'grow', 'all', lang)) if (own.includes(t.id) && jr[t.id] && (jr[t.id].next === t.next || jr[t.id].out === t.out)) errors.push(`${role}/senior: ${t.id} repeats the junior exercise or result (${lang})`); }
 // The study hours in the method text must match the plans (39 weeks)
 { const H = {Low: 15, Medium: 43, High: 70}, page = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8');
   const h = plans.map(p => p.ids.reduce((s, id) => s + H[p.list.find(t => t.id === id).effort], 0)), lo = Math.min(...h), hi = Math.max(...h);
