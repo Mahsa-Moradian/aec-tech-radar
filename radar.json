@@ -1878,6 +1878,30 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "Senior steps match senior work",
+   "kind": "Correction",
+   "text": "Senior plans no longer repeat the junior exercise for the skills that are the daily work of the role. The exercise, the result and the test are new for: CDE (modelers), MEP parameters and openings (MEP modelers), Solibri (coordinators), company standards (BIM managers), IDS, SQL and Python (data managers), and asset information (managers and data managers). The method and the job adverts page now explain why some skills are counted on 52 or 51 adverts instead of 53.",
+   "effect": "Exercises of senior plans, no scores",
+   "topics": [
+    "cde",
+    "mepparams",
+    "mepopenings",
+    "solibri",
+    "bimorg",
+    "ids",
+    "sql",
+    "python",
+    "assetinfo"
+   ],
+   "it": {
+    "src": "f574a8dfe0d8",
+    "topic": "Passi senior adatti al lavoro senior",
+    "text": "I piani senior non ripetono più l’esercizio junior per le competenze che sono il lavoro quotidiano del ruolo. Esercizio, risultato e prova sono nuovi per: ACDat (modellatori), parametri MEP e forometrie (modellatori MEP), Solibri (coordinator), standard aziendali (BIM manager), IDS, SQL e Python (data manager) e informazioni per la gestione (manager e data manager). Il metodo e la pagina degli annunci ora spiegano perché alcune competenze sono contate su 52 o 51 annunci invece di 53.",
+    "effect": "Esercizi dei piani senior, nessun punteggio"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Courses in Italian for data skills and Solibri",
    "topics": [
     "python",
