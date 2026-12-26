@@ -191,8 +191,8 @@ function topicPage(page, lang){
   const job = jc != null ? `<li>${l.tr(`Named in ${jc} of ${(js.of || {})[t.id] || js.n} public Italian BIM job ads (a sample from ${l.date(js.date)}, not market statistics).`, `Citata in ${jc} su ${(js.of || {})[t.id] || js.n} annunci pubblici di lavoro BIM in Italia (un campione del ${l.date(js.date)}, non statistiche di mercato).`)}</li>` : '';
   const vCoord = verdictFor('coord', t.id), vSpec = verdictFor('spec', t.id);
   const title = page.h1[lang] + ' | Bivio BIM';
-  const desc = l.tr(`${name}: current status with sources, the next step to learn it, and a verdict for 8 BIM roles in Italy (BIM coordinator: ${l.VL(vCoord)}). Reviewed ${l.date(t.reviewed)}.`,
-    `${name}: stato attuale con fonti, il prossimo passo per impararla e un giudizio per 8 ruoli BIM in Italia (BIM coordinator: ${l.VL(vCoord)}). Revisione del ${l.date(t.reviewed)}.`);
+  const desc = l.tr(`${name.replace(/ \(.*\)$/, '')}: current status with sources, the next step to learn it, courses, and a verdict for 8 BIM roles in Italy.`,
+    `${name.replace(/ \(.*\)$/, '')}: stato attuale con fonti, prossimo passo, corsi e un giudizio per 8 ruoli BIM in Italia.`);
   const h1 = page.h1[lang];
   const lead = esc(l.tr(`${name}, judged for the Italian BIM market. For a BIM specialist the verdict is “${l.VL(vSpec)}”; for a BIM coordinator it is “${l.VL(vCoord)}”.`,
     `Valutazione per il mercato BIM italiano: ${name}. Per un BIM specialist il giudizio è “${l.VL(vSpec)}”; per un BIM coordinator è “${l.VL(vCoord)}”.`));
@@ -225,8 +225,8 @@ function rolePage(page, lang){
   if (l.it){ const tx = IT.topics.uni11337; uStatus = tx && tx.srcHash === crypto.createHash('sha256').update(u.status + '\n' + u.next).digest('hex').slice(0,12) ? tx.status : (problems.push('uni11337 Italian text out of date'), u.status); }
   const certs = (data.courses || []).filter(c => c.kind === 'certification' && c.topics.includes('uni11337'));
   const title = l.tr('BIM coordinator in Italy: what to learn next, certification and courses | Bivio BIM', 'BIM coordinator in Italia: cosa imparare, certificazione e corsi | Bivio BIM');
-  const desc = l.tr(`What a BIM coordinator in Italy should learn now: ${now.map(t => l.name(t.id)).join(', ')}. UNI 11337-7 certification, courses and sources. Reviewed ${l.date(data.lastReview)}.`,
-    `Cosa dovrebbe imparare adesso un BIM coordinator in Italia: ${now.map(t => l.name(t.id)).join(', ')}. Certificazione UNI 11337-7, corsi e fonti. Revisione del ${l.date(data.lastReview)}.`);
+  const desc = l.tr(`What a BIM coordinator in Italy should learn now: ${now.map(t => l.name(t.id).replace(/ \(.*\)$/, '')).slice(0, 2).join(', ')} and more, with certification and courses.`,
+    `Cosa dovrebbe imparare un BIM coordinator in Italia: ${now.map(t => l.name(t.id).replace(/ \(.*\)$/, '')).slice(0, 2).join(', ')} e altro, con certificazione e corsi.`);
   const h1 = l.tr('BIM coordinator in Italy: what to learn next', 'BIM coordinator in Italia: cosa imparare adesso');
   const lead = esc(l.tr(`All ${list.length} skills on the radar, judged for a mid-level BIM coordinator in the Italian market. Start with the ${now.length} marked “Learn now”.`,
     `Tutte le ${list.length} competenze del radar, valutate per un BIM coordinator di livello intermedio nel mercato italiano. Parti dalle ${now.length} indicate come “Da imparare ora”.`));

@@ -46,5 +46,10 @@ for (const lang of ['en','it']) for (const level of ['junior','mid','senior']){
 for (const id of ['qaqc','cde','infoplans','iso19650','powerbi']){ const out = {};
   for (const role of ['coord','mgr','cde','dm']) for (const goal of ['grow','cert','data']) if (!(role === 'dm' && goal === 'data')) for (const t of textsFor(role, 'mid', goal)) if (t.id === id) out[role] = t.out;
   if (new Set(Object.values(out)).size !== Object.keys(out).length) errors.push(`${id}: two roles share the same result`); }
+// The study hours in the method text must match the plans (39 weeks)
+{ const H = {Low: 15, Medium: 43, High: 70}, page = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8');
+  const h = plans.map(p => p.ids.reduce((s, id) => s + H[p.list.find(t => t.id === id).effort], 0)), lo = Math.min(...h), hi = Math.max(...h);
+  const txt = `about ${Math.round(lo / 10) * 10}–${Math.round(hi / 10) * 10} hours in 9 months (39 weeks): ${Math.round(lo / 39 * 2) / 2}–${Math.round(hi / 39 * 2) / 2} hours a week`;
+  if (!page.includes(txt)) errors.push(`index.html: the study hours should say "${txt}" (and the Italian text in app.js the same numbers)`); }
 if (errors.length){ console.error(`Plan check failed with ${errors.length} error(s):`); errors.forEach(e => console.error('- ' + e)); process.exit(1); }
 console.log(`Plans checked: ${plans.length}. Every "Learn now" skill is in its roadmap and prerequisites come first.`);
