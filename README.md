@@ -18,7 +18,7 @@ Visitors choose their role (BIM modeler ARC/STR/MEP, BIM specialist, coordinator
 - “My to-do list”: the plan a visitor saves, on a page of its own, by period, with one tick per skill and “I already know this”, which updates the list;
 - the latest review's changes and the full change history.
 
-The plan is calculated in the visitor's browser: role, level, goal, to-do list and saved items stay there. Visits are counted with GoatCounter, which records the page or tab opened (and a few actions, such as changing the language or starting a road), not the visitor's choices. The feedback form is a Google Form.
+The plan is calculated in the visitor's browser: role, level, goal, to-do list and saved items stay there. Visits are counted with GoatCounter on every page (the guide pages get the script from `shell()` in `scripts/build-pages.js`), which records the page or tab opened (and a few actions, such as changing the language or starting a road), not the visitor's choices. The feedback form is a Google Form.
 
 The newsletter sign-up is a button to a page hosted by Brevo, one per language (`NEWSLETTER` in `app.js`), so the site itself loads nothing from Brevo. While a link is empty, the section and its privacy text stay hidden in that language.
 

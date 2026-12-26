@@ -186,6 +186,7 @@ ${planCard ? `<div class="card"><h2>${l.tr('Get a plan for your role','Ottieni u
 <div class="card"><h2>${l.tr('Other guides','Altre guide')}</h2><div class="guides">${guides}</div></div>
 </main>
 <footer><div class="wrap">Bivio BIM · ${l.tr('by','di')} Mahsa Moradian · ${l.tr('last review','ultima revisione')} ${esc(l.date(data.lastReview))}${lastChange > data.lastReview ? ` · ${l.tr('last correction','ultima correzione')} ${esc(l.date(lastChange))}` : ''} · <a href="../#about">${l.tr('about','chi sono')}</a> · <a href="../#about/privacy">privacy</a><br>${l.tr('Verdicts are the author’s judgment using a published method; facts link to their sources, and anything that could not be checked says “not verified”.','I giudizi sono valutazioni dell’autrice secondo un metodo pubblicato; i fatti rimandano alle fonti, e ciò che non è stato possibile verificare è indicato come “non verificato”.')} <a href="../#ref/method">${l.tr('How verdicts are decided','Come si decidono i giudizi')}</a></div></footer>
+<script data-goatcounter="https://mahsamoradian.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
