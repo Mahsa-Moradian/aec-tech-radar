@@ -113,6 +113,7 @@ for (const course of data.courses || []){
   if (course.rating != null && (typeof course.rating !== 'number' || course.rating < 0 || course.rating > 5)) errors.push(`course ${n}: rating must be 0-5 or null`);
   if (course.providerRating != null && course.rating != null) errors.push(`course ${n}: a provider's own rating must not also be stored as rating`);
   if (course.softwareCo !== undefined && !['vendor','reseller'].includes(course.softwareCo)) errors.push(`course ${n}: softwareCo must be vendor or reseller`);
+  if (/^(Udemy|Coursera|LinkedIn Learning)\b/.test(course.provider || '') && !['Free','Paid','_'].includes(course.cost)) errors.push(`course ${n}: ${course.provider} changes its prices often; write only Free, Paid or _ as cost`);
   if (course.for && !['junior','senior'].includes(course.for)) errors.push(`course ${n}: "for" must be junior or senior (mid level counts as senior)`);
   if (course.only !== undefined && (!Array.isArray(course.only) || !course.only.length || course.only.some(r => !['mod-arc','mod-str','mod-mep','spec','coord','mgr','cde','dm'].includes(r)))) errors.push(`course ${n}: only must list roles`);
   if (course.softwareCo && course.kind === 'certification') errors.push(`course ${n}: the software-company note is only for courses and guides`);
