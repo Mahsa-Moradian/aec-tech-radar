@@ -1878,6 +1878,25 @@
  "changes": [
   {
    "date": "2026-12-26",
+   "topic": "Courses in Italian for data skills and Solibri",
+   "topics": [
+    "python",
+    "sql",
+    "powerbi",
+    "solibri"
+   ],
+   "kind": "New courses",
+   "text": "Added 6 courses in Italian: one free and one paid each for SQL and Power BI, and one paid each for Python and Solibri. Solibri also has a free guide by its maker, in English. We found no free Solibri course, and no free Python course in Italian that we could confirm is open to everyone.",
+   "effect": "Courses",
+   "it": {
+    "src": "5ea4a709bf70",
+    "topic": "Corsi in italiano per i dati e Solibri",
+    "text": "Aggiunti 6 corsi in italiano: uno gratuito e uno a pagamento sia per SQL sia per Power BI, e uno a pagamento sia per Python sia per Solibri. Per Solibri c’è anche una guida gratuita del produttore, in inglese. Non abbiamo trovato un corso gratuito su Solibri, né un corso gratuito di Python in italiano che risulti aperto a tutti.",
+    "effect": "Corsi"
+   }
+  },
+  {
+   "date": "2026-12-26",
    "topic": "Shorter pages on a phone",
    "kind": "New",
    "text": "On a phone, the filters of problems and tools are behind one button. Each guide says what it is for, older changes are folded, and keyboard users can skip the menu.",
@@ -4998,7 +5017,7 @@
    "url": "https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql",
    "cost": "Free",
    "lang": "EN",
-   "notes": "6 modules, beginner, self-paced: filtering and sorting, joining tables, subqueries, grouping, and changing data. Updated Dec 2026. The page is also available in Italian. It teaches Microsoft’s version of SQL, with general examples, not BIM. Length not stated.",
+   "notes": "6 modules, beginner, self-paced: filtering and sorting, joining tables, subqueries, grouping, and changing data. Updated Dec 2026. Also available in Italian, partly machine-translated. It teaches Microsoft’s version of SQL, with general examples, not BIM. Length not stated.",
    "checked": "2026-12-26",
    "rating": null,
    "ratingCount": null,
@@ -5007,8 +5026,8 @@
    "costSource": "https://learn.microsoft.com/en-us/training/support/faq",
    "softwareCo": "vendor",
    "it": {
-    "src": "04e5b59d9cf9",
-    "notes": "6 moduli, livello base, studio autonomo: filtrare e ordinare, unire tabelle, sottoquery, raggruppare e modificare i dati. Aggiornato dic 2026. La pagina è disponibile anche in italiano. Insegna la versione Microsoft di SQL, con esempi generali, non BIM. Durata non indicata."
+    "src": "3e32719403e0",
+    "notes": "6 moduli, livello base, studio autonomo: filtrare e ordinare, unire tabelle, sottoquery, raggruppare e modificare i dati. Aggiornato dic 2026. Disponibile anche in italiano, in parte con traduzione automatica. Insegna la versione Microsoft di SQL, con esempi generali, non BIM. Durata non indicata."
    }
   },
   {
@@ -5071,6 +5090,144 @@
    "it": {
     "src": "668cc78a28cc",
     "notes": "2 h 29 m, livello intermedio. Dagli abachi di Revit a Excel e poi a grafici, filtri e piante in Power BI, con file di esercizio. Uscito il 2 nov 2020: oggi Power BI ha un aspetto diverso, ma i passaggi da Revit seguono la stessa idea. Il link porta alla pagina di Lynda.com, oggi parte di LinkedIn Learning."
+   }
+  },
+  {
+   "topics": [
+    "python"
+   ],
+   "name": "Corso completo sulla programmazione in Python 3",
+   "provider": "Udemy (Dario Festa)",
+   "url": "https://www.udemy.com/course/corso-completo-sulla-programmazione-in-python/",
+   "cost": "Paid",
+   "lang": "IT",
+   "notes": "15 h 52 m, 204 lessons, updated June 2026. From zero to functions, files, errors and classes, as the course description says. For BIM work, the parts up to functions and files are the ones you need first. General Python: it does not cover Revit or IFC.",
+   "checked": "2026-10-01",
+   "rating": 4.5,
+   "ratingCount": 1018,
+   "kind": "course",
+   "it": {
+    "src": "34cfa6b9751d",
+    "notes": "15 h 52 m, 204 lezioni, aggiornato giugno 2026. Da zero a funzioni, file, errori e classi, secondo la descrizione del corso. Per il lavoro BIM servono prima di tutto le parti fino a funzioni e file. È Python generale: non tratta Revit né IFC."
+   }
+  },
+  {
+   "topics": [
+    "sql"
+   ],
+   "name": "Corso SQL gratuito: le prime query su SQL Server",
+   "provider": "Yimp (Nicola Iantomasi)",
+   "url": "https://www.yimp.it/courses/corso-sql-gratuito/",
+   "cost": "Free",
+   "lang": "IT",
+   "notes": "About 2 h of video in 10 lessons, no sign-up. Installing SQL Server, filtering, grouping, joining tables and subqueries. For beginners. General examples, not BIM. The page also promotes the provider’s paid school and does not mention exercises.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "2 h",
+   "it": {
+    "src": "3929e0a23308",
+    "notes": "Circa 2 h di video in 10 lezioni, senza registrazione. Installazione di SQL Server, filtri, raggruppamenti, unione di tabelle e sottoquery. Per principianti. Esempi generali, non BIM. La pagina promuove anche la scuola a pagamento dello stesso docente e non parla di esercizi."
+   }
+  },
+  {
+   "topics": [
+    "sql"
+   ],
+   "name": "La guida completa a SQL",
+   "provider": "Udemy (Nicola Iantomasi)",
+   "url": "https://www.udemy.com/course/corso-sql-e-database-relazionali/",
+   "cost": "Paid",
+   "lang": "IT",
+   "notes": "11 h, 61 lessons, updated Dec 2026. Queries, creating and updating a database, database design, guided exercises and a project. It also connects SQL Server with Python. Needs a Windows PC; no programming experience needed. General examples, not BIM.",
+   "checked": "2026-12-26",
+   "rating": 4.5,
+   "ratingCount": 133,
+   "kind": "course",
+   "it": {
+    "src": "252f6563b782",
+    "notes": "11 h, 61 lezioni, aggiornato dic 2026. Query, creazione e aggiornamento di un database, progettazione, esercizi guidati e un progetto. Collega anche SQL Server con Python. Serve un PC Windows; non serve esperienza di programmazione. Esempi generali, non BIM."
+   }
+  },
+  {
+   "topics": [
+    "powerbi"
+   ],
+   "name": "Corso Power BI gratuito: la prima dashboard con Power BI Desktop",
+   "provider": "Yimp (Nicola Iantomasi)",
+   "url": "https://www.yimp.it/courses/corso-power-bi-gratuito/",
+   "cost": "Free",
+   "lang": "IT",
+   "notes": "1 h 20 m of video in 11 lessons, no sign-up. A first dashboard in Power BI Desktop, cleaning data with Power Query, relationships between tables and the first DAX formulas. For beginners. General examples, not BIM. The page also promotes the provider’s paid school.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "length": "1 h 20 m",
+   "it": {
+    "src": "e3e45f56aebd",
+    "notes": "1 h 20 m di video in 11 lezioni, senza registrazione. Una prima dashboard in Power BI Desktop, pulizia dei dati con Power Query, relazioni tra tabelle e prime formule DAX. Per principianti. Esempi generali, non BIM. La pagina promuove anche la scuola a pagamento dello stesso docente."
+   }
+  },
+  {
+   "topics": [
+    "powerbi"
+   ],
+   "name": "Power BI per l'analisi dei dati ed il reporting aziendale",
+   "provider": "Udemy (Ivan Granzotto)",
+   "url": "https://www.udemy.com/course/power-bi-per-il-reporting-aziendale/",
+   "cost": "Paid",
+   "lang": "IT",
+   "notes": "2 h 56 m, updated Feb 2026. Importing from Excel and databases, Power Query, data model, charts, first DAX, publishing and scheduled refresh. You need basic Excel. General examples, not BIM. Only 39 ratings.",
+   "checked": "2026-12-25",
+   "rating": 4.5,
+   "ratingCount": 39,
+   "kind": "course",
+   "it": {
+    "src": "a96d8a73eba8",
+    "notes": "2 h 56 m, aggiornato feb 2026. Importazione da Excel e database, Power Query, modello dati, grafici, primo DAX, pubblicazione e aggiornamento pianificato. Servono le basi di Excel. Esempi generali, non BIM. Solo 39 valutazioni."
+   }
+  },
+  {
+   "topics": [
+    "solibri"
+   ],
+   "name": "Guida pratica all’utilizzo di Solibri",
+   "provider": "Harpaceas",
+   "url": "https://eshop-harpaceas.it/prodotto/le-principali-funzionalita-di-solibri/",
+   "cost": "Paid",
+   "lang": "IT",
+   "notes": "5 h video course, basic level, in two parts: opening and federating IFC models, classification, then Ruleset Manager, checking, communication and quantities. The page does not state the Solibri version, how long you have access or whether there is a certificate, and shows no reviews: ask before you buy. The page is in Italian; it does not state the course language separately.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "course",
+   "softwareCo": "reseller",
+   "length": "5 h",
+   "it": {
+    "src": "038654254dc2",
+    "notes": "Videocorso di 5 h, livello base, in due parti: apertura e federazione di modelli IFC, classificazione, poi Ruleset Manager, controllo, comunicazione e quantità. La pagina non indica la versione di Solibri, la durata dell’accesso né se c’è un certificato, e non mostra recensioni: chiedi prima di acquistarlo. La pagina è in italiano; non indica a parte la lingua del corso."
+   }
+  },
+  {
+   "topics": [
+    "solibri"
+   ],
+   "name": "Solibri Rule Tutorials, parts 1 to 5",
+   "provider": "Solibri Help Center",
+   "url": "https://help.solibri.com/hc/en-us/sections/1500000739702-Rule-Tutorials",
+   "cost": "Free",
+   "lang": "EN",
+   "notes": "Five step-by-step articles, updated April 2026: your first clash rule in the Ruleset Manager, adding rules, roles, and refining two rulesets. They use the sample models installed with Solibri. Free to read; to edit rules you need Solibri Advanced or Premium.",
+   "checked": "2026-12-26",
+   "rating": null,
+   "ratingCount": null,
+   "kind": "guide",
+   "softwareCo": "vendor",
+   "it": {
+    "src": "ec72584f5b92",
+    "notes": "Cinque articoli passo dopo passo, aggiornati ad aprile 2026: la prima regola di interferenza nel Ruleset Manager, aggiungere regole, ruoli e perfezionare due ruleset. Usano i modelli di esempio installati con Solibri. Lettura gratuita; per modificare le regole serve Solibri Advanced o Premium."
    }
   }
  ],
