@@ -620,10 +620,9 @@ main .band{padding-top:16px}
 .tabq{font:600 19px/1.3 "Space Grotesk",sans-serif;margin:0 0 14px}
 #topList .fc{margin:10px 0 8px}#topList .cbtn{display:inline-flex;margin:4px 0 8px;min-height:44px;font-size:15px;color:var(--on);text-decoration:none}#sumText{margin-top:0}@media(max-width:640px){#planMsg:empty{display:none}.seg{margin-bottom:12px}#sumText{margin-bottom:12px}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 18px;background:var(--panel)}.seg[hidden]{display:none}
-.seg a{padding:8px 18px;border-radius:8px;font-weight:600;font-size:14px;color:var(--soft);text-decoration:none}.seg a[aria-current]{background:var(--a2);color:var(--accent)}.seg a:focus-visible,#savedLink:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#savedLink{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14px;min-height:36px;margin-right:auto}#savedLink .cnt{margin-left:2px}
-@media(max-width:640px){#savedLink{margin:0 0 0 auto}#v-plan .vhead .profile{flex-basis:100%}#v-plan .sub{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;border-bottom:1px solid var(--line)}#v-plan .sub a{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 3px}#v-plan .sub a[aria-current]{border-bottom-color:var(--accent)}.seg{display:flex}.seg a{flex:1;text-align:center}}
-@media(max-width:359px){#v-plan .sub a{font-size:13px;padding:10px 1px}}
+.seg a{padding:8px 18px;border-radius:8px;font-weight:600;font-size:14px;color:var(--soft);text-decoration:none}.seg a[aria-current]{background:var(--a2);color:var(--accent)}.seg a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.planone{max-width:760px}#planEnd{margin:18px 0}#planEnd .btn{border:0;cursor:pointer;font:inherit;font-weight:600}#planSave{max-width:760px;margin-bottom:26px}.cnone{grid-column:1/-1;margin-top:18px}
+@media(max-width:640px){#v-plan .vhead .profile{flex-basis:100%}.psub{display:flex;flex-wrap:nowrap;gap:2px;border-bottom:1px solid var(--line)}.psub a{flex:auto;text-align:center;font-size:16px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 3px}.psub a[aria-current]{border-bottom-color:var(--accent)}.seg{display:flex}.seg a{flex:auto;text-align:center;padding:9px 8px}}@media(max-width:359px){.seg a{font-size:13px;padding:9px 4px}}
 .howstar{color:var(--accent);white-space:nowrap}.howstar .ic{margin-right:4px}
 [data-sub=saved] .rbox{max-width:560px}
 .rsaved{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
@@ -641,7 +640,7 @@ main .band{padding-top:16px}
 #roadJobs .sactions{margin-top:14px}#roadJobs .cvmore{margin:8px 0 0}#roadJobs .cvmore ul{color:var(--ink)}
 #knowDlg .btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 /* phones: the next step comes before the long list */
-@media(max-width:820px){.roadgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.roadgrid>div{display:contents}.roadgrid>div>*{order:3}#sumTitle,#sumText,#roadBar{order:1}#roadNext{order:2;margin:14px 0 0}#planSave{margin:22px 0 0}#roadKeep{margin-top:20px}}
+@media(max-width:820px){.roadgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.roadgrid>div{display:contents}.roadgrid>div>*{order:3}#sumTitle,#sumText,#roadBar{order:1}#roadNext{order:2;margin:14px 0 0}#roadKeep{margin-top:20px}}
 .rsum{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 #v-start .herob .swords{margin:6px 0 0}
 #v-start .trust{margin-top:22px}
@@ -805,7 +804,13 @@ main .band{padding-top:16px}
 <section class="view band" id="v-mine" hidden>
   <div class="wrap">
     <div class="vhead"><h2 tabindex="-1">La mia lista</h2><p class="profile" id="mineProfile"></p></div>
-    <p class="small mlinks"><a href="#plan/road">Tutto il piano</a> · <a href="#plan/courses">Corsi</a> · <a href="#plan/cert">Certificati</a> · <a href="#plan/tools">Strumenti</a> · <a href="#plan/saved">Salvati</a></p>
+    <nav class="sub psub" aria-label="My to-do list">
+      <a href="#plan/road" data-s="road">Piano</a>
+      <a href="#plan/courses" data-s="courses">Corsi</a>
+      <a href="#plan/radar" data-s="radar">Radar</a>
+      <a href="#plan/saved" data-s="saved">Salva piano</a>
+    </nav>
+    <p class="small mlinks"><a href="#plan/saved">Corsi e competenze salvati</a> · <a href="#ref/cert">Certificazioni</a> · <a href="#new/tools">Strumenti</a></p>
     <div id="roadNote"></div>
     <div id="mineTop"></div>
     <p class="small" id="roadMsg" role="status" aria-live="polite"></p>
@@ -828,13 +833,12 @@ main .band{padding-top:16px}
 <!-- MY PLAN -->
 <section class="view band" id="v-plan" hidden>
   <div class="wrap">
-    <div class="vhead"><h2>Il mio piano</h2><a id="savedLink" href="#plan/saved">Saved</a><p class="profile" id="profile1"></p></div>
-    <nav class="sub" aria-label="My plan">
-      <a href="#plan/road" data-s="road">Passi</a>
+    <div class="vhead"><h2>Il mio piano</h2><p class="profile" id="profile1"></p></div>
+    <nav class="sub psub" aria-label="My plan">
+      <a href="#plan/road" data-s="road">Piano</a>
       <a href="#plan/courses" data-s="courses">Corsi</a>
-      <a href="#plan/cert" data-s="cert">Certificati</a>
-      <a href="#plan/tools" data-s="tools">Strumenti</a>
       <a href="#plan/radar" data-s="radar">Radar</a>
+      <a href="#plan/saved" data-s="saved">Salva piano</a>
     </nav>
     <h3 class="tabq" id="tabQ"></h3>
     <nav class="seg" id="seg" hidden></nav>
@@ -842,16 +846,15 @@ main .band{padding-top:16px}
     <div class="panel" data-sub="road">
       <div id="planTop"><div id="sinceBox"></div><div id="stdBox"></div></div>
       <p class="small" id="planMsg" role="status" aria-live="polite"></p>
-      <div class="grid2 roadgrid">
+      <div class="planone">
         <div>
           <p class="small" id="sumTitle" hidden></p>
           <p class="muted small" id="sumText"></p>
           <ol class="route road" id="topList"></ol>
           <p class="small muted" id="tieNote"></p>
           <p class="small scorehow" id="scoreHow"></p>
-        </div>
-        <div>
-          <div class="rbox next" id="planSave"></div>
+          <div id="planEnd"></div>
+          <p class="ovlinks">Per il tuo ruolo: <a href="#ref/cert">certificazioni</a> · <a href="#new/tools">strumenti e plugin</a></p>
         </div>
       </div>
     </div>
@@ -877,7 +880,6 @@ main .band{padding-top:16px}
     </div>
 
     <div class="panel" data-sub="courses" hidden>
-      <div class="filters" id="cfilters"></div>
       <p class="small muted" id="cplanNote" aria-live="polite" style="margin:-4px 0 10px"></p>
       <div class="clist" id="courseList"></div>
       <div class="certbox" id="guideList"></div>
@@ -887,18 +889,9 @@ main .band{padding-top:16px}
       </div>
     </div>
 
-    <div class="panel" data-sub="cert" hidden>
-      <div id="certMine"></div>
-      <div class="certbox" id="certList"></div>
-    </div>
-
-    <div class="panel" data-sub="tools" hidden>
-      <p class="muted small" id="ovTitle"></p>
-      <div id="planTools"></div>
-      <p class="ovlinks"><a href="#new/tools">Tutti gli strumenti, per ogni disciplina</a> · <a href="#new/problems">Problemi sul lavoro</a></p>
-    </div>
-
     <div class="panel" data-sub="saved" hidden>
+      <div class="rbox next" id="planSave"></div>
+      <h3>Corsi e competenze salvati</h3>
       <p class="muted intro">I corsi e le competenze che vuoi ritrovare, salvati con <b>☆ Salva</b>. Restano in questo browser e non vengono inviati da nessuna parte. Le competenze da spuntare sono nella <a href="#mine">mia lista</a>.</p>
       <div class="sactions" id="savedActions"></div>
       <p class="small" id="savedMsg" role="status" aria-live="polite"></p>
@@ -956,6 +949,7 @@ main .band{padding-top:16px}
     <nav class="sub" aria-label="Reference">
       <a href="#ref/topics" data-s="topics">Tutte le competenze</a>
       <a href="#ref/guides" data-s="guides">Guide</a>
+      <a href="#ref/cert" data-s="cert">Certificazioni</a>
       <a href="#ref/method" data-s="method">Come si decidono i giudizi</a>
       <a href="#ref/week" data-s="week">Ultima revisione</a>
     </nav>
@@ -967,6 +961,11 @@ main .band{padding-top:16px}
     <div class="panel" data-sub="guides" hidden>
       <p class="muted intro">Una pagina per ogni domanda, con le sue fonti.</p>
       <div id="refGuides"></div>
+    </div>
+    <div class="panel" data-sub="cert" hidden>
+      <h3 class="tabq">Quale certificazione mi è utile?</h3>
+      <div id="certMine"></div>
+      <div class="certbox" id="certList"></div>
     </div>
     <div class="panel" data-sub="method" hidden><div class="mwrap"><p class="lead2">Prima viene il piano. Ogni ruolo ha un suo percorso, in ordine di studio: il lavoro di base del ruolo, poi controllarlo e scambiarlo, poi il lavoro con gli altri o il ruolo successivo. Gli annunci di lavoro non scelgono e non ordinano i passi.</p><p>I compiti di BIM specialist, coordinator, manager e CDE manager seguono la UNI 11337-7, nella sintesi di <a href="https://biblus.acca.it/le-figure-chiave-del-bim-nella-uni-11337-7-bim-manager-bim-coordinator-bim-specialist-cde-manager/">BibLus</a>. L’ordine dei passi, e i percorsi dei modellatori e del BIM data manager, sono una mia valutazione.</p><p>Ogni competenza ha anche un giudizio. <b>Da imparare ora</b>: i primi quattro passi del tuo piano. <b>Più avanti</b>, <b>Da seguire</b> o <b>Da ignorare</b>: per le competenze fuori dal piano il giudizio nasce da cinque motivi:</p><ul class="mreasons"><li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><b>Valore per il tuo ruolo</b> Quanto conta la competenza per il ruolo a cui punti, da molto marginale a fondamentale. È una valutazione dell’autrice, diversa per ogni ruolo; i modellatori di architettura, strutture e impianti hanno valori diversi. <i>Conta tre volte.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>Domanda di lavoro in Italia</b> Quanto la chiedono gli annunci di lavoro italiani, da bassa a forte, in un campione datato di 53 annunci BIM pubblici. Una competenza non contata nel campione ha una domanda “bassa” finché non è misurata. La regola esatta è qui sotto. <i>Conta una volta.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-reg"/></svg><b>Peso normativo</b> Se le norme italiane sui lavori pubblici la richiedono o la citano, oppure se la chiedono documenti ufficiali. È separato dalla domanda di lavoro: una competenza può essere obbligatoria nelle gare pubbliche e rara negli annunci. <i>Aggiunge 2, 1 o 0 punti.</i></li><li><svg class="ic" aria-hidden="true"><use href="#i-std"/></svg><b>Quanto è consolidata</b> Una norma consolidata o uno strumento molto diffuso è più sicuro da imparare di qualcosa ancora emergente o sperimentale.</li><li><svg class="ic" aria-hidden="true"><use href="#i-later"/></svg><b>Tempo per un livello operativo</b> Poche settimane, circa 1–3 mesi, oppure 3 mesi o più. Più tempo toglie punti. Le stime presuppongono circa 4–6 ore di studio a settimana, studiando nel tempo libero, con un lavoro a tempo pieno. Sono stime dell’autrice, non misurate.</li></ul><div class="mex" id="methodEx"></div><p><b>Limiti dei punteggi</b> I pesi sono una mia scelta di metodo, non il risultato di uno studio statistico, e non li ho verificati su carriere reali. Il valore per il ruolo conta tre volte perché penso che il lavoro del ruolo debba pesare più della domanda negli annunci. Gli annunci sono un campione piccolo. Una differenza di uno o due punti quindi dice poco: segui l’ordine del tuo piano e guarda la solidità delle evidenze nella scheda di ogni competenza. Il giudizio e il piano sono raccomandazioni di questo sito, non fatti.</p><details class="crank"><summary>Formula esatta</summary><div class="formula">Punteggio = 3 × Valore per il ruolo + Domanda di lavoro + Peso normativo + Consolidamento − Tempo + Livello</div><p>Valore per il ruolo e domanda di lavoro vanno da 1 a 5. Peso normativo: citata o richiesta dalle norme sui lavori pubblici +2, documenti ufficiali o norme adottate +1, nessuno 0. Consolidamento: norma o consolidato +3, emergente +2, sperimentale 0. Tempo: poche settimane 0, 1–3 mesi −1, 3 mesi o più −2. Livello: junior +2 per gli strumenti di modellazione e coordinamento; livello intermedio +1 per norme, normativa e openBIM e −2 per gli strumenti di modellazione; senior +2 per gestione e analisi dei dati, +1 per automazione e piattaforme cloud, −2 per norme e normativa (che di solito un senior conosce già) e −5 per gli strumenti di modellazione. Il clash detection è lavoro di coordinamento, quindi mantiene il suo valore ai livelli intermedio e senior; Revit ha −3 al livello intermedio e appare come Revit avanzato. Per l’obiettivo dati, il valore per il ruolo è per due terzi quello del BIM data manager e per un terzo quello del tuo ruolo attuale.</p><p><b>Gestione del BIM e livello senior.</b> Le due competenze di gestione del BIM sono mostrate a specialist, coordinator, BIM manager, CDE manager e data manager (livello intermedio +1, senior +2). Coordinator, BIM manager e CDE manager senior di solito conoscono già ISO 19650, UNI 11337 e art. 43: per loro questi temi hanno il giudizio “Controlla le novità” invece di un posto nella roadmap, tranne che per l’obiettivo UNI 11337. BIM manager e BIM data manager non vedono l’obiettivo “Passare al ruolo successivo”, e i BIM data manager non vedono neanche quello sui dati BIM, perché ripeterebbero lo stesso piano.</p><p><b>Domanda di lavoro, da 1 a 5.</b> Conta solo la quota degli annunci italiani del campione. <b>5</b>: almeno metà degli annunci. <b>4</b>: da un quarto a metà. <b>3</b>: dal 10% al 25%, oppure almeno due annunci italiani per una competenza di una sola disciplina. <b>2</b>: meno annunci, oppure competenza non contata nel campione. <b>1</b>: nessun annuncio o nessuna evidenza. Il campione è piccolo (53 annunci, elencati nella pagina sugli annunci di lavoro), quindi uno o due annunci possono cambiare una valutazione. Alcune competenze sono di una sola disciplina e sono mostrate solo ai suoi modellatori: tre per gli impianti, due per l’architettura, due per le strutture.</p><p>Fuori dal piano: 13 o più è Più avanti, da 7 a 12 è Da seguire, 6 o meno è Da ignorare. Nessuna competenza fuori dal piano è Da imparare ora, qualunque sia il punteggio.</p></details><p><b>Roadmap</b> I prossimi sei passi del tuo percorso, due per fase. I junior partono dal lavoro di base del ruolo; ai livelli intermedio e senior le basi non ci sono e il lavoro va più a fondo. Con l’obiettivo “Passare al ruolo successivo” completi prima la parte centrale del tuo percorso, poi fai i primi passi del ruolo successivo. Con l’obiettivo UNI 11337 i junior che modellano imparano prima a modellare, perché l’esame chiede esperienza BIM; UNI 11337 e ISO 19650 vengono subito dopo. Le competenze segnate “La conosco già” escono dal piano e al loro posto entra il passo successivo: prima gli altri passi del tuo ruolo e livello, poi, per i modellatori, AutoCAD come competenza secondaria, poi le competenze con il punteggio migliore.</p><p><b>Cosa imparare prima</b> Alcune competenze si basano su altre: per esempio, la gestione dell’ACDat si basa sulla ISO 19650 e Dynamo sulle basi di Revit. Se un piano mette una competenza prima di quella su cui si basa, quella di base passa davanti. Se ti serve qualcosa che non è nel piano o che arriva più tardi, la roadmap te lo dice. Questi collegamenti sono una mia valutazione, non dati misurati.</p><p><b>Quando conosci una competenza?</b> Ci sono tre passi: 1. la capisco (so spiegarla); 2. la so fare (supero la prova pratica della scheda senza video e senza aiuto); 3. la uso al lavoro (l’ho fatta su un altro progetto e qualcuno ha controllato). Su questo sito una competenza è conosciuta dal passo 2. I piani richiedono circa 170–310 ore in 9 mesi (39 settimane): 4,5–8 ore a settimana, secondo le mie stime. La roadmap mostra il totale del tuo piano. Porta al passo 2, non al livello esperto. Le prove sono una mia valutazione, non un esame ufficiale.</p><p><b>Discipline</b> Architettura, strutture e impianti imparano in parte le stesse competenze, ma ogni disciplina ha esercizi, risultati e prove propri. Un BIM specialist può indicare la sua disciplina: il piano prende anche le competenze di quella disciplina. Coordinator, manager, CDE manager e data manager hanno esercizi legati al loro lavoro. Norme e leggi sono uguali per tutti. Gli esercizi sono una mia valutazione. I modellatori MEP scelgono l’impianto principale: cambiano l’esercizio, il risultato e la prova, non i punteggi, perché la domanda per ogni impianto non è stata misurata. I junior che modellano già in Revit in un’altra disciplina possono indicarlo nel modulo MEP: Revit esce dal piano.</p><p><b>Strumenti e plugin</b> Inseriti solo se una pagina ufficiale del produttore li conferma. Una data o un prezzo non confermati sono indicati come “non verificato”.</p></div><p class="small muted" style="max-width:75ch;margin-top:16px">Scarica tutti i dati: <a href="../radar.json">radar.json</a>.</p></div>
     <div class="panel" data-sub="week" hidden>
@@ -1038,7 +1037,7 @@ main .band{padding-top:16px}
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="knowDlg" aria-labelledby="knowT"></dialog>
-<script src="../app.js?v=2026-12-26v"></script>
+<script src="../app.js?v=2026-12-26w"></script>
 <script src="../game.js?v=2026-12-25b"></script>
 </body>
 </html>

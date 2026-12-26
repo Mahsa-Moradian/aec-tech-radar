@@ -24,7 +24,7 @@ The newsletter sign-up is a button to a page hosted by Brevo, one per language (
 
 ## My plan and the to-do list
 
-My plan has five tabs for the chosen profile, each with its question (`planQ`): Steps (`renderPlan`), Courses (`renderCourses`), Certificates (`renderCerts`; UNI fees come from `certFees` in `radar.json`, also used by the certificate page) and Tools (`renderPlanTools`; every tool needs `kind`: `plugin`, `builtin` or `app`). The fifth tab is Radar. The full roadmap is a switch under Steps and the videos under Courses (`planSwitch`); Saved opens next to the title. All old addresses work. On phones `drawRadar` shows only the six steps with numbers, the other skills as small dots, and no slices.
+My plan has four tabs for the chosen profile: Plan (`renderPlan`, with the full roadmap as a switch, `planSwitch`), Radar, Courses (`renderCourses`: free, paid, YouTube videos; `ctype`) and Saved plan (the save box, saved courses and skills; the to-do list `#mine` once a plan is saved). Certificates (`renderCerts`; UNI fees come from `certFees` in `radar.json`, also used by the certificate page) are under Reference, and the tools (`renderTools`, `toolGroups`; every tool needs `kind`: `plugin`, `builtin` or `app`) under At work, both for the chosen role. Old addresses still work (`OLD`). On phones `drawRadar` shows only the six steps with numbers, the other skills as small dots, and no slices.
 
 My plan (`#plan/road`, `renderPlan` in `app.js`) shows the general plan for the chosen profile: three periods, six skills, nothing to tick. “Save my plan” opens the visitor’s own page, the to-do list (`#mine`, `renderMine`): the same skills by period, one tick per skill, and learn, practise and check yourself behind “How to do it”.
 
