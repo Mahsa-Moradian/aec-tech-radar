@@ -69,7 +69,7 @@ Score = 3 × Role value + Job demand + Legal weight + Settled − Time + Level. 
 - `KNOW` in `app.js`: one practical test per skill (English and Italian), shown on the cards and before “I already know this”; `MEP_SYS`: the exercises for each MEP system. Both are the author's judgement.
 - Verdict outside the plan: Learn later ≥ 13, Watch 7–12, Ignore ≤ 6.
 - Equal scores: stronger evidence, shorter time, higher role value, then alphabetical order (English name).
-- `only` in a topic or a course limits it to some roles. Junior modelers of architecture and structures have their own Revit exercise (`REVIT_DISC`), MEP modelers one per system (`MEP_SYS`); MEP juniors can tick that they already model in Revit.
+- `only` in a topic or a course limits it to some roles. `DISC_TEXT` in `app.js` gives a shared skill its own exercise, result, test, question and reason for architecture, structures and MEP, and `ROLE_TEXT` does it for coordinator, manager, CDE manager and data manager; `npm run check` fails when two disciplines share a result for Revit, QA/QC, clash, IFC or Dynamo. A BIM specialist can choose a discipline (`SPEC_PATHS`). Junior modelers of architecture and structures have their own Revit exercise (`REVIT_DISC`), MEP modelers one per system (`MEP_SYS`); MEP juniors can tick that they already model in Revit.
 
 The full method, with every rule for goals and levels, is on the site under Reference → How verdicts are decided.
 

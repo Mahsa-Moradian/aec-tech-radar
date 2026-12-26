@@ -1,6 +1,6 @@
 // Builds every plan with the real code of app.js and checks that the verdicts, the prerequisites and the roadmap agree.
 const {load, data} = require('./plan-harness.js');
-const {plans, planFor, DEF, DEF_SHORT, KNOW, RESULT, OUTPUT_SENIOR, CV_SENIOR, MEP_SYS} = load();
+const {plans, planFor, textsFor, DEF, DEF_SHORT, KNOW, RESULT, OUTPUT_SENIOR, CV_SENIOR, MEP_SYS} = load();
 const errors = [];
 for (const t of data.topics) if (!DEF[t.id] || DEF[t.id].length !== 2 || DEF[t.id].some(x => !x)) errors.push(`${t.id}: a one-line definition in English and Italian is needed (DEF in app.js)`);
 for (const t of data.topics) if (!DEF_SHORT[t.id] || DEF_SHORT[t.id].length !== 2 || DEF_SHORT[t.id].some(x => !x || x.length > 62)) errors.push(`${t.id}: a meaning in a few words (62 characters at most) in English and Italian is needed (DEF_SHORT in app.js)`);
@@ -8,9 +8,9 @@ for (const t of data.topics) if (!KNOW[t.id] || KNOW[t.id].length !== 2 || KNOW[
 for (const t of data.topics) if (!RESULT[t.id] || RESULT[t.id].length !== 4 || RESULT[t.id].some(x => !x)) errors.push(`${t.id}: a CV line and a practice question in English and Italian are needed (RESULT in app.js)`);
 for (const id of Object.keys(OUTPUT_SENIOR)) if (!CV_SENIOR[id] || CV_SENIOR[id].length !== 2) errors.push(`${id}: the senior exercise needs its own CV line (CV_SENIOR in app.js)`);
 for (const [k, s] of Object.entries(MEP_SYS)) for (const f of ['l','next','out','test','par','ope']) if (!s[f] || s[f].length !== 2 || s[f].some(x => !x)) errors.push(`MEP system ${k}: ${f} is needed in English and Italian`);
-for (const {k, list, ids, needs, first} of plans){
+for (const {k, st, list, ids, needs, first} of plans){
   // the first course must suit the visitor, and the daily work of the role must be in the plan
-  const [role, level, goal] = k.split('/'), f = first.uni11337;
+  const {role, level, goal} = st, f = first.uni11337;
   if (f && f.examPrep && (goal !== 'cert' || level === 'junior')) errors.push(`${k}: exam preparation is not a first course for this visitor`);
   if (level === 'junior' && goal === 'cert' && (role === 'spec' || role.startsWith('mod-')) && ids[0] !== 'revit') errors.push(`${k}: Revit must come before the exam`);
   // modelers grow in their own discipline first, and drawing in AutoCAD is never a step of a plan
@@ -30,5 +30,21 @@ for (const {k, list, ids, needs, first} of plans){
 const idsOf = p => p.ph.flatMap(x => [x.m, x.s]).filter(Boolean).map(t => t.id).join();
 for (const role of ['mod-arc','mod-str','mod-mep','spec']){ const p = planFor(role, 'junior', 'start');
   if (p.st.goal !== 'start' || idsOf(p) !== idsOf(planFor(role, 'junior', 'grow'))) errors.push(`${role}/junior/start: not the same plan as "current role"`); }
+// Specialised, not general: two disciplines (or two roles) that learn the same skill practise it on their own work.
+// Rules, laws and coding are the same for everybody, so the skills not listed here may share their exercise
+const OWN_WORK = ['revit','qaqc','clash','ifc43','dynamo'], KINDS = {arc: ['mod-arc','all'], str: ['mod-str','all'], mep: ['mod-mep','all'], 'spec-arc': ['spec','arc'], 'spec-str': ['spec','str'], 'spec-mep': ['spec','mep']};
+for (const lang of ['en','it']) for (const level of ['junior','mid','senior']){
+  const seen = {};
+  for (const [kind, [role, sys]] of Object.entries(KINDS)) for (const goal of ['grow','next','cert','data']) for (const t of textsFor(role, level, goal, sys, lang)){
+    for (const f of ['name','short','next','out','test','cv','q','why']) if (!t[f] || /undefined|null|NaN/.test(t[f])) errors.push(`${role}/${sys}/${level}/${goal}: ${t.id} has no ${f} (${lang})`);
+    if (t.short.length > 62) errors.push(`${t.id}: the short meaning for ${kind} is longer than 62 characters (${lang})`);
+    const disc = kind.replace('spec-', ''), key = t.id + '|' + t.out;
+    if (OWN_WORK.includes(t.id) && seen[key] && seen[key] !== disc) errors.push(`${level}, ${lang}: ${t.id} gives the same result for ${seen[key]} and ${disc}`);
+    seen[key] = disc;
+  }
+}
+for (const id of ['qaqc','cde','infoplans','iso19650','powerbi']){ const out = {};
+  for (const role of ['coord','mgr','cde','dm']) for (const goal of ['grow','cert','data']) if (!(role === 'dm' && goal === 'data')) for (const t of textsFor(role, 'mid', goal)) if (t.id === id) out[role] = t.out;
+  if (new Set(Object.values(out)).size !== Object.keys(out).length) errors.push(`${id}: two roles share the same result`); }
 if (errors.length){ console.error(`Plan check failed with ${errors.length} error(s):`); errors.forEach(e => console.error('- ' + e)); process.exit(1); }
 console.log(`Plans checked: ${plans.length}. Every "Learn now" skill is in its roadmap and prerequisites come first.`);
