@@ -125,7 +125,9 @@ details.topic summary::-webkit-details-marker{display:none}
 .tool .lbl{font-size:13px;font-weight:600;color:var(--soft)}
 .tool p{margin:0;font-size:15px}
 .tool ul{margin:0;padding-left:18px;font-size:14px}
-.tag.prev{border-color:var(--accent);color:var(--accent)}
+.tag.prev{border-color:var(--accent);color:var(--accent)}.tag.tnew{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tag.tfree{border-color:var(--accent);background:var(--a2)}
+.prob{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.prob summary{cursor:pointer;padding:14px 16px;min-height:44px}.prob .pq{font-weight:600;font-size:17px;margin-right:10px}.prob .pbody{padding:0 16px 14px;max-width:820px}.prob .pbody p{margin:8px 0}.prob ol,.prob ul{margin:4px 0;padding-left:22px}.prob li{margin:5px 0}.prob .lbl{font-weight:600;color:var(--soft)}.prob .prule{border-left:3px solid var(--accent);padding-left:12px}.prob .tag{margin:0 4px 0 2px}
+.filters.pf{margin-top:-6px}.filters.pf button{font-size:14px;min-height:40px;padding:0 12px}.tgroup{margin:22px 0 10px;font-size:19px}
 @media(max-width:820px){.toolgrid{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px}
 @media(max-width:820px){.hero,.grid2,.phases,.method{grid-template-columns:minmax(0,1fr)}}
@@ -907,14 +909,21 @@ main .band{padding-top:16px}
   <div class="wrap">
     <div class="vhead"><h2>Novità</h2><p class="profile" id="profile2"></p></div>
     <nav class="sub" aria-label="What's new">
+      <a href="#new/problems" data-s="problems">Problemi sul lavoro</a>
       <a href="#new/tools" data-s="tools">Strumenti e plugin</a>
       <a href="#new/italy" data-s="italy">Italia adesso</a>
       <a href="#new/week" data-s="week">Ultima revisione</a>
     </nav>
-    <div class="panel" data-sub="tools">
-      <p class="muted intro">Nuove funzioni, plugin e add-in che svolgono un’attività più velocemente o in modo nuovo, per lasciare il vecchio metodo. Ogni scheda indica cosa fa, cosa sostituisce, lo stato e le fonti. “Non verificato” significa che nessuna pagina ufficiale conferma se sia gratuito o a pagamento.</p>
-      <div class="filters" id="tfilters"></div>
-      <div class="toolgrid" id="toolList"></div>
+    <div class="panel" data-sub="problems">
+      <p class="muted intro">Parti dal problema che incontri mentre lavori: perché conta, cosa puoi fare senza comprare niente e quali strumenti possono aiutare. <b>Non abbiamo installato né provato gli strumenti:</b> prova prima su una copia del file.</p>
+      <div class="filters" id="hfilters" role="group" aria-label="Discipline"></div>
+      <div id="probList"></div>
+    </div>
+    <div class="panel" data-sub="tools" hidden>
+      <p class="muted intro">Nuovi strumenti, plugin e metodi da tutto il mondo, scelti per il lavoro ripetitivo che fanno risparmiare. Scegli la tua disciplina. <b>Non li abbiamo installati né provati:</b> ogni scheda dice perché è in elenco e da dove vengono le informazioni. Provali prima su una copia del file e, sul computer dell’azienda, chiedi prima all’IT.</p>
+      <div class="filters" id="tfilters" role="group" aria-label="Discipline"></div>
+      <div class="filters pf" id="pfilters" role="group" aria-label="Price"></div>
+      <div id="toolList"></div>
     </div>
     <div class="panel" data-sub="italy" hidden>
       <p class="muted intro">Cosa è cambiato nel mercato BIM italiano nelle ultime settimane: norme e gare, domanda di lavoro ed eventi. Ogni voce ha una data e una fonte. Le voci sul lavoro sono <b>piccoli campioni da ricerche di offerte (Indeed e una precedente ricerca su LinkedIn di 25 annunci, letti con un assistente AI), non statistiche di mercato</b>. I post di LinkedIn non sono inclusi.</p>

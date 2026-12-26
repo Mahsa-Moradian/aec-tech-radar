@@ -123,7 +123,9 @@ details.topic summary::-webkit-details-marker{display:none}
 .tool .lbl{font-size:13px;font-weight:600;color:var(--soft)}
 .tool p{margin:0;font-size:15px}
 .tool ul{margin:0;padding-left:18px;font-size:14px}
-.tag.prev{border-color:var(--accent);color:var(--accent)}
+.tag.prev{border-color:var(--accent);color:var(--accent)}.tag.tnew{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tag.tfree{border-color:var(--accent);background:var(--a2)}
+.prob{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.prob summary{cursor:pointer;padding:14px 16px;min-height:44px}.prob .pq{font-weight:600;font-size:17px;margin-right:10px}.prob .pbody{padding:0 16px 14px;max-width:820px}.prob .pbody p{margin:8px 0}.prob ol,.prob ul{margin:4px 0;padding-left:22px}.prob li{margin:5px 0}.prob .lbl{font-weight:600;color:var(--soft)}.prob .prule{border-left:3px solid var(--accent);padding-left:12px}.prob .tag{margin:0 4px 0 2px}
+.filters.pf{margin-top:-6px}.filters.pf button{font-size:14px;min-height:40px;padding:0 12px}.tgroup{margin:22px 0 10px;font-size:19px}
 @media(max-width:820px){.toolgrid{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px}
 @media(max-width:820px){.hero,.grid2,.phases,.method{grid-template-columns:minmax(0,1fr)}}
@@ -927,14 +929,21 @@ main .band{padding-top:16px}
   <div class="wrap">
     <div class="vhead"><h2>What's new</h2><p class="profile" id="profile2"></p></div>
     <nav class="sub" aria-label="What's new">
+      <a href="#new/problems" data-s="problems">Problems at work</a>
       <a href="#new/tools" data-s="tools">Tools and plugins</a>
       <a href="#new/italy" data-s="italy">Italy now</a>
       <a href="#new/week" data-s="week">Latest review</a>
     </nav>
-    <div class="panel" data-sub="tools">
-      <p class="muted intro">New features, plugins and add-ins that do a task faster or in a new way, so you can move away from the old method. Each card says what it does, what it replaces, its status and its sources. “Not verified” means that no official page confirmed whether it is free or paid.</p>
-      <div class="filters" id="tfilters"></div>
-      <div class="toolgrid" id="toolList"></div>
+    <div class="panel" data-sub="problems">
+      <p class="muted intro">Start from the problem you meet at work: why it matters, what you can do without buying anything, and which tools can help. <b>We have not installed or tested the tools:</b> try them on a copy of your file first.</p>
+      <div class="filters" id="hfilters" role="group" aria-label="Discipline"></div>
+      <div id="probList"></div>
+    </div>
+    <div class="panel" data-sub="tools" hidden>
+      <p class="muted intro">New tools, plugins and methods from around the world, chosen for the repetitive work they save. Choose your discipline. <b>We have not installed or tested them:</b> each card says why it is listed and where the information comes from. Try them on a copy of your file first, and on a company computer ask IT before you install anything.</p>
+      <div class="filters" id="tfilters" role="group" aria-label="Discipline"></div>
+      <div class="filters pf" id="pfilters" role="group" aria-label="Price"></div>
+      <div id="toolList"></div>
     </div>
     <div class="panel" data-sub="italy" hidden>
       <p class="muted intro">What changed in the Italian BIM market in the last weeks: rules and tenders, job demand and events. Every item has a date and a source. Job items are <b>small samples from job searches (Indeed, and one earlier LinkedIn search of 25 ads, read with an AI assistant), not market statistics</b>. LinkedIn posts are not included.</p>
